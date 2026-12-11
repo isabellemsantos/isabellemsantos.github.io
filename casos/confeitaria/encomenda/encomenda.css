@@ -181,3 +181,55 @@ legend{padding:0;margin:10px 0 0}
   .js .vitrine h1,.js .fatos,.js .vitrine__foto img{opacity:1!important;transform:none!important}
 }
 @media (max-width:999.98px){.embutido .vitrine{min-height:32svh}}
+
+/* ===== versão mais leve (dez/2026): menos peso por tela, controles menores ===== */
+.chips{gap:6px}
+.chips span{min-height:40px;padding:6px 14px;font-size:14.5px;border-width:1px}
+.cartoes{grid-template-columns:1fr 1fr;gap:8px}
+.cartoes span{min-height:54px;padding:10px 14px;font-size:17px;border-width:1px;border-radius:12px}
+.cartoes span::after{width:16px;height:16px}
+.cartoes input:checked+span::after{border-width:5px}
+.tamanhos{grid-template-columns:1fr 1fr;gap:8px}
+.tamanhos span{display:flex;flex-direction:column;gap:2px;min-height:0;padding:12px 14px;border-width:1px;border-radius:12px}
+.tamanhos b{font-size:15.5px;line-height:1.25}
+.tamanhos i{font-size:13px;line-height:1.3}
+.tamanhos strong{margin-top:6px;font-size:17px;text-align:left}
+.tamanhos strong small{display:inline;margin-right:4px;font-size:11.5px}
+.campo{min-height:48px;font-size:16px;border-width:1px}
+.btn{min-height:48px;padding:0 22px;font-size:15.5px}
+.grupo__t{font-size:15px;margin-bottom:8px}
+.personalizar{margin-top:26px;border:1px solid var(--linha);border-radius:14px;background:var(--papel)}
+.personalizar summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;cursor:pointer;font-weight:700;font-size:15.5px;list-style:none}
+.personalizar summary::-webkit-details-marker{display:none}
+.personalizar summary small{display:block;font-weight:500;font-size:13px;color:var(--tinta-2)}
+.personalizar summary::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s var(--sai)}
+.personalizar[open] summary::after{transform:rotate(225deg)}
+.personalizar>.grupo{margin:0;padding:0 16px 18px}
+.personalizar>.grupo+.grupo{padding-top:2px}
+.btn--voltar svg{width:18px;height:18px}
+@media (max-width:999.98px){
+  .vitrine{min-height:0}
+  .vitrine__in{padding:64px var(--gut) 18px}
+  .vitrine h1{font-size:30px;margin-top:0;max-width:none}
+  .vitrine h1 br{display:none}
+  .fatos{display:none}
+  .marca{top:16px;font-size:19px}
+  .marca small{font-size:12px;padding-left:34px}
+  .form-lado{padding-top:20px}
+  .etapa__t{font-size:26px}
+  .grupo{margin-top:20px}
+  .etapa>.cartoes{margin-top:18px}
+}
+@media (max-width:519.98px){
+  .rodape-form{flex-wrap:nowrap;gap:10px;margin-top:24px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  .estimativa{flex:1;min-width:0}
+  .estimativa small{font-size:12px}
+  .estimativa b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .botoes{flex:none;flex-basis:auto;gap:8px}
+  .botoes .btn{flex:none;min-height:46px;padding:0 18px}
+  .btn--voltar{width:46px;padding:0!important}
+  .voltar__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .btn--zap svg{width:18px;height:18px}
+}
+.tamanhos strong{align-self:flex-start;grid-row:auto;grid-column:auto}
+@media (max-width:999.98px){.vitrine__in{padding-top:84px}}

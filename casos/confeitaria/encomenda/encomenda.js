@@ -38,7 +38,7 @@ var DOCE_VELA = {
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var real = function (n) { return "R$ " + n.toLocaleString("pt-BR"); };
   var DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
-  var etapa = 1, TOTAL = 4;
+  var etapa = 1, TOTAL = 5;
   try { if (window.top !== window.self) document.documentElement.classList.add("embutido"); } catch (e) { document.documentElement.classList.add("embutido"); }
 
   function opcoes(id, nome, tipo, itens, rotulo) {
@@ -128,7 +128,7 @@ var DOCE_VELA = {
     $("#ficha").innerHTML = '<div class="ficha__cab">Encomenda · ' + esc(C.nome) + '<small>prévia da mensagem</small></div><dl>' +
       linhas(v).map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("") +
       (v.fotoRef ? "<div><dt>Foto</dt><dd>Você manda na conversa</dd></div>" : "") +
-      '</dl><div style="padding:0 20px 12px"><button type="button" class="ficha__editar" data-ir="2">Mudar o bolo</button> · <button type="button" class="ficha__editar" data-ir="3">Mudar data ou detalhes</button></div>';
+      '</dl><div style="padding:0 20px 12px"><button type="button" class="ficha__editar" data-ir="2">Tamanho</button> · <button type="button" class="ficha__editar" data-ir="3">Sabor</button> · <button type="button" class="ficha__editar" data-ir="4">Data</button></div>';
   }
 
   function atualizar() {
@@ -138,7 +138,7 @@ var DOCE_VELA = {
     var r = $$('input[name="recheio"]'), n = r.filter(function (i) { return i.checked; }).length;
     r.forEach(function (i) { i.disabled = !i.checked && n >= 2; });
     $("#bairro-box").hidden = v.modo !== "Entrega";
-    if (etapa === 4) ficha();
+    if (etapa === 5) ficha();
   }
 
   // validação por etapa: mensagem só depois de tentar seguir ou sair do campo
@@ -160,15 +160,16 @@ var DOCE_VELA = {
   function checar(n) {
     var v = valores(), ok = true;
     if (n === 1) ok = erro("e1-erro", v.ocasiao ? "" : "Escolha a ocasião pra continuar.");
-    if (n === 2) {
-      ok = erro("tamanho-erro", v.tamanho ? "" : "Escolha o tamanho.") & erro("massa-erro", v.massa ? "" : "Escolha a massa.") &
+    if (n === 2) ok = erro("tamanho-erro", v.tamanho ? "" : "Escolha o tamanho.");
+    if (n === 3) {
+      ok = erro("massa-erro", v.massa ? "" : "Escolha a massa.") &
         erro("recheio-erro", v.recheios.length ? "" : "Escolha pelo menos um recheio.") & erro("cobertura-erro", v.cobertura ? "" : "Escolha a cobertura.");
     }
-    if (n === 3) {
+    if (n === 4) {
       ok = checarData() & erro("modo-erro", v.modo ? "" : "Diga se vai retirar ou receber.");
       if (v.modo === "Entrega") ok = erro("bairro-erro", v.bairro ? "" : "Diga o bairro da entrega.", $("#bairro")) && ok;
     }
-    if (n === 4) ok = erro("nome-erro", v.nome ? "" : "Diga seu nome pra confeitaria saber com quem fala.", $("#nome")) & erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política pra mandar.");
+    if (n === 5) ok = erro("nome-erro", v.nome ? "" : "Diga seu nome pra confeitaria saber com quem fala.", $("#nome")) & erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política pra mandar.");
     if (!ok) { var p = $('.etapa.ativa .erro:not(:empty)'); if (p) { var alvo = p.closest(".grupo, .aceite, fieldset"); var f = alvo && $("input:not([disabled])", alvo); if (f) f.focus(); } }
     return !!ok;
   }
@@ -182,7 +183,8 @@ var DOCE_VELA = {
     $("#seguir").hidden = n === TOTAL;
     $("#mandar").hidden = n !== TOTAL;
     $("#pos-envio").hidden = true;
-    if (n === 4) ficha();
+    if (n === 5) ficha();
+    var v0 = valores(); if (n === 3 && (v0.tema || v0.escrita || v0.extras.length || (v0.docinhos && v0.docinhos.n) || v0.fotoRef)) $("#personalizar").open = true;
     var t = $(".etapa.ativa .etapa__t");
     if (t && document.activeElement && document.activeElement !== document.body) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
     var topo = $("#form").getBoundingClientRect().top + scrollY - 16;
@@ -204,7 +206,7 @@ var DOCE_VELA = {
     });
     form.addEventListener("input", function (e) {
       if (e.target.getAttribute("aria-invalid") === "true") { e.target.removeAttribute("aria-invalid"); var m = $("#" + e.target.id + "-erro"); if (m) m.textContent = ""; }
-      if (etapa === 4) ficha();
+      if (etapa === 5) ficha();
     });
     $("#data").addEventListener("blur", function () { if ($("#data").value) checarData(); });
     $("#data").addEventListener("change", function () { if ($("#data").value) checarData(); });
