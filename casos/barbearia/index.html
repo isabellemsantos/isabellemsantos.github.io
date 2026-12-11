@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Barbearia Ponto Sete: corte e barba no Cambuí (projeto conceito)</title>
 <meta name="description" content="Projeto conceito de link da bio para barbearia: serviços, preços, barbeiros, horários e WhatsApp numa página feita pro celular.">
 <meta name="theme-color" content="#14213D">
@@ -135,7 +137,7 @@
       </div>
       <div class="caso__preco">
         <div>
-          <p class="caso__valor">Site ou link da bio a partir de R$&nbsp;690 <span>manutenção opcional: R$ 49/mês</span></p>
+          <p class="caso__valor">Site ou link da bio a partir de R$&nbsp;690 <span>+ R$ 49/mês de manutenção, obrigatória nos 3 primeiros meses</span></p>
           <p>Pronto em 5 dias úteis. O mesmo molde vira página de salão, manicure, estúdio de tatuagem ou pet shop: troca nome, cores, preços e horários.</p>
         </div>
         <div class="caso__botoes">
@@ -157,14 +159,6 @@
 
 <script src="../../assets/js/contato.js"></script>
 <script src="../../assets/js/isa.js"></script>
-<script>
-  /* WhatsApp da barbearia: só números com DDI e DDD, ex.: "5519987654321".
-     Vazio = abre o WhatsApp pra escolher o contato (usado no exemplo). */
-  var ZAP_BARBEARIA = "";
-  document.querySelectorAll("[data-zap]").forEach(function (a) {
-    a.href = "https://wa.me/" + ZAP_BARBEARIA.replace(/\D/g, "") + "?text=" + encodeURIComponent(a.getAttribute("data-zap"));
-    a.target = "_blank"; a.rel = "noopener";
-  });
-</script>
+<script src="zap.js"></script>
 </body>
 </html>

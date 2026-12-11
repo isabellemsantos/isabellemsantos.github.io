@@ -75,14 +75,17 @@ var NEGOCIO = {
     return lista;
   }
 
+  // Escapa texto da configuração antes de montar HTML (nome, descrição etc.).
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
   function radio(nome, valor, conteudo, classe, desativado) {
-    return '<label class="opcao ' + classe + (desativado ? " is-ocupado" : "") + '"><input type="radio" name="' + nome + '" value="' + valor + '"' + (desativado ? " disabled" : "") + '>' + conteudo + '</label>';
+    return '<label class="opcao ' + classe + (desativado ? " is-ocupado" : "") + '"><input type="radio" name="' + nome + '" value="' + esc(valor) + '"' + (desativado ? " disabled" : "") + '>' + conteudo + '</label>';
   }
 
   function montarServicos() {
     $("#lista-servicos").innerHTML = NEGOCIO.servicos.map(function (s) {
       return radio("servico", s.id,
-        '<span class="opcao__nome">' + s.nome + '</span><span class="opcao__info">' + s.min + ' min · ' + real(s.preco) + '</span><span class="opcao__desc">' + s.desc + '</span>',
+        '<span class="opcao__nome">' + esc(s.nome) + '</span><span class="opcao__info">' + s.min + ' min · ' + real(s.preco) + '</span><span class="opcao__desc">' + esc(s.desc) + '</span>',
         "opcao--servico");
     }).join("");
   }

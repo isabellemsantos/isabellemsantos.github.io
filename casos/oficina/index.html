@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Oficina Torque Certo: painel do dono (projeto conceito)</title>
 <meta name="description" content="Projeto conceito de painel no celular para oficina mecânica: ordens de serviço, status do carro, dinheiro a receber e resumo mensal de ocupação.">
 <meta name="theme-color" content="#15191E">
@@ -20,15 +22,14 @@
   <a class="conceito__link" href="#caso">Ver o caso</a>
 </div>
 
-<div class="palco">
+<main class="palco" id="conteudo">
   <div class="app">
     <!-- Tela de login (no protótipo, só simula) -->
     <section class="login" id="login" aria-labelledby="t-login">
       <svg class="login__marca" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
       <h1 id="t-login"><span data-nome>Oficina Torque Certo</span><span class="login__sub">Painel do dono</span></h1>
       <button class="btn btn--google" id="entrar" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9Z"/></svg>
-        Entrar com Google
+        Entrar com a conta Google
       </button>
       <ul class="login__lista">
         <li>Carros no pátio e o que está parado</li>
@@ -73,7 +74,7 @@
   <section class="caso" id="caso" aria-labelledby="t-caso" data-fundo>
     <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
     <h2 id="t-caso">Painel do dono pra oficina mecânica</h2>
-    <p class="caso__lead">Ordem de serviço, status de cada carro, dinheiro a receber e um resumo do mês, tudo no celular do dono. Toque em "Entrar com Google" pra testar.</p>
+    <p class="caso__lead">Ordem de serviço, status de cada carro, dinheiro a receber e um resumo do mês, tudo no celular do dono. Toque em "Entrar com a conta Google" pra testar.</p>
     <h3>O problema</h3>
     <p>Numa oficina como esta, as ordens ficam num caderno ou em papel no painel. O dono não sabe de cabeça quais carros estão parados esperando peça ou aprovação, quanto tem a receber e quem está devendo. E o telefone toca o dia todo com "e o meu carro?".</p>
     <h3>O que o painel faz</h3>
@@ -100,7 +101,7 @@
       <a class="link" href="../../#casos">Ver os outros casos</a>
     </div>
   </section>
-</div>
+</main>
 
 <footer class="rodape" data-fundo><p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Oficina Torque Certo é um negócio fictício.</p></footer>
 
