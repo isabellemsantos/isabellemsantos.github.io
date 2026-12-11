@@ -136,7 +136,8 @@ main{padding-top:var(--nav)}
 .secao--faixa .mao{color:#FF8DB3}
 
 /* Herói */
-.heroi{padding:56px 0 64px;min-height:calc(100svh - var(--nav));display:flex;align-items:center}
+.heroi{padding:40px 0 56px}
+@media (min-width:960px){.heroi{padding:56px 0 64px;min-height:calc(100svh - var(--nav));display:flex;align-items:center}}
 .heroi__grade{display:grid;gap:48px;align-items:center}
 @media (min-width:960px){.heroi__grade{grid-template-columns:1.25fr .75fr;gap:56px}}
 .heroi .mao{font-size:26px;display:inline-block;margin-bottom:10px}
@@ -282,7 +283,7 @@ main{padding-top:var(--nav)}
 @media (min-width:900px){.sobre{grid-template-columns:auto 1fr;gap:56px}}
 .sobre__selo{width:200px;height:200px;border:2px solid var(--tinta);border-radius:50%;background:var(--ceu);display:grid;place-items:center;font:800 64px/1 var(--display);font-stretch:80%;position:relative}
 .sobre__selo .mao{position:absolute;bottom:-8px;right:-28px;font-size:22px;transform:rotate(-6deg);background:var(--papel);padding:0 6px}
-.sobre p{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:36em}
+.sobre__texto{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:36em;margin:20px 0 24px}
 
 /* Contato */
 .contato{text-align:left}
