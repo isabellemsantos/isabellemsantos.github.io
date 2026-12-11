@@ -1,73 +1,140 @@
-/* Diagnóstico grátis: monta o resumo e abre no WhatsApp da Isa. Nada é guardado no site. */
+/* Diagnóstico grátis: uma pergunta por vez, plano sugerido no fim e resumo aberto no WhatsApp da Isa.
+   Nada é guardado no site: as respostas só vão no texto da mensagem. */
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var CASOS = { "estudio-estetica": "Studio Maré (Agenda completa)", "barbearia": "Barbearia Ponto Sete (link da bio)", "oficina": "Oficina Torque Certo (Painel de gestão)" };
+  var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var CASOS = { "estudio-estetica": "Studio Maré (Agenda completa)", "barbearia": "Barbearia Ponto Sete (Site)", "oficina": "Oficina Torque Certo (Painel de gestão)" };
   var qc = new URLSearchParams(location.search).get("caso"), caso = Object.prototype.hasOwnProperty.call(CASOS, qc) ? CASOS[qc] : "";
-  var form = $("#form-diag");
+
+  var PLANOS = {
+    whats: { n: 1, nome: "WhatsApp organizado", preco: "A partir de R$\u00a0290, sem mensalidade" },
+    form: { n: 2, nome: "Formulário", preco: "A partir de R$\u00a0790 + R$\u00a049/mês" },
+    site: { n: 3, nome: "Site", preco: "A partir de R$\u00a01.490 + R$\u00a059/mês", caso: ["../casos/barbearia/", "Ver o caso da Barbearia Ponto Sete"] },
+    siteform: { n: 4, nome: "Site + formulário", preco: "A partir de R$\u00a01.990 + R$\u00a069/mês" },
+    agenda: { n: 5, nome: "Agenda completa", preco: "A partir de R$\u00a02.990 + R$\u00a0149/mês", caso: ["../casos/estudio-estetica/", "Ver o caso do Studio Maré"] },
+    completo: { n: 6, nome: "Completo", preco: "A partir de R$\u00a03.990 + R$\u00a0189/mês" },
+    gestao: { n: 0, nome: "Painel de gestão", preco: "A partir de R$\u00a02.490 + R$\u00a0149/mês", caso: ["../casos/oficina/", "Ver o caso da Oficina Torque Certo"] }
+  };
+  var TOTAL = 6, FIM = 7;
+  var form = $("#form-diag"), etapa = 1;
 
   function marcados(nome) { return $$('input[name="' + nome + '"]:checked').map(function (i) { return i.value; }); }
   function um(nome) { return marcados(nome)[0] || ""; }
+  function tem(lista, v) { return lista.indexOf(v) > -1; }
 
   function respostas() {
     var tipo = um("tipo");
     if (tipo === "Outro") tipo = $("#d-tipo-outro").value.trim() || "outro";
-    var dores = marcados("dor").map(function (d) { return d === "Outro" ? ($("#d-dor-outro").value.trim() || "outra coisa") : d; });
+    var dorEls = $$('input[name="dor"]:checked');
     return {
       nome: $("#d-nome").value.trim().replace(/\s+/g, " "), negocio: $("#d-negocio").value.trim(), tipo: tipo,
-      como: marcados("como"), volume: um("volume"), equipe: um("equipe"), dores: dores, hora: um("hora")
+      modo: um("modo"), como: marcados("como"), tem: marcados("tem"),
+      dores: dorEls.map(function (i) { return i.value === "Outro" ? ($("#d-dor-outro").value.trim() || "outra coisa") : i.value; }),
+      grupos: dorEls.map(function (i) { return i.getAttribute("data-plano") || ""; }),
+      volume: um("volume"), equipe: um("equipe"), hora: um("hora")
     };
   }
 
+  /* regra simples e às claras: a dor e o jeito de vender apontam o degrau da escada */
+  function sugerir(r) {
+    var g = r.grupos, semSite = !tem(r.tem, "Site");
+    var horaMarcada = r.modo === "hora marcada" || r.modo === "um pouco de cada";
+    var querSite = tem(g, "site") && semSite;
+    var querAgenda = horaMarcada && (tem(g, "agenda") || (tem(g, "form") && r.volume && r.volume !== "até 20"));
+    var querForm = tem(g, "form") || (tem(g, "agenda") && !horaMarcada);
+    var motivos = [], id;
+    if (querAgenda) motivos.push(r.modo === "hora marcada" ? "você trabalha com hora marcada" : "parte do seu trabalho é com hora marcada");
+    if (tem(g, "agenda")) motivos.push("a agenda hoje depende de você");
+    if (tem(g, "form")) motivos.push("muita conversa repetida no WhatsApp");
+    if (querSite) motivos.push("pouca gente te encontra na internet");
+    if (querAgenda && querSite) id = "completo";
+    else if (querAgenda) id = "agenda";
+    else if (querSite && querForm) id = "siteform";
+    else if (querSite) id = "site";
+    else if (querForm) id = (r.volume === "até 20" && !tem(r.tem, "WhatsApp Business")) ? "whats" : "form";
+    else if (tem(g, "gestao")) id = "gestao";
+    else { id = tem(r.tem, "WhatsApp Business") ? "form" : "whats"; motivos.push("organizar o WhatsApp já tira bastante coisa da sua mão"); }
+    if (id === "whats" && tem(g, "form")) motivos.push("com o WhatsApp Business organizado, as respostas prontas já resolvem boa parte");
+    var extra = tem(g, "gestao") && id !== "gestao" ? "Como você quer saber quanto entra no mês, também vale olhar o Painel de gestão." : "";
+    return { id: id, p: PLANOS[id], motivos: motivos, extra: extra };
+  }
+
   function texto(r) {
-    var f = function (v) { return v && (v.length === undefined || v.length) ? v : "…"; };
+    var f = function (v) { return v && v.length ? v : "…"; };
+    var s = sugerir(r);
     var negocio = r.negocio ? r.negocio + (r.tipo ? " (" + r.tipo + ")" : "") : f(r.tipo);
     var l = [
       "Oi, Isa! Quero o diagnóstico grátis do meu atendimento.", "",
       "Nome: " + f(r.nome),
       "Negócio: " + negocio,
-      "Como marcam hoje: " + (r.como.length ? r.como.join(", ") : "…"),
-      "Atendimentos por semana: " + f(r.volume),
-      "Quem atende: " + f(r.equipe),
+      "Como vendo: " + f(r.modo),
+      "Clientes chegam por: " + (r.como.length ? r.como.join(", ") : "…"),
+      "Já tenho: " + (r.tem.length ? r.tem.join(", ") : "…"),
       "O que mais atrapalha: " + (r.dores.length ? r.dores.join("; ") : "…"),
-      "Melhor horário pra me chamar: " + f(r.hora)
+      "Por semana: " + f(r.volume) + " · Quem atende: " + f(r.equipe),
+      "Melhor horário pra me chamar: " + f(r.hora),
+      "", "Plano que o site sugeriu: " + s.p.nome
     ];
-    if (caso) l.push("", "Vi o caso: " + caso);
+    if (caso) l.push("Vi o caso: " + caso);
     return l.join("\n");
   }
 
+  function mostrarSugestao() {
+    var r = respostas(), s = sugerir(r);
+    $("#sug-plano").textContent = (s.p.n ? "Plano " + s.p.n + " · " : "") + s.p.nome;
+    $("#sug-preco").textContent = s.p.preco;
+    var m = s.motivos.slice(0, 3);
+    $("#sug-porque").textContent = (m.length ? "Porque " + (m.length > 1 ? m.slice(0, -1).join(", ") + " e " + m[m.length - 1] : m[0]) + ". " : "") + s.extra;
+    var a = $("#sug-caso");
+    if (s.p.caso) { a.href = s.p.caso[0]; a.textContent = s.p.caso[1] + " →"; a.hidden = false; } else a.hidden = true;
+  }
   function previa() { $("#previa-txt").textContent = texto(respostas()); }
 
   function erro(id, msg) {
     var p = $("#" + id + "-msg");
-    if (p) { p.textContent = msg || ""; if (p.id === "d-nome-msg") p.className = msg ? "erro" : "ajuda"; }
+    if (p) p.textContent = msg || "";
     var alvo = $("#" + id);
     if (alvo && alvo.tagName === "INPUT") { if (msg) alvo.setAttribute("aria-invalid", "true"); else alvo.removeAttribute("aria-invalid"); }
     return !msg;
   }
 
-  function validar() {
-    var r = respostas(), ok = [];
-    ok.push(["d-nome", erro("d-nome", r.nome.length < 2 ? "Escreva seu nome." : "")]);
-    ok.push(["q-tipo", erro("q-tipo", !um("tipo") ? "Escolha o tipo de negócio." : "")]);
-    ok.push(["q-como", erro("q-como", !r.como.length ? "Marque pelo menos uma opção." : "")]);
-    ok.push(["q-volume", erro("q-volume", !r.volume ? "Escolha uma faixa, mesmo que seja um chute." : "")]);
-    ok.push(["q-equipe", erro("q-equipe", !r.equipe ? "Escolha uma opção." : "")]);
-    ok.push(["q-dor", erro("q-dor", !r.dores.length ? "Escolha pelo menos uma." : "")]);
-    ok.push(["q-hora", erro("q-hora", !r.hora ? "Escolha um horário." : "")]);
-    ok.push(["d-aceite", erro("d-aceite", !$("#d-aceite").checked ? "Pra enviar, marque que leu e aceita os Termos de Uso e a Política de Privacidade." : "")]);
-    var primeiro = ok.filter(function (x) { return !x[1]; })[0];
-    if (primeiro) {
-      var el = $("#" + primeiro[0]);
-      var foco = el.tagName === "FIELDSET" ? el.querySelector("input") : el;
-      el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      validar.focando = true; foco.focus({ preventScroll: true }); validar.focando = false;
-      return false;
-    }
-    return true;
+  var REGRAS = {
+    1: function (r) { return erro("q-tipo", !um("tipo") ? "Escolha uma opção. Se nenhuma servir, toque em Outro." : ""); },
+    2: function (r) { return erro("q-modo", !r.modo ? "Escolha a que mais parece com o seu dia a dia." : ""); },
+    3: function (r) { return erro("q-como", !r.como.length ? "Marque pelo menos uma opção." : ""); },
+    4: function (r) { return erro("q-tem", !r.tem.length ? "Marque o que você já tem, ou \"Nada disso ainda\"." : ""); },
+    5: function (r) { return erro("q-dor", !r.dores.length ? "Escolha pelo menos uma." : ""); },
+    6: function (r) { return erro("q-volume", !r.volume || !r.equipe ? "Escolha uma faixa e quem atende. Pode ser um chute." : ""); }
+  };
+
+  function irPara(n, volta) {
+    etapa = n;
+    $$(".etapa").forEach(function (el) {
+      var atual = +el.getAttribute("data-etapa") === n;
+      el.classList.toggle("atual", atual);
+      el.classList.toggle("volta", atual && !!volta);
+    });
+    $("#barra").style.width = Math.round(((n - 1) / TOTAL) * 100) + "%";
+    $("#contador").textContent = n <= TOTAL ? "Pergunta " + n + " de " + TOTAL : "Quase lá: seu plano sugerido";
+    $("#voltar").hidden = n === 1;
+    $("#seguir").hidden = n === FIM;
+    if (n === FIM) { mostrarSugestao(); previa(); }
+    var alvo = document.querySelector('.etapa[data-etapa="' + n + '"] legend, .etapa[data-etapa="' + n + '"] h3');
+    if (alvo) alvo.focus({ preventScroll: true });
+    var topo = form.getBoundingClientRect().top;
+    if (topo < 0 || topo > innerHeight * .4) form.scrollIntoView({ block: "start", behavior: calmo ? "auto" : "smooth" });
   }
 
-  // no máximo 3 dores
+  function seguir() {
+    if (!REGRAS[etapa](respostas())) {
+      var e = document.querySelector('.etapa[data-etapa="' + etapa + '"] input'); if (e) e.focus();
+      return;
+    }
+    irPara(etapa + 1);
+  }
+
   function limitarDores() {
     var n = marcados("dor").length;
     $$('input[name="dor"]').forEach(function (i) { i.disabled = !i.checked && n >= 3; });
@@ -75,30 +142,57 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     if (caso) { $("#origem").textContent = "Você veio do caso " + caso.replace(/ \(.*/, "") + ". Vou levar isso em conta."; $("#origem").hidden = false; }
-    previa();
-    form.addEventListener("input", previa);
+    irPara(1);
+    window.scrollTo(0, 0);
+
+    $("#seguir").addEventListener("click", seguir);
+    $("#voltar").addEventListener("click", function () { irPara(Math.max(1, etapa - 1), true); });
+
     form.addEventListener("change", function (e) {
-      var t = e.target;
+      var t = e.target, fs = t.closest(".etapa");
       if (t.name === "tipo") { var outro = t.value === "Outro"; $("#tipo-outro").hidden = !outro; if (outro) $("#d-tipo-outro").focus(); }
       if (t.name === "dor") { limitarDores(); var o = $('input[name="dor"][value="Outro"]').checked; $("#dor-outro").hidden = !o; if (o && t.value === "Outro") $("#d-dor-outro").focus(); }
-      var fs = t.closest("fieldset.q"); if (fs) erro(fs.id, "");
+      if (t.name === "tem") {
+        if (t.hasAttribute("data-sozinho") && t.checked) $$('input[name="tem"]').forEach(function (i) { if (i !== t) i.checked = false; });
+        else if (t.checked) $$('input[name="tem"][data-sozinho]').forEach(function (i) { i.checked = false; });
+      }
+      if (fs && fs.id) erro(fs.id, "");
+      if (t.name === "hora") erro("q-hora", "");
       if (t.id === "d-aceite" && t.checked) erro("d-aceite", "");
-      previa();
+      // escolha única avança sozinha (menos o "Outro", que pede texto)
+      if ((t.name === "tipo" && t.value !== "Outro") || t.name === "modo") setTimeout(function () { if (etapa === +fs.getAttribute("data-etapa")) irPara(etapa + 1); }, calmo ? 0 : 280);
+      if (etapa === FIM) previa();
     });
-    $("#d-nome").addEventListener("blur", function () { if (this.value.trim().length && this.value.trim().length < 2) erro("d-nome", "Escreva seu nome."); });
-    $("#d-nome").addEventListener("input", function () { if (this.getAttribute("aria-invalid")) erro("d-nome", ""); });
-    $("#d-nome").addEventListener("focus", function () { if (!validar.focando) erro("d-nome", ""); });
+    form.addEventListener("input", function () { if (etapa === FIM) previa(); });
+    form.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && etapa < FIM && e.target.tagName === "INPUT") { e.preventDefault(); seguir(); }
+    });
+
+    var nome = $("#d-nome");
+    nome.addEventListener("blur", function () { if (this.value.trim().length === 1) erro("d-nome", "Escreva seu nome."); });
+    nome.addEventListener("input", function () { if (this.getAttribute("aria-invalid")) erro("d-nome", ""); });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!validar()) return;
+      if (etapa < FIM) { seguir(); return; }
+      var r = respostas(), falhas = [];
+      if (r.nome.length < 2) falhas.push(["d-nome", "Escreva seu nome."]);
+      if (!r.hora) falhas.push(["q-hora", "Escolha um horário."]);
+      if (!$("#d-aceite").checked) falhas.push(["d-aceite", "Pra enviar, marque que leu e aceita os Termos de Uso e a Política de Privacidade."]);
+      falhas.forEach(function (f) { erro(f[0], f[1]); });
+      if (falhas.length) {
+        var el = $("#" + falhas[0][0]); var foco = el.tagName === "FIELDSET" ? el.querySelector("input") : el;
+        foco.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: calmo ? "auto" : "smooth" });
+        return;
+      }
       var c = window.CONTATO || {}, numero = String(c.whatsapp || "").replace(/\D/g, "");
       if (numero.length === 10 || numero.length === 11) numero = "55" + numero;
-      var link = "https://wa.me/" + (/^55\d{10,11}$/.test(numero) ? numero : "") + "?text=" + encodeURIComponent(texto(respostas()));
+      var link = "https://wa.me/" + (/^55\d{10,11}$/.test(numero) ? numero : "") + "?text=" + encodeURIComponent(texto(r));
       window.open(link, "_blank", "noopener");
-      $("#d-status").textContent = "Abri o WhatsApp com tudo preenchido. É só tocar em enviar. Não abriu? ";
+      var st = $("#d-status");
+      st.textContent = "Abri o WhatsApp com tudo preenchido. É só tocar em enviar. Não abriu? ";
       var a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir de novo";
-      $("#d-status").appendChild(a);
+      st.appendChild(a);
     });
   });
 })();
