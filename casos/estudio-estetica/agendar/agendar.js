@@ -21,8 +21,8 @@
   function reduzido() { return matchMedia("(prefers-reduced-motion: reduce)").matches; }
   function quandoTxt() { return st.dia && st.hora != null ? M.diaCurto(st.dia) + " às " + M.hhmm(st.hora) : ""; }
   function salvarRascunho() {
-    if (st.passo >= 5) return;
-    if (!st.servicos.length) { localStorage.removeItem(K_RASCUNHO); return; }
+    if (st.passo >= 5 || st.iniciando) return;
+    if (!st.servicos.length) { M.tirar(K_RASCUNHO); return; }
     M.gravar(K_RASCUNHO, { passo: st.passo, servicos: st.servicos, primeira: st.primeira, dia: st.dia, hora: st.hora, salvo: Date.now() });
   }
 
@@ -96,8 +96,8 @@
     for (var i = 0; i <= E.diasParaFrente; i++) {
       var d = new Date(hoje); d.setDate(hoje.getDate() + i);
       if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
-      var k = M.chave(d), livres = M.horarios(k, t).filter(function (h) { return h.livre; }).length;
-      lista.push({ k: k, d: d, i: i, livres: livres });
+      var k = M.chave(d), hs = M.horarios(k, t), livres = hs.filter(function (h) { return h.livre; }).length;
+      lista.push({ k: k, d: d, i: i, livres: livres, encerrado: !hs.length && i === 0 });
     }
     return lista;
   }
@@ -113,7 +113,7 @@
     }
     $("#dias").innerHTML = dias.map(function (x) {
       var rot = x.i === 0 ? "hoje" : x.i === 1 ? "amanhã" : M.DIAS[x.d.getDay()];
-      var info = x.livres ? (x.livres === 1 ? "1 livre" : x.livres + " livres") : "lotado";
+      var info = x.livres ? (x.livres === 1 ? "1 livre" : x.livres + " livres") : x.encerrado ? "encerrado" : "lotado";
       return '<label class="dia"><input type="radio" name="dia" value="' + x.k + '"' + (x.k === st.dia ? " checked" : "") + (x.livres ? "" : " disabled") +
         ' aria-label="' + M.diaLongo(x.k) + ", " + info + '"><span><small>' + rot + "</small><strong>" + x.d.getDate() + "</strong><small>" + M.MESES[x.d.getMonth()] + "</small><em>" + info + "</em></span></label>";
     }).join("");
@@ -158,11 +158,11 @@
       return M.cpfValido(d) ? "" : "Confira o CPF: algum número não bate.";
     }
   };
-  var tocados = {};
+  var tocados = {}, focandoErro = false;
   function canal() { var r = $('input[name="canal"]:checked'); return r ? r.value : "whatsapp"; }
   function msgCampo(id, msg) {
     var el = $("#" + id), p = $("#" + id + "-msg");
-    if (!p.dataset.ajuda) p.dataset.ajuda = p.textContent;
+    if (!("ajuda" in p.dataset)) p.dataset.ajuda = p.textContent;
     if (msg) { el.setAttribute("aria-invalid", "true"); p.textContent = msg; p.className = "erro"; }
     else { el.removeAttribute("aria-invalid"); p.textContent = p.dataset.ajuda; p.className = "ajuda"; }
   }
@@ -181,6 +181,9 @@
   }
 
   function aplicarCpf() {
+    var porZap = ajustes.fim === "whatsapp";
+    $(".canal").hidden = porZap;
+    if (porZap) { $('input[name="canal"][value="whatsapp"]').checked = true; $("#campo-email").hidden = true; }
     $("#campo-cpf").hidden = ajustes.cpf === "nao";
     $("#cpf-opc").textContent = ajustes.cpf === "obrigatorio" ? "" : "(opcional)";
   }
@@ -189,7 +192,7 @@
     Object.keys(campos).forEach(function (id) {
       var el = $("#" + id);
       el.addEventListener("blur", function () { tocados[id] = true; validar(id); salvarDados(); });
-      el.addEventListener("focus", function () { if (el.getAttribute("aria-invalid")) msgCampo(id, ""); });
+      el.addEventListener("focus", function () { if (!focandoErro && el.getAttribute("aria-invalid")) msgCampo(id, ""); });
       el.addEventListener("input", function () {
         if (id === "whats") el.value = mascaraFone(el.value);
         if (id === "cpf") el.value = mascaraCpf(el.value);
@@ -219,7 +222,7 @@
   function dadosValidos() {
     var ids = ["nome", "whats", "cpf", "email"].filter(function (id) { return !$("#" + id).closest("[hidden]"); });
     var ruins = ids.filter(function (id) { tocados[id] = true; return !validar(id); });
-    if (ruins.length) { var el = $("#" + ruins[0]); el.focus(); el.scrollIntoView({ block: "center", behavior: reduzido() ? "auto" : "smooth" }); }
+    if (ruins.length) { var el = $("#" + ruins[0]); focandoErro = true; el.focus(); focandoErro = false; el.scrollIntoView({ block: "center", behavior: reduzido() ? "auto" : "smooth" }); }
     return !ruins.length;
   }
 
@@ -280,9 +283,9 @@
     };
     var lista = M.pedidos(); lista.push(p);
     if (!M.salvarPedidos(lista)) { botao.removeAttribute("aria-busy"); toast("Não deu pra salvar neste navegador. Tente de novo."); return; }
-    if ($("#lembrar").checked) salvarDados(); else localStorage.removeItem(K_EU);
+    if ($("#lembrar").checked) salvarDados(); else M.tirar(K_EU);
     var meus = M.ler(K_MEUS, []); meus.push(p.id); M.gravar(K_MEUS, meus);
-    localStorage.removeItem(K_RASCUNHO);
+    M.tirar(K_RASCUNHO);
     if (ajustes.fim === "whatsapp") window.open("https://wa.me/?text=" + encodeURIComponent(textoWhats(p)), "_blank", "noopener");
     setTimeout(function () { botao.removeAttribute("aria-busy"); mostrarPedido(p.id); }, 450);
   }
@@ -299,7 +302,7 @@
 
   function montarFim() {
     var p = M.pedidos().filter(function (x) { return x.id === st.pedidoId; })[0];
-    if (!p) return;
+    if (!p) { st.pedidoId = null; $("#novo").click(); return; }
     var porWhats = p.origem === "whatsapp", via = p.canal === "email" ? "e-mail (" + p.email + ")" : "WhatsApp " + M.foneBonito(p.whats);
     var quando = M.diaLongo(p.dia) + ", das " + M.hhmm(p.ini) + " às " + M.hhmm(p.fim);
     $("#t5").textContent = p.status === "confirmado" ? "Horário confirmado" : p.status === "recusado" ? "Esse horário não deu" : porWhats ? "Ficha enviada pelo WhatsApp" : "Pedido enviado";
@@ -310,8 +313,8 @@
       passos += '<li class="agora"><i></i><div><b>Aguardando a confirmação do estúdio</b><span>Seu horário fica reservado enquanto isso.</span></div></li>' +
         '<li><i></i><div><b>Confirmação no seu ' + esc(p.canal === "email" ? "e-mail" : "WhatsApp") + "</b><span>Chega assim que o estúdio confirmar.</span></div></li>";
     } else if (p.status === "confirmado") {
-      passos += '<li class="feito">' + ck + "<div><b>Confirmado pelo estúdio</b><span>Te esperamos " + esc(quando) + ".</span></div></li>" +
-        '<li class="feito">' + ck + "<div><b>Confirmação enviada</b><span>Por " + esc(via) + ".</span></div></li>";
+      passos += '<li class="feito">' + ck + "<div><b>Confirmado pelo estúdio</b><span>Te esperamos " + esc(quando) + ".</span></div></li>";
+      if (p.avisado) passos += '<li class="feito">' + ck + "<div><b>Confirmação enviada</b><span>Por " + esc(p.avisado === "email" ? "e-mail (" + p.email + ")" : "WhatsApp " + M.foneBonito(p.whats)) + ".</span></div></li>";
     } else {
       passos += '<li class="feito">' + ck + "<div><b>O estúdio não conseguiu esse horário</b><span>Escolha outro, os serviços continuam selecionados.</span></div></li>";
     }
@@ -392,7 +395,7 @@
   /* ---------- rascunho e pedidos anteriores ---------- */
   function oferecerRascunho() {
     var r = M.ler(K_RASCUNHO, null);
-    if (!r || !r.servicos || !r.servicos.length || Date.now() - r.salvo > 48 * 3600e3) { localStorage.removeItem(K_RASCUNHO); return; }
+    if (!r || !r.servicos || !r.servicos.length || Date.now() - r.salvo > 48 * 3600e3) { M.tirar(K_RASCUNHO); return; }
     r.servicos = r.servicos.filter(M.servico);
     if (!r.servicos.length) return;
     var nomes = r.servicos.map(function (id) { return M.servico(id).nome; }).join(" + ");
@@ -411,7 +414,7 @@
       if (alvo > 2 && st.hora == null) alvo = 2;
       irPara(alvo);
     };
-    $("#descartar").onclick = function () { localStorage.removeItem(K_RASCUNHO); $("#aviso-rascunho").hidden = true; $("#t1").focus(); };
+    $("#descartar").onclick = function () { M.tirar(K_RASCUNHO); $("#aviso-rascunho").hidden = true; $("#t1").focus(); };
   }
 
   function lembrarPedido() {
@@ -428,7 +431,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     M.prepararDemo();
     montarFiltros(); montarServicos(); prepararCampos();
-    irPara(1, true);
+    st.iniciando = true; irPara(1, true); st.iniciando = false;
     oferecerRascunho(); lembrarPedido();
 
     $("#filtros").addEventListener("click", function (e) {
@@ -465,7 +468,7 @@
     $("#form-dados").addEventListener("submit", function (e) { e.preventDefault(); seguir(); });
     $("#seguir").addEventListener("click", seguir);
     $("#aceite").addEventListener("change", function () { if (this.checked) $("#aceite-msg").textContent = ""; });
-    $("#lembrar").addEventListener("change", function () { if (this.checked) salvarDados(); else localStorage.removeItem(K_EU); });
+    $("#lembrar").addEventListener("change", function () { if (this.checked) salvarDados(); else M.tirar(K_EU); });
     $("#fim-acoes").addEventListener("click", function (e) {
       if (e.target.closest("#ics")) baixarIcs();
       if (e.target.closest("#outro-horario")) {

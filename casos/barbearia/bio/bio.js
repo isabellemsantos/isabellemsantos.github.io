@@ -92,8 +92,8 @@ try { if (window.top !== window.self) document.documentElement.classList.add("em
     }
     dias.push("essa semana");
     $("#op-dia").innerHTML = dias.map(function (d, i) { return '<label><input type="radio" name="d" value="' + d + '"' + (i === 0 ? " checked" : "") + "><span>" + d.charAt(0).toUpperCase() + d.slice(1) + "</span></label>"; }).join("");
-    $("#op-periodo").innerHTML = ["tanto faz o horário", "de manhã", "à tarde", "à noite"].map(function (p, i) {
-      return '<label><input type="radio" name="p" value="' + p + '"' + (i === 0 ? " checked" : "") + "><span>" + (i === 0 ? "Qualquer hora" : p.replace(/^(de|à) /, "").replace(/^./, function (c) { return c.toUpperCase(); })) + "</span></label>";
+    $("#op-periodo").innerHTML = ["tanto faz o horário", "de manhã", "à tarde", "no fim do dia"].map(function (p, i) {
+      return '<label><input type="radio" name="p" value="' + p + '"' + (i === 0 ? " checked" : "") + "><span>" + (i === 0 ? "Qualquer hora" : p.replace(/^(de|à|no) /, "").replace(/^./, function (c) { return c.toUpperCase(); })) + "</span></label>";
     }).join("");
   }
 
@@ -106,8 +106,11 @@ try { if (window.top !== window.self) document.documentElement.classList.add("em
 
   function mensagem(e) {
     var nomes = e.serv.map(function (s) { return s.nome.replace(/, até 10 anos/, " infantil").toLowerCase().replace(/^corte infantil infantil/, "corte infantil"); });
-    var lista = nomes.length > 1 ? nomes.slice(0, -1).join(", ") + " e " + nomes[nomes.length - 1] : nomes[0];
+    var lista = nomes.join(" + ");
+    var total = e.serv.reduce(function (s, x) { return s + x.preco; }, 0), tempo = e.serv.reduce(function (s, x) { return s + x.min; }, 0);
+    var aPartir = e.serv.some(function (x) { return x.aPartir; });
     var t = "Oi! Vim pela página da " + B.nome + ".\nQuero marcar " + lista + (e.barb ? " com " + (e.barb.ela ? "a " : "o ") + e.barb.nome : "") + ", " + e.dia + (e.periodo === "tanto faz o horário" ? ", em qualquer horário." : " " + e.periodo + ".");
+    t += "\n(" + (aPartir ? "a partir de " : "") + real(total) + ", uns " + tempo + " min pelo site)";
     return t + "\nTem horário?";
   }
 

@@ -49,7 +49,7 @@ p{margin:0}
 .demo p{flex:1 1 260px;padding:6px 0}
 .demo b{color:#fff;font-weight:650}
 .demo nav{display:flex;gap:4px 18px;flex-wrap:wrap}
-.demo a{display:inline-flex;align-items:center;min-height:40px;color:#F3D9B1;font-weight:600}
+.demo a{display:inline-flex;align-items:center;min-height:44px;color:#F3D9B1;font-weight:600}
 
 /* Marca */
 .marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}

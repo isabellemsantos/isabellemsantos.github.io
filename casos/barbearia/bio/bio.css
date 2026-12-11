@@ -79,7 +79,7 @@ em{font-style:normal}
 .destaques{position:relative;z-index:2;margin-top:-38svh;padding-bottom:12px}
 .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gut) 14px;scrollbar-width:none;max-width:calc(var(--max) + var(--gut)*2);margin:0 auto}
 .trilho::-webkit-scrollbar{display:none}
-.banner{flex:0 0 min(78vw,320px);scroll-snap-align:start;display:grid;align-content:start;gap:6px;min-height:300px;padding:22px 22px 24px;border-radius:24px;text-decoration:none;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.banner{font:inherit;text-align:left;border:0;cursor:pointer;flex:0 0 min(78vw,320px);scroll-snap-align:start;display:grid;align-content:start;gap:6px;min-height:300px;padding:22px 22px 24px;border-radius:24px;text-decoration:none;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .banner:hover{transform:translateY(-3px)}
 .banner small{font-weight:700;font-size:14px;letter-spacing:.02em;opacity:.8}
 .banner strong{font:900 54px/.88 var(--display);text-transform:uppercase;margin-top:4px}
