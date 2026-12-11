@@ -1,0 +1,56 @@
+/* Formulário do diagnóstico grátis */
+.diag{padding:48px 0 80px}
+@media (min-width:960px){.diag{padding:80px 0 112px}}
+.diag__grade{display:grid;gap:40px;align-items:start}
+@media (min-width:1000px){.diag__grade{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}.diag__intro{position:sticky;top:32px}}
+.diag h1{font-size:clamp(38px,5.2vw,64px);font-weight:750;letter-spacing:-.04em;line-height:1.03;max-width:13ch}
+.diag .lead{font-size:19px;color:var(--tinta-2);margin-top:20px;max-width:42ch}
+.como{list-style:none;margin:32px 0 0;padding:0;counter-reset:c;border-top:2px solid var(--tinta)}
+.como li{counter-increment:c;display:grid;grid-template-columns:36px 1fr;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.como li::before{content:counter(c);grid-row:1/span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;font-size:13.5px;font-weight:700}
+.como b{font-weight:650}
+.como span{color:var(--tinta-2);font-size:15.5px}
+
+.diag__form{background:var(--papel);border:1px solid var(--linha);border-radius:24px;padding:24px 20px 28px;box-shadow:0 1px 2px rgba(23,21,22,.05),0 24px 48px -32px rgba(23,21,22,.4)}
+@media (min-width:600px){.diag__form{padding:32px 32px 36px}}
+.origem{background:var(--acento-claro);color:var(--acento-esc);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;margin-bottom:22px}
+.q{border:0;margin:0;padding:0 0 24px;min-width:0;display:grid;gap:14px}
+div.q{grid-template-columns:1fr}
+@media (min-width:600px){div.q{grid-template-columns:1fr 1fr}}
+.q+.q{box-shadow:0 -1px 0 var(--linha);padding-top:24px}
+.q legend{float:left;width:100%;display:grid;grid-template-columns:24px 1fr;align-items:start;gap:2px 10px;font-weight:700;font-size:18px;line-height:1.3;padding:0;margin-bottom:14px;letter-spacing:-.01em}
+.q legend i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--areia);font-size:13px;color:var(--tinta-2);margin-top:1px}
+.q legend small{grid-column:2;font-weight:500;font-size:14.5px;color:var(--tinta-2)}
+.q legend+*{clear:both}
+.campo-d{display:grid;gap:6px}
+.campo-d label{font-weight:650;font-size:15px}
+.campo-d .opc{font-weight:500;color:var(--tinta-2)}
+.campo-d input{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #CFC7BC;border-radius:12px;background:#fff;font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.campo-d input:hover{border-color:var(--tinta-2)}
+.campo-d input:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px #ECE6DE}
+.campo-d input[aria-invalid="true"]{border-color:#B3261E}
+.ajuda{font-size:14.5px;color:var(--tinta-2)}
+.erro{font-size:14.5px;color:#B3261E;font-weight:600}
+.erro:empty,.ajuda:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips--col{display:grid;grid-template-columns:1fr}
+@media (min-width:600px){.chips--col{grid-template-columns:1fr 1fr}}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:12px;border:1.5px solid #CFC7BC;background:#fff;font-weight:600;font-size:15.5px;line-height:1.3;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.chips--col span{height:100%}
+.chips span:hover{border-color:var(--tinta)}
+.chips input:checked+span{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--acento);outline-offset:2px}
+.chips input:disabled+span{opacity:.45;cursor:not-allowed}
+.outro{max-width:420px}
+
+.previa{margin-top:4px;border-radius:16px;background:#EFEAE2;padding:16px}
+.previa__tit{font-size:14px;font-weight:700;color:var(--tinta-2);margin-bottom:10px}
+.previa pre{margin:0;background:#DCF3D9;border-radius:14px 4px 14px 14px;padding:12px 14px;font:15px/1.5 "Figtree",system-ui,sans-serif;white-space:pre-wrap;word-break:break-word;color:var(--tinta);max-width:92%;margin-left:auto;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+
+.fim-form{display:grid;gap:12px;margin-top:22px;justify-items:start}
+.aceite{display:flex;gap:12px;align-items:flex-start;cursor:pointer;line-height:1.45}
+.aceite input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--tinta)}
+.fim-form .btn{min-height:56px;font-size:17px;width:100%}
+@media (min-width:600px){.fim-form .btn{width:auto}}
