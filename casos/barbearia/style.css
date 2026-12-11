@@ -22,9 +22,10 @@ html,body{margin:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font:18px/1.55 var(--texto);color:var(--tinta);background:var(--osso)}
-@media (max-width:899px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+
 a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+.heroi :focus-visible,.barra :focus-visible,.conceito :focus-visible{outline-color:var(--ouro)}
 .wrap{max-width:calc(980px + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
 h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;margin:0;letter-spacing:.005em;text-wrap:balance}
 h2{font-size:clamp(44px,8vw,80px);margin-bottom:28px}
@@ -50,7 +51,15 @@ h2{font-size:clamp(44px,8vw,80px);margin-bottom:28px}
 .logo svg{width:40px;height:40px}
 .heroi h1{font-size:clamp(58px,13vw,128px);max-width:9.5em;margin-bottom:20px}
 .heroi__sub{font-size:20px;max-width:30em;margin:0 0 28px;color:#D9D4C9}
-.listras{height:28px;margin-top:56px;background:repeating-linear-gradient(-45deg,var(--ouro) 0 14px,var(--azul) 14px 28px,var(--osso) 28px 42px,var(--azul) 42px 56px)}
+.heroi{padding-bottom:64px;border-bottom:8px solid var(--ouro)}
+.heroi .wrap{position:relative}
+.heroi__placa{display:none}
+@media (min-width:960px){
+  .heroi__placa{display:grid;justify-items:center;gap:2px;position:absolute;right:var(--gut);top:110px;width:260px;padding:28px 20px;border:3px solid var(--ouro);border-radius:12px;color:var(--osso);text-align:center;font-size:18px}
+  .heroi__placa b{font:800 96px/1 var(--display);color:var(--ouro)}
+  .heroi h1{max-width:calc(100% - 320px);font-size:clamp(72px,8vw,116px)}
+  .heroi__sub{max-width:calc(100% - 320px)}
+}
 
 .sec{padding:72px 0}
 .sec--claro{background:#fff}
@@ -97,9 +106,9 @@ h2{font-size:clamp(44px,8vw,80px);margin-bottom:28px}
 .caso__selo{display:inline-block;font-weight:600;font-size:15px;background:#FFD84D;border:1.5px solid #1C1B19;border-radius:8px;padding:6px 12px;margin:0 0 16px}
 .caso h2{font-size:clamp(32px,5vw,52px);margin-bottom:32px}
 .caso h3{font-size:24px;margin-bottom:8px}
-.caso__grade{display:grid;gap:28px}
-@media (min-width:860px){.caso__grade{grid-template-columns:repeat(3,1fr);gap:36px}}
-.caso__grade p{color:#4A4740;margin:0}
+.caso__dois{display:grid;gap:28px}
+@media (min-width:860px){.caso__dois{grid-template-columns:1fr 1fr;gap:48px}}
+.caso__dois p{color:#4A4740;margin:0;font-size:18px}
 .real{margin-top:40px;background:#fff;border:1.5px solid #1C1B19;border-radius:14px;padding:24px}
 .real ul{padding-left:20px;margin:0 0 12px}
 .real li{margin-bottom:6px}
@@ -113,4 +122,5 @@ h2{font-size:clamp(44px,8vw,80px);margin-bottom:28px}
 .btn--isa{background:#1C1B19;color:#fff;border-radius:999px;width:100%}
 .link--isa{justify-content:center}
 .rodape{background:#FBF8F1;border-top:1.5px solid #1C1B19;padding:20px 0 28px;font:15px system-ui,sans-serif}
+@media (max-width:899px){.rodape{padding-bottom:calc(28px + 76px + env(safe-area-inset-bottom))}}
 .rodape p{margin:0}

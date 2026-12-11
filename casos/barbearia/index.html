@@ -26,14 +26,18 @@
   <section class="heroi" aria-labelledby="t-heroi">
     <div class="wrap">
       <p class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 28 28 12M17 30l13-13M10 23l13-13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Ponto Sete</p>
-      <h1 id="t-heroi">Barbearia no Cambuí, corte a partir de R$&nbsp;45</h1>
+      <h1 id="t-heroi">Barbearia no Cambuí, corte a partir de R$&nbsp;40</h1>
       <p class="heroi__sub">Corte, barba e sobrancelha com hora marcada pelo WhatsApp. Terça a sábado, três barbeiros.</p>
       <div class="botoes">
         <a class="btn btn--principal" data-zap="Oi! Quero marcar um horário." href="#onde" data-esconde-barra>Marcar pelo WhatsApp</a>
         <a class="btn btn--sec" href="#precos">Ver preços</a>
       </div>
+      <div class="heroi__placa" aria-hidden="true">
+        <span>Corte e barba</span>
+        <b>R$&nbsp;70</b>
+        <span>terça a sábado</span>
+      </div>
     </div>
-    <div class="listras" aria-hidden="true"></div>
   </section>
 
   <!-- ===== PREÇOS: edite nome e valor de cada linha ===== -->
@@ -59,9 +63,30 @@
     <div class="wrap">
       <h2 id="t-barb">Quem corta</h2>
       <ul class="barbeiros">
-        <li><span class="inicial" aria-hidden="true">D</span><div><h3>Dito</h3><p>Degradê, navalhado e risquinho.</p><a class="link" data-zap="Oi! Quero marcar com o Dito." href="#onde">Marcar com o Dito</a></div></li>
-        <li><span class="inicial inicial--2" aria-hidden="true">R</span><div><h3>Rafa</h3><p>Barba desenhada e toalha quente.</p><a class="link" data-zap="Oi! Quero marcar com o Rafa." href="#onde">Marcar com o Rafa</a></div></li>
-        <li><span class="inicial inicial--3" aria-hidden="true">L</span><div><h3>Lu</h3><p>Corte na tesoura e corte infantil.</p><a class="link" data-zap="Oi! Quero marcar com a Lu." href="#onde">Marcar com a Lu</a></div></li>
+        <li>
+          <span class="inicial" aria-hidden="true">D</span>
+          <div>
+            <h3>Dito</h3>
+            <p>Degradê, navalhado e risquinho.</p>
+            <a class="link" data-zap="Oi! Quero marcar com o Dito." href="#onde">Marcar com o Dito</a>
+          </div>
+        </li>
+        <li>
+          <span class="inicial inicial--2" aria-hidden="true">R</span>
+          <div>
+            <h3>Rafa</h3>
+            <p>Barba desenhada e toalha quente.</p>
+            <a class="link" data-zap="Oi! Quero marcar com o Rafa." href="#onde">Marcar com o Rafa</a>
+          </div>
+        </li>
+        <li>
+          <span class="inicial inicial--3" aria-hidden="true">L</span>
+          <div>
+            <h3>Lu</h3>
+            <p>Corte na tesoura e corte infantil.</p>
+            <a class="link" data-zap="Oi! Quero marcar com a Lu." href="#onde">Marcar com a Lu</a>
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -84,32 +109,37 @@
   </section>
 
   <!-- ===== NOTAS DO CASO (identidade da Isa) ===== -->
-  <section class="caso" id="caso" aria-labelledby="t-caso">
+  <section class="caso" id="caso" aria-labelledby="t-caso" data-esconde-barra>
     <div class="wrap">
       <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
       <h2 id="t-caso">Link da bio pra barbearia</h2>
-      <div class="caso__grade">
-        <div><h3>A dor</h3><p>Numa barbearia como esta, o direct enche de "quanto é o corte?" e "onde fica?". A tabela de preço está numa foto antiga do destaque e ninguém sabe qual barbeiro faz o quê.</p></div>
-        <div><h3>A solução</h3><p>Uma página só, feita pro celular, pra pôr na bio: preço de cada serviço, quem corta, dias e horários, bairro e um botão que abre o WhatsApp com a mensagem pronta.</p></div>
-        <div><h3>O que muda</h3><p>As perguntas de sempre já estão respondidas antes de o cliente chamar. A conversa no WhatsApp começa direto no horário.</p></div>
+      <div class="caso__dois">
+        <div>
+          <h3>Antes</h3>
+          <p>A tabela de preço fica numa foto antiga dos destaques. O dono passa o dia respondendo "quanto é?", "onde fica?" e "abre sábado?" no direct, entre um corte e outro, e ninguém sabe qual barbeiro faz degradê.</p>
+        </div>
+        <div>
+          <h3>Com o link da bio</h3>
+          <p>O cliente abre a página pelo Instagram e já vê preço, barbeiro, dia e horário. Quando chama no WhatsApp, a mensagem chega pronta, às vezes até com o nome do barbeiro.</p>
+        </div>
       </div>
       <div class="real">
-        <h3>Na versão real</h3>
+        <h3>O que entra na versão real</h3>
         <ul>
           <li>Fotos de verdade dos cortes e do salão, enviadas pela barbearia.</li>
-          <li>Os botões abrem a conversa direto com o número da barbearia.</li>
-          <li>Endereço completo e domínio próprio no nome do dono.</li>
-          <li>Quer que o cliente marque sozinho? Dá pra somar o <a href="../estudio-estetica/">agendamento online</a>.</li>
+          <li>Endereço completo com link pro mapa e link do Instagram.</li>
+          <li>Botões abrindo a conversa direto com o número da barbearia.</li>
+          <li>Domínio no nome do dono. Pra o cliente marcar sozinho, dá pra somar o <a href="../estudio-estetica/">agendamento online</a>.</li>
         </ul>
-        <p>Neste protótipo, os botões abrem o WhatsApp pra você escolher um contato, porque a barbearia não existe.</p>
+        <p>Aqui, como a barbearia não existe, os botões abrem o WhatsApp pra você escolher um contato.</p>
       </div>
       <div class="caso__preco">
         <div>
           <p class="caso__valor">Site ou link da bio a partir de R$&nbsp;690 <span>manutenção opcional: R$ 49/mês</span></p>
-          <p>Pronto em 5 dias úteis. Serve pra salão, manicure, tatuagem, pet shop e qualquer negócio que vive de responder preço e endereço.</p>
+          <p>Pronto em 5 dias úteis. O mesmo molde vira página de salão, manicure, estúdio de tatuagem ou pet shop: troca nome, cores, preços e horários.</p>
         </div>
         <div class="caso__botoes">
-          <a class="btn btn--isa" data-whats="Oi, Isa! Vi o caso da barbearia e quero um link da bio assim." href="../../#contato">Quero um desses</a>
+          <a class="btn btn--isa" data-whats="Oi, Isa! Vi o caso da barbearia e quero um link da bio assim." href="../../#contato">Quero um link da bio assim</a>
           <a class="link link--isa" href="../../#casos">Ver os outros casos</a>
         </div>
       </div>
@@ -117,7 +147,7 @@
   </section>
 </main>
 
-<footer class="rodape">
+<footer class="rodape" data-esconde-barra>
   <div class="wrap"><p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Barbearia Ponto Sete é um negócio fictício.</p></div>
 </footer>
 
