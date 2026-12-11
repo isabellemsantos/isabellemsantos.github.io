@@ -323,6 +323,16 @@ main{padding-top:var(--nav)}
 .caso-card__dl dt{font-weight:700}
 .caso-card__dl dd{margin:0;color:var(--tinta-2)}
 .caso-card__nota{margin:14px 0 0;font-size:20px}
-.caso-card + .caso-card{margin-top:28px}
-.caso-card--inv{background:#FFF6CC}
-@media (min-width:860px){.caso-card--inv{grid-template-columns:1fr 300px}.caso-card--inv .caso-card__tela{order:2}}
+.caso-bio{margin-top:56px;display:grid;gap:36px;align-items:center}
+@media (min-width:860px){.caso-bio{grid-template-columns:1fr 320px;gap:64px;padding:0 40px}}
+.caso-bio h3{font-size:clamp(30px,3.4vw,40px);margin:14px 0 16px}
+.caso-bio__perguntas{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--mao);color:var(--caneta);font-size:26px;line-height:1.2}
+.caso-bio__perguntas s{text-decoration-thickness:2px}
+.caso-bio__texto > p{max-width:34em;font-size:18px}
+.caso-bio__valor{font-family:var(--display);font-stretch:88%;font-weight:800;font-size:30px;line-height:1.1;margin:20px 0 22px}
+.caso-bio__valor span{display:block;font-family:var(--texto);font-size:16px;font-weight:600;margin-top:6px}
+.caso-bio__print{position:relative;display:block;max-width:260px;margin:0 auto;text-decoration:none;transition:transform 200ms cubic-bezier(.2,.7,.2,1)}
+.caso-bio__print:hover{transform:translateY(-2px)}
+.caso-bio__print img{width:100%;height:auto;border:1.5px solid var(--tinta);box-shadow:var(--sombra);background:#fff}
+.caso-bio__print .fita--1{left:50%;margin-left:-48px;top:-14px}
+.caso-bio__print .mao{display:block;text-align:center;margin-top:12px;font-size:20px}
