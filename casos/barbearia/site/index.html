@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Barbearia Ponto Sete · Cambuí, Campinas (projeto conceito)</title>
+<meta name="description" content="Barbearia de bairro no Cambuí, em Campinas. Corte, barba com toalha quente e degradê navalhado, com preço e tempo à vista. Projeto conceito de Isa Mendonça.">
+<meta name="theme-color" content="#110E0C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-2000.webp" media="(min-width:700px)">
+<link rel="preload" as="image" href="img/hero-v-1000.webp" media="(max-width:699.98px)">
+<link rel="stylesheet" href="site.css">
+<script src="../../../assets/js/js.js"></script>
+</head>
+<body>
+<a class="skip" href="#servicos">Pular para os serviços</a>
+
+<div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
+
+<header class="nav" id="nav">
+  <a class="nav__marca" href="#topo" aria-label="Barbearia Ponto Sete, início">Ponto <em>Sete</em></a>
+  <nav aria-label="Seções do site">
+    <a href="#servicos">Serviços</a>
+    <a href="#ritual">O ritual</a>
+    <a href="#barbeiros">Barbeiros</a>
+    <a href="#visita">Visita</a>
+  </nav>
+  <button class="btn btn--latao btn--peq" type="button" data-agendar>Pedir horário</button>
+</header>
+
+<main>
+  <section class="heroi" id="topo" aria-labelledby="t-nome">
+    <picture class="heroi__foto">
+      <source media="(max-width:699.98px)" srcset="img/hero-v-1000.webp">
+      <img src="img/hero-2000.webp" srcset="img/hero-1200.webp 1200w, img/hero-2000.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Cadeira de barbeiro de couro marrom capitonê, sob luz baixa, num salão escuro.">
+    </picture>
+    <div class="heroi__in">
+      <p class="agora" id="agora"><i aria-hidden="true"></i><span>Barbearia no Cambuí, Campinas</span></p>
+      <h1 id="t-nome" class="heroi__nome"><span>Ponto</span> <em>Sete</em></h1>
+      <div class="heroi__pe">
+        <p class="heroi__frase">Corte, barba e toalha quente, <em>com preço e tempo à vista antes de você sentar.</em></p>
+        <div class="acoes">
+          <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+          <a class="btn btn--vidro" href="#servicos">Ver preços</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="entra" id="entra" aria-labelledby="t-entra">
+    <div class="entra__fixo">
+      <div class="entra__foto"><img src="img/entra-2000.webp" srcset="img/entra-1000.webp 1000w, img/entra-2000.webp 2000w" sizes="100vw" width="2000" height="1396" alt="Fila de cadeiras de couro antigas, piso xadrez e bancada com produtos." loading="lazy"></div>
+      <h2 id="t-entra" class="entra__txt"><span>Entra,</span> <em>a cadeira é sua.</em></h2>
+    </div>
+  </section>
+
+  <section class="servicos bloco" id="servicos" aria-labelledby="t-serv">
+    <div class="bloco__in servicos__in">
+      <div class="servicos__lado">
+        <h2 id="t-serv" class="titulo">Serviços <em>e preços</em></h2>
+        <p class="servicos__nota">O preço e o tempo de cada serviço, antes de você sentar. Pix, cartão ou dinheiro. Toque num serviço pra pedir o horário.</p>
+        <div class="foto servicos__foto"><img src="img/bancada-900.webp" width="900" height="720" alt="Tesouras e navalha alinhadas numa bancada de madeira." loading="lazy"></div>
+      </div>
+      <div class="servicos__lista" id="lista-servicos"></div>
+    </div>
+  </section>
+
+  <section class="ritual bloco" id="ritual" aria-labelledby="t-ritual">
+    <div class="bloco__in">
+      <div class="ritual__cab">
+        <h2 id="t-ritual" class="titulo">O <em>ritual</em></h2>
+        <p>Toda barba passa pelas mesmas três etapas, do primeiro cliente do dia ao último.</p>
+      </div>
+      <div class="ritual__grade">
+        <article class="passo">
+          <div class="foto"><img src="img/toalha-900.webp" srcset="img/toalha-900.webp 900w, img/toalha-1600.webp 1600w" sizes="(min-width:860px) 30vw, 100vw" width="900" height="600" alt="Barbeiro tatuado pondo uma toalha quente no rosto do cliente." loading="lazy"></div>
+          <span class="passo__num">01</span>
+          <h3>Toalha <em>quente</em></h3>
+          <p>Abre os poros e amacia o fio. A barba sai mais rente e sem irritar.</p>
+        </article>
+        <article class="passo">
+          <div class="foto"><img src="img/navalha-900.webp" width="900" height="1350" alt="Barba coberta de espuma recebendo o acabamento na navalha." loading="lazy"></div>
+          <span class="passo__num">02</span>
+          <h3>Navalha <em>no acabamento</em></h3>
+          <p>Contorno da barba e do pezinho feito à mão, com lâmina nova pra cada cliente.</p>
+        </article>
+        <article class="passo">
+          <div class="foto"><img src="img/tesoura-900.webp" width="900" height="2328" alt="Mãos cortando uma mecha de cabelo molhado com tesoura." loading="lazy"></div>
+          <span class="passo__num">03</span>
+          <h3>Tesoura <em>sem pressa</em></h3>
+          <p>O tempo de cada serviço já está na tabela. Ninguém te apressa pra chamar o próximo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="barbeiros bloco" id="barbeiros" aria-labelledby="t-barb">
+    <div class="bloco__in barbeiros__in">
+      <div class="foto barbeiros__foto"><img src="img/dourado-900.webp" width="900" height="1346" alt="Três cadeiras de barbeiro de couro preto e base dourada, sob luminárias acesas." loading="lazy"></div>
+      <div>
+        <h2 id="t-barb" class="titulo">Quem <em>corta</em></h2>
+        <div class="barbeiros__lista" id="lista-barbeiros"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita bloco" id="visita" aria-labelledby="t-visita">
+    <div class="bloco__in visita__in">
+      <div class="foto visita__foto"><img src="img/visita-1490.webp" srcset="img/visita-900.webp 900w, img/visita-1490.webp 1490w" sizes="(min-width:980px) 56vw, 100vw" width="1490" height="775" alt="Salão com parede de tijolo, espelhos de moldura dourada e três cadeiras pretas." loading="lazy"></div>
+      <div>
+        <h2 id="t-visita" class="titulo">Cambuí, <em>Campinas</em></h2>
+        <dl class="semana" id="semana"></dl>
+        <p class="visita__nota">Atrasou mais de 15 minutos? A gente encaixa no próximo horário livre.</p>
+        <a class="link-mapa" href="https://www.openstreetmap.org/search?query=Cambu%C3%AD%20Campinas" target="_blank" rel="noopener">Ver o bairro no mapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <img class="final__foto" src="img/salao-1600.webp" srcset="img/salao-900.webp 900w, img/salao-1600.webp 1600w" sizes="100vw" width="1600" height="747" alt="" loading="lazy">
+    <div class="final__in">
+      <h2 id="t-final" class="titulo">Seu horário <em>em três toques</em></h2>
+      <p>Escolha o serviço, o barbeiro e quando fica bom. A mensagem chega pronta no nosso WhatsApp.</p>
+      <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. A Barbearia Ponto Sete, os barbeiros e os preços são fictícios. Sem cookies e sem rastreamento.</p>
+  <p class="rodape__creditos">Fotos ilustrativas de bancos gratuitos: Redd Francisco, František Čaník, Jarrod Reed, Barney Goodman, T (@tanyabarrow), Josh Marty e Victor Sirbu (Unsplash); Mathias Reding e František Čaník (Pexels).</p>
+</footer>
+
+<div class="polegar" id="polegar">
+  <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+</div>
+
+<dialog class="folha" id="folha" aria-labelledby="t-folha">
+  <form method="dialog" class="folha__in" id="form-folha">
+    <div class="folha__cab">
+      <h2 id="t-folha">Pedir <em>horário</em></h2>
+      <button class="fechar" type="submit" value="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <p class="folha__sub">Escolha e mande no WhatsApp. A gente responde com os horários livres.</p>
+    <fieldset class="grupo">
+      <legend>O que você vai fazer? <small>Pode marcar mais de um.</small></legend>
+      <div class="opcoes" id="op-servicos"></div>
+    </fieldset>
+    <fieldset class="grupo">
+      <legend>Com quem?</legend>
+      <div class="opcoes" id="op-barbeiros"></div>
+    </fieldset>
+    <fieldset class="grupo">
+      <legend>Quando fica bom?</legend>
+      <div class="opcoes" id="op-dia"></div>
+      <div class="opcoes opcoes--peq" id="op-periodo"></div>
+    </fieldset>
+    <div class="folha__pe">
+      <p class="resumo" id="resumo" aria-live="polite"></p>
+      <p class="erro" id="folha-erro" role="alert"></p>
+      <button class="btn btn--zap" type="button" id="mandar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar no WhatsApp</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="site.js"></script>
+</body>
+</html>
