@@ -340,6 +340,7 @@ main{padding-top:var(--nav)}
 @media (min-width:860px){.caso-painel{grid-template-columns:1fr 300px;gap:56px;padding:44px}}
 .caso-painel h3{font-size:clamp(30px,3.4vw,40px);margin:14px 0 16px}
 .caso-painel p{color:#E4DFD4;max-width:36em}
+.caso-painel p.caso-painel__nota{margin:14px 0 0;font-size:20px;color:#FF8DB3}
 .caso-painel__valor{font-family:var(--display);font-stretch:88%;font-weight:800;font-size:30px;line-height:1.1;margin:22px 0;color:var(--papel)!important}
 .caso-painel__valor span{display:block;font-family:var(--texto);font-size:16px;font-weight:600;margin-top:6px;color:#E4DFD4}
 .caso-painel__tela{display:block;max-width:260px;margin:0 auto;text-decoration:none;transition:transform 200ms cubic-bezier(.2,.7,.2,1)}

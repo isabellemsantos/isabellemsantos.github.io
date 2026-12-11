@@ -15,7 +15,7 @@
 </head>
 <body>
 
-<div class="conceito" role="note">
+<div class="conceito" role="note" data-fundo>
   <p><b>Projeto conceito.</b> Oficina, clientes, placas e valores são fictícios. Feito por <a href="../../">Isa Mendonça</a>.</p>
   <a class="conceito__link" href="#caso">Ver o caso</a>
 </div>
@@ -30,42 +30,47 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9Z"/></svg>
         Entrar com Google
       </button>
+      <ul class="login__lista">
+        <li>Carros no pátio e o que está parado</li>
+        <li>Quem falta pagar, com cobrança pronta</li>
+        <li>Resumo do mês dos elevadores</li>
+      </ul>
       <p class="login__nota">Neste protótipo, o botão só simula o login. Na versão real, entram só os e-mails que o dono autorizar, e cada oficina vê apenas os próprios dados.</p>
     </section>
 
     <!-- Painel -->
     <section class="painel" id="painel" hidden aria-label="Painel">
-      <header class="painel__topo">
+      <header class="painel__topo" data-fundo>
         <span class="painel__nome" data-nome>Oficina Torque Certo</span>
         <button class="sair" id="sair" type="button">Sair</button>
       </header>
-      <div class="tela" id="tela" aria-live="polite"></div>
-      <nav class="abas" aria-label="Seções do painel">
+      <div class="tela" id="tela" data-fundo></div>
+      <nav class="abas" aria-label="Seções do painel" data-fundo>
         <button type="button" data-tela="hoje" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke="currentColor" stroke-width="2"/></svg>Hoje</button>
         <button type="button" data-tela="ordens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l2 2v16H5V5l2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h6M9 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ordens</button>
         <button type="button" data-tela="dinheiro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Dinheiro</button>
         <button type="button" data-tela="mes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mês</button>
       </nav>
-      <div class="ficha" id="ficha" hidden role="dialog" aria-modal="false" aria-label="Ordem de serviço"></div>
+      <div class="ficha" id="ficha" hidden role="dialog" aria-modal="true"></div>
     </section>
 
     <template id="modelo-nova">
       <div class="ficha__topo"><button class="fechar" type="button" data-fechar>Cancelar</button><span>Nova ordem</span></div>
       <form id="form-nova" class="form" novalidate>
-        <h2 class="tit">Nova ordem de serviço</h2>
+        <h2 class="tit" id="t-nova" tabindex="-1">Nova ordem de serviço</h2>
         <div class="campo"><label for="f-nome">Nome do cliente</label><input id="f-nome" name="nome" autocomplete="off" maxlength="40" aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
         <div class="campo"><label for="f-placa">Placa</label><input id="f-placa" name="placa" autocomplete="off" autocapitalize="characters" maxlength="8" aria-describedby="e-placa"><p class="erro" id="e-placa"></p></div>
         <div class="campo"><label for="f-carro">Carro e ano</label><input id="f-carro" name="carro" autocomplete="off" maxlength="40" aria-describedby="e-carro"><p class="erro" id="e-carro"></p></div>
-        <div class="campo"><label for="f-zap">WhatsApp do cliente <span class="opc">(opcional)</span></label><input id="f-zap" name="zap" type="tel" inputmode="numeric" autocomplete="off" maxlength="15"></div>
+        <div class="campo"><label for="f-zap">WhatsApp do cliente <span class="opc">(opcional)</span></label><input id="f-zap" name="zap" type="tel" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="e-zap"><p class="erro" id="e-zap"></p></div>
         <div class="campo"><label for="f-relato">O que o cliente relatou <span class="opc">(opcional)</span></label><textarea id="f-relato" name="relato" rows="3" maxlength="300"></textarea></div>
-        <div class="check"><input id="f-aceite" name="aceite" type="checkbox" aria-describedby="e-aceite"><label for="f-aceite">O cliente leu e aceita os <a href="../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label><p class="erro" id="e-aceite"></p></div>
-        <p class="form__nota">Sem CPF: pra ordem de serviço, nome, placa e WhatsApp bastam.</p>
+        <div class="check"><input id="f-aviso" name="aviso" type="checkbox" aria-describedby="e-aviso"><label for="f-aviso">Informei o cliente sobre os <a href="../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> da oficina.</label><p class="erro" id="e-aviso"></p></div>
+        <p class="form__nota">Sem CPF: pra ordem de serviço, nome, placa e WhatsApp bastam. Na versão real, o cliente recebe o link dos dois textos junto com a primeira mensagem.</p>
         <button class="btn btn--acao btn--largo" type="submit">Abrir ordem</button>
       </form>
     </template>
   </div>
 
-  <section class="caso" id="caso" aria-labelledby="t-caso">
+  <section class="caso" id="caso" aria-labelledby="t-caso" data-fundo>
     <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
     <h2 id="t-caso">Painel do dono pra oficina mecânica</h2>
     <p class="caso__lead">Ordem de serviço, status de cada carro, dinheiro a receber e um resumo do mês, tudo no celular do dono. Toque em "Entrar com Google" pra testar.</p>
@@ -75,7 +80,7 @@
     <ul>
       <li>Mostra o pátio do dia por status: em serviço, parado, pronto.</li>
       <li>Lista as pendências: orçamento sem resposta, peça chegando, cliente pra avisar.</li>
-      <li>Avisa o cliente e cobra pelo WhatsApp com a mensagem pronta.</li>
+      <li>Abre o WhatsApp com a mensagem pronta pra avisar ou cobrar o cliente. O dono confere e envia.</li>
       <li>Fecha o mês com a ocupação dos elevadores e uma sugestão do que ajustar.</li>
     </ul>
     <div class="real">
@@ -84,7 +89,7 @@
         <li>Login com conta Google; entram só os e-mails que o dono autorizar.</li>
         <li>As ordens ficam numa planilha Google da oficina, com backup semanal no Drive dela.</li>
         <li>O painel lê e grava na planilha por Google Apps Script.</li>
-        <li>O resumo do mês chega pronto, com os números da própria oficina.</li>
+        <li>Cada ordem registra o elevador usado, a entrada, a saída e o fornecedor da peça. É daí que sai o resumo do mês, com os números da própria oficina.</li>
       </ul>
       <p>Aqui é tudo de mentira: os dados são fictícios, nada é salvo e o login só simula a entrada.</p>
     </div>
@@ -97,7 +102,7 @@
   </section>
 </div>
 
-<footer class="rodape"><p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Oficina Torque Certo é um negócio fictício.</p></footer>
+<footer class="rodape" data-fundo><p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Oficina Torque Certo é um negócio fictício.</p></footer>
 
 <script src="../../assets/js/contato.js"></script>
 <script src="../../assets/js/isa.js"></script>
