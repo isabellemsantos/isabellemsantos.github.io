@@ -15,7 +15,7 @@
   });
   document.querySelectorAll("[data-email]").forEach(function (a) {
     if (temEmail) { a.href = "mailto:" + c.email; a.textContent = c.email; }
-    else { a.removeAttribute("href"); a.textContent = c.email || "[MEU E-MAIL]"; }
+    else if (a.parentElement) a.parentElement.hidden = true; // sem e-mail ainda: esconde a linha
   });
   document.querySelectorAll("[data-whats-texto]").forEach(function (el) {
     el.textContent = numeroOk ? "+" + numero.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/, "$1 $2 $3-$4") : (c.whatsapp || "[MEU WHATSAPP]");
@@ -49,7 +49,7 @@
       var mostrar = visiveis.size === 0;
       barra.classList.toggle("mostrar", mostrar);
       barra.inert = !mostrar;
-    });
+    }, { threshold: 0.6 });
     alvos.forEach(function (a) { io.observe(a); });
   }
 })();
