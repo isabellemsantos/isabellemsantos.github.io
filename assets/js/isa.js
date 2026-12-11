@@ -24,19 +24,21 @@
   var topo = document.querySelector(".topo");
   var abrir = document.querySelector(".menu__abrir");
   if (topo && abrir) {
-    abrir.addEventListener("click", function () {
-      var aberto = topo.classList.toggle("aberto");
+    // com o menu aberto, o resto da página fica inerte (o Tab não sai do menu)
+    var fundo = document.querySelectorAll("main, footer, .skip");
+    function menu(aberto) {
+      topo.classList.toggle("aberto", aberto);
       abrir.setAttribute("aria-expanded", aberto ? "true" : "false");
       abrir.querySelector("span").textContent = aberto ? "Fechar" : "Menu";
       document.body.style.overflow = aberto ? "hidden" : "";
-    });
+      fundo.forEach(function (el) { el.inert = aberto; });
+    }
+    abrir.addEventListener("click", function () { menu(!topo.classList.contains("aberto")); });
     topo.querySelectorAll(".menu a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        topo.classList.remove("aberto");
-        abrir.setAttribute("aria-expanded", "false");
-        abrir.querySelector("span").textContent = "Menu";
-        document.body.style.overflow = "";
-      });
+      a.addEventListener("click", function () { menu(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && topo.classList.contains("aberto")) { menu(false); abrir.focus(); }
     });
   }
 
