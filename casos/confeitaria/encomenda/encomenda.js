@@ -8,20 +8,25 @@ var DOCE_VELA = {
   whatsapp: "",            // só números com DDI e DDD. Vazio = escolhe o contato (demonstração)
   antecedencia: 5,         // dias
   dias: [2, 3, 4, 5, 6],   // 0 = domingo ... 6 = sábado
-  ocasioes: ["Aniversário", "Casamento ou noivado", "Chá de bebê ou revelação", "Empresa ou evento", "Outra ocasião"],
+  ocasioes: ["Aniversário infantil", "Aniversário adulto", "Casamento", "Noivado", "Chá de bebê ou revelação", "Batizado", "Formatura", "Empresa ou evento", "Só porque sim", "Outra ocasião"],
   tamanhos: [
+    { id: "b", nome: "Bento cake", peso: "pra 2 pessoas, na marmitinha", preco: 60 },
+    { id: "pp", nome: "Até 10 pessoas", peso: "1 kg", preco: 120 },
     { id: "p", nome: "Até 15 pessoas", peso: "1,5 kg", preco: 160 },
     { id: "m", nome: "20 a 25 pessoas", peso: "2,5 kg", preco: 250 },
     { id: "g", nome: "30 a 40 pessoas", peso: "4 kg", preco: 390 },
     { id: "a", nome: "Mais de 50 pessoas", peso: "bolo de andares", preco: null }
   ],
-  massas: ["Baunilha", "Chocolate", "Red velvet", "Cenoura"],
+  formatos: [{ nome: "Redondo", mais: 0 }, { nome: "Quadrado", mais: 0 }, { nome: "Coração", mais: 20 }, { nome: "Número ou letra", mais: 40 }],
+  massas: ["Baunilha", "Chocolate", "Red velvet", "Cenoura", "Formigueiro", "Coco", "Limão"],
   recheios: [
-    { nome: "Brigadeiro", mais: 0 }, { nome: "Ninho com morango", mais: 20 }, { nome: "Doce de leite com nozes", mais: 20 },
-    { nome: "Limão siciliano", mais: 0 }, { nome: "Frutas vermelhas", mais: 30 }
+    { nome: "Brigadeiro", mais: 0 }, { nome: "Brigadeiro branco", mais: 0 }, { nome: "Doce de leite", mais: 0 }, { nome: "Limão siciliano", mais: 0 },
+    { nome: "Maracujá", mais: 0 }, { nome: "Prestígio", mais: 0 }, { nome: "Abacaxi com coco", mais: 0 },
+    { nome: "Ninho com morango", mais: 20 }, { nome: "Doce de leite com nozes", mais: 20 }, { nome: "Ganache meio amargo", mais: 20 }, { nome: "Frutas vermelhas", mais: 30 }
   ],
-  coberturas: ["Chantininho", "Ganache de chocolate", "Buttercream liso"],
-  extras: [{ nome: "Topo de papel personalizado", mais: 25 }, { nome: "Flores naturais", mais: 40 }, { nome: "Velas de número", mais: 12 }],
+  coberturas: [{ nome: "Chantininho", mais: 0 }, { nome: "Ganache de chocolate", mais: 0 }, { nome: "Buttercream liso", mais: 0 }, { nome: "Naked cake", mais: 0 }, { nome: "Pasta americana", mais: 60 }],
+  extras: [{ nome: "Topo de papel personalizado", mais: 25 }, { nome: "Flores naturais", mais: 40 }, { nome: "Velas de número", mais: 12 }, { nome: "Caixa pra presente", mais: 15 }],
+  docinhos: [{ nome: "Sem docinhos", n: 0, mais: 0 }, { nome: "25 unidades", n: 25, mais: 55 }, { nome: "50 unidades", n: 50, mais: 105 }, { nome: "100 unidades", n: 100, mais: 200 }],
   periodos: ["Manhã", "Tarde"],
   modos: ["Retirar no ateliê", "Entrega"]
 };
@@ -50,12 +55,16 @@ var DOCE_VELA = {
     });
     opcoes("massa", "massa", "radio", C.massas, esc);
     opcoes("recheio", "recheio", "checkbox", C.recheios, function (r) { return esc(r.nome) + mais(r.mais); });
-    opcoes("cobertura", "cobertura", "radio", C.coberturas, esc);
+    opcoes("formato", "formato", "radio", C.formatos, function (r) { return esc(r.nome) + mais(r.mais); });
+    opcoes("cobertura", "cobertura", "radio", C.coberturas, function (r) { return esc(r.nome) + mais(r.mais); });
+    opcoes("docinhos", "docinhos", "radio", C.docinhos, function (r) { return esc(r.nome) + mais(r.mais); });
     opcoes("extras", "extra", "checkbox", C.extras, function (r) { return esc(r.nome) + mais(r.mais); });
     opcoes("periodo", "periodo", "radio", C.periodos, esc);
     opcoes("modo", "modo", "radio", C.modos, esc);
     $('input[name="periodo"]').checked = true;
-    $("#data").min = iso(primeiroDia());
+    $('input[name="formato"]').checked = true;
+    $('input[name="docinhos"]').checked = true;
+    $("#data").min = iso(hoje());
   }
 
   // datas no fuso de São Paulo
@@ -74,6 +83,7 @@ var DOCE_VELA = {
     return {
       ocasiao: C.ocasioes[pega("ocasiao")], tamanho: C.tamanhos[pega("tamanho")], massa: C.massas[pega("massa")],
       recheios: marcados("recheio").map(function (i) { return C.recheios[i]; }), cobertura: C.coberturas[pega("cobertura")],
+      formato: C.formatos[pega("formato")], docinhos: C.docinhos[pega("docinhos")], tema: $("#tema").value.trim(),
       extras: marcados("extra").map(function (i) { return C.extras[i]; }), escrita: $("#escrita").value.trim(), fotoRef: $("#foto-ref").checked,
       data: lerData($("#data").value), periodo: C.periodos[pega("periodo")], modo: C.modos[pega("modo")], bairro: $("#bairro").value.trim(), nome: $("#nome").value.trim()
     };
@@ -83,7 +93,7 @@ var DOCE_VELA = {
     if (!v.tamanho) return null;
     if (v.tamanho.preco === null) return "sob consulta";
     var t = v.tamanho.preco;
-    v.recheios.concat(v.extras).forEach(function (x) { t += x.mais; });
+    v.recheios.concat(v.extras, [v.formato, v.cobertura, v.docinhos]).forEach(function (x) { if (x) t += x.mais; });
     return "a partir de " + real(t);
   }
 
@@ -91,12 +101,15 @@ var DOCE_VELA = {
     var L = [];
     L.push(["Ocasião", v.ocasiao]);
     L.push(["Tamanho", v.tamanho ? v.tamanho.nome + " (" + v.tamanho.peso + ")" : ""]);
+    L.push(["Formato", v.formato ? v.formato.nome : ""]);
     L.push(["Massa", v.massa]);
     L.push(["Recheio", v.recheios.map(function (r) { return r.nome; }).join(" + ")]);
-    L.push(["Cobertura", v.cobertura]);
+    L.push(["Cobertura", v.cobertura ? v.cobertura.nome : ""]);
+    if (v.tema) L.push(["Tema ou cores", v.tema]);
     if (v.escrita) L.push(["Escrita no topo", "“" + v.escrita + "”"]);
     if (v.extras.length) L.push(["Extras", v.extras.map(function (r) { return r.nome; }).join(", ")]);
-    L.push(["Data", v.data ? dataBonita(v.data) + ", " + (v.periodo || "").toLowerCase() : ""]);
+    if (v.docinhos && v.docinhos.n) L.push(["Docinhos", v.docinhos.nome]);
+    L.push(["Data", v.data ? dataBonita(v.data) + ", " + (v.periodo || "").toLowerCase() + (emCimaDaHora(v.data) ? " (em cima da hora: confirmar disponibilidade)" : "") : ""]);
     L.push(["Como", v.modo === "Entrega" ? "Entrega" + (v.bairro ? " em " + v.bairro : "") : v.modo]);
     L.push(["Valor estimado", (estimativa(v) || "") + (v.modo === "Entrega" && v.tamanho && v.tamanho.preco ? " + entrega" : "")]);
     return L;
@@ -134,11 +147,14 @@ var DOCE_VELA = {
     if (campo) { if (msg) campo.setAttribute("aria-invalid", "true"); else campo.removeAttribute("aria-invalid"); }
     return !msg;
   }
+  function emCimaDaHora(d) { return !!d && d < primeiroDia(); }
   function checarData() {
-    var d = lerData($("#data").value), min = primeiroDia(), c = $("#data");
+    var d = lerData($("#data").value), c = $("#data"), av = $("#data-aviso");
+    av.hidden = true;
     if (!d) return erro("data-erro", "Escolha a data da festa.", c);
-    if (d < min) return erro("data-erro", "A primeira data livre é " + dataBonita(min) + ". Precisamos de " + C.antecedencia + " dias.", c);
+    if (d < hoje()) return erro("data-erro", "Essa data já passou. Escolha a partir de hoje.", c);
     if (C.dias.indexOf(d.getDay()) < 0) return erro("data-erro", "Nesse dia o ateliê não entrega. Escolha de terça a sábado.", c);
+    av.hidden = !emCimaDaHora(d);
     return erro("data-erro", "", c);
   }
   function checar(n) {
@@ -191,6 +207,12 @@ var DOCE_VELA = {
       if (etapa === 4) ficha();
     });
     $("#data").addEventListener("blur", function () { if ($("#data").value) checarData(); });
+    $("#data").addEventListener("change", function () { if ($("#data").value) checarData(); });
+    $("#consultar").addEventListener("click", function () {
+      var d = lerData($("#data").value), num = String(C.whatsapp || "").replace(/\D/g, "");
+      var t = "Oi! Vim pelo site da " + C.nome + ". Preciso de um bolo pra " + (d ? dataBonita(d) : "uma data próxima") + ". Vocês ainda têm disponibilidade?";
+      window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+    });
     $("#seguir").addEventListener("click", function () { if (checar(etapa)) ir(etapa + 1); });
     $("#voltar").addEventListener("click", function () { ir(etapa - 1, true); });
     form.addEventListener("click", function (e) { var b = e.target.closest("[data-ir]"); if (b) ir(+b.getAttribute("data-ir"), true); });

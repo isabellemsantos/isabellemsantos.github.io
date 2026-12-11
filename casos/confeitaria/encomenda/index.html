@@ -29,7 +29,7 @@
       <h1>Encomende <em>o seu bolo</em></h1>
       <ul class="fatos">
         <li><b>4 passos</b>e a ficha sai pronta</li>
-        <li><b>5 dias</b>de antecedência</li>
+        <li><b>5 dias</b>de antecedência ideal</li>
         <li><b>Confirmação</b>pelo WhatsApp</li>
       </ul>
     </div>
@@ -56,6 +56,10 @@
           <p class="erro" id="tamanho-erro" role="alert"></p>
         </div>
         <div class="grupo">
+          <p class="grupo__t" id="g-formato">Formato</p>
+          <div class="chips" id="formato" role="radiogroup" aria-labelledby="g-formato"></div>
+        </div>
+        <div class="grupo">
           <p class="grupo__t" id="g-massa">Massa</p>
           <div class="chips" id="massa" role="radiogroup" aria-labelledby="g-massa"></div>
           <p class="erro" id="massa-erro" role="alert"></p>
@@ -76,20 +80,32 @@
       <fieldset class="etapa" data-etapa="3">
         <legend><span class="etapa__t">Detalhes e data</span></legend>
         <div class="grupo">
+          <label class="grupo__t" for="tema">Tema ou cores <small>Opcional</small></label>
+          <input class="campo" id="tema" name="tema" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Safári, tons de verde e dourado">
+        </div>
+        <div class="grupo">
           <label class="grupo__t" for="escrita">Escrita no topo <small>Opcional, até 40 letras</small></label>
           <input class="campo" id="escrita" name="escrita" type="text" maxlength="40" autocomplete="off" placeholder="Ex.: Feliz 30, Ana">
         </div>
         <div class="grupo">
           <p class="grupo__t" id="g-extra">Extras <small>Opcional</small></p>
           <div class="chips" id="extras" role="group" aria-labelledby="g-extra"></div>
+        </div>
+        <div class="grupo">
+          <p class="grupo__t" id="g-doce">Docinhos pra acompanhar <small>Sabores combinados no WhatsApp</small></p>
+          <div class="chips" id="docinhos" role="radiogroup" aria-labelledby="g-doce"></div>
           <label class="caixa"><input type="checkbox" id="foto-ref"><span>Tenho uma foto de referência e mando no WhatsApp</span></label>
         </div>
         <div class="grupo grupo--dupla">
           <div>
             <label class="grupo__t" for="data">Data da festa</label>
             <input class="campo" id="data" name="data" type="date" required aria-describedby="data-ajuda data-erro">
-            <p class="ajuda" id="data-ajuda">De terça a sábado, com 5 dias de antecedência.</p>
+            <p class="ajuda" id="data-ajuda">De terça a sábado. Com menos de 5 dias, consulte a disponibilidade.</p>
             <p class="erro" id="data-erro" role="alert"></p>
+            <div class="aviso" id="data-aviso" hidden>
+              <p><b>Essa data é em cima da hora.</b> Pode ser que ainda tenha espaço na agenda da cozinha. Consulte antes, ou continue e a gente responde pela ficha.</p>
+              <button type="button" class="btn btn--linha btn--peq" id="consultar">Consultar disponibilidade</button>
+            </div>
           </div>
           <div>
             <p class="grupo__t" id="g-per">Período</p>
