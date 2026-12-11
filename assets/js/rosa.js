@@ -34,6 +34,17 @@
     chow.addEventListener("animationend", function () { chow.classList.remove("balanca"); });
   }
 
+  // ---------- setas do carrossel de serviços (celular e tablet em pé) ----------
+  var leque = document.getElementById("leque");
+  document.querySelectorAll("[data-leque-ir]").forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      if (!leque) return;
+      var carta = leque.querySelector(".carta");
+      var passo = carta ? carta.getBoundingClientRect().width + 14 : leque.clientWidth * 0.8;
+      leque.scrollBy({ left: passo * parseInt(bt.getAttribute("data-leque-ir"), 10), behavior: calmo ? "auto" : "smooth" });
+    });
+  });
+
   if (calmo) return;
 
   // ---------- retrato segue o mouse ou a inclinação ----------
