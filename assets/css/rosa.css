@@ -338,7 +338,7 @@ a.pasta__print:hover{rotate:0deg;translate:0 -4px}
 .regras p:first-child{font-family:var(--f-titulo);font-size:1.3rem;line-height:1.3;letter-spacing:-.01em}
 .regras b{font-weight:700}
 
-@media (min-width:901px) and (max-width:1279px){
+@media (min-width:901px) and (max-width:1399px){
   .leque{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
   .carta{grid-column:span 2}
   .carta:nth-child(4){grid-column:2/span 2}
@@ -355,8 +355,8 @@ a.pasta__print:hover{rotate:0deg;translate:0 -4px}
   .leque__seta:hover svg{stroke:var(--creme)}
   .servicos .adesivo{display:none}
 }
-@media (max-width:1279px){.miudas{grid-template-columns:1fr}}
-@media (min-width:1280px){
+@media (max-width:1399px){.miudas{grid-template-columns:1fr}}
+@media (min-width:1400px){
   /* leque: as cartas abrem uma por cima da outra, sem inclinar */
   .leque{gap:0}
   .carta{margin-left:-10px;box-shadow:-14px 0 26px -22px rgba(27,23,25,.55),0 20px 40px -32px rgba(27,23,25,.6)}
