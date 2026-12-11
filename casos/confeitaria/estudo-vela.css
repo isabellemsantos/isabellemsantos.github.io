@@ -1,0 +1,44 @@
+/* Estudo de caso da Doce Vela: veste a marca da confeitaria sobre o modelo estudo.css */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url("../../assets/fonts/fraunces-latin.woff2") format("woff2")}
+.marca-vela{
+  --fundo:#FAF5EE;
+  --papel:#FFFFFF;
+  --linha:#E8DCD0;
+  --tinta:#2A1A15;
+  --tinta-2:#6A5850;
+  --marca:#8A3F24;
+  --marca-esc:#3A2019;
+  --marca-claro:#F4E4D7;
+  --marca-tinta-clara:#E3CFC2;
+  --detalhe:#A3241B;
+  --display:"Fraunces",Georgia,serif;
+}
+.marca-vela h1 em,.marca-vela .cap h2 em{font-style:italic;color:var(--marca)}
+.marca-vela .marca-linha .vela{position:relative;width:40px;height:40px;border-radius:9px;background:var(--marca);flex:none}
+.marca-vela .marca-linha .vela::before{content:"";position:absolute;left:17px;top:17px;width:6px;height:15px;border-radius:2px;background:#FAF5EE}
+.marca-vela .marca-linha .vela::after{content:"";position:absolute;left:16px;top:6px;width:8px;height:10px;border-radius:50%/60% 60% 40% 40%;background:#F2B37E}
+.marca-vela .fecho .btn--claro{background:#F4E4D7;color:#3A2019}
+.marca-vela .fecho .btn--claro:hover{background:#fff}
+.marca-vela .preco li svg{color:#F2B37E}
+
+/* dados */
+.dados{display:grid;border-top:1px solid var(--tinta)}
+@media (min-width:900px){.dados{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dado{padding:28px 0 30px;border-bottom:1px solid var(--linha)}
+@media (min-width:900px){.dado{padding:32px 32px 36px 0;border-bottom:0}.dado+.dado{padding-left:32px;border-left:1px solid var(--linha)}}
+.dado__num{display:block;font:300 clamp(68px,7.4vw,112px)/.9 var(--display);letter-spacing:-.04em;color:var(--marca)}
+.dado__num small{font-size:.45em;vertical-align:.8em;margin:0 2px}
+.dado p{margin-top:14px;font-size:18px;line-height:1.45;max-width:30ch}
+.dado cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+
+/* uma pergunta por vez */
+.passos{margin-top:64px;display:grid;gap:36px;align-items:center}
+@media (min-width:900px){.passos{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px}}
+.passos h3{font:400 clamp(28px,3vw,40px)/1.08 var(--display)}
+.passos p{margin-top:14px;font-size:18px;color:var(--tinta-2);max-width:46ch}
+.passos cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
+.passos li{counter-increment:p;padding:18px 14px 20px;border-radius:16px;background:var(--papel);border:1px solid var(--linha);font-size:15px;line-height:1.35;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.passos li::before{content:counter(p);font:400 40px/1 var(--display);color:var(--marca)}
+.passos li b{display:block;font-size:16px}
+@media (max-width:599.98px){.passos ol{grid-template-columns:1fr 1fr}}
