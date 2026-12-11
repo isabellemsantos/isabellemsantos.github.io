@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Maré Estética: agendamento online (projeto conceito)</title>
+<meta name="description" content="Projeto conceito de agendamento online para estúdio de estética: a cliente escolhe serviço, dia e horário e envia o pedido pronto no WhatsApp.">
+<meta name="theme-color" content="#F6EAE4">
+<meta property="og:title" content="Agendamento online para estúdio de estética (projeto conceito)">
+<meta property="og:description" content="Caso de exemplo do portfólio de Isa Mendonça. Negócio e preços fictícios.">
+<meta property="og:image" content="https://isabellemsantos.github.io/casos/estudio-estetica/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/gloock-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="conceito" role="note">
+  <p><b>Projeto conceito.</b> Estúdio, preços e horários são fictícios. Feito por <a href="../../">Isa Mendonça</a>.</p>
+  <a class="conceito__link" href="#caso">Ver o caso</a>
+</div>
+
+<header class="cab">
+  <div class="wrap">
+    <a class="logo" href="#topo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20c4-4 8-4 12 0s8 4 12 0 4-3 4-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2 13c4-4 8-4 12 0s8 4 12 0 4-3 4-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/></svg><span data-negocio>Studio Maré Estética</span></a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="palco wrap">
+  <section class="intro" aria-labelledby="t-intro">
+    <h1 id="t-intro">Estética com hora marcada na Vila Mariana</h1>
+    <p>Limpeza de pele, sobrancelha, drenagem e spa dos pés, de terça a sábado. Escolha o serviço e o horário aqui e o pedido vai pronto pro nosso WhatsApp.</p>
+  </section>
+
+  <section class="agendar" id="agendar" aria-label="Agendamento">
+    <div class="caixa">
+      <div class="progresso">
+        <button class="voltar" id="voltar" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar</button>
+        <span id="progresso-txt" aria-live="polite">Passo 1 de 4</span>
+        <span class="progresso__barra" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+      </div>
+
+      <fieldset class="passo" data-passo="1">
+        <legend class="sr">Serviço</legend>
+        <h2>Qual serviço você quer?</h2>
+        <div class="lista" id="lista-servicos"></div>
+      </fieldset>
+
+      <fieldset class="passo" data-passo="2" hidden>
+        <legend class="sr">Dia</legend>
+        <h2>Que dia fica bom?</h2>
+        <p class="dica">Só aparecem os dias com horário livre.</p>
+        <div class="lista lista--dias" id="lista-dias"></div>
+      </fieldset>
+
+      <fieldset class="passo" data-passo="3" hidden>
+        <legend class="sr">Horário</legend>
+        <h2>Escolha o horário</h2>
+        <p class="dica">Para <span id="dia-escolhido"></span>. Horários riscados já estão ocupados.</p>
+        <div class="lista lista--horas" id="lista-horas"></div>
+      </fieldset>
+
+      <form class="passo" data-passo="4" id="form-dados" novalidate hidden>
+        <h2>Seus dados</h2>
+        <p class="dica" id="mini-resumo"></p>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="erro-nome" maxlength="60">
+          <p class="campo__erro" id="erro-nome"></p>
+        </div>
+        <div class="campo">
+          <label for="whats">WhatsApp com DDD</label>
+          <input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" aria-describedby="erro-whats" placeholder="(11) 98765-4321">
+          <p class="campo__erro" id="erro-whats"></p>
+        </div>
+        <div class="campo">
+          <label for="obs">Observação <span class="opcional">(opcional)</span></label>
+          <textarea id="obs" name="obs" rows="2" maxlength="200" aria-describedby="obs-dica"></textarea>
+          <p class="campo__dica" id="obs-dica">Ex.: primeira vez, prefere profissional mulher. Não escreva dados de saúde aqui.</p>
+        </div>
+        <div class="check">
+          <input id="aceite" type="checkbox" aria-describedby="erro-aceite">
+          <label for="aceite">Li e aceito os <a href="../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
+          <p class="campo__erro" id="erro-aceite"></p>
+        </div>
+        <div class="check">
+          <input id="promo" type="checkbox">
+          <label for="promo">Quero receber novidades e promoções pelo WhatsApp <span class="opcional">(opcional)</span>.</label>
+        </div>
+        <button class="botao" type="submit">Revisar pedido</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+
+      <div class="passo" data-passo="5" hidden>
+        <h2>Confira e envie</h2>
+        <pre class="resumo" id="resumo"></pre>
+        <a class="botao botao--whats" id="enviar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Enviar pedido no WhatsApp</a>
+        <p class="dica">O horário fica garantido quando o estúdio confirmar pelo WhatsApp.</p>
+        <p class="dica" id="aviso-numero">Neste exemplo o estúdio é fictício, então o WhatsApp abre pra você escolher um contato. No negócio de verdade, abre direto a conversa com ele.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="local" aria-labelledby="t-local">
+    <h2 id="t-local">Onde fica e quando atende</h2>
+    <dl class="horas">
+      <div><dt>Terça a sábado</dt><dd>9h às 19h</dd></div>
+      <div><dt>Domingo e segunda</dt><dd>fechado</dd></div>
+      <div><dt>Bairro</dt><dd>Vila Mariana, São Paulo</dd></div>
+    </dl>
+  </section>
+</div>
+
+  <section class="caso" id="caso" aria-labelledby="t-caso">
+    <div class="wrap">
+      <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
+      <h2 id="t-caso">Agendamento online pra estúdio de estética</h2>
+      <div class="caso__grade">
+        <div>
+          <h3>A dor</h3>
+          <p>A dona responde o preço no direct várias vezes por dia e leva de 6 a 10 mensagens no WhatsApp pra fechar dia e hora com cada cliente. Muitos pedidos chegam sem dizer qual serviço.</p>
+        </div>
+        <div>
+          <h3>A solução</h3>
+          <p>Um formulário guiado de 4 passos: serviço com duração e preço, dia, horário livre e contato. No fim, a cliente revisa e envia o pedido completo no WhatsApp do estúdio.</p>
+        </div>
+        <div>
+          <h3>O que muda</h3>
+          <p>A cliente marca a qualquer hora, sem esperar resposta. O pedido chega pronto pra confirmar com uma mensagem. Só aparecem horários livres, respeitando a duração de cada serviço e o almoço.</p>
+        </div>
+      </div>
+
+      <div class="real">
+        <h3>Na versão real</h3>
+        <ul>
+          <li>Os horários ocupados vêm do Google Agenda do estúdio, e o pedido pode entrar lá direto, como evento a confirmar (Google Apps Script).</li>
+          <li>O botão abre a conversa com o número do estúdio.</li>
+          <li>Os pedidos ficam numa planilha do Google do próprio estúdio, com backup.</li>
+          <li>Serviços, preços e horários mudam num bloco só do arquivo de configuração.</li>
+        </ul>
+        <p>Neste protótipo, os horários ocupados são simulados e nada é salvo: os dados digitados só vão pro texto da mensagem.</p>
+      </div>
+
+      <div class="caso__preco">
+        <div>
+          <p class="caso__valor">Agendamento online a partir de R$&nbsp;890 <span>+ R$ 79/mês de manutenção</span></p>
+          <p>Pronto em 7 dias úteis. Serve também pra salão, barbearia, manicure, personal e instrutor de direção: muda serviço, horário e cores.</p>
+        </div>
+        <div class="caso__botoes">
+          <a class="botao botao--isa" data-whats="Oi, Isa! Vi o caso do agendamento do estúdio de estética e quero algo assim." href="../../#contato">Quero um desses</a>
+          <a class="link" href="../../#diagnostico">Ver o mapa do atendimento deste estúdio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Studio Maré Estética é um negócio fictício.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/contato.js"></script>
+<script src="../../assets/js/isa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

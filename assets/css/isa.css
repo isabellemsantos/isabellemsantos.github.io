@@ -309,3 +309,17 @@ main{padding-top:var(--nav)}
 .modelo{border:2px solid var(--caneta);border-radius:var(--r);padding:16px 18px;background:var(--branco);margin:24px 0 32px}
 .modelo b{color:var(--caneta)}
 .lacuna{background:var(--gema);padding:0 4px;border-radius:3px;font-weight:600}
+
+/* Casos */
+.caso-card{display:grid;gap:28px;align-items:center;background:var(--branco);border:1.5px solid var(--tinta);border-radius:var(--r);padding:24px}
+@media (min-width:860px){.caso-card{grid-template-columns:300px 1fr;gap:56px;padding:40px}}
+.caso-card__tela{display:block;max-width:280px;margin:0 auto;border:8px solid var(--tinta);border-radius:32px;overflow:hidden;box-shadow:var(--sombra);transition:transform 200ms cubic-bezier(.2,.7,.2,1)}
+.caso-card__tela:hover{transform:translateY(-2px)}
+.caso-card__tela img{width:100%;height:auto}
+.caso-card h3{font-size:clamp(30px,3.4vw,40px);margin:14px 0 18px}
+.caso-card__dl{margin:0 0 24px;display:grid;gap:12px}
+.caso-card__dl div{display:grid;gap:2px}
+@media (min-width:640px){.caso-card__dl div{grid-template-columns:110px 1fr;gap:16px}}
+.caso-card__dl dt{font-weight:700}
+.caso-card__dl dd{margin:0;color:var(--tinta-2)}
+.caso-card__nota{margin:14px 0 0;font-size:20px}
