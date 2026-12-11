@@ -297,7 +297,8 @@ main{padding-top:var(--nav)}
 .rodape a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Páginas de texto (termos, privacidade) */
-.doc{padding:56px 0 80px}
+.doc{padding:calc(var(--nav) + 40px) 0 80px}
+.doc + .rodape{margin-top:0}
 .doc .wrap{max-width:calc(760px + var(--gut)*2)}
 .doc h1{font-size:clamp(38px,6vw,64px);margin-bottom:16px}
 .doc h2{font-size:clamp(24px,3vw,30px);margin:44px 0 12px}
