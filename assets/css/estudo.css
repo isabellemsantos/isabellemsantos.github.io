@@ -218,6 +218,7 @@ html:not(.js) .msg{opacity:1;transform:none}
 .preco{border-top:1px solid rgba(242,238,230,.35);padding-top:22px}
 .preco__plano{font-size:14.5px;font-weight:650;color:var(--marca-tinta-clara)}
 .preco__valor{font:400 clamp(46px,5.4vw,72px)/1 var(--display);margin-top:10px;letter-spacing:-.02em}
+.preco__de{display:block;font:600 15px/1.4 var(--texto);letter-spacing:.02em;color:var(--marca-tinta-clara);margin-bottom:8px}
 .preco__valor small{display:block;font:600 19px/1.4 var(--texto);letter-spacing:0;color:#F2EEE6;margin-top:10px}
 .preco__nota{margin-top:14px;color:var(--marca-tinta-clara);font-size:16px;max-width:46ch}
 .preco ul{list-style:none;margin:24px 0 0;padding:0}

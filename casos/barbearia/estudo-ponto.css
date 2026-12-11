@@ -1,0 +1,75 @@
+/* Estudo de caso da Barbearia Ponto Sete: veste a marca da barbearia sobre o modelo estudo.css */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("../../assets/fonts/instrument-serif-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("../../assets/fonts/instrument-serif-400-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url("../../assets/fonts/big-shoulders-display-latin.woff2") format("woff2")}
+
+.marca-ponto{
+  --fundo:#F4EEE4;
+  --papel:#FBF8F3;
+  --linha:#DCD1BF;
+  --tinta:#1B1612;
+  --tinta-2:#5C5247;
+  --marca:#7A5C24;
+  --marca-esc:#110E0C;
+  --marca-claro:#E7DCC8;
+  --marca-tinta-clara:#C9BBA4;
+  --detalhe:#9A3B23;
+  --display:"Instrument Serif",Georgia,serif;
+  --caixa:"Big Shoulders Display","Arial Narrow",sans-serif;
+}
+.marca-ponto h1,.marca-ponto .cap h2,.marca-ponto .decisao h3,.marca-ponto .fecho h2{letter-spacing:-.01em}
+.marca-ponto h1 em,.marca-ponto .cap h2 em{font-style:italic;color:var(--marca)}
+.marca-ponto .abre h1{font-size:clamp(44px,5.2vw,74px);line-height:.98}
+
+/* lockup da barbearia */
+.lockup{display:inline-flex;align-items:center;gap:14px}
+.marca-linha .lockup__nome{display:block;color:var(--tinta);font:800 28px/1 var(--caixa);text-transform:uppercase;letter-spacing:.02em}
+.marca-linha .lockup__nome em{font:400 italic 30px/1 var(--display);text-transform:none;color:var(--marca)}
+.marca-linha .lockup__onde{display:block;font-size:14px;color:var(--tinta-2);margin-top:4px}
+
+/* o site ao vivo: computador + celular */
+.vitrine{display:grid;gap:28px;align-items:end}
+@media (min-width:1100px){.vitrine{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
+.vitrine .janela iframe{height:720px;background:#110E0C}
+.vitrine .aparelho iframe{height:690px;background:#110E0C}
+@media (max-width:1099.98px){.vitrine{display:none}}
+
+/* dados */
+.dados{display:grid;gap:0;border-top:1px solid var(--tinta)}
+@media (min-width:900px){.dados{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dado{padding:28px 0 30px;border-bottom:1px solid var(--linha)}
+@media (min-width:900px){.dado{padding:32px 32px 36px 0;border-bottom:0}.dado+.dado{padding-left:32px;border-left:1px solid var(--linha)}}
+.dado__num{display:block;font:800 clamp(72px,8vw,120px)/.85 var(--caixa);color:var(--tinta);letter-spacing:-.01em}
+.dado__num small{font-size:.42em;vertical-align:.9em;margin:0 2px}
+.dado p{margin-top:16px;font-size:18px;line-height:1.45;max-width:30ch}
+.dado cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+
+/* Lei de Hick: seis botões iguais x uma ação */
+.hick{margin-top:64px;display:grid;gap:36px;align-items:center}
+@media (min-width:900px){.hick{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px}}
+.hick h3{font:400 clamp(28px,3vw,40px)/1.08 var(--display)}
+.hick p{margin-top:14px;font-size:18px;color:var(--tinta-2);max-width:46ch}
+.hick cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+.hick__par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hick__lado{border-radius:18px;padding:20px 16px 22px;display:grid;gap:8px;align-content:start;min-height:320px}
+.hick__lado>b{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.hick__lado--antes{background:var(--papel);border:1px solid var(--linha);color:var(--tinta-2)}
+.hick__lado--antes span{display:block;padding:10px 12px;border:1px solid var(--linha);border-radius:999px;text-align:center;font-size:14px;background:#fff}
+.hick__lado--depois{background:#110E0C;color:#EFE6D8;position:relative;overflow:hidden}
+.hick__lado--depois i{display:block;height:9px;border-radius:5px;background:rgba(239,230,216,.16)}
+.hick__lado--depois i:nth-of-type(1){width:70%}
+.hick__lado--depois i:nth-of-type(2){width:50%}
+.hick__lado--depois strong{display:block;margin-top:14px;font:800 34px/.85 var(--caixa);text-transform:uppercase}
+.hick__lado--depois strong em{font:400 italic 1.05em/.8 var(--display);text-transform:none;color:#C9A35B}
+.hick__lado--depois span{display:block;margin-top:auto;padding:12px;text-align:center;border-radius:2px;background:#C9A35B;color:#110E0C;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hick__lado--depois{display:flex;flex-direction:column;gap:8px}
+
+/* decisões: telas escuras sobre fundo de latão claro */
+.marca-ponto .decisao__img{background:var(--marca-claro)}
+.marca-ponto .decisao__img--largo img{border-color:#3A322B}
+
+/* fecho escuro com o latão da barbearia */
+.marca-ponto .fecho .btn--claro{background:#C9A35B;color:#110E0C}
+.marca-ponto .fecho .btn--claro:hover{background:#DDBB78}
+.marca-ponto .preco li svg{color:#C9A35B}
+.marca-ponto .zap .msg--tarde time{color:var(--detalhe)}
