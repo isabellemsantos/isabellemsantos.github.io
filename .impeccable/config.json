@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T02:04:48.963Z",
+        "reason": "Só nos preços em display de 30px (1 a 2 linhas); texto corrido usa 1.5"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T02:04:53.447Z",
+        "reason": "Papel do caderno quadriculado: direção fixada pela Isa com as referências do Pinterest"
+      }
+    ]
+  }
+}
