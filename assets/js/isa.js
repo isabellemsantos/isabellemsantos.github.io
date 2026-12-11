@@ -1,14 +1,15 @@
 /* Comportamento do portfólio: links de contato, menu e barra do celular. */
 (function () {
   var c = window.CONTATO || {};
-  var numero = String(c.whatsapp || "").replace(/\D/g, "");
-  if (numero && numero.length <= 11) numero = "55" + numero;
+  var numero = String(c.whatsapp || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (numero.length === 10 || numero.length === 11) numero = "55" + numero;
+  var numeroOk = /^55\d{10,11}$/.test(numero);
   var temEmail = /@/.test(c.email || "");
 
   document.querySelectorAll("[data-whats]").forEach(function (a) {
     var texto = a.getAttribute("data-whats") || "Oi, Isa! Vi seu portfólio e quero conversar.";
-    var base = numero.length >= 12 ? "https://wa.me/" + numero : "https://wa.me/";
-    a.href = base + "?text=" + encodeURIComponent(texto);
+    if (!numeroOk) { a.href = "#contato"; return; } // sem número ainda: leva pro contato
+    a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
     a.target = "_blank";
     a.rel = "noopener";
   });
@@ -17,7 +18,7 @@
     else { a.removeAttribute("href"); a.textContent = c.email || "[MEU E-MAIL]"; }
   });
   document.querySelectorAll("[data-whats-texto]").forEach(function (el) {
-    el.textContent = numero.length >= 12 ? "+" + numero.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/, "$1 $2 $3-$4") : (c.whatsapp || "[MEU WHATSAPP]");
+    el.textContent = numeroOk ? "+" + numero.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/, "$1 $2 $3-$4") : (c.whatsapp || "[MEU WHATSAPP]");
   });
 
   var topo = document.querySelector(".topo");
