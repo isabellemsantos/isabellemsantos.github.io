@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-11T02:04:53.447Z",
         "reason": "Papel do caderno quadriculado: direção fixada pela Isa com as referências do Pinterest"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "assets/css/mesa.css"
+        ],
+        "createdAt": "2026-12-11T03:21:52.466Z",
+        "reason": "Só no nome gigante e no 'Bora conversar?': pedido da Isa a partir da referência 3D Jack (nome grande em degradê)"
       }
     ]
   }

@@ -6,16 +6,16 @@
 <title>Isa Mendonça: site, agendamento e painel pra negócios de agenda</title>
 <meta name="description" content="Faço site, agendamento online e painel no celular pra barbearia, estúdio, oficina e autônomos. Diagnóstico grátis de 15 minutos e preços a partir de R$ 690.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F2F0EB">
+<meta name="theme-color" content="#121114">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Isa Mendonça: soluções digitais pra negócios de agenda">
 <meta property="og:description" content="Site, agendamento online e painel no celular, com diagnóstico grátis de 15 minutos. Preços a partir de R$ 690.">
 <meta property="og:image" content="https://isabellemsantos.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/anybody-largura-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/gochi-hand-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/img/isa-recorte.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="../assets/css/mesa.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -24,15 +24,15 @@
   <div class="wrap">
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <a class="marca" href="#conteudo" aria-label="Isa Mendonça, início">
-      <svg class="marca__selo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5" fill="#FFD84D" stroke="#17161A" stroke-width="2"/><path d="M11 22c2.2 3 4.6 4.2 7 4.2s4.8-1.2 7-4.2" fill="none" stroke="#C41F57" stroke-width="2.4" stroke-linecap="round"/><path d="M13 13.5v3M23 13.5v3" stroke="#17161A" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <svg class="marca__selo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 21.5c2.2 3 4.6 4.2 7 4.2s4.8-1.2 7-4.2" fill="none" stroke="#FF8FB5" stroke-width="2.4" stroke-linecap="round"/><path d="M13 13.5v3M23 13.5v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
       Isa Mendonça
     </a>
     <button class="menu__abrir" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Seções">
+      <a href="#sobre">Quem sou</a>
       <a href="#casos">Casos</a>
       <a href="#servicos">Serviços e preços</a>
       <a href="#diagnostico">Diagnóstico</a>
-      <a href="#como">Como funciona</a>
       <a href="#dados">Seus dados</a>
       <a class="btn btn--principal" data-whats="Oi, Isa! Quero o diagnóstico grátis de 15 minutos." href="#contato">Pedir diagnóstico grátis</a>
     </nav>
@@ -41,115 +41,93 @@
 
 <main id="conteudo">
 
-  <!-- 1. Quem eu sou: a mesa -->
-  <section class="mesa" aria-labelledby="t-heroi">
-    <div class="mesa__centro">
-      <p class="mesa__oi mao" data-entra style="--d:0ms">meu nome é<svg viewBox="0 0 120 14" aria-hidden="true"><path class="traco desenha" style="--len:130;--d:300ms" d="M3 9c20-6 40-6 58-2s38 4 56-3"/></svg></p>
-      <div class="nome" data-entra style="--d:80ms">
-        <div class="nome__quadro">
-        <svg class="nome__caixa" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path class="traco desenha" style="--len:1200;--d:350ms" d="M14 22C120 12 280 10 388 18c4 46 4 96-2 146-120 8-250 8-372 2C8 118 8 70 14 22Zm0 0c40-1 90-3 130-3"/></svg>
-        <span class="nome__isa">Isa</span>
-        </div>
-        <ul class="nome__adesivos" aria-label="Sobre mim">
-          <li class="adesivo adesivo--menta" style="--r:-6deg" data-cola>fã de melhoria contínua</li>
-          <li class="adesivo adesivo--ceu" style="--r:5deg" data-cola>gosto de tecnologia</li>
-          <li class="adesivo adesivo--rosa" style="--r:4deg" data-cola>amo meu chow chow de língua roxa</li>
-          <li class="adesivo adesivo--gema" style="--r:-3deg" data-cola><span class="ponto" aria-hidden="true"></span>aberta a novos projetos</li>
-        </ul>
-      </div>
-      <h1 id="t-heroi" data-entra style="--d:160ms">Site, agendamento e painel pra quem vive de
-        <span class="circulado">agenda<svg viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true"><path class="traco desenha" style="--len:420;--d:900ms" d="M18 14C40 4 112 2 142 12c16 6 16 26 2 34-20 11-96 12-124 2C4 42 4 26 22 16c10-5 24-8 40-9"/></svg></span></h1>
-      <p class="mesa__sub" data-entra style="--d:220ms">Seu cliente encontra, agenda e é atendido sozinho. Você cuida da agenda, dos clientes e do dinheiro pelo celular. A partir de R$&nbsp;690, com diagnóstico grátis de 15 minutos.</p>
-      <div class="botoes" data-entra style="--d:280ms">
-        <a class="btn btn--principal" data-esconde-barra data-whats="Oi, Isa! Quero o diagnóstico grátis de 15 minutos." href="#contato">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
-          Pedir diagnóstico grátis
-        </a>
-        <a class="btn btn--secundario" href="#casos">Ver os casos</a>
-      </div>
-    </div>
+  <!-- 1. Quem eu sou, logo de cara -->
+  <section class="heroi escuro" data-heroi aria-labelledby="t-heroi">
+    <div class="wrap heroi__wrap">
+      <p class="heroi__oi mao" data-entra style="--d:60ms">meu nome é</p>
+      <p class="heroi__nome">
+        <span class="sr">Isa Mendonça</span>
+        <span class="heroi__letras" aria-hidden="true"><span class="heroi__palavra"><span class="l" style="--i:0">I</span><span class="l" style="--i:1">s</span><span class="l" style="--i:2">a</span></span> <span class="heroi__palavra"><span class="l" style="--i:3">M</span><span class="l" style="--i:4">e</span><span class="l" style="--i:5">n</span><span class="l" style="--i:6">d</span><span class="l" style="--i:7">o</span><span class="l" style="--i:8">n</span><span class="l" style="--i:9">ç</span><span class="l" style="--i:10">a</span></span></span>
+      </p>
 
-    <!-- coisas em cima da mesa: dá pra arrastar no computador -->
-    <div class="mesa__coisas">
-      <figure class="polaroid" data-cai data-arrasta style="--d:360ms;--r:-7deg">
-        <span class="fita fita--topo" aria-hidden="true"></span>
-        <div class="polaroid__foto">
-          <img src="../assets/img/isa.jpg" width="480" height="600" alt="Isa Mendonça sorrindo, de cabelo cacheado" decoding="async" fetchpriority="high">
-        </div>
-        <figcaption class="mao">eu, Isa</figcaption>
-      </figure>
-
-      <div class="postit postit--gema" data-cai data-arrasta style="--d:440ms;--r:3deg">
-        <span class="fita fita--canto" aria-hidden="true"></span>
-        <p class="postit__oi">oi! eu sou a Isa.</p>
-        <p>Venho do planejamento de produção, sou técnica em mecatrônica e estudo Administração. Olho um processo, acho onde ele trava e arrumo.</p>
-        <p>Trabalho com barbearia, estúdio, salão, oficina e quem mais vive de agenda.</p>
-        <p>Faço o seu cliente marcar sozinho e você controlar tudo pelo celular.</p>
-      </div>
-
-      <div class="cel" data-cai data-arrasta style="--d:520ms;--r:5deg" role="img" aria-label="Celular mostrando o agendamento de um estúdio de estética fictício: escolha de serviço, dia e horário, com botão para enviar o pedido no WhatsApp.">
-        <span class="fita fita--1" aria-hidden="true"></span>
-        <div class="cel__corpo">
-          <div class="cel__tela" aria-hidden="true">
-            <div class="ag__topo">
-              <p class="ag__nome">Studio Maré Estética</p>
-              <p class="ag__passo">Passo 3 de 4: horário</p>
-            </div>
-            <div class="ag__corpo">
-              <p class="ag__rot">Serviço</p>
-              <div class="ag__srv"><b>Limpeza de pele</b><span>60 min · R$ 140</span></div>
-              <p class="ag__rot">Dia</p>
-              <div class="ag__dias"><span class="ag__dia">qui<br>12</span><span class="ag__dia on">sex<br>13</span><span class="ag__dia">sáb<br>14</span><span class="ag__dia">ter<br>17</span></div>
-              <p class="ag__rot">Horário</p>
-              <div class="ag__horas"><span class="ag__hora off">09:00</span><span class="ag__hora">10:30</span><span class="ag__hora off">13:00</span><span class="ag__hora on">14:30</span><span class="ag__hora">16:00</span><span class="ag__hora off">17:30</span></div>
-              <span class="ag__btn">Enviar pedido no WhatsApp</span>
-            </div>
+      <div class="heroi__palco">
+        <!-- Quando o boneco 3D (você + o chow chow) chegar, é só trocar o arquivo desta imagem. -->
+        <div class="heroi__foto" data-ima="22">
+          <div class="heroi__flutua">
+            <img src="../assets/img/isa-recorte.webp" width="693" height="621" alt="Isa Mendonça sorrindo, de cabelo cacheado" fetchpriority="high" decoding="async">
           </div>
         </div>
-        <p class="cel__nota mao">a cliente marca sozinha, até de madrugada</p>
-      </div>
-
-      <div class="postit postit--azul" data-cai data-arrasta style="--d:600ms;--r:-4deg">
-        <p class="postit__tit">faço pra:</p>
-        <ul class="postit__lista">
-          <li>barbearia e salão</li>
-          <li>estúdio de estética</li>
-          <li>oficina e assistência</li>
-          <li>autônomo com agenda</li>
+        <ul class="heroi__selos" aria-label="Sobre mim">
+          <li class="selo selo--1" data-ima="34" style="--d:900ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg>fã de melhoria contínua</li>
+          <li class="selo selo--2" data-ima="46" style="--d:1000ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>gosto de tecnologia</li>
+          <li class="selo selo--3" data-ima="40" style="--d:1100ms"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.6" ry="3.8"/><circle cx="5.6" cy="10.4" r="1.9"/><circle cx="9.4" cy="6.4" r="1.9"/><circle cx="14.6" cy="6.4" r="1.9"/><circle cx="18.4" cy="10.4" r="1.9"/></svg>amo meu chow chow de língua roxa</li>
+          <li class="selo selo--4" data-ima="28" style="--d:1200ms"><span class="ponto" aria-hidden="true"></span>aberta a novos projetos</li>
         </ul>
       </div>
 
-      <svg class="rabisco rabisco--cafe" data-cai style="--d:680ms" viewBox="0 0 64 64" aria-hidden="true"><path class="traco traco--tinta" d="M14 26h30v14c0 8-6 14-15 14s-15-6-15-14V26Zm30 4h4a6 6 0 0 1 0 12h-5M22 10c-3 4 3 6 0 10M30 8c-3 4 3 6 0 10"/></svg>
-      <svg class="rabisco rabisco--brilho" data-cai style="--d:720ms" viewBox="0 0 64 64" aria-hidden="true"><path class="traco" d="M32 6c2 14 6 22 26 26-20 4-24 12-26 26-2-14-6-22-26-26 20-4 24-12 26-26Z"/></svg>
-      <svg class="rabisco rabisco--agenda" data-cai style="--d:760ms" viewBox="0 0 64 64" aria-hidden="true"><path class="traco traco--tinta" d="M10 16h44v38H10zM10 26h44M20 8v14M44 8v14"/><path class="traco" d="M22 40l6 6 14-14"/></svg>
-      <div class="chow" data-cai data-arrasta style="--d:800ms;--r:8deg" aria-hidden="true">
-        <svg viewBox="0 0 120 124"><g class="chow__borda"><path d="M106.0 62.0Q116.9 73.3 102.5 79.6Q108.2 94.2 92.5 94.5Q92.2 110.2 77.6 104.5Q71.3 118.9 60.0 108.0Q48.7 118.9 42.4 104.5Q27.8 110.2 27.5 94.5Q11.8 94.2 17.5 79.6Q3.1 73.3 14.0 62.0Q3.1 50.7 17.5 44.4Q11.8 29.8 27.5 29.5Q27.8 13.8 42.4 19.5Q48.7 5.1 60.0 16.0Q71.3 5.1 77.6 19.5Q92.2 13.8 92.5 29.5Q108.2 29.8 102.5 44.4Q116.9 50.7 106.0 62.0Z"/><path d="M30 34 24 14 46 24ZM90 34l6-20-22 10Z"/></g><path d="M30 34 24 14 46 24ZM90 34l6-20-22 10Z" fill="#B8692A" stroke="#17161A" stroke-width="2.5" stroke-linejoin="round"/><path d="M106.0 62.0Q116.9 73.3 102.5 79.6Q108.2 94.2 92.5 94.5Q92.2 110.2 77.6 104.5Q71.3 118.9 60.0 108.0Q48.7 118.9 42.4 104.5Q27.8 110.2 27.5 94.5Q11.8 94.2 17.5 79.6Q3.1 73.3 14.0 62.0Q3.1 50.7 17.5 44.4Q11.8 29.8 27.5 29.5Q27.8 13.8 42.4 19.5Q48.7 5.1 60.0 16.0Q71.3 5.1 77.6 19.5Q92.2 13.8 92.5 29.5Q108.2 29.8 102.5 44.4Q116.9 50.7 106.0 62.0Z" fill="#D98B3E" stroke="#17161A" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="66" rx="30" ry="27" fill="#F2B56E"/><path d="M44 58q5-4 10 0M66 58q5-4 10 0" fill="none" stroke="#17161A" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="70" rx="7" ry="5" fill="#17161A"/><path d="M60 75v4M50 80q10 7 20 0" fill="none" stroke="#17161A" stroke-width="2.5" stroke-linecap="round"/><path d="M55 82h10v8a5 5 0 0 1-10 0Z" fill="#5B3A8C" stroke="#17161A" stroke-width="2"/></svg>
-        <span class="chow__nota mao">língua roxa, juro</span>
+      <div class="heroi__base" data-entra style="--d:500ms">
+        <h1 id="t-heroi">Site, agendamento e painel pra quem vive de agenda</h1>
+        <div class="heroi__acao">
+          <p>Seu cliente encontra, agenda e é atendido sozinho. Você cuida da agenda, dos clientes e do dinheiro pelo celular. A partir de R$&nbsp;690.</p>
+          <div class="botoes">
+            <a class="btn btn--principal" data-esconde-barra data-whats="Oi, Isa! Quero o diagnóstico grátis de 15 minutos." href="#contato">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+              Pedir diagnóstico grátis
+            </a>
+            <a class="btn btn--secundario" href="#casos">Ver os casos</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Casos: pastas com abinha -->
+  <!-- telas de verdade dos três casos, correndo com a rolagem -->
+  <div class="telas escuro" data-telas aria-hidden="true">
+    <ul class="telas__fila" data-fila="-1"><li><img src="../assets/img/telas/estetica-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-mes.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/estetica-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-dinheiro.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-3.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-ordens.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/estetica-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-mes.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/estetica-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-dinheiro.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-3.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-ordens.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li></ul>
+    <ul class="telas__fila" data-fila="1"><li><img src="../assets/img/telas/oficina-dinheiro.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-3.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/estetica-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-ordens.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/estetica-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-mes.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-dinheiro.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-3.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/estetica-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-ordens.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/estetica-1.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/barbearia-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-mes.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li><li><img src="../assets/img/telas/oficina-2.webp" width="288" height="512" alt="" loading="lazy" decoding="async"></li></ul>
+  </div>
+
+  <!-- 2. Quem eu sou, com calma -->
+  <section class="secao sobre" id="sobre" aria-labelledby="t-sobre">
+    <div class="sobre__cantos" aria-hidden="true">
+      <span class="canto canto--1" data-canto><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6.5"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/></svg></span>
+      <span class="canto canto--2" data-canto><svg viewBox="0 0 48 48"><rect x="8" y="11" width="32" height="29" rx="4"/><path d="M8 19h32M16 6v9M32 6v9"/><path class="acento" d="m17 29 5 5 9-10"/></svg></span>
+      <span class="canto canto--3" data-canto><svg viewBox="0 0 48 48"><path d="M8 40h32M12 34V24M20 34V18M28 34V22M36 34V12"/><path class="acento" d="m11 17 8-6 8 4 10-8"/></svg></span>
+      <span class="canto canto--4" data-canto><svg viewBox="0 0 120 124"><path d="M106.0 62.0Q116.9 73.3 102.5 79.6Q108.2 94.2 92.5 94.5Q92.2 110.2 77.6 104.5Q71.3 118.9 60.0 108.0Q48.7 118.9 42.4 104.5Q27.8 110.2 27.5 94.5Q11.8 94.2 17.5 79.6Q3.1 73.3 14.0 62.0Q3.1 50.7 17.5 44.4Q11.8 29.8 27.5 29.5Q27.8 13.8 42.4 19.5Q48.7 5.1 60.0 16.0Q71.3 5.1 77.6 19.5Q92.2 13.8 92.5 29.5Q108.2 29.8 102.5 44.4Q116.9 50.7 106.0 62.0Z" fill="#D98B3E" stroke="#17161A" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 34 24 14 46 24ZM90 34l6-20-22 10Z" fill="#B8692A" stroke="#17161A" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="66" rx="30" ry="27" fill="#F2B56E" stroke="none"/><path d="M44 58q5-4 10 0M66 58q5-4 10 0" fill="none" stroke="#17161A" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="70" rx="7" ry="5" fill="#17161A" stroke="none"/><path d="M60 75v4M50 80q10 7 20 0" fill="none" stroke="#17161A" stroke-width="2.5" stroke-linecap="round"/><path d="M55 82h10v8a5 5 0 0 1-10 0Z" fill="#5B3A8C" stroke="#17161A" stroke-width="2"/></svg></span>
+    </div>
+    <div class="wrap sobre__wrap">
+      <h2 id="t-sobre" class="sobre__tit">Quem eu sou</h2>
+      <p class="sobre__texto" data-acende>Oi, eu sou a Isa. Venho do planejamento de produção, sou técnica em mecatrônica e estudo Administração. Meu trabalho sempre foi olhar um processo, achar onde ele trava e arrumar. Hoje faço isso pra barbearia, estúdio, salão, oficina e quem mais vive de agenda: seu cliente marca sozinho e você controla tudo pelo celular.</p>
+      <ul class="sobre__fatos">
+        <li><b class="num">3</b><span>casos prontos pra você abrir e testar no celular</span></li>
+        <li><b class="num">15 min</b><span>de diagnóstico grátis, com o mapa do seu atendimento</span></li>
+        <li><b class="num">R$ 690</b><span>é o ponto de partida, com valor fechado por escrito</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Casos: pastas com abinha -->
   <section class="secao" id="casos" aria-labelledby="t-casos">
     <div class="wrap">
       <div class="cab">
         <h2 id="t-casos">Projetos pra abrir e testar</h2>
         <p>Três negócios de agenda, três problemas diferentes. Os negócios são fictícios; os sistemas funcionam de verdade no seu celular.</p>
       </div>
-      <ol class="pastas">
+      <ol class="pastas" data-pastas>
         <li class="pasta pasta--1" data-sobe>
           <article class="pasta__corpo" aria-labelledby="t-p1">
             <span class="pasta__aba">projeto 01</span>
             <div class="pasta__texto">
               <p class="pasta__meta">Agendamento online · projeto conceito</p>
               <h3 id="t-p1">Studio Maré Estética</h3>
-              <p class="pasta__antes"><b>Antes:</b> um vai e volta no WhatsApp pra cada horário marcado.</p>
-              <p class="pasta__depois"><b>Agora:</b> a cliente escolhe serviço, dia e horário em 4 passos, vê só horário livre e o pedido chega pronto.</p>
+              <dl class="pasta__ad">
+                <div><dt>Antes</dt><dd>Um vai e volta no WhatsApp pra cada horário marcado.</dd></div>
+                <div><dt>Agora</dt><dd>A cliente escolhe serviço, dia e horário em 4 passos, vê só horário livre e o pedido chega pronto.</dd></div>
+              </dl>
               <ul class="pasta__chips"><li>4 passos</li><li>aceite de LGPD</li><li>R$ 890 + R$ 79/mês</li></ul>
-              <a class="btn btn--claro" href="../casos/estudio-estetica/">Abrir o caso do estúdio</a>
+              <a class="btn btn--pasta" href="../casos/estudio-estetica/">Abrir o caso do estúdio</a>
             </div>
             <a class="pasta__print" href="../casos/estudio-estetica/" tabindex="-1" aria-hidden="true">
-              <span class="fita fita--topo"></span>
               <img src="../assets/img/caso-estetica.jpg" width="360" height="720" alt="" loading="lazy" decoding="async">
             </a>
           </article>
@@ -160,13 +138,14 @@
             <div class="pasta__texto">
               <p class="pasta__meta">Link da bio · projeto conceito</p>
               <h3 id="t-p2">Barbearia Ponto Sete</h3>
-              <p class="pasta__antes"><b>Antes:</b> "quanto é?", "tem horário?", "onde fica?" no direct o dia inteiro.</p>
-              <p class="pasta__depois"><b>Agora:</b> preços, barbeiros, horários e bairro numa página, com botão pra marcar com cada barbeiro no WhatsApp.</p>
+              <dl class="pasta__ad">
+                <div><dt>Antes</dt><dd>"Quanto é?", "tem horário?", "onde fica?" no direct o dia inteiro.</dd></div>
+                <div><dt>Agora</dt><dd>Preços, barbeiros, horários e bairro numa página, com botão pra marcar com cada barbeiro no WhatsApp.</dd></div>
+              </dl>
               <ul class="pasta__chips"><li>1 página</li><li>pronta pra bio</li><li>R$ 690</li></ul>
-              <a class="btn btn--claro" href="../casos/barbearia/">Abrir o caso da barbearia</a>
+              <a class="btn btn--pasta" href="../casos/barbearia/">Abrir o caso da barbearia</a>
             </div>
             <a class="pasta__print" href="../casos/barbearia/" tabindex="-1" aria-hidden="true">
-              <span class="fita fita--topo"></span>
               <img src="../assets/img/caso-barbearia.jpg" width="360" height="720" alt="" loading="lazy" decoding="async">
             </a>
           </article>
@@ -177,13 +156,14 @@
             <div class="pasta__texto">
               <p class="pasta__meta">Painel do dono · projeto conceito</p>
               <h3 id="t-p3">Oficina Torque Certo</h3>
-              <p class="pasta__antes"><b>Antes:</b> ordens no caderno, ninguém sabe que carro está parado nem quem está devendo.</p>
-              <p class="pasta__depois"><b>Agora:</b> pátio do dia, status de cada carro, cobrança pronta no WhatsApp e o resumo do mês.</p>
+              <dl class="pasta__ad">
+                <div><dt>Antes</dt><dd>Ordens no caderno, ninguém sabe que carro está parado nem quem está devendo.</dd></div>
+                <div><dt>Agora</dt><dd>Pátio do dia, status de cada carro, cobrança pronta no WhatsApp e o resumo do mês.</dd></div>
+              </dl>
               <ul class="pasta__chips"><li>login Google</li><li>resumo mensal</li><li>R$ 1.490 + R$ 149/mês</li></ul>
-              <a class="btn btn--claro" href="../casos/oficina/">Abrir o caso da oficina</a>
+              <a class="btn btn--pasta" href="../casos/oficina/">Abrir o caso da oficina</a>
             </div>
             <a class="pasta__print" href="../casos/oficina/" tabindex="-1" aria-hidden="true">
-              <span class="fita fita--topo"></span>
               <img src="../assets/img/caso-oficina.jpg" width="360" height="720" alt="" loading="lazy" decoding="async">
             </a>
           </article>
@@ -192,7 +172,7 @@
     </div>
   </section>
 
-  <!-- 3. O que eu resolvo -->
+  <!-- 4. O que eu resolvo -->
   <section class="secao" id="resolvo" aria-labelledby="t-resolvo">
     <div class="wrap">
       <div class="cab">
@@ -200,31 +180,29 @@
         <p>Quase todo negócio de agenda perde tempo nos mesmos lugares: na conversa até marcar e no controle depois que marcou. Eu cuido das duas.</p>
       </div>
       <div class="dores">
-        <article class="nota nota--menta" data-sobe style="--r:-1.5deg">
-          <span class="fita fita--topo" aria-hidden="true"></span>
-          <p class="nota__mao mao">pro seu cliente</p>
+        <article class="nota" data-sobe>
+          <p class="rotulo">pro seu cliente</p>
           <h3>Encontra, agenda e é atendido sem esperar você responder</h3>
           <ul class="checks">
-            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg>Vê serviços, preços e endereço num link só, direto da bio do Instagram.</li>
-            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg>Escolhe serviço, dia e horário num formulário curto, que termina com o pedido pronto no WhatsApp.</li>
-            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg>Recebe uma resposta automática no WhatsApp enquanto você está atendendo.</li>
+            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg>Vê serviços, preços e endereço num link só, direto da bio do Instagram.</li>
+            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg>Escolhe serviço, dia e horário num formulário curto, que termina com o pedido pronto no WhatsApp.</li>
+            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg>Recebe uma resposta automática no WhatsApp enquanto você está atendendo.</li>
           </ul>
         </article>
-        <article class="nota nota--rosa" data-sobe style="--r:1.5deg;--d:120ms">
-          <span class="fita fita--topo" aria-hidden="true"></span>
-          <p class="nota__mao mao">pra você</p>
+        <article class="nota nota--escura" data-sobe style="--d:120ms">
+          <p class="rotulo">pra você</p>
           <h3>Agenda, clientes e dinheiro num painel no celular</h3>
           <ul class="checks">
-            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg>Abre o celular e vê a agenda do dia, os pedidos novos e o que está pendente.</li>
-            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg>Sabe quanto recebeu, quanto tem a receber e cobra com uma mensagem pronta no WhatsApp.</li>
-            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg>Os dados ficam numa planilha e numa agenda do Google que são suas.</li>
+            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg>Abre o celular e vê a agenda do dia, os pedidos novos e o que está pendente.</li>
+            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg>Sabe quanto recebeu, quanto tem a receber e cobra com uma mensagem pronta no WhatsApp.</li>
+            <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg>Os dados ficam numa planilha e numa agenda do Google que são suas.</li>
           </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 4. Serviços em leque -->
+  <!-- 5. Serviços em leque -->
   <section class="secao servicos" id="servicos" aria-labelledby="t-servicos">
     <div class="wrap">
       <div class="cab cab--centro">
@@ -233,9 +211,10 @@
       </div>
 
       <ul class="leque" data-leque>
-        <li class="carta carta--folha" style="--i:0">
-          <svg class="carta__adesivo" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#FFD84D" stroke="#fff" stroke-width="5"/><rect x="22" y="25" width="36" height="30" rx="4" fill="none" stroke="#17161A" stroke-width="3"/><path d="M22 33h36M27 29h.1M31 29h.1" stroke="#17161A" stroke-width="3" stroke-linecap="round"/><path d="M30 44l6 4 12-9" fill="none" stroke="#C41F57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>site ou link da bio</h3>
+        <li class="carta carta--1" style="--i:0">
+          <span class="carta__no num" aria-hidden="true">01</span>
+          <svg class="carta__icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="30" height="25" rx="4"/><path d="M9 19h30M14 15.5h.1M18 15.5h.1"/><path class="acento" d="m17 28 5 4 9-8"/></svg>
+          <h3>Site ou link da bio</h3>
           <p class="carta__para">Pra quem responde "quanto é?" e "onde fica?" o dia todo.</p>
           <ul class="carta__itens">
             <li>Página feita pro celular, com a cara do seu negócio</li>
@@ -246,9 +225,10 @@
           <p class="carta__preco"><span>a partir de</span><b class="num">R$ 690</b><span>manutenção opcional: R$ 49/mês</span><span>pronto em 5 dias úteis</span></p>
           <a class="carta__pedir" data-whats="Oi, Isa! Quero saber do site ou link da bio." href="#contato">Quero um site</a>
         </li>
-        <li class="carta carta--azul" style="--i:1">
-          <svg class="carta__adesivo" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#FFB3D6" stroke="#fff" stroke-width="5"/><rect x="22" y="24" width="36" height="32" rx="4" fill="none" stroke="#17161A" stroke-width="3"/><path d="M22 33h36M30 19v9M50 19v9" stroke="#17161A" stroke-width="3" stroke-linecap="round"/><path d="M31 44l6 5 12-11" fill="none" stroke="#1F7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>agendamento online</h3>
+        <li class="carta carta--2" style="--i:1">
+          <span class="carta__no num" aria-hidden="true">02</span>
+          <svg class="carta__icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="11" width="30" height="28" rx="4"/><path d="M9 19h30M17 6v9M31 6v9"/><path class="acento" d="m17 28 5 5 9-10"/></svg>
+          <h3>Agendamento online</h3>
           <p class="carta__para">Pra quem perde tempo no vai e volta até fechar dia e hora.</p>
           <ul class="carta__itens">
             <li>Formulário guiado: serviço, dia, horário e contato</li>
@@ -259,9 +239,10 @@
           <p class="carta__preco"><span>a partir de</span><b class="num">R$ 890</b><span>+ R$ 79/mês de manutenção</span><span>pronto em 7 dias úteis</span></p>
           <a class="carta__pedir" data-whats="Oi, Isa! Quero saber do agendamento online." href="#contato">Quero agendamento</a>
         </li>
-        <li class="carta carta--laranja" style="--i:2">
-          <svg class="carta__adesivo" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#B9EBD2" stroke="#fff" stroke-width="5"/><rect x="28" y="18" width="24" height="44" rx="5" fill="none" stroke="#17161A" stroke-width="3"/><path d="M34 52V42M40 52V34M46 52v-6" stroke="#C41F57" stroke-width="3.4" stroke-linecap="round"/></svg>
-          <h3>painel do dono</h3>
+        <li class="carta carta--3" style="--i:2">
+          <span class="carta__no num" aria-hidden="true">03</span>
+          <svg class="carta__icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="36" rx="4"/><path class="acento" d="M20 34v-6M24 34V20M28 34v-9"/></svg>
+          <h3>Painel do dono</h3>
           <p class="carta__para">Pra quem controla tudo no caderno ou na memória.</p>
           <ul class="carta__itens">
             <li>Agenda do dia, pedidos, clientes e status</li>
@@ -272,8 +253,9 @@
           <p class="carta__preco"><span>a partir de</span><b class="num">R$ 1.490</b><span>+ R$ 149/mês de manutenção</span><span>pronto em 15 dias úteis</span></p>
           <a class="carta__pedir" data-whats="Oi, Isa! Quero saber do painel do dono." href="#contato">Quero um painel</a>
         </li>
-        <li class="carta carta--vinho" style="--i:3">
-          <svg class="carta__adesivo" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#B7D4FF" stroke="#fff" stroke-width="5"/><path d="M20 38c0-10 9-17 20-17s20 7 20 17-9 17-20 17c-3 0-6-.5-8-1.5L22 57l2.5-8C21.5 46 20 42 20 38Z" fill="none" stroke="#17161A" stroke-width="3" stroke-linejoin="round"/><path d="M31 38h.1M40 38h.1M49 38h.1" stroke="#17161A" stroke-width="4.5" stroke-linecap="round"/></svg>
+        <li class="carta carta--4" style="--i:3">
+          <span class="carta__no num" aria-hidden="true">04</span>
+          <svg class="carta__icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 23c0-8.3 7.2-14 16-14s16 5.7 16 14-7.2 14-16 14c-2.4 0-4.8-.4-6.4-1.2L10 38l2-6.4C9.6 29.2 8 26.4 8 23Z"/><path class="acento" d="M17 23h.1M24 23h.1M31 23h.1"/></svg>
           <h3>WhatsApp Business arrumado</h3>
           <p class="carta__para">Configuração no seu celular, sem página.</p>
           <ul class="carta__itens">
@@ -285,10 +267,11 @@
           <p class="carta__preco"><span>valor fechado</span><b class="num">R$ 290</b><span>sem mensalidade</span><span>pronto em 2 dias úteis</span></p>
           <a class="carta__pedir" data-whats="Oi, Isa! Quero arrumar meu WhatsApp Business." href="#contato">Quero arrumar o WhatsApp</a>
         </li>
-        <li class="carta carta--chiclete" style="--i:4">
-          <svg class="carta__adesivo" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#C41F57" stroke="#fff" stroke-width="5"/><path d="M40 58C27 50 21 43 22 35c1-7 11-10 18-1 7-9 17-6 18 1 1 8-5 15-18 23Z" fill="#FFB3D6" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
-          <p class="carta__mao mao">sai mais em conta</p>
-          <h3>sistema completo</h3>
+        <li class="carta carta--5" style="--i:4">
+          <span class="carta__no num" aria-hidden="true">05</span>
+          <p class="carta__selo">sai mais em conta</p>
+          <svg class="carta__icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39C14 33 9 27.5 9.8 21.6c.8-5.4 8.6-7.6 14.2-.6 5.6-7 13.4-4.8 14.2.6C39 27.5 34 33 24 39Z"/></svg>
+          <h3>Sistema completo</h3>
           <p class="carta__para">Site, agendamento, painel e WhatsApp, funcionando juntos.</p>
           <ul class="carta__itens">
             <li>Tudo dos quatro itens anteriores</li>
@@ -300,11 +283,10 @@
           <a class="carta__pedir" data-whats="Oi, Isa! Quero saber do sistema completo." href="#contato">Quero o sistema completo</a>
         </li>
       </ul>
-      <p class="leque__dica mao" aria-hidden="true">arraste pro lado pra ver todos</p>
+      <p class="leque__dica" aria-hidden="true">Arraste pro lado pra ver todos</p>
 
       <div class="miudas">
-        <div class="folha" data-sobe style="--r:-1deg">
-          <span class="fita fita--topo" aria-hidden="true"></span>
+        <div class="folha" data-sobe>
           <h3>O que a mensalidade cobre</h3>
           <ul>
             <li>Pequenos ajustes de preço, horário, foto e serviço, na quantidade combinada na proposta</li>
@@ -322,7 +304,7 @@
     </div>
   </section>
 
-  <!-- 5. Diagnóstico -->
+  <!-- 6. Diagnóstico -->
   <section class="secao" id="diagnostico" aria-labelledby="t-diag">
     <div class="wrap">
       <div class="cab">
@@ -330,42 +312,41 @@
         <p>A gente conversa por chamada ou WhatsApp e eu te entrego o mapa do seu atendimento numa página: como o cliente chega, onde trava e onde você perde tempo. Fica com você, contratando ou não.</p>
       </div>
 
-      <figure class="mapa" data-sobe style="margin:0">
-        <span class="fita fita--topo" aria-hidden="true"></span>
+      <figure class="mapa" data-sobe>
         <div class="mapa__cab">
           <h3>Mapa do atendimento: estúdio de estética</h3>
-          <span class="mapa__ficticio mao">exemplo com negócio fictício</span>
+          <span class="rotulo">exemplo com negócio fictício</span>
         </div>
         <ol class="fluxo">
           <li class="etapa"><span class="etapa__no">1</span><p class="etapa__titulo">Vê o post no Instagram</p><p class="etapa__det">Gosta do resultado e quer saber mais.</p></li>
-          <li class="etapa etapa--trava"><span class="etapa__no">2</span><p class="etapa__titulo">Pergunta o preço no direct</p><p class="etapa__det">A dona responde a mesma pergunta várias vezes por dia.</p><p class="etapa__nota mao"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="traco" cx="11" cy="11" r="8"/><path class="traco" d="M11 6v6M11 15.5v.5"/></svg>trava aqui</p></li>
-          <li class="etapa etapa--trava"><span class="etapa__no">3</span><p class="etapa__titulo">Pede horário no WhatsApp</p><p class="etapa__det">Vai e volta de mensagens até fechar dia e hora.</p><p class="etapa__nota mao"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="traco" cx="11" cy="11" r="8"/><path class="traco" d="M11 6v6M11 15.5v.5"/></svg>perde tempo</p></li>
+          <li class="etapa etapa--trava"><span class="etapa__no">2</span><p class="etapa__titulo">Pergunta o preço no direct</p><p class="etapa__det">A dona responde a mesma pergunta várias vezes por dia.</p><p class="etapa__nota">trava aqui</p></li>
+          <li class="etapa etapa--trava"><span class="etapa__no">3</span><p class="etapa__titulo">Pede horário no WhatsApp</p><p class="etapa__det">Vai e volta de mensagens até fechar dia e hora.</p><p class="etapa__nota">perde tempo</p></li>
           <li class="etapa"><span class="etapa__no">4</span><p class="etapa__titulo">Anota no caderno</p><p class="etapa__det">A agenda fica num lugar que só ela vê.</p></li>
-          <li class="etapa etapa--trava"><span class="etapa__no">5</span><p class="etapa__titulo">Confirma na véspera</p><p class="etapa__det">Uma mensagem por cliente, à mão.</p><p class="etapa__nota mao"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="traco" cx="11" cy="11" r="8"/><path class="traco" d="M11 6v6M11 15.5v.5"/></svg>perde tempo</p></li>
-          <li class="etapa etapa--trava"><span class="etapa__no">6</span><p class="etapa__titulo">Atende e recebe</p><p class="etapa__det">Falta sem aviso não fica registrada.</p><p class="etapa__nota mao"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="traco" cx="11" cy="11" r="8"/><path class="traco" d="M11 6v6M11 15.5v.5"/></svg>perde dinheiro</p></li>
+          <li class="etapa etapa--trava"><span class="etapa__no">5</span><p class="etapa__titulo">Confirma na véspera</p><p class="etapa__det">Uma mensagem por cliente, à mão.</p><p class="etapa__nota">perde tempo</p></li>
+          <li class="etapa etapa--trava"><span class="etapa__no">6</span><p class="etapa__titulo">Atende e recebe</p><p class="etapa__det">Falta sem aviso não fica registrada.</p><p class="etapa__nota">perde dinheiro</p></li>
         </ol>
         <figcaption class="mapa__saida">
           <b>O que eu sugeriria aqui:</b>
-          <ul class="adesivos">
-            <li class="adesivo adesivo--branco" style="--r:-2deg">Link da bio com preços</li>
-            <li class="adesivo adesivo--menta" style="--r:2deg">Agendamento guiado</li>
-            <li class="adesivo adesivo--ceu" style="--r:-1deg">Lembrete pronto pra enviar</li>
-            <li class="adesivo adesivo--rosa" style="--r:3deg">Registro de faltas</li>
+          <ul class="chips">
+            <li>Link da bio com preços</li>
+            <li>Agendamento guiado</li>
+            <li>Lembrete pronto pra enviar</li>
+            <li>Registro de faltas</li>
           </ul>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 6. Por que comigo: faixa escura com papel rasgado -->
-  <section class="secao faixa" id="diferenciais" aria-labelledby="t-difs">
+  <!-- 7. Por que comigo -->
+  <section class="secao faixa escuro" id="diferenciais" aria-labelledby="t-difs">
     <div class="wrap">
       <div class="cab">
         <h2 id="t-difs">Por que comigo</h2>
         <p>Eu venho do planejamento e controle de produção. Meu trabalho é olhar um processo, achar onde ele trava e medir a capacidade. Num negócio de agenda, isso quer dizer horário vago, falta sem aviso e tempo perdido no WhatsApp.</p>
       </div>
       <div class="difs">
-        <article class="dif dif--grande">
+        <article class="dif dif--grande" data-sobe>
           <div>
             <h3>Resumo mensal da sua agenda</h3>
             <p>Incluso na manutenção. Todo mês você recebe quanto da agenda ficou ocupada, quantas faltas teve, quais dias lotam e uma sugestão do que ajustar.</p>
@@ -380,15 +361,15 @@
               <div class="ocup__lin"><span>sáb</span><span class="ocup__bar"><i style="--v:97%"></i></span><span class="num">97%</span></div>
             </div>
             <p class="sr">Terça 48%, quarta 55%, quinta 71%, sexta 92% e sábado 97% da agenda ocupada.</p>
-            <p class="ocup__dica mao">terça tem espaço: que tal um horário promocional?</p>
+            <p class="ocup__dica">Terça tem espaço: que tal um horário promocional?</p>
             <a class="dif__link" href="../casos/oficina/">Ver o resumo completo no caso da oficina</a>
           </div>
         </article>
-        <article class="dif">
+        <article class="dif" data-sobe style="--d:100ms">
           <h3>Tudo fica no seu nome</h3>
           <p>Domínio, planilha, agenda e WhatsApp são seus. Se um dia você parar de trabalhar comigo, nada para de funcionar e nada fica preso comigo.</p>
         </article>
-        <article class="dif">
+        <article class="dif" data-sobe style="--d:200ms">
           <h3>Feito pro celular de verdade</h3>
           <p>Você usa e ajusta tudo pelo celular. Testo cada tela em celular pequeno e no 4G antes de entregar.</p>
         </article>
@@ -396,23 +377,23 @@
     </div>
   </section>
 
-  <!-- 7. Como funciona -->
+  <!-- 8. Como funciona -->
   <section class="secao" id="como" aria-labelledby="t-como">
     <div class="wrap">
       <div class="cab">
         <h2 id="t-como">Como funciona, do diagnóstico à manutenção</h2>
       </div>
       <ol class="passos">
-        <li class="passo passo--gema" data-sobe style="--r:-2deg"><h3>Diagnóstico</h3><p>15 minutos de conversa e o mapa do seu atendimento, grátis.</p></li>
-        <li class="passo passo--menta" data-sobe style="--r:1.5deg;--d:80ms"><h3>Proposta</h3><p>O que entra, prazo e valor fechado, por escrito.</p></li>
-        <li class="passo passo--ceu" data-sobe style="--r:-1deg;--d:160ms"><h3>Construção</h3><p>Você acompanha pelo celular e pede ajuste no caminho.</p></li>
-        <li class="passo passo--rosa" data-sobe style="--r:2deg;--d:240ms"><h3>Entrega</h3><p>Publicado no seu domínio, com uma conversa pra te ensinar a usar.</p></li>
-        <li class="passo passo--branco" data-sobe style="--r:-1.5deg;--d:320ms"><h3>Manutenção</h3><p>Ajustes, backup, suporte e o resumo mensal da agenda.</p></li>
+        <li class="passo" data-sobe><span class="passo__no num" aria-hidden="true">01</span><h3>Diagnóstico</h3><p>15 minutos de conversa e o mapa do seu atendimento, grátis.</p></li>
+        <li class="passo" data-sobe><span class="passo__no num" aria-hidden="true">02</span><h3>Proposta</h3><p>O que entra, prazo e valor fechado, por escrito.</p></li>
+        <li class="passo" data-sobe><span class="passo__no num" aria-hidden="true">03</span><h3>Construção</h3><p>Você acompanha pelo celular e pede ajuste no caminho.</p></li>
+        <li class="passo" data-sobe><span class="passo__no num" aria-hidden="true">04</span><h3>Entrega</h3><p>Publicado no seu domínio, com uma conversa pra te ensinar a usar.</p></li>
+        <li class="passo" data-sobe><span class="passo__no num" aria-hidden="true">05</span><h3>Manutenção</h3><p>Ajustes, backup, suporte e o resumo mensal da agenda.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- 8. Dados -->
+  <!-- 9. Dados -->
   <section class="secao" id="dados" aria-labelledby="t-dados">
     <div class="wrap dados">
       <div>
@@ -421,44 +402,38 @@
         <p class="letra-miuda">Modelos de <a href="../termos.html">Termos de Uso</a> e <a href="../privacidade.html">Política de Privacidade</a> fazem parte de toda entrega.</p>
       </div>
       <ul class="dados__lista" data-sobe>
-        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg><b>Você é o dono</b><span>Os dados dos seus clientes são seus. Eu só opero o sistema pra você, com contrato que diz isso.</span></li>
-        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg><b>Só o necessário</b><span>Nome, contato e o que o serviço precisa. Sem CPF quando não precisa e nunca senha de ninguém.</span></li>
-        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg><b>Com aceite</b><span>Formulário que o cliente preenche pede que ele leia e aceite os termos antes de enviar.</span></li>
-        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg><b>Acesso restrito</b><span>Só quem você autorizar entra no painel, com login da conta Google.</span></li>
-        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg><b>Backup</b><span>Cópia semanal dos dados, guardada no seu próprio Google.</span></li>
-        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path class="traco" d="M3 12l7 7L23 3"/></svg><b>Exclusão</b><span>Cliente pediu pra apagar? Os dados dele saem do sistema e não entram nos backups seguintes.</span></li>
+        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg><b>Você é o dono</b><span>Os dados dos seus clientes são seus. Eu só opero o sistema pra você, com contrato que diz isso.</span></li>
+        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg><b>Só o necessário</b><span>Nome, contato e o que o serviço precisa. Sem CPF quando não precisa e nunca senha de ninguém.</span></li>
+        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg><b>Com aceite</b><span>Formulário que o cliente preenche pede que ele leia e aceite os termos antes de enviar.</span></li>
+        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg><b>Acesso restrito</b><span>Só quem você autorizar entra no painel, com login da conta Google.</span></li>
+        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg><b>Backup</b><span>Cópia semanal dos dados, guardada no seu próprio Google.</span></li>
+        <li><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 12l7 7L23 3"/></svg><b>Exclusão</b><span>Cliente pediu pra apagar? Os dados dele saem do sistema e não entram nos backups seguintes.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- 9. Contato -->
-  <section class="secao contato" id="contato" aria-labelledby="t-contato">
+  <!-- 10. Contato -->
+  <section class="secao contato escuro" id="contato" aria-labelledby="t-contato">
     <div class="wrap contato__grade">
-      <div>
-        <p class="mao contato__oi">bora conversar?</p>
-        <h2 id="t-contato">Diagnóstico grátis pelo WhatsApp</h2>
+      <div class="contato__texto">
+        <h2 id="t-contato"><span class="contato__grande">Bora conversar?</span> Diagnóstico grátis pelo WhatsApp</h2>
         <p class="contato__txt">Me chama no WhatsApp e a gente marca os 15 minutos do diagnóstico no horário que for melhor pra você.</p>
-      </div>
-      <div class="contato__mesa">
-      <figure class="polaroid polaroid--pequena" data-sobe style="--r:-5deg">
-        <span class="fita fita--topo" aria-hidden="true"></span>
-        <div class="polaroid__foto"><img src="../assets/img/isa-2.jpg" width="480" height="600" alt="Isa Mendonça sorrindo, à noite" loading="lazy" decoding="async"></div>
-        <figcaption class="mao">te espero lá!</figcaption>
-      </figure>
-      <div class="postit postit--gema contato__nota" data-sobe style="--r:2deg;--d:120ms">
-        <span class="fita fita--topo" aria-hidden="true"></span>
-        <a class="btn btn--principal" data-esconde-barra data-whats="Oi, Isa! Quero o diagnóstico grátis de 15 minutos." href="#contato">Pedir diagnóstico grátis</a>
-        <div class="contato__linhas">
-          <span>WhatsApp: <b data-whats-texto>[MEU WHATSAPP]</b></span>
-          <span>E-mail: <a data-email>[MEU E-MAIL]</a></span>
+        <div class="contato__acao">
+          <a class="btn btn--principal btn--grande" data-ima="14" data-esconde-barra data-whats="Oi, Isa! Quero o diagnóstico grátis de 15 minutos." href="#contato">Pedir diagnóstico grátis</a>
+          <div class="contato__linhas">
+            <span>WhatsApp: <b data-whats-texto>[MEU WHATSAPP]</b></span>
+            <span>E-mail: <a data-email>[MEU E-MAIL]</a></span>
+          </div>
         </div>
       </div>
+      <div class="contato__foto" data-sobe>
+        <img src="../assets/img/isa-2.jpg" width="480" height="600" alt="Isa Mendonça sorrindo, à noite" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
+<footer class="rodape escuro">
   <div class="wrap">
     <span>Isa Mendonça · 2026 · Este portfólio não coleta dados nem usa cookies.</span>
     <nav aria-label="Rodapé">
@@ -474,5 +449,6 @@
 
 <script src="../assets/js/contato.js"></script>
 <script src="../assets/js/isa.js"></script>
+<script src="../assets/js/movimento.js"></script>
 </body>
 </html>
