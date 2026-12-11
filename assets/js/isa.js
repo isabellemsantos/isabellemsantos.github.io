@@ -1,0 +1,54 @@
+/* Comportamento do portfólio: links de contato, menu e barra do celular. */
+(function () {
+  var c = window.CONTATO || {};
+  var numero = String(c.whatsapp || "").replace(/\D/g, "");
+  if (numero && numero.length <= 11) numero = "55" + numero;
+  var temEmail = /@/.test(c.email || "");
+
+  document.querySelectorAll("[data-whats]").forEach(function (a) {
+    var texto = a.getAttribute("data-whats") || "Oi, Isa! Vi seu portfólio e quero conversar.";
+    var base = numero.length >= 12 ? "https://wa.me/" + numero : "https://wa.me/";
+    a.href = base + "?text=" + encodeURIComponent(texto);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+  document.querySelectorAll("[data-email]").forEach(function (a) {
+    if (temEmail) { a.href = "mailto:" + c.email; a.textContent = c.email; }
+    else { a.removeAttribute("href"); a.textContent = c.email || "[MEU E-MAIL]"; }
+  });
+  document.querySelectorAll("[data-whats-texto]").forEach(function (el) {
+    el.textContent = numero.length >= 12 ? "+" + numero.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/, "$1 $2 $3-$4") : (c.whatsapp || "[MEU WHATSAPP]");
+  });
+
+  var topo = document.querySelector(".topo");
+  var abrir = document.querySelector(".menu__abrir");
+  if (topo && abrir) {
+    abrir.addEventListener("click", function () {
+      var aberto = topo.classList.toggle("aberto");
+      abrir.setAttribute("aria-expanded", aberto ? "true" : "false");
+      abrir.querySelector("span").textContent = aberto ? "Fechar" : "Menu";
+      document.body.style.overflow = aberto ? "hidden" : "";
+    });
+    topo.querySelectorAll(".menu a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        topo.classList.remove("aberto");
+        abrir.setAttribute("aria-expanded", "false");
+        abrir.querySelector("span").textContent = "Menu";
+        document.body.style.overflow = "";
+      });
+    });
+  }
+
+  var barra = document.querySelector(".barra");
+  var alvos = document.querySelectorAll("[data-esconde-barra]");
+  if (barra && alvos.length && "IntersectionObserver" in window) {
+    var visiveis = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); });
+      var mostrar = visiveis.size === 0;
+      barra.classList.toggle("mostrar", mostrar);
+      barra.inert = !mostrar;
+    });
+    alvos.forEach(function (a) { io.observe(a); });
+  }
+})();
