@@ -95,18 +95,24 @@
     area.addEventListener("pointerleave", function () { mira(area, 0, 0, -9999, -9999); });
   });
 
-  // no celular e no tablet sem mouse: a foto segue a inclinação do aparelho
-  var heroi = document.querySelector("[data-heroi]");
+  // no celular e no tablet sem mouse: só a foto segue a inclinação do aparelho
+  var foto = imas.filter(function (m) { return m.el.classList.contains("heroi__foto"); })[0];
   var semMouse = !window.matchMedia("(pointer: fine)").matches;
-  if (heroi && semMouse && "DeviceOrientationEvent" in window) {
-    var base = null;
+  if (foto && semMouse && "DeviceOrientationEvent" in window) {
+    var base = null, giroAntes = null;
     window.addEventListener("deviceorientation", function (e) {
       if (e.gamma == null || e.beta == null) return;
       if (window.scrollY > vh) return;
-      if (!base) base = { g: e.gamma, b: e.beta };
-      var nx = limita((e.gamma - base.g) / 20, -1, 1);
-      var ny = limita((e.beta - base.b) / 20, -1, 1);
-      mira(heroi, nx, ny, -9999, -9999);
+      // com o aparelho deitado, os eixos trocam de lugar
+      var giro = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      var x = e.gamma, y = e.beta;
+      if (giro === 90) { x = e.beta; y = -e.gamma; }
+      else if (giro === -90 || giro === 270) { x = -e.beta; y = e.gamma; }
+      else if (giro === 180) { x = -e.gamma; y = -e.beta; }
+      if (!base || giro !== giroAntes) { base = { x: x, y: y }; giroAntes = giro; }
+      foto.ax = limita((x - base.x) / 20, -1, 1) * foto.forca;
+      foto.ay = limita((y - base.y) / 20, -1, 1) * foto.forca;
+      anima();
     }, { passive: true });
   }
 
@@ -134,7 +140,7 @@
     // texto acendendo
     acendem.forEach(function (a) {
       var r = a.el.getBoundingClientRect();
-      var p = limita((vh * 0.85 - r.top) / (vh * 0.3 + r.height), 0, 1);
+      var p = limita((vh * 0.9 - r.top) / (vh * 0.1 + r.height), 0, 1);
       var n = Math.round(p * a.ws.length);
       if (n === a.n) return;
       a.ws.forEach(function (w, i) { w.classList.toggle("on", i < n); });
