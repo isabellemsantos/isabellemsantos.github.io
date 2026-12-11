@@ -17,22 +17,33 @@
 <script src="../../../assets/js/js.js"></script>
 </head>
 <body>
-<a class="skip" href="#servicos">Pular para os serviços</a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
 
 <header class="nav" id="nav">
-  <a class="nav__marca" href="#topo" aria-label="Barbearia Ponto Sete, início">Ponto <em>Sete</em></a>
-  <nav aria-label="Seções do site">
-    <a href="#servicos">Serviços</a>
-    <a href="#ritual">O ritual</a>
-    <a href="#barbeiros">Barbeiros</a>
-    <a href="#visita">Visita</a>
+  <a class="nav__marca" href="index.html" aria-label="Barbearia Ponto Sete, início">Ponto <em>Sete</em></a>
+  <nav aria-label="Páginas do site">
+    <a href="historia.html">Nossa história</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="equipe.html">Equipe</a>
+    <a href="visite.html">Visite</a>
   </nav>
-  <button class="btn btn--latao btn--peq" type="button" data-agendar>Pedir horário</button>
+  <div class="nav__dir">
+    <button class="btn btn--latao btn--peq" type="button" data-agendar>Pedir horário</button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  </div>
 </header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="index.html" aria-current="page">Início</a>
+  <a href="historia.html">Nossa história</a>
+  <a href="servicos.html">Serviços</a>
+  <a href="equipe.html">Equipe</a>
+  <a href="visite.html">Visite</a>
+  <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+</div>
 
-<main>
+<main id="conteudo">
   <section class="heroi" id="topo" aria-labelledby="t-nome">
     <picture class="heroi__foto">
       <source media="(max-width:699.98px)" srcset="img/hero-v-1000.webp">
@@ -45,7 +56,7 @@
         <p class="heroi__frase">Corte, barba e toalha quente, <em>com preço e tempo à vista antes de você sentar.</em></p>
         <div class="acoes">
           <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
-          <a class="btn btn--vidro" href="#servicos">Ver preços</a>
+          <a class="btn btn--vidro" href="servicos.html">Ver preços</a>
         </div>
       </div>
     </div>
@@ -53,7 +64,7 @@
 
   <section class="entra" id="entra" aria-labelledby="t-entra">
     <div class="entra__fixo">
-      <div class="entra__foto"><img src="img/entra-2000.webp" srcset="img/entra-1000.webp 1000w, img/entra-2000.webp 2000w" sizes="100vw" width="2000" height="1396" alt="Fila de cadeiras de couro antigas, piso xadrez e bancada com produtos." loading="lazy"></div>
+      <div class="entra__foto"><img src="img/entra-2000.webp" srcset="img/entra-1000.webp 1000w, img/entra-2000.webp 2000w" sizes="100vw" width="2000" height="1683" alt="Fila de cadeiras de couro antigas, piso xadrez e bancada com produtos." loading="lazy"></div>
       <h2 id="t-entra" class="entra__txt"><span>Entra,</span> <em>a cadeira é sua.</em></h2>
     </div>
   </section>
@@ -61,11 +72,11 @@
   <section class="servicos bloco" id="servicos" aria-labelledby="t-serv">
     <div class="bloco__in servicos__in">
       <div class="servicos__lado">
-        <h2 id="t-serv" class="titulo">Serviços <em>e preços</em></h2>
-        <p class="servicos__nota">O preço e o tempo de cada serviço, antes de você sentar. Pix, cartão ou dinheiro. Toque num serviço pra pedir o horário.</p>
-        <div class="foto servicos__foto"><img src="img/bancada-900.webp" width="900" height="720" alt="Tesouras e navalha alinhadas numa bancada de madeira." loading="lazy"></div>
+        <h2 id="t-serv" class="titulo">Os mais <em>pedidos</em></h2>
+        <p class="servicos__nota">Preço e tempo de cada serviço antes de você sentar. Toque num serviço pra pedir o horário.</p>
+        <a class="mais" href="servicos.html">Ver todos os serviços <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="servicos__lista" id="lista-servicos"></div>
+      <div class="servicos__lista" id="lista-servicos" data-limite="4"></div>
     </div>
   </section>
 
@@ -98,12 +109,25 @@
     </div>
   </section>
 
-  <section class="barbeiros bloco" id="barbeiros" aria-labelledby="t-barb">
-    <div class="bloco__in barbeiros__in">
-      <div class="foto barbeiros__foto"><img src="img/dourado-900.webp" width="900" height="1346" alt="Três cadeiras de barbeiro de couro preto e base dourada, sob luminárias acesas." loading="lazy"></div>
-      <div>
-        <h2 id="t-barb" class="titulo">Quem <em>corta</em></h2>
-        <div class="barbeiros__lista" id="lista-barbeiros"></div>
+  <section class="chamada bloco" aria-labelledby="t-chamada">
+    <div class="bloco__in chamada__in">
+      <div class="foto chamada__foto"><img src="img/dourado-900.webp" width="900" height="1346" alt="Três cadeiras de barbeiro de couro preto e base dourada, sob luminárias acesas." loading="lazy"></div>
+      <div class="chamada__txt">
+        <h2 id="t-chamada" class="titulo">Desde <em>2019</em></h2>
+        <p>Começou com uma cadeira numa sala de esquina do Cambuí. Hoje são três, e a regra continua a mesma: preço na parede e hora marcada respeitada.</p>
+        <p>O nome vem do Dito, que aprendeu a fazer o pezinho aos sete anos, na barbearia do avô.</p>
+        <a class="mais" href="historia.html">Conhecer a nossa história <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco equipe-ini" aria-labelledby="t-quem">
+    <div class="bloco__in">
+      <h2 id="t-quem" class="titulo">Quem <em>corta</em></h2>
+      <div class="trio">
+        <a href="equipe.html#dito"><small>Cadeira 1</small><b>Dito</b><span>Degradê, navalhado e risquinho.</span></a>
+        <a href="equipe.html#rafa"><small>Cadeira 2</small><b>Rafa</b><span>Barba desenhada e toalha quente.</span></a>
+        <a href="equipe.html#lu"><small>Cadeira 3</small><b>Lu</b><span>Corte na tesoura e corte infantil.</span></a>
       </div>
     </div>
   </section>
@@ -114,8 +138,7 @@
       <div>
         <h2 id="t-visita" class="titulo">Cambuí, <em>Campinas</em></h2>
         <dl class="semana" id="semana"></dl>
-        <p class="visita__nota">Atrasou mais de 15 minutos? A gente encaixa no próximo horário livre.</p>
-        <a class="link-mapa" href="https://www.openstreetmap.org/search?query=Cambu%C3%AD%20Campinas" target="_blank" rel="noopener">Ver o bairro no mapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="mais" href="visite.html">Como chegar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
@@ -131,7 +154,8 @@
 </main>
 
 <footer class="rodape">
-  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. A Barbearia Ponto Sete, os barbeiros e os preços são fictícios. Sem cookies e sem rastreamento.</p>
+  <nav class="rodape__nav" aria-label="Páginas do site, no rodapé"><a href="index.html">Início</a><a href="historia.html">Nossa história</a><a href="servicos.html">Serviços</a><a href="equipe.html">Equipe</a><a href="visite.html">Visite</a></nav>
+  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. A Barbearia Ponto Sete, os barbeiros, a história e os preços são fictícios. Sem cookies e sem rastreamento.</p>
   <p class="rodape__creditos">Fotos ilustrativas de bancos gratuitos: Redd Francisco, František Čaník, Jarrod Reed, Barney Goodman, T (@tanyabarrow), Josh Marty e Victor Sirbu (Unsplash); Mathias Reding e František Čaník (Pexels).</p>
 </footer>
 

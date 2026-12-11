@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Visite · Barbearia Ponto Sete (projeto conceito)</title>
+<meta name="description" content="Horário de funcionamento e como chegar na Barbearia Ponto Sete, no Cambuí, em Campinas. Negócio fictício, projeto conceito de Isa Mendonça.">
+<meta name="theme-color" content="#110E0C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="site.css">
+<script src="../../../assets/js/js.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
+
+<header class="nav" id="nav">
+  <a class="nav__marca" href="index.html" aria-label="Barbearia Ponto Sete, início">Ponto <em>Sete</em></a>
+  <nav aria-label="Páginas do site">
+    <a href="historia.html">Nossa história</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="equipe.html">Equipe</a>
+    <a href="visite.html" aria-current="page">Visite</a>
+  </nav>
+  <div class="nav__dir">
+    <button class="btn btn--latao btn--peq" type="button" data-agendar>Pedir horário</button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="index.html">Início</a>
+  <a href="historia.html">Nossa história</a>
+  <a href="servicos.html">Serviços</a>
+  <a href="equipe.html">Equipe</a>
+  <a href="visite.html" aria-current="page">Visite</a>
+  <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+</div>
+
+<main id="conteudo">
+  <section class="cab" id="topo" aria-labelledby="t-cab">
+    <picture class="heroi__foto"><img src="img/visita-1490.webp" srcset="img/visita-900.webp 900w, img/visita-1490.webp 1490w" sizes="100vw" width="1490" height="775" alt="Salão com parede de tijolo, espelhos de moldura dourada e três cadeiras pretas."></picture>
+    <div class="cab__in">
+      <h1 id="t-cab">Visite <em>a gente</em></h1>
+      <p class="cab__lead">No Cambuí, em Campinas. De terça a sábado, com hora marcada.</p>
+    </div>
+  </section>
+
+  <section class="visita bloco" aria-labelledby="t-horario">
+    <div class="bloco__in chegar__in chegar">
+      <div>
+        <h2 id="t-horario" class="titulo">Horário <em>da semana</em></h2>
+        <dl class="semana" id="semana"></dl>
+      </div>
+      <div>
+        <h3>Como funciona</h3>
+        <ul>
+          <li><b>Com hora marcada.</b> Peça pelo site e a gente responde no WhatsApp com os horários livres.</li>
+          <li><b>Sem horário?</b> Pode passar. Se tiver cadeira livre, a gente encaixa.</li>
+          <li><b>Atrasou mais de 15 minutos?</b> Encaixamos no próximo horário livre.</li>
+          <li><b>Estacionamento</b> na rua, no próprio bairro.</li>
+        </ul>
+        <div class="acoes acoes--col">
+          <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+          <a class="btn btn--vidro" href="https://www.openstreetmap.org/search?query=Cambu%C3%AD%20Campinas" target="_blank" rel="noopener">Ver o bairro no mapa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <nav class="rodape__nav" aria-label="Páginas do site, no rodapé"><a href="index.html">Início</a><a href="historia.html">Nossa história</a><a href="servicos.html">Serviços</a><a href="equipe.html">Equipe</a><a href="visite.html">Visite</a></nav>
+  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. A Barbearia Ponto Sete, os barbeiros, a história e os preços são fictícios. Sem cookies e sem rastreamento.</p>
+  <p class="rodape__creditos">Fotos ilustrativas de bancos gratuitos: Redd Francisco, František Čaník, Jarrod Reed, Barney Goodman, T (@tanyabarrow), Josh Marty e Victor Sirbu (Unsplash); Mathias Reding e František Čaník (Pexels).</p>
+</footer>
+
+<div class="polegar" id="polegar">
+  <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+</div>
+
+<dialog class="folha" id="folha" aria-labelledby="t-folha">
+  <form method="dialog" class="folha__in" id="form-folha">
+    <div class="folha__cab">
+      <h2 id="t-folha">Pedir <em>horário</em></h2>
+      <button class="fechar" type="submit" value="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <p class="folha__sub">Escolha e mande no WhatsApp. A gente responde com os horários livres.</p>
+    <fieldset class="grupo">
+      <legend>O que você vai fazer? <small>Pode marcar mais de um.</small></legend>
+      <div class="opcoes" id="op-servicos"></div>
+    </fieldset>
+    <fieldset class="grupo">
+      <legend>Com quem?</legend>
+      <div class="opcoes" id="op-barbeiros"></div>
+    </fieldset>
+    <fieldset class="grupo">
+      <legend>Quando fica bom?</legend>
+      <div class="opcoes" id="op-dia"></div>
+      <div class="opcoes opcoes--peq" id="op-periodo"></div>
+    </fieldset>
+    <div class="folha__pe">
+      <p class="resumo" id="resumo" aria-live="polite"></p>
+      <p class="erro" id="folha-erro" role="alert"></p>
+      <button class="btn btn--zap" type="button" id="mandar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar no WhatsApp</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="site.js"></script>
+</body>
+</html>

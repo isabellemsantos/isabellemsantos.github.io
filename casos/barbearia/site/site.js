@@ -25,6 +25,7 @@ var BARBEARIA = {
   ]
 };
 
+// Pra cada página: Início (index), Nossa história, Serviços, Equipe e Visite usam este mesmo arquivo.
 try { if (window.top !== window.self) document.documentElement.classList.add("embutido"); } catch (e) { document.documentElement.classList.add("embutido"); }
 
 (function () {
@@ -50,6 +51,7 @@ try { if (window.top !== window.self) document.documentElement.classList.add("em
   // "Aberto agora · fecha às 20h" ou "Fechado agora · abre terça às 9h"
   function status() {
     var a = agora(), hoje = B.horas[a.dia], el = $("#agora");
+    if (!el) return;
     if (hoje && a.min >= mins(hoje[0]) && a.min < mins(hoje[1])) {
       el.className = "agora agora--aberto"; $("span", el).textContent = "Aberto agora · fecha às " + h(hoje[1]); return;
     }
@@ -62,20 +64,16 @@ try { if (window.top !== window.self) document.documentElement.classList.add("em
   }
 
   function montar() {
-    $("#lista-servicos").innerHTML = B.servicos.map(function (s) {
+    var ls = $("#lista-servicos"), lim = ls && +ls.getAttribute("data-limite");
+    if (ls) ls.innerHTML = B.servicos.slice(0, lim || B.servicos.length).map(function (s) {
       return '<button type="button" class="serv" data-agendar="' + s.id + '">' +
         '<span class="serv__nome">' + esc(s.nome) + (s.tag ? '<span class="serv__tag">' + esc(s.tag) + "</span>" : "") + "</span>" +
         '<span class="serv__min">' + s.min + " min</span>" +
         '<span class="serv__preco">' + (s.aPartir ? "<small>a partir de</small>" : "") + real(s.preco) + "</span>" +
         '<span class="serv__mais" aria-hidden="true">+</span><span class="sr">, pedir horário</span></button>';
     }).join("");
-    $("#lista-barbeiros").innerHTML = B.barbeiros.map(function (b) {
-      return '<article class="barb"><span class="barb__cad">' + esc(b.cadeira) + "</span>" +
-        "<h3>" + esc(b.nome) + "</h3><p>" + esc(b.faz) + "</p>" +
-        '<button type="button" class="barb__btn" data-barbeiro="' + b.id + '">Agendar com ' + (b.ela ? "a " : "o ") + esc(b.nome) + "</button></article>";
-    }).join("");
-    var hoje = agora().dia;
-    $("#semana").innerHTML = [2, 3, 4, 5, 6, 0, 1].map(function (d) {
+    var hoje = agora().dia, sem = $("#semana");
+    if (sem) sem.innerHTML = [2, 3, 4, 5, 6, 0, 1].map(function (d) {
       var hs = B.horas[d];
       return '<div class="' + (d === hoje ? "hoje" : "") + '"><dt>' + DIAS[d] + (d === hoje ? " <small>hoje</small>" : "") + "</dt><dd>" + (hs ? h(hs[0]) + " às " + h(hs[1]) : "fechado") + "</dd></div>";
     }).join("");
@@ -164,11 +162,24 @@ try { if (window.top !== window.self) document.documentElement.classList.add("em
 
     var nav = $("#nav"), topo = $("#topo"), pol = $("#polegar");
     var entra = $("#entra"), pedido = false;
-    var links = $$(".nav nav a"), alvos = links.map(function (l) { return $(l.getAttribute("href")); });
+
+    // menu do celular
+    var mb = $("#menu-btn"), menu = $("#menu");
+    function fecharMenu() { document.documentElement.classList.remove("menu-aberto"); mb.setAttribute("aria-expanded", "false"); menu.setAttribute("aria-hidden", "true"); }
+    if (mb && menu) {
+      mb.addEventListener("click", function () {
+        var abre = mb.getAttribute("aria-expanded") !== "true";
+        document.documentElement.classList.toggle("menu-aberto", abre);
+        mb.setAttribute("aria-expanded", String(abre)); menu.setAttribute("aria-hidden", String(!abre));
+        if (abre) { var l = $("a", menu); if (l) l.focus(); }
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && mb.getAttribute("aria-expanded") === "true") { fecharMenu(); mb.focus(); } });
+      menu.addEventListener("click", function (e) { if (e.target.closest("a,button")) fecharMenu(); });
+    }
 
     function quadro() {
       pedido = false;
-      var y = scrollY, alt = topo.offsetHeight;
+      var y = scrollY, alt = topo ? topo.offsetHeight : 0;
       nav.classList.toggle("nav--solida", y > alt - 80);
       pol.classList.toggle("on", y > alt * 0.6);
       // "Entra": --p vai de 0 a 1 enquanto a seção passa presa na tela
@@ -176,10 +187,6 @@ try { if (window.top !== window.self) document.documentElement.classList.add("em
         var r = entra.getBoundingClientRect(), total = Math.max(1, entra.offsetHeight - innerHeight);
         entra.style.setProperty("--p", Math.min(1, Math.max(0, -r.top / (total * 0.8))).toFixed(3));
       }
-      // link da seção atual
-      var atual = -1;
-      alvos.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) atual = i; });
-      links.forEach(function (l, i) { if (i === atual) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); });
     }
     addEventListener("scroll", function () { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
     addEventListener("resize", quadro);
