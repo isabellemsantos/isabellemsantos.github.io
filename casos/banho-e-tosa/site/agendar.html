@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Agendar banho e tosa · Rabo Abanando (projeto conceito)</title>
+<meta name="description" content="Agende banho e tosa em quatro passos, com até três pets e leva e traz. A ficha chega pronta no WhatsApp. Negócio fictício, projeto conceito de Isa Mendonça.">
+<meta name="theme-color" content="#F8F6F1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="../../../assets/js/js.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
+
+<header class="nav" id="nav">
+  <a class="marca" href="index.html" aria-label="Rabo Abanando, início"><span class="marca__rabo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 5-4 6-8s3-7 8-8c-1 3-2 5-4 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Rabo Abanando</a>
+  <nav aria-label="Páginas do site">
+    <a href="servicos.html">Serviços e preços</a>
+    <a href="cuidado.html">Como cuidamos</a>
+    <a href="visite.html">Horários e leva e traz</a>
+  </nav>
+  <div class="nav__dir">
+    <a class="btn btn--agua btn--peq" href="agendar.html" aria-current="page">Agendar banho</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="index.html">Início</a>
+  <a href="servicos.html">Serviços e preços</a>
+  <a href="cuidado.html">Como cuidamos</a>
+  <a href="visite.html">Horários e leva e traz</a>
+  <a class="btn btn--agua" href="agendar.html">Agendar banho</a>
+</div>
+
+<main id="conteudo">
+  <section class="agenda" aria-labelledby="t-ag">
+    <div>
+      <div class="agenda__cab">
+        <p class="olho">Agendamento</p>
+        <h1 id="t-ag">Agende o <em>banho</em></h1>
+        <p>Quatro passos, até três pets no mesmo pedido. A gente confirma o horário pelo WhatsApp.</p>
+      </div>
+      <form id="form" class="form" novalidate>
+        <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+        <p class="etapa-n" id="etapa-n" aria-live="polite">Passo 1 de 4</p>
+
+        <fieldset class="etapa" data-etapa="1">
+          <legend><span class="etapa__t">Quem vem tomar banho?</span></legend>
+          <div id="pets"></div>
+          <button type="button" class="add-pet" id="add-pet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Adicionar outro pet</button>
+        </fieldset>
+
+        <fieldset class="etapa" data-etapa="2">
+          <legend><span class="etapa__t">O que cada um vai fazer?</span></legend>
+          <p class="ajuda">Corte de unhas e limpeza de ouvido entram em todos.</p>
+          <div id="servicos"></div>
+        </fieldset>
+
+        <fieldset class="etapa" data-etapa="3">
+          <legend><span class="etapa__t">Quando fica bom?</span></legend>
+          <div class="grupo grupo--dupla">
+            <div>
+              <label class="grupo__t" for="data">Dia</label>
+              <input class="campo" id="data" name="data" type="date" required aria-describedby="data-ajuda data-erro">
+              <p class="ajuda" id="data-ajuda">De terça a sábado. Domingo e segunda a casa fecha.</p>
+              <p class="erro" id="data-erro" role="alert"></p>
+            </div>
+            <div>
+              <p class="grupo__t" id="g-hora">Horário de entrada</p>
+              <div class="chips" id="horario" role="radiogroup" aria-labelledby="g-hora"></div>
+              <p class="erro" id="horario-erro" role="alert"></p>
+            </div>
+          </div>
+          <div class="aviso" id="data-aviso" hidden>
+            <p><b>Pra hoje, a agenda pode já estar cheia.</b> Consulte a vaga antes, ou continue e a gente responde pela ficha.</p>
+            <button type="button" class="btn btn--linha btn--peq" id="consultar">Consultar a vaga de hoje</button>
+          </div>
+          <div class="grupo">
+            <p class="grupo__t" id="g-modo">Como ele vem?</p>
+            <div class="chips" id="modo" role="radiogroup" aria-labelledby="g-modo"></div>
+            <p class="erro" id="modo-erro" role="alert"></p>
+            <div class="grupo" id="bairro-box" hidden>
+              <label class="grupo__t" for="bairro">Bairro</label>
+              <select class="campo" id="bairro" aria-describedby="bairro-ajuda bairro-erro"></select>
+              <p class="ajuda" id="bairro-ajuda">R$ 20 por pedido, ida e volta. O endereço completo fica pra conversa.</p>
+              <p class="erro" id="bairro-erro" role="alert"></p>
+              <p class="aviso" id="bairro-aviso" hidden>A gente confirma pelo WhatsApp se consegue buscar no seu bairro.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="etapa" data-etapa="4">
+          <legend><span class="etapa__t">Confira e mande</span></legend>
+          <div class="ficha ficha-4 so-celular" id="ficha-4" aria-live="polite"></div>
+          <p class="ajuda lateral-dica">A ficha ao lado é exatamente o que chega no nosso WhatsApp.</p>
+          <div class="grupo">
+            <label class="grupo__t" for="nome">Seu nome</label>
+            <input class="campo" id="nome" name="nome" type="text" maxlength="60" autocomplete="given-name" required aria-describedby="nome-erro">
+            <p class="erro" id="nome-erro" role="alert"></p>
+          </div>
+          <p class="ajuda">Não pedimos telefone nem endereço: a mensagem sai do seu WhatsApp, e a gente responde por lá.</p>
+          <div class="aceite">
+            <label class="caixa">
+              <input type="checkbox" id="aceite" aria-describedby="aceite-erro">
+              <span>Li e aceito os <a href="../../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+            <p class="erro" id="aceite-erro" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <div class="rodape-form">
+          <div class="estimativa"><small>Valor estimado</small><b id="valor">escolha o serviço</b></div>
+          <div class="botoes">
+            <button type="button" class="btn btn--linha btn--voltar" id="voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="voltar__txt">Voltar</span></button>
+            <button type="button" class="btn btn--agua" id="seguir">Continuar</button>
+            <button type="button" class="btn btn--zap" id="mandar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar<span class="longo">&nbsp;a ficha&nbsp;no WhatsApp</span></button>
+          </div>
+        </div>
+        <p class="pos-envio" id="pos-envio" role="status" hidden>Ficha aberta no WhatsApp. O Rabo Abanando confirma o horário por lá.</p>
+      </form>
+    </div>
+    <aside class="lateral" aria-label="Prévia da ficha">
+      <p class="lateral__t">Sua ficha</p>
+      <div class="ficha" id="ficha-lado"></div>
+      <p class="lateral__nota">Nada do que você escolhe fica guardado. A ficha vai do seu celular direto pro WhatsApp.</p>
+    </aside>
+  </section>
+</main>
+
+<footer class="rodape">
+  <nav class="rodape__nav" aria-label="Páginas do site, no rodapé"><a href="index.html">Início</a><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Horários e leva e traz</a><a href="agendar.html">Agendar banho</a></nav>
+  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. O Rabo Abanando, a equipe, os horários e os preços são fictícios. Sem cookies e sem rastreamento.</p>
+  <p>Fotos ilustrativas de bancos gratuitos: Goochie Poochie Grooming e Gustavo Fring (Pexels), autores do Unsplash.</p>
+</footer>
+<script src="site.js"></script>
+<script src="agendar.js"></script>
+</body>
+</html>

@@ -37,8 +37,8 @@
 .passos h3{font:400 clamp(28px,3vw,40px)/1.08 var(--display)}
 .passos p{margin-top:14px;font-size:18px;color:var(--tinta-2);max-width:46ch}
 .passos cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
-.passos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
-.passos li{counter-increment:p;padding:18px 14px 20px;border-radius:16px;background:var(--papel);border:1px solid var(--linha);font-size:15px;line-height:1.35;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:p}
+.passos li{counter-increment:p;padding:18px 12px 20px;border-radius:16px;background:var(--papel);border:1px solid var(--linha);font-size:15px;line-height:1.35;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
 .passos li::before{content:counter(p);font:400 40px/1 var(--display);color:var(--marca)}
 .passos li b{display:block;font-size:16px}
-@media (max-width:599.98px){.passos ol{grid-template-columns:1fr 1fr}}
+@media (max-width:599.98px){.passos ol{grid-template-columns:1fr 1fr}.passos li:last-child{grid-column:1/-1;min-height:0}}

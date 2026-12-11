@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Encomende seu bolo · Doce Vela Confeitaria (projeto conceito)</title>
-<meta name="description" content="Monte a encomenda do seu bolo em quatro passos e mande a ficha pronta pelo WhatsApp. Confeitaria fictícia, projeto conceito de Isa Mendonça.">
+<meta name="description" content="Monte a encomenda do seu bolo em cinco passos curtos e mande a ficha pronta pelo WhatsApp. Confeitaria fictícia, projeto conceito de Isa Mendonça.">
 <meta name="theme-color" content="#FAF5EE">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
       <p class="marca" id="t-marca"><span class="marca__vela" aria-hidden="true"></span>Doce Vela<small>Confeitaria por encomenda · Pinheiros, São Paulo</small></p>
       <h1>Encomende <em>o seu bolo</em></h1>
       <ul class="fatos">
-        <li><b>4 passos</b>e a ficha sai pronta</li>
+        <li><b>5 passos</b>e a ficha sai pronta</li>
         <li><b>5 dias</b>de antecedência ideal</li>
         <li><b>Confirmação</b>pelo WhatsApp</li>
       </ul>
@@ -38,7 +38,7 @@
   <main class="form-lado">
     <form id="form" class="encomenda" novalidate>
       <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
-      <p class="etapa-n" id="etapa-n" aria-live="polite">Passo 1 de 4</p>
+      <p class="etapa-n" id="etapa-n" aria-live="polite">Passo 1 de 5</p>
 
       <!-- 1 -->
       <fieldset class="etapa" data-etapa="1" aria-describedby="e1-erro">
@@ -49,7 +49,7 @@
 
       <!-- 2 -->
       <fieldset class="etapa" data-etapa="2">
-        <legend><span class="etapa__t">Como vai ser o bolo?</span></legend>
+        <legend><span class="etapa__t">Pra quantas pessoas?</span></legend>
         <div class="grupo">
           <p class="grupo__t" id="g-tam">Tamanho</p>
           <div class="tamanhos" id="tamanho" role="radiogroup" aria-labelledby="g-tam"></div>
@@ -59,6 +59,11 @@
           <p class="grupo__t" id="g-formato">Formato</p>
           <div class="chips" id="formato" role="radiogroup" aria-labelledby="g-formato"></div>
         </div>
+      </fieldset>
+
+      <!-- 3 -->
+      <fieldset class="etapa" data-etapa="3">
+        <legend><span class="etapa__t">Qual sabor?</span></legend>
         <div class="grupo">
           <p class="grupo__t" id="g-massa">Massa</p>
           <div class="chips" id="massa" role="radiogroup" aria-labelledby="g-massa"></div>
@@ -74,33 +79,36 @@
           <div class="chips" id="cobertura" role="radiogroup" aria-labelledby="g-cob"></div>
           <p class="erro" id="cobertura-erro" role="alert"></p>
         </div>
+        <details class="personalizar" id="personalizar">
+          <summary><span>Personalizar o bolo<small>tema, escrita, extras e docinhos · opcional</small></span></summary>
+          <div class="grupo">
+            <label class="grupo__t" for="tema">Tema ou cores</label>
+            <input class="campo" id="tema" name="tema" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Safári, tons de verde e dourado">
+          </div>
+          <div class="grupo">
+            <label class="grupo__t" for="escrita">Escrita no topo <small>até 40 letras</small></label>
+            <input class="campo" id="escrita" name="escrita" type="text" maxlength="40" autocomplete="off" placeholder="Ex.: Feliz 30, Ana">
+          </div>
+          <div class="grupo">
+            <p class="grupo__t" id="g-extra">Extras</p>
+            <div class="chips" id="extras" role="group" aria-labelledby="g-extra"></div>
+          </div>
+          <div class="grupo">
+            <p class="grupo__t" id="g-doce">Docinhos <small>sabores combinados no WhatsApp</small></p>
+            <div class="chips" id="docinhos" role="radiogroup" aria-labelledby="g-doce"></div>
+            <label class="caixa"><input type="checkbox" id="foto-ref"><span>Tenho uma foto de referência pra mandar no WhatsApp</span></label>
+          </div>
+        </details>
       </fieldset>
 
-      <!-- 3 -->
-      <fieldset class="etapa" data-etapa="3">
-        <legend><span class="etapa__t">Detalhes e data</span></legend>
-        <div class="grupo">
-          <label class="grupo__t" for="tema">Tema ou cores <small>Opcional</small></label>
-          <input class="campo" id="tema" name="tema" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Safári, tons de verde e dourado">
-        </div>
-        <div class="grupo">
-          <label class="grupo__t" for="escrita">Escrita no topo <small>Opcional, até 40 letras</small></label>
-          <input class="campo" id="escrita" name="escrita" type="text" maxlength="40" autocomplete="off" placeholder="Ex.: Feliz 30, Ana">
-        </div>
-        <div class="grupo">
-          <p class="grupo__t" id="g-extra">Extras <small>Opcional</small></p>
-          <div class="chips" id="extras" role="group" aria-labelledby="g-extra"></div>
-        </div>
-        <div class="grupo">
-          <p class="grupo__t" id="g-doce">Docinhos pra acompanhar <small>Sabores combinados no WhatsApp</small></p>
-          <div class="chips" id="docinhos" role="radiogroup" aria-labelledby="g-doce"></div>
-          <label class="caixa"><input type="checkbox" id="foto-ref"><span>Tenho uma foto de referência e mando no WhatsApp</span></label>
-        </div>
+      <!-- 4 -->
+      <fieldset class="etapa" data-etapa="4">
+        <legend><span class="etapa__t">Quando e como?</span></legend>
         <div class="grupo grupo--dupla">
           <div>
             <label class="grupo__t" for="data">Data da festa</label>
             <input class="campo" id="data" name="data" type="date" required aria-describedby="data-ajuda data-erro">
-            <p class="ajuda" id="data-ajuda">De terça a sábado. Com menos de 5 dias, consulte a disponibilidade.</p>
+            <p class="ajuda" id="data-ajuda">De terça a sábado, de preferência com 5 dias de antecedência.</p>
             <p class="erro" id="data-erro" role="alert"></p>
             <div class="aviso" id="data-aviso" hidden>
               <p><b>Essa data é em cima da hora.</b> Pode ser que ainda tenha espaço na agenda da cozinha. Consulte antes, ou continue e a gente responde pela ficha.</p>
@@ -125,8 +133,8 @@
         </div>
       </fieldset>
 
-      <!-- 4 -->
-      <fieldset class="etapa" data-etapa="4">
+      <!-- 5 -->
+      <fieldset class="etapa" data-etapa="5">
         <legend><span class="etapa__t">Confira a sua ficha</span></legend>
         <div class="ficha" id="ficha" aria-live="polite"></div>
         <div class="grupo">
@@ -147,9 +155,9 @@
       <div class="rodape-form" id="rodape-form">
         <div class="estimativa"><small>Valor estimado</small><b id="valor">escolha o tamanho</b></div>
         <div class="botoes">
-          <button type="button" class="btn btn--linha" id="voltar">Voltar</button>
+          <button type="button" class="btn btn--linha btn--voltar" id="voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="voltar__txt">Voltar</span></button>
           <button type="button" class="btn btn--marca" id="seguir">Continuar</button>
-          <button type="button" class="btn btn--zap" id="mandar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar<span class="longo">&nbsp;a ficha</span>&nbsp;no WhatsApp</button>
+          <button type="button" class="btn btn--zap" id="mandar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar<span class="longo">&nbsp;a ficha&nbsp;no WhatsApp</span></button>
         </div>
       </div>
       <p class="pos-envio" id="pos-envio" role="status" hidden>Ficha aberta no WhatsApp. A Doce Vela confirma o valor final e a data por lá.</p>

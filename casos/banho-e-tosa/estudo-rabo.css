@@ -1,0 +1,53 @@
+/* Estudo de caso do Rabo Abanando: veste a marca do banho e tosa sobre o modelo estudo.css */
+@font-face{font-family:"Fredoka";font-style:normal;font-weight:300 700;font-display:swap;src:url("../../assets/fonts/fredoka-latin.woff2") format("woff2")}
+.marca-rabo{
+  --fundo:#F8F6F1;
+  --papel:#FFFFFF;
+  --linha:#DCE3E0;
+  --tinta:#142A2C;
+  --tinta-2:#4F6163;
+  --marca:#0E7472;
+  --marca-esc:#0F2E30;
+  --marca-claro:#D9EEEA;
+  --marca-tinta-clara:#BFE0DA;
+  --detalhe:#F4C04E;
+  --display:"Fredoka","Figtree",system-ui,sans-serif;
+}
+.marca-rabo h1,.marca-rabo .cap h2{font-weight:600;letter-spacing:-.02em}
+.marca-rabo h1 em,.marca-rabo .cap h2 em{color:var(--marca)}
+.marca-rabo .marca-linha .rabo{width:40px;height:40px;border-radius:12px;background:var(--marca);flex:none;display:grid;place-items:center;color:#fff}
+.marca-rabo .marca-linha .rabo svg{width:24px;height:24px}
+.marca-rabo .fecho .btn--claro{background:var(--detalhe);color:#142A2C}
+.marca-rabo .fecho .btn--claro:hover{background:#F7CD6A}
+.marca-rabo .preco li svg{color:var(--detalhe)}
+
+/* site no computador + agendamento no celular */
+.vitrine{display:grid;gap:28px;align-items:end}
+@media (min-width:1100px){.vitrine{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
+.vitrine .janela iframe{height:720px;background:#F8F6F1}
+.vitrine .aparelho iframe{height:690px;background:#F8F6F1}
+@media (max-width:1099.98px){.vitrine{display:none}}
+
+/* dados */
+.dados{display:grid;border-top:1px solid var(--tinta)}
+@media (min-width:900px){.dados{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dado{padding:28px 0 30px;border-bottom:1px solid var(--linha)}
+@media (min-width:900px){.dado{padding:32px 32px 36px 0;border-bottom:0}.dado+.dado{padding-left:32px;border-left:1px solid var(--linha)}}
+.dado__num{display:block;font:500 clamp(68px,7.4vw,112px)/.9 var(--display);letter-spacing:-.04em;color:var(--marca)}
+.dado__num small{font-size:.45em;vertical-align:.8em;margin:0 2px}
+.dado p{margin-top:14px;font-size:18px;line-height:1.45;max-width:30ch}
+.dado cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+
+/* uma pergunta por vez */
+.passos{margin-top:64px;display:grid;gap:36px;align-items:center}
+@media (min-width:900px){.passos{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px}}
+.passos h3{font:600 clamp(28px,3vw,40px)/1.08 var(--display)}
+.passos p{margin-top:14px;font-size:18px;color:var(--tinta-2);max-width:46ch}
+.passos cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
+.passos li{counter-increment:p;padding:18px 12px 20px;border-radius:16px;background:var(--papel);border:1px solid var(--linha);font-size:15px;line-height:1.35;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.passos li::before{content:counter(p);font:400 40px/1 var(--display);color:var(--marca)}
+.passos li b{display:block;font-size:16px}
+@media (max-width:599.98px){.passos ol{grid-template-columns:1fr 1fr}}
+.marca-rabo h1 em,.marca-rabo .cap h2 em{font-style:normal}
+.marca-rabo .decisao h3,.marca-rabo .fecho h2,.marca-rabo .tambem h3,.marca-rabo .entra h3{font-weight:500}
