@@ -1,0 +1,5 @@
+# Arquivos de trabalho que ficam no repositório, mas não viram página do site.
+exclude:
+  - docs/
+  - PRODUCT.md
+  - README.md
