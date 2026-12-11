@@ -1,0 +1,116 @@
+/* Identidade da Barbearia Ponto Sete (fictícia). Cores e fontes nas variáveis. */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url("../../assets/fonts/big-shoulders-display-latin.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("../../assets/fonts/barlow-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url("../../assets/fonts/barlow-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url("../../assets/fonts/gloock-400-latin.woff2") format("woff2")}
+
+:root{
+  --azul:#14213D;
+  --azul-2:#22335A;
+  --osso:#F3EEE3;
+  --ouro:#F5B700;
+  --tinta:#14213D;
+  --tinta-2:#46506A;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --texto:"Barlow",system-ui,sans-serif;
+  --gut:20px;
+}
+@media (min-width:760px){:root{--gut:48px}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:18px/1.55 var(--texto);color:var(--tinta);background:var(--osso)}
+@media (max-width:899px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(980px + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;margin:0;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:clamp(44px,8vw,80px);margin-bottom:28px}
+
+.conceito{background:#1C1B19;color:#FBF8F1;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:8px var(--gut);font-family:system-ui,sans-serif}
+.conceito p{margin:0}
+.conceito a{color:#FFD84D;font-weight:600}
+.conceito__link{display:inline-flex;align-items:center;min-height:44px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:4px;font:700 18px var(--texto);text-decoration:none;border:2px solid transparent;transition:transform 150ms,background-color 150ms}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn--principal{background:var(--ouro);color:var(--azul)}
+.btn--principal:hover{background:#FFC72C}
+.btn--sec{border-color:var(--osso);color:var(--osso)}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){.botoes .btn{width:100%}}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* topo */
+.heroi{background:var(--azul);color:var(--osso);padding:28px 0 0;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px var(--display);letter-spacing:.02em;margin:0 0 48px;color:var(--ouro)}
+.logo svg{width:40px;height:40px}
+.heroi h1{font-size:clamp(58px,13vw,128px);max-width:9.5em;margin-bottom:20px}
+.heroi__sub{font-size:20px;max-width:30em;margin:0 0 28px;color:#D9D4C9}
+.listras{height:28px;margin-top:56px;background:repeating-linear-gradient(-45deg,var(--ouro) 0 14px,var(--azul) 14px 28px,var(--osso) 28px 42px,var(--azul) 42px 56px)}
+
+.sec{padding:72px 0}
+.sec--claro{background:#fff}
+
+/* preços */
+.tabela{list-style:none;margin:0;padding:0;max-width:680px}
+.tabela li{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1.5px solid rgba(20,33,61,.18);font-size:19px}
+.tabela .pontos{flex:1;border-bottom:2px dotted rgba(20,33,61,.35);transform:translateY(-5px);min-width:16px}
+.tabela b{font-family:var(--display);font-size:28px;font-weight:800;white-space:nowrap}
+.tabela .destaque{background:var(--ouro);margin:0 -12px;padding:14px 12px;border-bottom-color:transparent}
+.tabela .destaque .pontos{border-bottom-color:rgba(20,33,61,.5)}
+.nota{max-width:680px;color:var(--tinta-2);font-size:17px;margin:20px 0 0}
+
+/* barbeiros */
+.barbeiros{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+@media (min-width:860px){.barbeiros{grid-template-columns:repeat(3,1fr);gap:40px}}
+.barbeiros li{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:start}
+.inicial{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:var(--ouro);font:800 52px var(--display)}
+.inicial--2{background:var(--ouro);color:var(--azul)}
+.inicial--3{background:var(--osso);color:var(--azul);box-shadow:inset 0 0 0 3px var(--azul)}
+.barbeiros h3{font-size:36px;margin:4px 0 4px}
+.barbeiros p{margin:0;color:var(--tinta-2)}
+
+/* onde */
+.onde{display:grid;gap:36px}
+@media (min-width:860px){.onde{grid-template-columns:1.2fr 1fr;gap:56px;align-items:end}}
+.onde__como{font-size:19px;max-width:28em;margin:0 0 24px}
+.link--mapa{margin-left:16px}
+@media (max-width:560px){.onde .btn{width:100%}.link--mapa{margin:8px 0 0}}
+.horas{margin:0;border-top:3px solid var(--azul)}
+.horas div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1.5px solid rgba(20,33,61,.18)}
+.horas dt{font-weight:700}
+.horas dd{margin:0;font-family:var(--display);font-weight:800;font-size:24px}
+
+/* barra do celular */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--azul);transform:translateY(110%);transition:transform 220ms;visibility:hidden}
+.barra .btn{width:100%}
+.barra.mostrar{transform:none;visibility:visible}
+@media (min-width:900px){.barra{display:none}}
+
+/* notas do caso, na identidade da Isa */
+.caso{background:#FBF8F1;color:#1C1B19;padding:64px 0 72px;border-top:2px solid #1C1B19;font-family:system-ui,sans-serif;font-size:17px}
+.caso h2,.caso h3{font-family:"Gloock",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+.caso__selo{display:inline-block;font-weight:600;font-size:15px;background:#FFD84D;border:1.5px solid #1C1B19;border-radius:8px;padding:6px 12px;margin:0 0 16px}
+.caso h2{font-size:clamp(32px,5vw,52px);margin-bottom:32px}
+.caso h3{font-size:24px;margin-bottom:8px}
+.caso__grade{display:grid;gap:28px}
+@media (min-width:860px){.caso__grade{grid-template-columns:repeat(3,1fr);gap:36px}}
+.caso__grade p{color:#4A4740;margin:0}
+.real{margin-top:40px;background:#fff;border:1.5px solid #1C1B19;border-radius:14px;padding:24px}
+.real ul{padding-left:20px;margin:0 0 12px}
+.real li{margin-bottom:6px}
+.real p{margin:0;color:#4A4740;font-size:16px}
+.caso__preco{margin-top:40px;display:grid;gap:20px;align-items:center}
+@media (min-width:860px){.caso__preco{grid-template-columns:1.3fr 1fr;gap:40px}}
+.caso__valor{font-family:"Gloock",Georgia,serif;font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0 0 8px}
+.caso__valor span{display:block;font-family:system-ui,sans-serif;font-size:17px;font-weight:600;margin-top:6px}
+.caso__preco p{margin:0}
+.caso__botoes{display:grid;gap:8px}
+.btn--isa{background:#1C1B19;color:#fff;border-radius:999px;width:100%}
+.link--isa{justify-content:center}
+.rodape{background:#FBF8F1;border-top:1.5px solid #1C1B19;padding:20px 0 28px;font:15px system-ui,sans-serif}
+.rodape p{margin:0}
