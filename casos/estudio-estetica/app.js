@@ -1,19 +1,23 @@
 /* =========================================================
    CONFIGURAÇÃO DO NEGÓCIO
    Pra um cliente novo: copie esta pasta e troque só este bloco.
+   Nome, bairro, dias e horários aparecem sozinhos na página.
    ========================================================= */
 var NEGOCIO = {
   nome: "Studio Maré Estética",
+  bairro: "Vila Mariana, São Paulo",
   // WhatsApp do negócio, só números com DDI e DDD (ex.: "5511987654321").
   // Vazio = o WhatsApp abre pra pessoa escolher o contato (usado no exemplo).
   whatsapp: "",
+  fuso: "America/Sao_Paulo",
   // dias de atendimento: 0 = domingo, 1 = segunda ... 6 = sábado
   diasAbertos: [2, 3, 4, 5, 6],
   abre: "09:00",
   fecha: "19:00",
-  almoco: ["12:30", "13:30"],
-  intervaloMin: 30,          // de quanto em quanto tempo começa um horário
-  diasParaFrente: 14,        // até quantos dias à frente dá pra agendar
+  almoco: ["12:30", "13:30"],   // sem almoço: almoco: []
+  intervaloMin: 30,             // de quanto em quanto tempo começa um horário
+  antecedenciaMin: 60,          // não deixa marcar em cima da hora
+  diasParaFrente: 14,           // até quantos dias à frente dá pra agendar
   servicos: [
     { id: "limpeza", nome: "Limpeza de pele", min: 60, preco: 140, desc: "Extração, máscara calmante e protetor solar." },
     { id: "sobrancelha", nome: "Design de sobrancelha", min: 30, preco: 55, desc: "Com pinça e linha, mapeamento do formato." },
@@ -30,13 +34,24 @@ var NEGOCIO = {
   var estado = { passo: 1, servico: null, dia: null, hora: null };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var real = function (n) { return "R$\u00a0" + n.toLocaleString("pt-BR"); };
+  var real = function (n) { return "R$ " + n.toLocaleString("pt-BR"); };
   var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   var DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-  var min = function (hhmm) { var p = hhmm.split(":"); return +p[0] * 60 + +p[1]; };
+  var min = function (t) { var p = String(t).split(":"); return +p[0] * 60 + +p[1]; };
   var hhmm = function (m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+  var hora = function (t) { var m = min(t); return Math.floor(m / 60) + "h" + (m % 60 ? String(m % 60).padStart(2, "0") : ""); };
   var chaveDia = function (d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+
+  // "Agora" no fuso do negócio, não no do celular de quem agenda.
+  function agoraNoNegocio() {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: NEGOCIO.fuso, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+    } catch (e) { return new Date(); }
+  }
 
   // Simula horários já ocupados (na versão real vêm do Google Agenda).
   function ocupado(dia, m) {
@@ -45,89 +60,111 @@ var NEGOCIO = {
     return h % 100 < 38;
   }
 
-  function montarServicos() {
-    var lista = $("#lista-servicos");
-    lista.innerHTML = NEGOCIO.servicos.map(function (s) {
-      return '<label class="opcao opcao--servico"><input type="radio" name="servico" value="' + s.id + '">' +
-        '<span class="opcao__nome">' + s.nome + '</span>' +
-        '<span class="opcao__info">' + s.min + ' min · ' + real(s.preco) + '</span>' +
-        '<span class="opcao__desc">' + s.desc + '</span></label>';
-    }).join("");
-  }
-
-  function montarDias() {
-    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-    var html = "";
-    for (var i = 0; i <= NEGOCIO.diasParaFrente; i++) {
-      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
-      if (NEGOCIO.diasAbertos.indexOf(d.getDay()) === -1) continue;
-      if (!horariosDoDia(d).some(function (h) { return !h.ocupado; })) continue;
-      html += '<label class="opcao opcao--dia"><input type="radio" name="dia" value="' + d.toISOString() + '">' +
-        '<span class="opcao__sem">' + (i === 0 ? "hoje" : i === 1 ? "amanhã" : DIAS[d.getDay()]) + '</span>' +
-        '<span class="opcao__num">' + d.getDate() + '</span>' +
-        '<span class="opcao__mes">' + MESES[d.getMonth()] + '</span></label>';
-    }
-    $("#lista-dias").innerHTML = html;
-  }
-
   function horariosDoDia(dia) {
     var serv = estado.servico || NEGOCIO.servicos[0];
-    var agora = new Date(), lista = [];
-    var ini = min(NEGOCIO.abre), fim = min(NEGOCIO.fecha);
-    var a0 = min(NEGOCIO.almoco[0]), a1 = min(NEGOCIO.almoco[1]);
+    var limite = new Date(agoraNoNegocio().getTime() + (NEGOCIO.antecedenciaMin || 0) * 60000);
+    var ini = min(NEGOCIO.abre), fim = min(NEGOCIO.fecha), lista = [];
+    var temAlmoco = NEGOCIO.almoco && NEGOCIO.almoco.length === 2;
+    var a0 = temAlmoco ? min(NEGOCIO.almoco[0]) : 0, a1 = temAlmoco ? min(NEGOCIO.almoco[1]) : 0;
     for (var m = ini; m + serv.min <= fim; m += NEGOCIO.intervaloMin) {
-      if (m < a1 && m + serv.min > a0) continue;
+      if (temAlmoco && m < a1 && m + serv.min > a0) continue;
       var quando = new Date(dia); quando.setHours(0, m, 0, 0);
-      if (quando < new Date(agora.getTime() + 60 * 60000)) continue;
+      if (quando < limite) continue;
       lista.push({ m: m, ocupado: ocupado(dia, m) });
     }
     return lista;
   }
 
-  function montarHoras() {
-    var dia = new Date(estado.dia);
-    var lista = horariosDoDia(dia);
-    $("#dia-escolhido").textContent = DIAS_LONGOS[dia.getDay()] + ", " + dia.getDate() + " de " + MESES[dia.getMonth()];
-    $("#lista-horas").innerHTML = lista.map(function (h) {
-      return '<label class="opcao opcao--hora' + (h.ocupado ? " is-ocupado" : "") + '"><input type="radio" name="hora" value="' + hhmm(h.m) + '"' + (h.ocupado ? " disabled" : "") + '>' +
-        '<span>' + hhmm(h.m) + '</span>' + (h.ocupado ? '<span class="sr">, ocupado</span>' : "") + '</label>';
+  function radio(nome, valor, conteudo, classe, desativado) {
+    return '<label class="opcao ' + classe + (desativado ? " is-ocupado" : "") + '"><input type="radio" name="' + nome + '" value="' + valor + '"' + (desativado ? " disabled" : "") + '>' + conteudo + '</label>';
+  }
+
+  function montarServicos() {
+    $("#lista-servicos").innerHTML = NEGOCIO.servicos.map(function (s) {
+      return radio("servico", s.id,
+        '<span class="opcao__nome">' + s.nome + '</span><span class="opcao__info">' + s.min + ' min · ' + real(s.preco) + '</span><span class="opcao__desc">' + s.desc + '</span>',
+        "opcao--servico");
     }).join("");
+  }
+
+  function montarDias() {
+    var hoje = agoraNoNegocio(); hoje.setHours(0, 0, 0, 0);
+    var html = "";
+    for (var i = 0; i <= NEGOCIO.diasParaFrente; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (NEGOCIO.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      if (!horariosDoDia(d).some(function (h) { return !h.ocupado; })) continue;
+      html += radio("dia", d.getTime(),
+        '<span class="opcao__sem">' + (i === 0 ? "hoje" : i === 1 ? "amanhã" : DIAS[d.getDay()]) + '</span><span class="opcao__num">' + d.getDate() + '</span><span class="opcao__mes">' + MESES[d.getMonth()] + '</span>',
+        "opcao--dia");
+    }
+    $("#lista-dias").innerHTML = html || '<p class="vazio">Não tem horário livre nos próximos dias. Chame o estúdio no WhatsApp que a gente encaixa você.</p>';
+  }
+
+  function montarHoras() {
+    var dia = new Date(+estado.dia);
+    $("#dia-escolhido").textContent = DIAS_LONGOS[dia.getDay()] + ", " + dia.getDate() + " de " + MESES[dia.getMonth()];
+    $("#lista-horas").innerHTML = horariosDoDia(dia).map(function (h) {
+      return radio("hora", hhmm(h.m), '<span>' + hhmm(h.m) + '</span>' + (h.ocupado ? '<span class="sr"> ocupado</span>' : ""), "opcao--hora", h.ocupado);
+    }).join("");
+  }
+
+  function marcarEscolhido(nome, valor) {
+    $$('input[name="' + nome + '"]').forEach(function (i) { i.checked = String(i.value) === String(valor); });
   }
 
   function irPara(n) {
     estado.passo = n;
     $$(".passo").forEach(function (p) { p.hidden = +p.dataset.passo !== n; });
-    $("#progresso-txt").textContent = n <= 4 ? "Passo " + n + " de 4" : "Pedido pronto";
+    $("#progresso-txt").textContent = "Passo " + n + " de 4";
     $$(".progresso__barra i").forEach(function (i, k) { i.classList.toggle("on", k < n); });
     $("#voltar").hidden = n === 1;
+    atualizarContinuar();
     var titulo = $('.passo[data-passo="' + n + '"] h2');
     if (titulo) { titulo.setAttribute("tabindex", "-1"); titulo.focus({ preventScroll: true }); }
     var caixa = $("#agendar");
     if (caixa.getBoundingClientRect().top < 0) caixa.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
-  function resumoTexto(dados) {
-    var s = estado.servico, d = new Date(estado.dia);
+  // Botão Continuar: aparece quando já tem uma escolha no passo (útil pra teclado e pra quem voltou).
+  function atualizarContinuar() {
+    var chave = { 1: "servico", 2: "dia", 3: "hora" }[estado.passo];
+    $("#continuar").hidden = !chave || !estado[chave];
+  }
+
+  function escolher(nome, valor) {
+    if (nome === "servico") {
+      estado.servico = NEGOCIO.servicos.filter(function (s) { return s.id === valor; })[0];
+      estado.dia = null; estado.hora = null;
+      montarDias();
+    } else if (nome === "dia") {
+      if (estado.dia !== valor) estado.hora = null;
+      estado.dia = valor;
+      montarHoras();
+      if (estado.hora) marcarEscolhido("hora", estado.hora);
+    } else if (nome === "hora") {
+      estado.hora = valor;
+      var s = estado.servico, d = new Date(+estado.dia);
+      $("#mini-resumo").textContent = s.nome + " · " + DIAS_LONGOS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()] + " às " + estado.hora;
+    }
+    atualizarContinuar();
+  }
+
+  function proximo() { if (estado.passo < 4) irPara(estado.passo + 1); }
+
+  function mensagem(dados) {
+    var s = estado.servico, d = new Date(+estado.dia);
     var linhas = [
-      "Olá! Quero agendar no " + NEGOCIO.nome + ":",
+      "Olá! Quero agendar no " + NEGOCIO.nome + ".",
+      "",
       "Serviço: " + s.nome + " (" + s.min + " min, " + real(s.preco) + ")",
       "Dia: " + DIAS_LONGOS[d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"),
       "Horário: " + estado.hora,
-      "Nome: " + dados.nome,
-      "WhatsApp: " + dados.whats
+      "Nome: " + dados.nome
     ];
     if (dados.obs) linhas.push("Observação: " + dados.obs);
-    linhas.push(dados.promo ? "Aceito receber novidades e promoções." : "");
-    linhas.push("Li e aceito os Termos de Uso e a Política de Privacidade.");
-    return linhas.filter(Boolean).join("\n");
-  }
-
-  function formatarWhats(v) {
-    var d = v.replace(/\D/g, "").slice(0, 11);
-    if (d.length <= 2) return d;
-    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
-    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
-    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+    if (dados.promo) linhas.push("", "Quero receber novidades e promoções.");
+    return linhas.join("\n");
   }
 
   function erro(campo, msg) {
@@ -137,49 +174,75 @@ var NEGOCIO = {
     return !msg;
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function preencherPagina() {
+    var dias = NEGOCIO.diasAbertos.slice().sort();
+    var faixa = function (lista) {
+      if (!lista.length) return "";
+      var seguidos = lista.every(function (d, i) { return i === 0 || d === lista[i - 1] + 1; });
+      return seguidos && lista.length > 2 ? DIAS_LONGOS[lista[0]] + " a " + DIAS_LONGOS[lista[lista.length - 1]] : lista.map(function (d) { return DIAS_LONGOS[d]; }).join(", ").replace(/, ([^,]*)$/, " e $1");
+    };
+    var fechados = [0, 1, 2, 3, 4, 5, 6].filter(function (d) { return dias.indexOf(d) === -1; });
+    var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+    var valores = {
+      nome: NEGOCIO.nome,
+      bairro: NEGOCIO.bairro,
+      bairroCurto: NEGOCIO.bairro.split(",")[0],
+      dias: faixa(dias),
+      diasTitulo: cap(faixa(dias)),
+      fechados: cap(faixa(fechados)),
+      horario: hora(NEGOCIO.abre) + " às " + hora(NEGOCIO.fecha)
+    };
+    $$("[data-cfg]").forEach(function (el) { var v = valores[el.dataset.cfg]; if (v) el.textContent = v; });
+    var linhaFechado = $("[data-cfg-fechado]");
+    if (linhaFechado && !fechados.length) linhaFechado.hidden = true;
     document.title = NEGOCIO.nome + ": agendamento online (projeto conceito)";
-    $$("[data-negocio]").forEach(function (el) { el.textContent = NEGOCIO.nome; });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    preencherPagina();
     montarServicos();
 
-    $("#lista-servicos").addEventListener("change", function (e) {
-      estado.servico = NEGOCIO.servicos.filter(function (s) { return s.id === e.target.value; })[0];
-      estado.dia = null; estado.hora = null;
-      montarDias();
-      setTimeout(function () { irPara(2); }, 180);
+    // Toque ou clique escolhe e já avança. Setas do teclado só escolhem; Enter ou "Continuar" avança.
+    ["#lista-servicos", "#lista-dias", "#lista-horas"].forEach(function (sel) {
+      var lista = $(sel);
+      lista.addEventListener("change", function (e) { escolher(e.target.name, e.target.value); });
+      lista.addEventListener("click", function (e) {
+        var label = e.target.closest("label");
+        var input = label && label.querySelector("input");
+        if (!input || input.disabled || e.detail === 0) return;
+        if (e.target !== input) return; // o clique no texto chega de novo no input
+        escolher(input.name, input.value);
+        setTimeout(proximo, 160);
+      });
+      lista.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.target.checked) { e.preventDefault(); proximo(); }
+      });
     });
-    $("#lista-dias").addEventListener("change", function (e) {
-      estado.dia = e.target.value; estado.hora = null;
-      montarHoras();
-      setTimeout(function () { irPara(3); }, 180);
+    $("#continuar").addEventListener("click", proximo);
+    $("#voltar").addEventListener("click", function () {
+      irPara(Math.max(1, estado.passo - 1));
+      if (estado.passo === 1 && estado.servico) marcarEscolhido("servico", estado.servico.id);
+      if (estado.passo === 2 && estado.dia) marcarEscolhido("dia", estado.dia);
     });
-    $("#lista-horas").addEventListener("change", function (e) {
-      estado.hora = e.target.value;
-      var s = estado.servico, d = new Date(estado.dia);
-      $("#mini-resumo").textContent = s.nome + " · " + DIAS_LONGOS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()] + " às " + estado.hora;
-      setTimeout(function () { irPara(4); }, 180);
-    });
-    $("#voltar").addEventListener("click", function () { irPara(Math.max(1, estado.passo - 1)); });
-    $("#whats").addEventListener("input", function (e) { e.target.value = formatarWhats(e.target.value); });
 
     $("#form-dados").addEventListener("submit", function (e) {
       e.preventDefault();
-      var nome = $("#nome").value.trim(), whats = $("#whats").value.trim();
+      var nome = $("#nome").value.trim();
       var ok = [
         erro("nome", nome.length < 2 ? "Escreva seu nome." : ""),
-        erro("whats", whats.replace(/\D/g, "").length < 10 ? "Escreva seu WhatsApp com DDD." : ""),
-        erro("aceite", !$("#aceite").checked ? "Pra enviar, marque que leu e aceita os termos e a política." : "")
+        erro("aceite", !$("#aceite").checked ? "Pra enviar, marque que leu e aceita os Termos de Uso e a Política de Privacidade." : "")
       ];
       var qtd = ok.filter(function (x) { return !x; }).length;
       $("#status").textContent = qtd ? (qtd === 1 ? "Falta corrigir 1 campo." : "Faltam corrigir " + qtd + " campos.") : "";
       if (qtd) { var primeiro = $('[aria-invalid="true"]'); if (primeiro) primeiro.focus(); return; }
 
-      var texto = resumoTexto({ nome: nome, whats: whats, obs: $("#obs").value.trim(), promo: $("#promo").checked });
+      var texto = mensagem({ nome: nome, obs: $("#obs").value.trim(), promo: $("#promo").checked });
       var numero = String(NEGOCIO.whatsapp || "").replace(/\D/g, "");
-      $("#resumo").textContent = texto;
-      $("#enviar").href = (numero ? "https://wa.me/" + numero : "https://wa.me/") + "?text=" + encodeURIComponent(texto);
-      $("#aviso-numero").hidden = !!numero;
-      irPara(5);
+      var link = (numero ? "https://wa.me/" + numero : "https://wa.me/") + "?text=" + encodeURIComponent(texto);
+      $("#status").textContent = "";
+      $("#abrir-de-novo").href = link;
+      $("#depois").hidden = false;
+      window.location.href = link;
     });
   });
 })();

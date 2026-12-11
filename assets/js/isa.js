@@ -8,7 +8,7 @@
 
   document.querySelectorAll("[data-whats]").forEach(function (a) {
     var texto = a.getAttribute("data-whats") || "Oi, Isa! Vi seu portfólio e quero conversar.";
-    if (!numeroOk) { a.href = "#contato"; return; } // sem número ainda: leva pro contato
+    if (!numeroOk) return; // sem número ainda: o link continua indo pra seção de contato
     a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
     a.target = "_blank";
     a.rel = "noopener";
