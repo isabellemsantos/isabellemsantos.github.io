@@ -5,160 +5,287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Studio Maré Estética: agendamento online (projeto conceito)</title>
-<meta name="description" content="Projeto conceito de agendamento online para estúdio de estética: a cliente escolhe serviço, dia e horário e envia o pedido pronto no WhatsApp.">
-<meta name="theme-color" content="#F6EAE4">
-<meta property="og:title" content="Agendamento online para estúdio de estética (projeto conceito)">
-<meta property="og:description" content="Caso de exemplo do portfólio de Isa Mendonça. Negócio e preços fictícios.">
+<title>Agendamento online para estúdio de estética: estudo de caso (projeto conceito) · Isa Mendonça</title>
+<meta name="description" content="Estudo de caso: agendamento online com vários serviços no mesmo horário e painel de confirmação para estúdio de estética. Projeto conceito de Isa Mendonça, com demonstração ao vivo.">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:title" content="Studio Maré: a cliente marca sozinha, a dona só confirma">
+<meta property="og:description" content="Estudo de caso do portfólio de Isa Mendonça. Negócio, preços e clientes fictícios.">
 <meta property="og:image" content="https://isabellemsantos.github.io/casos/estudio-estetica/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/gloock-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/caso.css">
+<script src="../../assets/js/js.js"></script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="conceito" role="note">
-  <p><b>Projeto conceito.</b> Estúdio, preços e horários são fictícios. Feito por <a href="../../">Isa Mendonça</a>.</p>
-  <a class="conceito__link" href="#caso">Ver o caso</a>
-</div>
-
-<header class="cab">
+<header class="topo">
   <div class="wrap">
-    <a class="logo" href="#topo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20c4-4 8-4 12 0s8 4 12 0 4-3 4-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2 13c4-4 8-4 12 0s8 4 12 0 4-3 4-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/></svg><span data-cfg="nome">Studio Maré Estética</span></a>
+    <a class="voltar" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Isa Mendonça</a>
+    <small><span class="longo">Estudo de caso · </span>projeto conceito</small>
   </div>
 </header>
 
-<main id="topo">
-  <div class="palco wrap">
-  <section class="intro" aria-labelledby="t-intro">
-    <h1 id="t-intro">Estética com hora marcada na <span data-cfg="bairroCurto">Vila Mariana</span></h1>
-    <p>Limpeza de pele, sobrancelha, drenagem e spa dos pés, de <span data-cfg="dias">terça a sábado</span>. Escolha o serviço e o horário aqui e o pedido vai pronto pro nosso WhatsApp.</p>
-  </section>
+<main id="conteudo">
 
-  <section class="agendar" id="agendar" aria-label="Agendamento">
-    <div class="caixa">
-      <div class="progresso">
-        <button class="voltar" id="voltar" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar</button>
-        <span id="progresso-txt" aria-live="polite">Passo 1 de 4</span>
-        <span class="progresso__barra" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-      </div>
-
-      <fieldset class="passo" data-passo="1">
-        <legend class="sr">Serviço</legend>
-        <h2>Qual serviço você quer?</h2>
-        <div class="lista" id="lista-servicos"></div>
-      </fieldset>
-
-      <fieldset class="passo" data-passo="2" hidden>
-        <legend class="sr">Dia</legend>
-        <h2>Que dia fica bom?</h2>
-        <p class="dica">Só aparecem os dias com horário livre.</p>
-        <div class="lista lista--dias" id="lista-dias"></div>
-      </fieldset>
-
-      <fieldset class="passo" data-passo="3" hidden>
-        <legend class="sr">Horário</legend>
-        <h2>Escolha o horário</h2>
-        <p class="dica">Para <span id="dia-escolhido"></span>. Horário ocupado aparece riscado e não dá pra escolher.</p>
-        <div class="lista lista--horas" id="lista-horas"></div>
-      </fieldset>
-
-      <form class="passo" data-passo="4" id="form-dados" novalidate hidden>
-        <h2>Seus dados</h2>
-        <p class="dica" id="mini-resumo"></p>
-        <div class="campo">
-          <label for="nome">Nome</label>
-          <input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="erro-nome" maxlength="60">
-          <p class="campo__erro" id="erro-nome"></p>
-        </div>
-        <div class="campo">
-          <label for="obs">Observação <span class="opcional">(opcional)</span></label>
-          <textarea id="obs" name="obs" rows="2" maxlength="200" aria-describedby="obs-dica"></textarea>
-          <p class="campo__dica" id="obs-dica">Ex.: primeira vez, prefere profissional mulher. Não escreva dados de saúde aqui.</p>
-        </div>
-        <div class="check">
-          <input id="aceite" type="checkbox" aria-describedby="erro-aceite">
-          <label for="aceite">Li e aceito os <a href="../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
-          <p class="campo__erro" id="erro-aceite"></p>
-        </div>
-        <div class="check">
-          <input id="promo" type="checkbox">
-          <label for="promo">Quero receber novidades e promoções pelo WhatsApp <span class="opcional">(opcional)</span>.</label>
-        </div>
-        <button class="botao botao--whats" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Enviar pedido no WhatsApp</button>
-        <p class="status" id="status" role="status"></p>
-        <div class="depois" id="depois" hidden>
-          <p><b>Agora é só tocar em enviar no WhatsApp.</b> O horário fica garantido quando o estúdio confirmar.</p>
-          <p>O WhatsApp não abriu? <a id="abrir-de-novo" href="#" target="_blank" rel="noopener">Abrir de novo</a></p>
-          <p>Neste exemplo o estúdio é fictício, então o WhatsApp abre pra você escolher um contato. No negócio de verdade, abre direto a conversa com ele.</p>
-        </div>
-      </form>
-      <button class="botao botao--seguir" id="continuar" type="button" hidden>Continuar</button>
-    </div>
-  </section>
-
-  <section class="local" aria-labelledby="t-local">
-    <h2 id="t-local">Onde fica e quando atende</h2>
-    <dl class="horas">
-      <div><dt data-cfg="diasTitulo">Terça a sábado</dt><dd data-cfg="horario">9h às 19h</dd></div>
-      <div data-cfg-fechado><dt data-cfg="fechados">Domingo e segunda</dt><dd>fechado</dd></div>
-      <div><dt>Bairro</dt><dd data-cfg="bairro">Vila Mariana, São Paulo</dd></div>
-    </dl>
-  </section>
-</div>
-
-  <section class="caso" id="caso" aria-labelledby="t-caso">
+  <section class="hero" aria-labelledby="t-hero">
     <div class="wrap">
-      <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
-      <h2 id="t-caso">Agendamento online pra estúdio de estética</h2>
-      <div class="caso__grade">
-        <div>
-          <h3>A dor</h3>
-          <p>Num estúdio como este, a dona responde o preço no direct várias vezes por dia e troca muitas mensagens no WhatsApp até fechar dia e hora. Muitos pedidos chegam sem dizer qual serviço.</p>
-        </div>
-        <div>
-          <h3>A solução</h3>
-          <p>Um formulário guiado de 4 passos: serviço com duração e preço, dia, horário livre e contato. No fim, a cliente revisa e envia o pedido completo no WhatsApp do estúdio.</p>
-        </div>
-        <div>
-          <h3>O que muda</h3>
-          <p>A cliente marca a qualquer hora, sem esperar resposta. O pedido chega pronto pra confirmar com uma mensagem. Só aparecem horários livres, respeitando a duração de cada serviço e o almoço.</p>
+      <div>
+        <p class="selo-conceito"><i aria-hidden="true"></i>Agendamento online · estúdio de estética</p>
+        <h1 id="t-hero">A cliente marca sozinha. <span>A dona só confirma.</span></h1>
+        <p class="lead">Agendamento com vários serviços no mesmo horário e um painel pra confirmar com um toque. Funciona no celular, no tablet e no computador.</p>
+        <div class="acoes">
+          <a class="btn btn--pri" href="#demonstracao">Testar os dois lados <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--sec" href="#investimento">Ver o investimento</a>
         </div>
       </div>
+      <dl class="ficha">
+        <div><dt>Negócio</dt><dd>Studio Maré Estética<small>Fictício. Uma profissional, Vila Mariana, São Paulo.</small></dd></div>
+        <div><dt>Entrega</dt><dd>Agendamento online + painel de confirmação</dd></div>
+        <div><dt>Prazo</dt><dd>7 dias úteis</dd></div>
+        <div><dt>Investimento</dt><dd>A partir de R$ 890<small>+ R$ 79/mês de manutenção</small></dd></div>
+      </dl>
+    </div>
+  </section>
 
-      <div class="real">
-        <h3>Na versão real</h3>
-        <ul>
-          <li>Opcional: os horários ocupados vêm do Google Agenda do estúdio e o pedido entra lá como evento a confirmar (Google Apps Script). Sem essa opção, a dona marca os horários ocupados numa planilha.</li>
-          <li>O botão abre a conversa com o número do estúdio.</li>
-                    <li>Serviços, preços e horários mudam num bloco só do arquivo de configuração.</li>
-        </ul>
-        <p>Neste protótipo, os horários ocupados são simulados e nada é salvo: o que você digita só vai pro texto da mensagem do WhatsApp.</p>
+  <section class="secao" aria-labelledby="t-cena">
+    <div class="wrap cena">
+      <div class="cena__texto">
+        <h2 id="t-cena" class="sr">O problema</h2>
+        <p>Você está no meio de uma limpeza de pele, de luva. O celular vibra na bancada, uma, duas, três vezes.</p>
+        <p>Você só consegue olhar uma hora depois. Aí começa o vai e vem: qual serviço, qual dia, se dá pra fazer os dois juntos, se cabe antes do almoço. Quando você finalmente manda o horário, a cliente já marcou em outro lugar.</p>
+        <p class="virada">O problema não é falta de cliente. É a sua agenda depender de você estar com o celular na mão.</p>
       </div>
+      <div class="zap" id="zap" aria-label="Exemplo de conversa no WhatsApp de um estúdio" role="img">
+        <div class="zap__cab"><i aria-hidden="true"></i><div>Cliente nova<small>online</small></div></div>
+        <p class="msg">Oi! Quanto tá a sobrancelha?<time>10:02</time></p>
+        <p class="msg">E o lash lifting?<time>10:02</time></p>
+        <p class="msg">Queria fazer os dois no mesmo dia, tem sábado?<time>10:03</time></p>
+        <p class="msg msg--eu msg--tarde">Oi, linda! Desculpa a demora, estava em atendimento<time>11:14</time></p>
+        <p class="msg">Ah, já marquei em outro lugar, obrigada!<time>11:20</time></p>
+      </div>
+    </div>
+  </section>
 
-      <div class="caso__preco">
-        <div>
-          <p class="caso__valor">Agendamento online a partir de R$&nbsp;890 <span>+ R$ 79/mês de manutenção</span></p>
-          <p>Pronto em 7 dias úteis. Serve também pra salão, barbearia, manicure, personal e instrutor de direção: muda serviço, horário e cores.</p>
+  <section class="secao" aria-labelledby="t-fluxo">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-fluxo">De seis mensagens pra um toque</h2>
+        <p>O mesmo agendamento, antes e depois. A diferença é quem faz o trabalho de juntar serviço, dia e horário.</p>
+      </div>
+      <div class="fluxo">
+        <div class="fluxo__col fluxo__col--antes">
+          <h3>Hoje, pelo WhatsApp <small>você faz tudo</small></h3>
+          <ol>
+            <li><div><b>A cliente pergunta o preço.</b> <span>Você responde quando sai do atendimento.</span></div></li>
+            <li><div><b>Ela pergunta se tem horário.</b> <span>Você confere a agenda e manda opções.</span></div></li>
+            <li><div><b>Ela quer dois serviços.</b> <span>Você calcula se cabem juntos.</span></div></li>
+            <li><div><b>Ela escolhe.</b> <span>Às vezes o horário já foi pra outra pessoa.</span></div></li>
+            <li><div><b>Você anota.</b> <span>No caderno, na agenda do celular ou de cabeça.</span></div></li>
+          </ol>
         </div>
-        <div class="caso__botoes">
-          <a class="botao botao--isa" data-whats="Oi, Isa! Vi o caso do agendamento do estúdio de estética e quero algo assim." href="../../#contato">Quero um desses</a>
-          <a class="link" href="../../#diagnostico">Ver o mapa do atendimento deste estúdio</a>
+        <div class="fluxo__col fluxo__col--depois">
+          <h3>Com o agendamento <small>a cliente faz a parte dela</small></h3>
+          <ol>
+            <li><div><b>Ela escolhe os serviços.</b> <span>Vê preço e duração de cada um, pode somar vários.</span></div></li>
+            <li><div><b>Ela vê só os horários que cabem.</b> <span>O sistema já desconta almoço e outras clientes.</span></div></li>
+            <li><div><b>Ela envia a ficha.</b> <span>Com nome, WhatsApp, serviços e horário.</span></div></li>
+            <li><div><b>Você confirma com um toque.</b> <span>E ela recebe a confirmação no WhatsApp ou no e-mail.</span></div></li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="secao" id="demonstracao" aria-labelledby="t-demo">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-demo">Teste os dois lados</h2>
+        <p>À esquerda, o celular da cliente. À direita, o painel da dona. Faça um agendamento e veja ele chegar no painel. Confirme lá, e o celular atualiza sozinho.</p>
+      </div>
+      <p class="demo-viva__dica"><span><b>Dica:</b> escolha Lash lifting e marque "primeira vez".</span><span>Tudo aqui é fictício e fica só no seu navegador.</span></p>
+      <div class="demo-viva">
+        <div class="aparelho"><iframe src="agendar/" title="Agendamento do Studio Maré, visão da cliente" loading="lazy"></iframe></div>
+        <div class="janela">
+          <div class="janela__barra" aria-hidden="true"><i></i><i></i><i></i><span>Painel do Studio Maré</span></div>
+          <iframe src="painel/" title="Painel do Studio Maré, visão da dona" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="demo-movel">
+        <a href="agendar/"><b>Abrir como cliente</b><span>Escolha serviços, horário e envie o pedido.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="painel/"><b>Abrir o painel da dona</b><span>Confirme o pedido e veja a agenda e as clientes.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-dec">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-dec">O que eu decidi, e por quê</h2>
+        <p>Cada detalhe resolve uma mensagem que você não vai mais precisar responder.</p>
+      </div>
+      <div class="decisoes">
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h7M17 15l2 2 3-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Vários serviços num pedido só</h3>
+          <p>Sobrancelha e cílios no mesmo horário, sem dois pedidos. O sistema soma tempo e valor e mostra a ordem do atendimento.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Só aparece horário que cabe</h3>
+          <p>Se a cliente escolheu 2h de serviço, some o horário que bateria no almoço ou na próxima cliente. Ninguém marca um encaixe impossível.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM21 21l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Avaliação na primeira vez</h3>
+          <p>Lash lifting, brow lamination e peeling pedem uma avaliação de 15 minutos na primeira vez. A cliente marca, e esse tempo já entra na agenda.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Sugestão do que combina</h3>
+          <p>Quem escolhe limpeza de pele vê a opção de fazer a sobrancelha junto. É a chance de vender mais um serviço na mesma visita, sem você precisar oferecer.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Ela fecha a página e volta depois</h3>
+          <p>Se a cliente sai no meio, quando ela abre de novo o agendamento está onde parou, com os serviços e o horário que escolheu.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>O pedido termina onde você preferir</h3>
+          <p>No painel, com a confirmação por WhatsApp ou e-mail. Ou numa ficha pronta que chega no seu WhatsApp. Você escolhe nos ajustes e troca quando quiser.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Cadastro que se monta sozinho</h3>
+          <p>Cada pedido vira cadastro: nome, WhatsApp, quantas vezes veio, último serviço e próximo horário. Nada pra digitar.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Ocupação de cada dia</h3>
+          <p>O painel mostra quanto da agenda está ocupado. É o número que diz se dá pra abrir mais horário ou se aquele dia parado precisa de uma promoção.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-ganho">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-ganho">O que muda no seu dia</h2>
+      </div>
+      <div class="ganhos">
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Você para de responder preço e horário uma cliente por vez.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>O pedido chega completo: quem é, o que vai fazer, quando e quanto.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A cliente marca às 23h de domingo, sem esperar você.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Você enxerga a semana inteira e sabe quais dias estão vazios.</li>
+        </ul>
+        <div class="medir">
+          <h3>O que a gente mede no primeiro mês</h3>
+          <p>Sem promessa de número. A gente mede o seu, e eu te mando o resumo todo mês na manutenção.</p>
+          <ol>
+            <li>Quantos pedidos chegaram pelo link</li>
+            <li>Quanto tempo levou pra confirmar cada um</li>
+            <li>A ocupação de cada dia da semana</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-real">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-real">Como fica no seu estúdio</h2>
+        <p>A demonstração mostra como funciona. A versão de verdade roda na sua conta Google, com os seus dados.</p>
+      </div>
+      <div class="real">
+        <div class="real__col">
+          <h3>Na versão real</h3>
+          <ul>
+            <li><b>Um link seu</b>, pronto pra bio do Instagram e pro WhatsApp Business.</li>
+            <li><b>Pedidos e cadastro na sua conta Google</b>, numa planilha e na sua agenda. Os dados são seus.</li>
+            <li><b>O painel abre com a sua conta.</b> Só você entra.</li>
+            <li><b>O e-mail de confirmação sai sozinho.</b> No WhatsApp, a mensagem abre pronta e você só toca em enviar.</li>
+            <li><b>Cópia de segurança toda semana.</b></li>
+          </ul>
+        </div>
+        <div class="real__col">
+          <h3>O que não está incluído</h3>
+          <ul>
+            <li>Cobrança de sinal ou pagamento online.</li>
+            <li>Lembrete automático na véspera.</li>
+            <li>Envio automático pelo WhatsApp, sem toque seu. Isso exige a API paga da Meta.</li>
+            <li>Nesta demonstração, os pedidos ficam só no navegador de quem testa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-dados">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-dados">Cuidado com os dados da sua cliente</h2>
+        <p>Pede só o necessário e deixa isso claro pra quem agenda.</p>
+      </div>
+      <div class="decisoes">
+        <div class="decisao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Só o necessário</h3><p>Nome e WhatsApp. E-mail só se ela quiser a confirmação por lá. CPF opcional, e você decide nos ajustes se pede ou não.</p></div>
+        <div class="decisao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>CPF escondido no painel</h3><p>Aparece mascarado, com só os números do meio. Ninguém de olho na tela vê o documento inteiro.</p></div>
+        <div class="decisao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Aceite antes de enviar</h3><p>A caixa dos Termos de Uso e da Política de Privacidade vem desmarcada, com link pros dois.</p></div>
+        <div class="decisao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Nada de saúde no recado</h3><p>O campo de recado avisa pra não escrever dado de saúde. E o aparelho só lembra os dados se a cliente pedir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="investimento" aria-labelledby="t-inv">
+    <div class="wrap preco">
+      <div>
+        <h2 id="t-inv" class="sr">Investimento</h2>
+        <p class="preco__valor">R$ 890 <small>de implantação + R$ 79/mês de manutenção</small></p>
+        <p class="preco__nota">A manutenção é obrigatória nos 3 primeiros meses, R$ 1.127 no total. Depois, você cancela quando quiser. O valor final depende de quantos serviços e ajustes o seu estúdio precisa.</p>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Agendamento com os seus serviços, preços, durações e horários</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Painel pra confirmar, com agenda, clientes e ajustes</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nome, logo e cores do seu estúdio</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Pronto em 7 dias úteis</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Na manutenção: ajustes, cópia de segurança semanal e resumo do mês</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fecho" aria-labelledby="t-fecho">
+    <div class="wrap">
+      <div>
+        <h2 id="t-fecho">Quer ver onde o seu atendimento trava?</h2>
+        <p>Me conta como você agenda hoje. Eu monto o mapa do seu atendimento e te mostro o que dá pra tirar das suas mãos.</p>
+      </div>
+      <div class="fecho__lado">
+        <a class="btn btn--acento" href="../../#contato" data-whats="Oi, Isa! Vi o caso do agendamento do estúdio de estética e quero o diagnóstico grátis do meu atendimento.">Pedir meu diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <small>Grátis, leva 15 minutos e não te obriga a nada.</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="proximo" aria-label="Próximo caso">
+      <span>Próximo caso</span>
+      <a href="../barbearia/">Barbearia Ponto Sete <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
 </main>
 
 <footer class="rodape">
   <div class="wrap">
-    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Studio Maré Estética é um negócio fictício.</p>
+    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Studio Maré Estética é fictício, assim como os preços e as clientes da demonstração.</p>
   </div>
 </footer>
 
 <script src="../../assets/js/contato.js"></script>
 <script src="../../assets/js/isa.js"></script>
-<script src="app.js"></script>
+<script src="../../assets/js/caso.js"></script>
 </body>
 </html>

@@ -1,0 +1,101 @@
+/* Studio Maré Estética (fictício): identidade compartilhada pelo agendamento e pelo painel. */
+@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url("../../assets/fonts/gloock-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("../../assets/fonts/figtree-latin.woff2") format("woff2")}
+
+:root{
+  --fundo:#F5F0E8;
+  --papel:#FFFDF9;
+  --areia:#EDE4D6;
+  --linha:#DDD3C4;
+  --linha-forte:#B9AE9E;
+  --tinta:#1D2B2A;
+  --tinta-2:#55615F;
+  --mare:#1F4D49;
+  --mare-2:#2C6A64;
+  --mare-claro:#DCEAE5;
+  --mare-tinta:#163A37;
+  --coral:#A8492E;
+  --coral-claro:#F6E1D6;
+  --ok:#1E6B45;
+  --ok-claro:#DDEFE3;
+  --erro:#B3261E;
+  --titulo:"Gloock",Georgia,serif;
+  --texto:"Figtree",system-ui,-apple-system,sans-serif;
+  --r:14px;
+  --r-g:22px;
+  --sombra:0 1px 2px rgba(29,43,42,.06),0 10px 30px -18px rgba(29,43,42,.35);
+  --gut:16px;
+}
+@media (min-width:720px){:root{--gut:32px}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--linha-forte) transparent}
+body{font:16px/1.55 var(--texto);color:var(--tinta);background:var(--fundo);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--mare-claro);color:var(--mare-tinta)}
+:focus-visible{outline:3px solid var(--mare-2);outline-offset:2px;border-radius:8px}
+input,textarea{caret-color:var(--mare)}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:var(--tinta);color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:8px}
+
+/* Faixa da demonstração: deixa claro que é projeto conceito */
+.demo{background:var(--tinta);color:#EDE8DF;font-size:14px;line-height:1.35}
+.demo__in{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:6px var(--gut);max-width:1180px;margin:0 auto}
+.demo p{flex:1 1 260px;padding:6px 0}
+.demo b{color:#fff;font-weight:650}
+.demo nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.demo a{display:inline-flex;align-items:center;min-height:40px;color:#F3D9B1;font-weight:600}
+
+/* Marca */
+.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}
+.marca svg{width:34px;height:34px;flex:none}
+.marca b{font:400 22px/1 var(--titulo);letter-spacing:-.01em}
+.marca small{display:block;font:500 12.5px/1.2 var(--texto);color:var(--tinta-2);margin-top:3px;letter-spacing:.01em}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;font-weight:650;font-size:16px;text-decoration:none;cursor:pointer;transition:background-color .18s ease,transform .12s ease,box-shadow .18s ease,border-color .18s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn--pri{background:var(--mare);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 16px -8px rgba(31,77,73,.7)}
+.btn--pri:hover{background:var(--mare-tinta)}
+.btn--sec{background:var(--papel);border-color:var(--linha-forte);color:var(--tinta)}
+.btn--sec:hover{border-color:var(--tinta);background:#fff}
+.btn--whats{background:#17704A;color:#fff}
+.btn--whats:hover{background:#0F5A3A}
+.btn--txt{background:none;border:0;padding:0 6px;min-height:44px;color:var(--mare);text-decoration:underline;text-decoration-thickness:1.5px}
+.btn--txt:hover{color:var(--mare-tinta)}
+.btn[aria-busy="true"]{opacity:.75;pointer-events:none}
+
+/* Selos de status */
+.selo{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:13px;font-weight:650;line-height:1.4;white-space:nowrap}
+.selo::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.selo--pendente{background:var(--coral-claro);color:var(--coral)}
+.selo--confirmado{background:var(--ok-claro);color:var(--ok)}
+.selo--recusado{background:var(--areia);color:var(--tinta-2)}
+
+/* Campos */
+.campo{display:grid;gap:6px}
+.campo label,.campo .rot{font-weight:650;font-size:15px}
+.campo .opc{font-weight:500;color:var(--tinta-2)}
+.campo input,.campo textarea,.campo select{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--linha-forte);border-radius:12px;background:#fff;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.campo textarea{min-height:84px;resize:vertical}
+.campo input:hover,.campo textarea:hover{border-color:var(--tinta-2)}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--mare);box-shadow:0 0 0 3px var(--mare-claro)}
+.campo [aria-invalid="true"]{border-color:var(--erro)}
+.campo [aria-invalid="true"]:focus{box-shadow:0 0 0 3px #F6D8D5}
+.ajuda{font-size:14px;color:var(--tinta-2)}
+.erro{font-size:14px;color:var(--erro);font-weight:600}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:20px;z-index:60;transform:translate(-50%,20px);opacity:0;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:var(--sombra);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* dentro do estudo de caso (iframe): sem faixa de demonstração e sem rodapé */
+.embutido .demo,.embutido .rodape,.embutido .skip{display:none}

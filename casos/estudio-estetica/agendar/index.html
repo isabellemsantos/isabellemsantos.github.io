@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Agendar no Studio Maré Estética (projeto conceito)</title>
+<meta name="description" content="Agendamento online de estúdio de estética: escolha um ou mais serviços, veja só os horários que cabem e acompanhe a confirmação. Projeto conceito de Isa Mendonça.">
+<meta name="theme-color" content="#1D2B2A">
+<meta property="og:title" content="Agendamento online para estúdio de estética (projeto conceito)">
+<meta property="og:description" content="Caso do portfólio de Isa Mendonça. Negócio, preços e clientes fictícios.">
+<meta property="og:image" content="https://isabellemsantos.github.io/casos/estudio-estetica/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../mare.css">
+<link rel="stylesheet" href="agendar.css">
+</head>
+<body>
+<a class="skip" href="#etapa">Pular para o agendamento</a>
+
+<div class="demo" role="note">
+  <div class="demo__in">
+    <p><b>Projeto conceito.</b> O Studio Maré é fictício e nada sai do seu aparelho.</p>
+    <nav aria-label="Demonstração">
+      <a href="../painel/" target="_blank" rel="noopener">Abrir o painel do estúdio</a>
+      <a href="../">Ver o caso</a>
+    </nav>
+  </div>
+</div>
+
+<header class="cab">
+  <a class="marca" href="./" aria-label="Studio Maré Estética, início do agendamento">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F4D49"/><path d="M5 19c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0" fill="none" stroke="#F5F0E8" stroke-width="2.4" stroke-linecap="round"/><path d="M5 13c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0" fill="none" stroke="#E9B99F" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span><b>Studio Maré</b><small>Estética · Vila Mariana · ter a sáb, 9h às 19h</small></span>
+  </a>
+</header>
+
+<ol class="trilha" id="trilha" aria-label="Etapas do agendamento">
+  <li data-ir="1"><button type="button"><i>1</i><span>Serviços</span></button></li>
+  <li data-ir="2"><button type="button"><i>2</i><span>Horário</span></button></li>
+  <li data-ir="3"><button type="button"><i>3</i><span>Seus dados</span></button></li>
+  <li data-ir="4"><button type="button"><i>4</i><span>Revisão</span></button></li>
+</ol>
+
+<main class="app" id="etapa">
+  <div class="etapas">
+
+    <!-- aviso de agendamento salvo / pedido em andamento -->
+    <div class="aviso" id="aviso-rascunho" role="region" aria-label="Agendamento salvo" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <p><b>Você não terminou o seu agendamento.</b></p>
+        <p id="rascunho-txt"></p>
+        <div class="aviso__acoes">
+          <button class="btn btn--pri" type="button" id="retomar">Continuar de onde parei</button>
+          <button class="btn btn--txt" type="button" id="descartar">Começar de novo</button>
+        </div>
+      </div>
+    </div>
+    <a class="aviso aviso--pedido" id="aviso-pedido" href="#" hidden></a>
+
+    <!-- 1. Serviços -->
+    <section class="passo" data-passo="1" aria-labelledby="t1">
+      <h1 id="t1" tabindex="-1">Escolha seus serviços</h1>
+      <p class="sub">Pode escolher mais de um. O tempo e o valor somam aqui do lado.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por categoria" id="filtros"></div>
+      <div id="servicos"></div>
+    </section>
+
+    <!-- 2. Dia e horário -->
+    <section class="passo" data-passo="2" aria-labelledby="t2" hidden>
+      <h1 id="t2" tabindex="-1">Escolha o dia e o horário</h1>
+      <p class="sub" id="sub-horario"></p>
+      <fieldset class="dias">
+        <legend class="sr">Dia</legend>
+        <div class="dias__trilho" id="dias"></div>
+      </fieldset>
+      <fieldset class="horas" id="horas-box">
+        <legend class="sr">Horário</legend>
+        <div id="horas"></div>
+      </fieldset>
+      <div class="linha-tempo" id="linha-tempo" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Dados -->
+    <form class="passo" data-passo="3" id="form-dados" aria-labelledby="t3" novalidate hidden>
+      <h1 id="t3" tabindex="-1">Seus dados</h1>
+      <p class="sub">Só o que o estúdio precisa pra confirmar o seu horário.</p>
+      <div class="grade-campos">
+        <div class="campo campo--largo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="nome-msg">
+          <p class="ajuda" id="nome-msg"></p>
+        </div>
+        <div class="campo">
+          <label for="whats">WhatsApp</label>
+          <input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="(11) 91234-5678" required aria-describedby="whats-msg">
+          <p class="ajuda" id="whats-msg">Com DDD.</p>
+        </div>
+        <div class="campo" id="campo-cpf">
+          <label for="cpf">CPF <span class="opc" id="cpf-opc">(opcional)</span></label>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" aria-describedby="cpf-msg">
+          <p class="ajuda" id="cpf-msg">Só pra identificar você no cadastro do estúdio.</p>
+        </div>
+        <fieldset class="campo campo--largo canal">
+          <legend class="rot">Como quer receber a confirmação?</legend>
+          <div class="seg">
+            <label><input type="radio" name="canal" value="whatsapp" checked><span>WhatsApp</span></label>
+            <label><input type="radio" name="canal" value="email"><span>E-mail</span></label>
+          </div>
+        </fieldset>
+        <div class="campo campo--largo" id="campo-email" hidden>
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@exemplo.com" aria-describedby="email-msg">
+          <p class="ajuda" id="email-msg">A confirmação chega aqui.</p>
+        </div>
+        <div class="campo campo--largo">
+          <label for="obs">Recado pro estúdio <span class="opc">(opcional)</span></label>
+          <textarea id="obs" name="obs" rows="2" maxlength="240" aria-describedby="obs-msg"></textarea>
+          <p class="ajuda" id="obs-msg">Ex.: prefere a última maca, vem com criança. Não escreva dados de saúde aqui.</p>
+        </div>
+        <label class="marcar campo--largo">
+          <input type="checkbox" id="lembrar">
+          <span>Lembrar meus dados neste aparelho pra próxima vez <span class="opc">(opcional)</span></span>
+        </label>
+      </div>
+    </form>
+
+    <!-- 4. Revisão -->
+    <section class="passo" data-passo="4" aria-labelledby="t4" hidden>
+      <h1 id="t4" tabindex="-1">Confira o seu pedido</h1>
+      <p class="sub" id="sub-revisao"></p>
+      <article class="ficha" id="ficha" aria-label="Ficha do agendamento"></article>
+      <div class="aceite">
+        <label class="marcar">
+          <input type="checkbox" id="aceite" aria-describedby="aceite-msg">
+          <span>Li e aceito os <a href="../../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+        </label>
+        <p class="erro" id="aceite-msg" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- 5. Enviado -->
+    <section class="passo passo--fim" data-passo="5" aria-labelledby="t5" hidden>
+      <div class="fim__topo">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="var(--mare-claro)"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="var(--mare)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h1 id="t5" tabindex="-1">Pedido enviado</h1>
+        <p class="sub" id="fim-sub"></p>
+      </div>
+      <ol class="status" id="status" aria-live="polite"></ol>
+      <div class="fim__acoes" id="fim-acoes"></div>
+      <div class="fim__demo">
+        <p><b>Teste o outro lado.</b> Abra o painel do estúdio, confirme este pedido e volte aqui: o status muda sozinho.</p>
+        <a class="btn btn--sec" href="../painel/" target="_blank" rel="noopener">Abrir o painel do estúdio
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <button class="btn btn--txt" type="button" id="novo">Fazer outro agendamento</button>
+    </section>
+  </div>
+
+  <!-- resumo: lateral no computador, barra fixa no celular -->
+  <aside class="resumo" id="resumo" aria-label="Seu agendamento">
+    <div class="resumo__caixa">
+      <h2 class="resumo__tit">Seu agendamento</h2>
+      <ul class="resumo__lista" id="resumo-lista"></ul>
+      <p class="resumo__vazio" id="resumo-vazio">Nenhum serviço escolhido ainda.</p>
+      <dl class="resumo__tot">
+        <div id="resumo-quando-l" hidden><dt>Quando</dt><dd id="resumo-quando"></dd></div>
+        <div><dt>Duração</dt><dd id="resumo-dur">0 min</dd></div>
+        <div class="resumo__valor"><dt>Total</dt><dd id="resumo-valor">R$ 0</dd></div>
+      </dl>
+    </div>
+    <div class="barra">
+      <p class="barra__info" id="barra-info" aria-hidden="true">Escolha um serviço</p>
+      <button class="btn btn--pri barra__btn" type="button" id="seguir">Escolher horário</button>
+      <p class="erro barra__erro" id="seguir-msg" role="alert"></p>
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="rodape">
+  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. Studio Maré Estética, os preços e as clientes do painel são fictícios. Nesta demonstração, os pedidos ficam guardados só no navegador deste aparelho.</p>
+</footer>
+
+<script src="../dados.js"></script>
+<script src="agendar.js"></script>
+</body>
+</html>
