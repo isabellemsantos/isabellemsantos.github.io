@@ -1,0 +1,211 @@
+/* Painel do Studio Maré: confirmar pedidos, ver a agenda, cadastro de clientes e ajustes. */
+(function () {
+  var E = window.ESTUDIO, M = window.MARE;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var esc = M.esc;
+  var ICON_REL = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICON_WHATS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  var ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  var aba = "pedidos", diaAgenda = null, selecionado = null, abertoConfirmar = null, vistos = {};
+
+  function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 3600); }
+  function nomesServ(p) { return p.servicos.map(function (id) { var s = M.servico(id); return s ? s.nome : id; }).join(" + "); }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function hojeK() { return M.chave(M.agora()); }
+  function atualizar(id, mud) {
+    var l = M.pedidos(); l.forEach(function (p) { if (p.id === id) Object.keys(mud).forEach(function (k) { p[k] = mud[k]; }); });
+    M.salvarPedidos(l);
+  }
+  function haQuanto(ts) {
+    var m = Math.round((Date.now() - ts) / 60000);
+    if (m < 1) return "agora"; if (m < 60) return "há " + m + " min";
+    var h = Math.round(m / 60); return h < 24 ? "há " + h + " h" : "há " + Math.round(h / 24) + " dias";
+  }
+
+  /* ---------- pedidos a confirmar ---------- */
+  function pendentes() {
+    var hoje = hojeK();
+    return M.pedidos().filter(function (p) { return p.status === "pendente" && p.dia >= hoje; })
+      .sort(function (a, b) { return (b.demo ? 0 : 1) - (a.demo ? 0 : 1) || (a.dia + M.hhmm(a.ini)).localeCompare(b.dia + M.hhmm(b.ini)); });
+  }
+
+  function cartao(p, novo) {
+    var t = M.totais(p.servicos, p.primeira);
+    var serv = p.servicos.map(function (id) { var s = M.servico(id); return "<li><span>" + esc(s.nome) + "</span><span>" + M.duracao(s.min) + " · " + M.real(s.preco) + "</span></li>"; }).join("");
+    var chips = '<span class="chip">' + (p.canal === "email" ? ICON_MAIL + "Quer confirmação por e-mail" : ICON_WHATS + "Quer confirmação no WhatsApp") + "</span>";
+    if (p.origem === "whatsapp") chips += '<span class="chip">Ficha enviada pelo WhatsApp</span>';
+    if (t.aval) chips += '<span class="chip chip--aval">1ª vez: avaliação de ' + t.aval + " min</span>";
+    if (p.cpf) chips += '<span class="chip">CPF ' + esc(M.cpfMascarado(p.cpf)) + "</span>";
+    var html = '<article class="ped' + (novo ? " novo" : "") + '" data-id="' + p.id + '" aria-labelledby="n-' + p.id + '">' +
+      '<div class="ped__cab"><h2 id="n-' + p.id + '">' + esc(p.nome) + "<small>" + M.codigo(p.id) + " · " + esc(M.foneBonito(p.whats)) + " · pedido " + haQuanto(p.criado) + "</small></h2>" +
+      '<span class="selo selo--pendente">A confirmar</span></div>' +
+      '<div class="ped__corpo"><p class="ped__quando">' + ICON_REL + cap(M.diaLongo(p.dia)) + ", " + M.hhmm(p.ini) + " às " + M.hhmm(p.fim) + "</p>" +
+      '<ul class="ped__serv">' + serv + "</ul>" +
+      '<div class="ped__info">' + chips + "</div>" +
+      (p.obs ? '<p class="ped__recado">Recado: ' + esc(p.obs) + "</p>" : "") + "</div>";
+    if (abertoConfirmar === p.id) {
+      var porEmail = p.canal === "email" && p.email;
+      html += '<div class="confirmar"><h3><label for="msg-' + p.id + '">Mensagem pra ' + esc(p.nome.split(" ")[0]) + "</label></h3>" +
+        '<textarea id="msg-' + p.id + '">' + esc(M.msgConfirmacao(p)) + "</textarea>" +
+        '<div class="linha">' + (porEmail
+          ? '<button class="btn btn--pri" type="button" data-acao="email">' + ICON_MAIL + "Confirmar e enviar e-mail</button>"
+          : '<button class="btn btn--whats" type="button" data-acao="whats">' + ICON_WHATS + "Confirmar e abrir o WhatsApp</button>") +
+        '<button class="btn btn--txt" type="button" data-acao="so">Só confirmar</button><button class="btn btn--txt" type="button" data-acao="cancelar">Voltar</button></div></div>';
+    } else {
+      html += '<div class="ped__acoes"><button class="btn btn--pri" type="button" data-acao="abrir">Confirmar</button>' +
+        '<button class="btn btn--sec" type="button" data-acao="recusar">Não consigo esse horário</button></div>';
+    }
+    return html + "</article>";
+  }
+
+  function montarPedidos(novos) {
+    var l = pendentes();
+    $("#sub-ped").textContent = l.length ? (l.length === 1 ? "1 pedido esperando você." : l.length + " pedidos esperando você.") + " O horário fica reservado até você responder." : "";
+    $("#pedidos").innerHTML = l.length ? l.map(function (p) { return cartao(p, novos && novos.indexOf(p.id) > -1); }).join("")
+      : '<div class="vazio"><h2>Tudo confirmado</h2><p>Quando uma cliente agendar, o pedido aparece aqui na hora.</p><a class="btn btn--sec" href="../agendar/" target="_blank" rel="noopener">Fazer um agendamento de teste</a></div>';
+    var n = l.length, c = $("#conta"); c.textContent = n; c.hidden = !n;
+    document.title = (n ? "(" + n + ") " : "") + "Painel do Studio Maré (projeto conceito)";
+  }
+
+  function acaoPedido(id, acao) {
+    var p = M.pedidos().filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    if (acao === "abrir") { abertoConfirmar = id; render(); var ta = $("#msg-" + id); if (ta) ta.focus(); return; }
+    if (acao === "cancelar") { abertoConfirmar = null; render(); return; }
+    if (acao === "recusar") { atualizar(id, { status: "recusado" }); abertoConfirmar = null; render(); toast("Pedido de " + p.nome.split(" ")[0] + " recusado. O horário ficou livre de novo."); return; }
+    var msg = ($("#msg-" + id) || {}).value || M.msgConfirmacao(p);
+    atualizar(id, { status: "confirmado", avisado: acao === "so" ? "" : acao });
+    abertoConfirmar = null;
+    if (acao === "whats") window.open("https://wa.me/" + M.linhaWhats(p.whats) + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    render();
+    toast(acao === "email" ? "Confirmado. Na versão real, o e-mail sai sozinho; aqui é simulação." : acao === "whats" ? "Confirmado. A mensagem abriu pronta no WhatsApp." : "Confirmado.");
+  }
+
+  /* ---------- agenda ---------- */
+  function montarSemana() {
+    var hoje = M.agora(); hoje.setHours(0, 0, 0, 0);
+    var todos = M.pedidos(), html = "";
+    if (!diaAgenda) diaAgenda = hojeK();
+    for (var i = -1; i <= E.diasParaFrente; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      var k = M.chave(d), pend = todos.some(function (p) { return p.dia === k && p.status === "pendente"; });
+      var rot = i === 0 ? "hoje" : i === 1 ? "amanhã" : i === -1 ? "ontem" : M.DIAS[d.getDay()];
+      html += '<button type="button" data-dia="' + k + '" aria-pressed="' + (k === diaAgenda) + '" aria-label="' + M.diaLongo(k) + (pend ? ", tem pedido a confirmar" : "") + '">' + rot + "<strong>" + d.getDate() + "</strong>" + M.MESES[d.getMonth()] + (pend ? '<i class="pend" aria-hidden="true"></i>' : "") + "</button>";
+    }
+    $("#semana").innerHTML = html;
+  }
+
+  function montarDia() {
+    var k = diaAgenda, ini = M.min(E.abre), fim = M.min(E.fecha), px = 1.15, a0 = M.min(E.almoco[0]), a1 = M.min(E.almoco[1]);
+    var aberto = E.diasAbertos.indexOf(M.deChave(k).getDay()) > -1;
+    var l = M.pedidos().filter(function (p) { return p.dia === k && (p.status === "confirmado" || p.status === "pendente"); }).sort(function (a, b) { return a.ini - b.ini; });
+    $("#sub-ag").textContent = cap(M.diaLongo(k)) + " · " + (l.length === 1 ? "1 atendimento" : l.length + " atendimentos");
+    // ocupação: minutos marcados sobre minutos disponíveis (sem almoço)
+    var disp = (fim - ini) - (a1 - a0), usados = l.reduce(function (s, p) { return s + (p.fim - p.ini); }, 0), pct = aberto && disp ? Math.round(usados / disp * 100) : 0;
+    $("#ocup").innerHTML = '<div class="ocup__num"><span>Ocupação do dia</span><b>' + pct + '%</b></div><div class="ocup__barra" role="img" aria-label="Ocupação de ' + pct + '%"><i style="width:' + pct + '%"></i></div><div class="ocup__num"><span>' + M.duracao(usados) + " marcadas de " + M.duracao(disp) + "</span></div>";
+    var h = "";
+    for (var m = ini; m <= fim; m += 60) h += '<div class="tl__hora" style="top:' + (m - ini) * px + 'px"><span>' + (m / 60) + "h</span></div>";
+    h += '<div class="tl__almoco" style="top:' + (a0 - ini) * px + "px;height:" + (a1 - a0) * px + 'px">Almoço</div>';
+    h += l.map(function (p) {
+      var alto = (p.fim - p.ini) * px - 3;
+      return '<button type="button" class="bloco bloco--' + p.status + '" data-id="' + p.id + '" aria-pressed="' + (selecionado === p.id) + '" style="top:' + ((p.ini - ini) * px + 1) + "px;height:" + alto + 'px">' +
+        "<b>" + M.hhmm(p.ini) + " · " + esc(p.nome) + "</b>" + (alto > 40 ? "<span>" + esc(nomesServ(p)) + "</span>" : "") + (alto > 62 && p.status === "pendente" ? "<span>A confirmar</span>" : "") + "</button>";
+    }).join("");
+    $("#tl").innerHTML = '<div class="tl__corpo" style="height:' + ((fim - ini) * px + 10) + 'px">' + h + "</div>";
+    montarDetalhe();
+  }
+
+  function montarDetalhe() {
+    var p = selecionado && M.pedidos().filter(function (x) { return x.id === selecionado; })[0];
+    if (!p || p.dia !== diaAgenda) { $("#detalhe").innerHTML = '<h2>Detalhes</h2><p class="dica">Toque num horário da agenda pra ver a cliente e os serviços.</p>'; return; }
+    var t = M.totais(p.servicos, p.primeira);
+    $("#detalhe").innerHTML = "<h2>" + esc(p.nome) + '</h2><span class="selo selo--' + p.status + '">' + (p.status === "confirmado" ? "Confirmado" : "A confirmar") + "</span>" +
+      "<dl><div><dt>Horário</dt><dd>" + M.hhmm(p.ini) + " às " + M.hhmm(p.fim) + "</dd></div><div><dt>Serviços</dt><dd>" + esc(nomesServ(p)) + (t.aval ? " (com avaliação de 1ª vez)" : "") + "</dd></div>" +
+      "<div><dt>Valor</dt><dd>" + M.real(t.preco) + "</dd></div><div><dt>WhatsApp</dt><dd>" + esc(M.foneBonito(p.whats)) + "</dd></div>" +
+      (p.obs ? "<div><dt>Recado</dt><dd>" + esc(p.obs) + "</dd></div>" : "") + "</dl>" +
+      (p.status === "pendente" ? '<button class="btn btn--pri" type="button" data-ir-pedido="' + p.id + '">Confirmar este pedido</button>' : "");
+  }
+
+  /* ---------- clientes ---------- */
+  function montarClientes() {
+    var busca = ($("#busca").value || "").trim().toLowerCase(), hoje = hojeK(), por = {};
+    M.pedidos().forEach(function (p) {
+      if (p.status === "recusado") return;
+      var k = p.whats; if (!por[k]) por[k] = { nome: p.nome, whats: p.whats, cpf: "", feitos: 0, ultimo: null, proximo: null, novo: !p.demo };
+      var c = por[k]; if (p.cpf) c.cpf = p.cpf; if (!p.demo) c.novo = true;
+      if (p.dia < hoje) { c.feitos++; if (!c.ultimo || p.dia > c.ultimo.dia) c.ultimo = p; }
+      else if (!c.proximo || p.dia < c.proximo.dia) c.proximo = p;
+    });
+    var l = Object.keys(por).map(function (k) { return por[k]; })
+      .filter(function (c) { return !busca || c.nome.toLowerCase().indexOf(busca) > -1 || c.whats.indexOf(busca.replace(/\D/g, "") || "§") > -1; })
+      .sort(function (a, b) { return (b.novo ? 1 : 0) - (a.novo ? 1 : 0) || a.nome.localeCompare(b.nome); });
+    $("#clientes").innerHTML = l.length ? l.map(function (c) {
+      return "<tr><td><b>" + esc(c.nome) + "</b>" + (c.cpf ? "<small>CPF " + esc(M.cpfMascarado(c.cpf)) + "</small>" : "") + '</td><td data-r="WhatsApp">' + esc(M.foneBonito(c.whats)) +
+        '</td><td data-r="Atendimentos" class="num">' + c.feitos + '</td><td data-r="Último serviço">' + (c.ultimo ? esc(nomesServ(c.ultimo)) + "<br><small>" + M.diaCurto(c.ultimo.dia) + "</small>" : "<small>primeira visita</small>") +
+        '</td><td data-r="Próximo horário">' + (c.proximo ? M.diaCurto(c.proximo.dia) + " às " + M.hhmm(c.proximo.ini) + (c.proximo.status === "pendente" ? "<br><small>a confirmar</small>" : "") : "<small>nenhum</small>") + "</td></tr>";
+    }).join("") : '<tr><td colspan="5">Ninguém com esse nome ou número.</td></tr>';
+  }
+
+  /* ---------- ajustes ---------- */
+  function montarAjustes() {
+    var a = M.ajustes();
+    $$('input[name="fim"]').forEach(function (r) { r.checked = r.value === a.fim; });
+    $$('input[name="cpf"]').forEach(function (r) { r.checked = r.value === a.cpf; });
+  }
+
+  /* ---------- geral ---------- */
+  function render(novos) {
+    montarPedidos(novos);
+    if (aba === "agenda") { montarSemana(); montarDia(); }
+    if (aba === "clientes") montarClientes();
+  }
+
+  function irAba(nova, foco) {
+    aba = nova;
+    $$(".abas button").forEach(function (b) { if (b.dataset.aba === nova) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    $$(".aba").forEach(function (s) { s.hidden = s.dataset.aba !== nova; });
+    if (nova === "ajustes") montarAjustes();
+    render();
+    if (foco) { var h = $('.aba[data-aba="' + nova + '"] h1'); if (h) h.focus(); }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    M.prepararDemo();
+    pendentes().forEach(function (p) { vistos[p.id] = 1; });
+    irAba("pedidos");
+
+    $(".abas").addEventListener("click", function (e) { var b = e.target.closest("[data-aba]"); if (b) irAba(b.dataset.aba, true); });
+    $("#pedidos").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-acao]"); if (!b) return;
+      acaoPedido(b.closest("[data-id]").dataset.id, b.dataset.acao);
+    });
+    $("#semana").addEventListener("click", function (e) { var b = e.target.closest("[data-dia]"); if (!b) return; diaAgenda = b.dataset.dia; selecionado = null; montarSemana(); montarDia(); });
+    $("#tl").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (!b) return; selecionado = b.dataset.id; montarDia(); if (innerWidth < 1100) $("#detalhe").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    $("#detalhe").addEventListener("click", function (e) { var b = e.target.closest("[data-ir-pedido]"); if (!b) return; abertoConfirmar = b.dataset.irPedido; irAba("pedidos"); var ta = $("#msg-" + abertoConfirmar); if (ta) { ta.scrollIntoView({ block: "center" }); ta.focus({ preventScroll: true }); } });
+    $("#busca").addEventListener("input", montarClientes);
+    $$('input[name="fim"],input[name="cpf"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        var a = M.ajustes(); a[r.name] = r.value; M.salvarAjustes(a);
+        toast("Salvo. O agendamento da cliente já mudou.");
+      });
+    });
+    var zerar = $("#zerar"), armado = false;
+    zerar.addEventListener("click", function () {
+      if (!armado) { armado = true; zerar.textContent = "Toque de novo pra apagar"; setTimeout(function () { armado = false; zerar.textContent = "Recomeçar"; }, 4000); return; }
+      ["mare.pedidos", "mare.diasDemo", "mare.ajustes", "mare.meus", "mare.rascunho"].forEach(function (k) { localStorage.removeItem(k); });
+      armado = false; zerar.textContent = "Recomeçar";
+      M.prepararDemo(); vistos = {}; pendentes().forEach(function (p) { vistos[p.id] = 1; });
+      montarAjustes(); render(); toast("Demonstração recomeçada.");
+    });
+
+    // Pedido novo vindo do agendamento (outra aba): aparece na hora.
+    window.addEventListener("storage", function (e) {
+      if (e.key !== M.K.pedidos) { if (e.key === M.K.ajustes && aba === "ajustes") montarAjustes(); return; }
+      var novos = pendentes().filter(function (p) { return !vistos[p.id]; }).map(function (p) { vistos[p.id] = 1; return p; });
+      render(novos.map(function (p) { return p.id; }));
+      if (novos.length) toast("Pedido novo de " + novos[0].nome.split(" ")[0] + " · " + M.diaCurto(novos[0].dia) + " às " + M.hhmm(novos[0].ini));
+    });
+    setInterval(function () { if (aba === "pedidos" && !abertoConfirmar) montarPedidos(); }, 60000);
+  });
+})();

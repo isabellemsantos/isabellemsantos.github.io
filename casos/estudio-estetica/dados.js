@@ -1,0 +1,197 @@
+/* =========================================================
+   STUDIO MARÉ ESTÉTICA (negócio fictício, projeto conceito)
+   Configuração do estúdio + "banco" da demonstração.
+
+   Pra um cliente novo: troque só o bloco ESTUDIO.
+   Na demonstração, os pedidos ficam no navegador de quem testa
+   (localStorage). Na versão real, ficam na conta Google do estúdio.
+   ========================================================= */
+try { if (window.top !== window.self) document.documentElement.classList.add("embutido"); } catch (e) { document.documentElement.classList.add("embutido"); }
+
+window.ESTUDIO = {
+  nome: "Studio Maré",
+  completo: "Studio Maré Estética",
+  bairro: "Vila Mariana, São Paulo",
+  fuso: "America/Sao_Paulo",
+  diasAbertos: [2, 3, 4, 5, 6],      // 0 = domingo ... 6 = sábado
+  abre: "09:00",
+  fecha: "19:00",
+  almoco: ["12:30", "13:30"],
+  intervaloMin: 30,                  // de quanto em quanto tempo começa um horário
+  antecedenciaMin: 60,               // não deixa marcar em cima da hora
+  diasParaFrente: 14,
+  avaliacaoMin: 15,                  // avaliação antes de serviço especializado, na 1ª vez
+  categorias: [
+    { id: "rosto", nome: "Rosto" },
+    { id: "sobrancelha", nome: "Sobrancelha" },
+    { id: "cilios", nome: "Cílios" },
+    { id: "corpo", nome: "Corpo" },
+    { id: "pes", nome: "Pés" }
+  ],
+  // avaliacao: true = na primeira vez, entram 15 min de avaliação antes (sem custo)
+  // junto: serviços que fazem sentido no mesmo horário (aparecem como sugestão)
+  servicos: [
+    { id: "limpeza", cat: "rosto", nome: "Limpeza de pele", min: 60, preco: 140, desc: "Extração, máscara calmante e protetor solar.", junto: ["sobrancelha"] },
+    { id: "peeling", cat: "rosto", nome: "Limpeza com peeling", min: 90, preco: 220, desc: "Limpeza completa com peeling suave pra renovar a pele.", avaliacao: true },
+    { id: "hidratacao", cat: "rosto", nome: "Hidratação facial", min: 45, preco: 110, desc: "Máscara e massagem facial pra pele ressecada." },
+    { id: "sobrancelha", cat: "sobrancelha", nome: "Design de sobrancelha", min: 30, preco: 55, desc: "Pinça e linha, com mapeamento do formato.", junto: ["lifting"] },
+    { id: "henna", cat: "sobrancelha", nome: "Design com henna", min: 45, preco: 75, desc: "Design mais henna, dura de 7 a 15 dias." },
+    { id: "brow", cat: "sobrancelha", nome: "Brow lamination", min: 60, preco: 150, desc: "Fios alinhados e penteados pra cima.", avaliacao: true },
+    { id: "lifting", cat: "cilios", nome: "Lash lifting", min: 60, preco: 140, desc: "Curvatura dos seus fios, sem extensão.", avaliacao: true, junto: ["sobrancelha"] },
+    { id: "extensao", cat: "cilios", nome: "Extensão fio a fio", min: 120, preco: 220, desc: "Um fio sintético em cada fio natural.", avaliacao: true },
+    { id: "drenagem", cat: "corpo", nome: "Drenagem linfática", min: 60, preco: 120, desc: "Pressão leve, corpo todo." },
+    { id: "relaxante", cat: "corpo", nome: "Massagem relaxante", min: 60, preco: 130, desc: "Pressão média, com óleo morno." },
+    { id: "pes", cat: "pes", nome: "Spa dos pés", min: 45, preco: 70, desc: "Esfoliação, hidratação e massagem." }
+  ],
+  // Ajustes que a dona muda no painel (aqui só o padrão)
+  padrao: {
+    fim: "sistema",   // "sistema": o pedido entra no painel | "whatsapp": a ficha vai pelo WhatsApp
+    cpf: "opcional"   // "nao" | "opcional" | "obrigatorio"
+  }
+};
+
+(function () {
+  var E = window.ESTUDIO;
+  var K = { pedidos: "mare.pedidos", dias: "mare.diasDemo", ajustes: "mare.ajustes" };
+  var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  var DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+  function ler(k, padrao) {
+    try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? padrao : v; } catch (e) { return padrao; }
+  }
+  function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  var min = function (t) { var p = String(t).split(":"); return +p[0] * 60 + +p[1]; };
+  var hhmm = function (m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+  var real = function (n) { return "R$ " + Number(n).toLocaleString("pt-BR"); };
+  var duracao = function (m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? String(r).padStart(2, "0") : "") : r + " min"; };
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var servico = function (id) { return E.servicos.filter(function (s) { return s.id === id; })[0]; };
+
+  // "Hoje" no fuso do estúdio, não no do aparelho de quem abre.
+  function agora() {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: E.fuso, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+    } catch (e) { return new Date(); }
+  }
+  function chave(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function deChave(k) { var p = k.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function diaLongo(k) { var d = deChave(k); return DIAS_LONGOS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()]; }
+  function diaCurto(k) { var d = deChave(k); return DIAS[d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); }
+
+  /* ---------- agenda de demonstração (clientes fictícias) ---------- */
+  var NOMES = ["Camila Rocha", "Juliana Prado", "Bianca Lemos", "Fernanda Alves", "Larissa Duarte", "Patrícia Moura", "Renata Campos", "Tatiane Freitas", "Aline Nogueira", "Beatriz Souza", "Carolina Dias", "Daniela Reis", "Gabriela Torres", "Helena Castro", "Isabela Pires", "Mariana Lopes", "Natália Ramos", "Paula Mendes", "Sabrina Costa", "Vanessa Lima"];
+  function semente(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+
+  function gerarDia(k, hoje) {
+    var rnd = semente("mare" + k), lista = [], ini = min(E.abre), fim = min(E.fecha), a0 = min(E.almoco[0]), a1 = min(E.almoco[1]);
+    var m = ini + Math.floor(rnd() * 3) * 30, qtd = 0;
+    while (m < fim && qtd < 5) {
+      if (rnd() < 0.45) { m += 30 * (1 + Math.floor(rnd() * 4)); continue; }
+      var s = E.servicos[Math.floor(rnd() * E.servicos.length)], ids = [s.id], total = s.min;
+      if (s.junto && rnd() < 0.4) { ids.push(s.junto[0]); total += servico(s.junto[0]).min; }
+      if (m < a1 && m + total > a0) { m = a1; continue; }
+      if (m + total > fim) break;
+      var nome = NOMES[Math.floor(rnd() * NOMES.length)];
+      var diff = (deChave(k) - hoje) / 864e5;
+      var status = diff < 0 ? "confirmado" : diff <= 2 && rnd() < 0.3 ? "pendente" : "confirmado";
+      lista.push({
+        id: "D" + k.replace(/-/g, "") + qtd, demo: true, criado: Date.now(), nome: nome,
+        whats: "119" + String(Math.floor(10000000 + semente(nome)() * 89999999)), email: "", cpf: "",
+        canal: rnd() < 0.7 ? "whatsapp" : "email", servicos: ids, primeira: [], dia: k, ini: m, fim: m + total,
+        status: status, origem: "sistema", obs: ""
+      });
+      m += total + (rnd() < 0.5 ? 0 : 30); qtd++;
+    }
+    return lista;
+  }
+
+  // Garante agenda de demonstração da semana passada até o fim da janela de agendamento.
+  function prepararDemo() {
+    var hoje = agora(); hoje.setHours(0, 0, 0, 0);
+    var feitos = ler(K.dias, {}), pedidos = ler(K.pedidos, []), mudou = false;
+    for (var i = -7; i <= E.diasParaFrente; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      var k = chave(d);
+      if (feitos[k]) continue;
+      pedidos = pedidos.concat(gerarDia(k, hoje)); feitos[k] = 1; mudou = true;
+    }
+    if (mudou) { gravar(K.pedidos, pedidos); gravar(K.dias, feitos); }
+  }
+
+  function pedidos() { return ler(K.pedidos, []); }
+  function salvarPedidos(l) { return gravar(K.pedidos, l); }
+  function ajustes() { var a = ler(K.ajustes, {}); return { fim: a.fim || E.padrao.fim, cpf: a.cpf || E.padrao.cpf }; }
+  function salvarAjustes(a) { gravar(K.ajustes, a); }
+
+  // Horário ocupado = pedido pendente ou confirmado (pendente segura o horário até a dona responder).
+  function ocupados(k, ignorarId) {
+    return pedidos().filter(function (p) { return p.dia === k && p.id !== ignorarId && (p.status === "pendente" || p.status === "confirmado"); });
+  }
+
+  // Lista de horários de início que cabem a duração total, sem bater em almoço, outro atendimento ou fechamento.
+  function horarios(k, total) {
+    var d = deChave(k), limite = new Date(agora().getTime() + E.antecedenciaMin * 60000);
+    var ini = min(E.abre), fim = min(E.fecha), a0 = min(E.almoco[0]), a1 = min(E.almoco[1]);
+    var ocup = ocupados(k), lista = [];
+    for (var m = ini; m + total <= fim; m += E.intervaloMin) {
+      var q = new Date(d); q.setHours(0, m, 0, 0);
+      if (q < limite) continue;
+      var bate = (m < a1 && m + total > a0) || ocup.some(function (p) { return m < p.fim && m + total > p.ini; });
+      lista.push({ m: m, livre: !bate });
+    }
+    return lista;
+  }
+
+  function codigo(id) { return "MAR-" + String(id).slice(-4).toUpperCase(); }
+  function novoId() { return "P" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function linhaWhats(n) {
+    var d = String(n || "").replace(/\D/g, "");
+    if (d.length === 10 || d.length === 11) d = "55" + d;
+    return d;
+  }
+  function foneBonito(n) {
+    var d = String(n || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+    return d.replace(/^(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+  }
+  function cpfValido(c) {
+    c = String(c).replace(/\D/g, "");
+    if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+    for (var t = 9; t < 11; t++) {
+      var s = 0;
+      for (var i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+      if (((s * 10) % 11) % 10 !== +c[t]) return false;
+    }
+    return true;
+  }
+  function cpfMascarado(c) { c = String(c || "").replace(/\D/g, ""); return c.length === 11 ? "***." + c.slice(3, 6) + "." + c.slice(6, 9) + "-**" : ""; }
+
+  function totais(ids, primeira) {
+    var t = { min: 0, preco: 0, aval: 0 };
+    ids.forEach(function (id) { var s = servico(id); if (!s) return; t.min += s.min; t.preco += s.preco; if (s.avaliacao && primeira.indexOf(id) > -1) t.aval = E.avaliacaoMin; });
+    t.min += t.aval;
+    return t;
+  }
+
+  // Mensagem de confirmação que a dona manda pra cliente.
+  function msgConfirmacao(p) {
+    var nomes = p.servicos.map(function (id) { return servico(id).nome; }).join(" + ");
+    return "Oi, " + p.nome.split(" ")[0] + "! Seu horário no " + E.completo + " está confirmado:\n\n" +
+      nomes + "\n" + diaLongo(p.dia) + ", das " + hhmm(p.ini) + " às " + hhmm(p.fim) + "\nPedido " + codigo(p.id) + "\n\n" +
+      "Se precisar remarcar, é só responder esta mensagem. Até lá!";
+  }
+
+  window.MARE = {
+    K: K, ler: ler, gravar: gravar, min: min, hhmm: hhmm, real: real, duracao: duracao, esc: esc, servico: servico,
+    agora: agora, chave: chave, deChave: deChave, diaLongo: diaLongo, diaCurto: diaCurto, DIAS: DIAS, DIAS_LONGOS: DIAS_LONGOS, MESES: MESES,
+    prepararDemo: prepararDemo, pedidos: pedidos, salvarPedidos: salvarPedidos, ajustes: ajustes, salvarAjustes: salvarAjustes,
+    horarios: horarios, codigo: codigo, novoId: novoId, linhaWhats: linhaWhats, foneBonito: foneBonito, cpfValido: cpfValido,
+    cpfMascarado: cpfMascarado, totais: totais, msgConfirmacao: msgConfirmacao
+  };
+})();
