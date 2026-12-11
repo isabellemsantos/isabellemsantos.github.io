@@ -140,6 +140,9 @@ legend{padding:0;margin:10px 0 0}
 .caixa{display:flex;align-items:flex-start;gap:12px;margin-top:16px;cursor:pointer;font-size:15.5px;line-height:1.45;min-height:44px}
 .caixa input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--marca)}
 .bairro{margin-top:18px}
+.aviso{margin-top:12px;padding:14px 16px;border-radius:12px;background:#FFF4E0;border:1px solid #F0D7A8;font-size:15px;line-height:1.45}
+.aviso .btn{margin-top:10px}
+.btn--peq{min-height:44px;padding:0 18px;font-size:15px}
 
 /* ficha */
 .ficha{margin-top:24px;border:1.5px solid var(--linha);border-radius:16px;background:var(--papel);overflow:hidden}
