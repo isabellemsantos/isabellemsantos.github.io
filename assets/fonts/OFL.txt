@@ -13,6 +13,7 @@ Texto completo da licença: https://openfontlicense.org/open-font-license-offici
 - Barlow — Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 - Big Shoulders Display — Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
 - Gloock — Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)
+- Instrument Serif — Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 Os arquivos .woff2 desta pasta são subconjuntos (só caracteres latinos) das fontes originais,
 baixados do Google Fonts, sem outras alterações.
