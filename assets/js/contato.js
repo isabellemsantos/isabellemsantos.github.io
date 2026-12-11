@@ -5,5 +5,5 @@
    ========================================================= */
 window.CONTATO = {
   whatsapp: "11910340810",
-  email: ""   // vazio = a linha do e-mail some do site
+  email: "isamendonca.digital@gmail.com"   // vazio = a linha do e-mail some do site
 };
