@@ -200,3 +200,29 @@ html:not(.js) .msg{opacity:1;transform:none}
   .msg{opacity:1!important;transform:none!important;animation:none!important}
   *{transition-duration:.01ms!important}
 }
+
+/* comparação: lista genérica x página da marca */
+.compara{display:grid;gap:20px}
+@media (min-width:860px){.compara{grid-template-columns:1fr 1fr;gap:28px}}
+.compara__col{border-radius:var(--r);padding:26px 24px 28px;background:var(--areia)}
+.compara__col--nova{background:var(--noite);color:#F3EEF0}
+.compara__col h3{font-size:22px;font-weight:700;margin-bottom:18px}
+.compara__nota{margin:18px 0 0;padding:0 0 0 20px;display:grid;gap:8px;color:var(--tinta-2)}
+.compara__col--nova .compara__nota{color:#D9D0D4;margin-top:0}
+.compara__nota li::marker{color:var(--acento)}
+.compara__col--nova .compara__nota li::marker{color:#F49AB8}
+.lista-gen{max-width:300px;margin:0 auto;padding:24px 18px;border-radius:22px;background:#E4DED5;display:grid;gap:9px;justify-items:center}
+.lista-gen__foto{width:58px;height:58px;border-radius:50%;background:#C9C1B5}
+.lista-gen b{font-size:15px;margin-bottom:6px}
+.lista-gen span:not(.lista-gen__foto){width:100%;padding:12px;border-radius:999px;background:#fff;text-align:center;font-size:14.5px;font-weight:600;color:var(--tinta-2)}
+
+/* demonstração com um aparelho */
+.demo-unica{display:grid;gap:32px;align-items:center}
+@media (min-width:900px){.demo-unica{grid-template-columns:380px minmax(0,1fr);gap:56px}}
+.demo-unica .aparelho{max-width:380px;width:100%;justify-self:center}
+@media (max-width:899.98px){.demo-unica .aparelho iframe{height:min(720px,80svh)}}
+.demo-unica__texto{display:grid;gap:18px;justify-items:start;max-width:520px}
+.demo-unica__texto>p{color:var(--tinta-2);font-size:17.5px}
+.mensagem-exemplo{background:#DCF3D9;border-radius:16px 4px 16px 16px;padding:14px 16px;font-size:16.5px!important;line-height:1.5;color:var(--tinta)!important;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.mensagem-exemplo span{display:block;font-size:13px;font-weight:700;color:#2F6B3E;margin-bottom:6px}
+.real__col a{color:var(--tinta);font-weight:650}

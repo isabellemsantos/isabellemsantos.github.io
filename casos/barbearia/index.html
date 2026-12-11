@@ -5,160 +5,256 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Barbearia Ponto Sete: corte e barba no Cambuí (projeto conceito)</title>
-<meta name="description" content="Projeto conceito de link da bio para barbearia: serviços, preços, barbeiros, horários e WhatsApp numa página feita pro celular.">
-<meta name="theme-color" content="#14213D">
-<meta property="og:title" content="Link da bio para barbearia (projeto conceito)">
-<meta property="og:description" content="Caso de exemplo do portfólio de Isa Mendonça. Negócio e preços fictícios.">
+<title>Link da bio para barbearia: estudo de caso (projeto conceito) · Isa Mendonça</title>
+<meta name="description" content="Estudo de caso: página de link da bio com cara de marca para barbearia. Preço, barbeiro, horário e o pedido pronto no WhatsApp. Projeto conceito de Isa Mendonça.">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:title" content="Barbearia Ponto Sete: o link da bio que já responde">
+<meta property="og:description" content="Estudo de caso do portfólio de Isa Mendonça. Negócio e preços fictícios.">
 <meta property="og:image" content="https://isabellemsantos.github.io/casos/barbearia/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/caso.css">
+<script src="../../assets/js/js.js"></script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="conceito" role="note">
-  <p><b>Projeto conceito.</b> Barbearia, barbeiros e preços são fictícios. Feito por <a href="../../">Isa Mendonça</a>.</p>
-  <a class="conceito__link" href="#caso">Ver o caso</a>
-</div>
+<header class="topo">
+  <div class="wrap">
+    <a class="voltar" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Isa Mendonça</a>
+    <small><span class="longo">Estudo de caso · </span>projeto conceito</small>
+  </div>
+</header>
 
-<main id="topo">
-  <!-- ===== TOPO: nome, bairro e chamada ===== -->
-  <section class="heroi" aria-labelledby="t-heroi">
+<main id="conteudo">
+
+  <section class="hero" aria-labelledby="t-hero">
     <div class="wrap">
-      <p class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 28 28 12M17 30l13-13M10 23l13-13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Ponto Sete</p>
-      <h1 id="t-heroi">Barbearia no Cambuí, corte a partir de R$&nbsp;40</h1>
-      <p class="heroi__sub">Corte, barba e sobrancelha com hora marcada pelo WhatsApp. Terça a sábado, três barbeiros.</p>
-      <div class="botoes">
-        <a class="btn btn--principal" data-zap="Oi! Quero marcar um horário." href="#onde" data-esconde-barra>Marcar pelo WhatsApp</a>
-        <a class="btn btn--sec" href="#precos">Ver preços</a>
-      </div>
-      <div class="heroi__placa" aria-hidden="true">
-        <span>Corte e barba</span>
-        <b>R$&nbsp;70</b>
-        <span>terça a sábado</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PREÇOS: edite nome e valor de cada linha ===== -->
-  <section class="sec" id="precos" aria-labelledby="t-precos">
-    <div class="wrap">
-      <h2 id="t-precos">Preços</h2>
-      <ul class="tabela">
-        <li><span>Corte</span><span class="pontos" aria-hidden="true"></span><b>R$&nbsp;45</b></li>
-        <li><span>Barba com toalha quente</span><span class="pontos" aria-hidden="true"></span><b>R$&nbsp;35</b></li>
-        <li class="destaque"><span>Corte e barba</span><span class="pontos" aria-hidden="true"></span><b>R$&nbsp;70</b></li>
-        <li><span>Degradê navalhado</span><span class="pontos" aria-hidden="true"></span><b>R$&nbsp;55</b></li>
-        <li><span>Corte infantil, até 10 anos</span><span class="pontos" aria-hidden="true"></span><b>R$&nbsp;40</b></li>
-        <li><span>Sobrancelha</span><span class="pontos" aria-hidden="true"></span><b>R$&nbsp;15</b></li>
-        <li><span>Pezinho</span><span class="pontos" aria-hidden="true"></span><b>R$&nbsp;15</b></li>
-        <li><span>Platinado</span><span class="pontos" aria-hidden="true"></span><b>a partir de R$&nbsp;120</b></li>
-      </ul>
-      <p class="nota">Pix, cartão ou dinheiro. Chegou atrasado mais de 15 minutos? A gente encaixa no próximo horário livre.</p>
-    </div>
-  </section>
-
-  <!-- ===== BARBEIROS ===== -->
-  <section class="sec sec--claro" id="barbeiros" aria-labelledby="t-barb">
-    <div class="wrap">
-      <h2 id="t-barb">Quem corta</h2>
-      <ul class="barbeiros">
-        <li>
-          <span class="inicial" aria-hidden="true">D</span>
-          <div>
-            <h3>Dito</h3>
-            <p>Degradê, navalhado e risquinho.</p>
-            <a class="link" data-zap="Oi! Quero marcar com o Dito." href="#onde">Marcar com o Dito</a>
-          </div>
-        </li>
-        <li>
-          <span class="inicial inicial--2" aria-hidden="true">R</span>
-          <div>
-            <h3>Rafa</h3>
-            <p>Barba desenhada e toalha quente.</p>
-            <a class="link" data-zap="Oi! Quero marcar com o Rafa." href="#onde">Marcar com o Rafa</a>
-          </div>
-        </li>
-        <li>
-          <span class="inicial inicial--3" aria-hidden="true">L</span>
-          <div>
-            <h3>Lu</h3>
-            <p>Corte na tesoura e corte infantil.</p>
-            <a class="link" data-zap="Oi! Quero marcar com a Lu." href="#onde">Marcar com a Lu</a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== ONDE E QUANDO ===== -->
-  <section class="sec" id="onde" aria-labelledby="t-onde">
-    <div class="wrap onde">
       <div>
-        <h2 id="t-onde">Cambuí, Campinas</h2>
-        <p class="onde__como">Mande no WhatsApp o serviço, o dia e se prefere algum barbeiro. A gente responde com os horários livres.</p>
-        <a class="btn btn--principal" data-zap="Oi! Quero marcar um horário." href="#onde" data-esconde-barra>Marcar pelo WhatsApp</a>
-        <a class="link link--mapa" href="https://www.openstreetmap.org/search?query=Cambu%C3%AD%20Campinas" target="_blank" rel="noopener">Ver o bairro no mapa</a>
+        <p class="selo-conceito"><i aria-hidden="true"></i>Link da bio · barbearia</p>
+        <h1 id="t-hero">O cliente sai do Instagram sabendo o preço. <span>E chega no WhatsApp pronto pra marcar.</span></h1>
+        <p class="lead">Uma página com a cara da barbearia no lugar da lista de links. Preço, barbeiro e horário à vista, e o pedido montado em três toques.</p>
+        <div class="acoes">
+          <a class="btn btn--pri" href="#demonstracao">Ver a página funcionando <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--sec" href="#investimento">Ver o investimento</a>
+        </div>
       </div>
-      <dl class="horas">
-        <div><dt>Terça a sexta</dt><dd>9h às 20h</dd></div>
-        <div><dt>Sábado</dt><dd>8h às 18h</dd></div>
-        <div><dt>Domingo e segunda</dt><dd>fechado</dd></div>
+      <dl class="ficha">
+        <div><dt>Negócio</dt><dd>Barbearia Ponto Sete<small>Fictícia. Três barbeiros, Cambuí, Campinas.</small></dd></div>
+        <div><dt>Entrega</dt><dd>Página da marca pro link da bio</dd></div>
+        <div><dt>Prazo</dt><dd>5 dias úteis</dd></div>
+        <div><dt>Investimento</dt><dd>A partir de R$ 690<small>+ R$ 49/mês de manutenção</small></dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- ===== NOTAS DO CASO (identidade da Isa) ===== -->
-  <section class="caso" id="caso" aria-labelledby="t-caso" data-esconde-barra>
+  <section class="secao" aria-labelledby="t-cena">
+    <div class="wrap cena">
+      <div class="cena__texto">
+        <h2 id="t-cena" class="sr">O problema</h2>
+        <p>Sábado, dez da manhã. Cadeira cheia, máquina na mão, mais dois esperando no sofá.</p>
+        <p>No direct, as mesmas perguntas de sempre. Quanto é o degradê, onde fica, se abre domingo, se o Dito tá hoje. Você responde no intervalo do corte, quando dá. O cliente que perguntou às dez vai cortar onde responderem primeiro.</p>
+        <p class="virada">Quem chega pelo Instagram já quer cortar. Só não pode ter que perguntar.</p>
+      </div>
+      <div class="zap" id="zap" aria-label="Exemplo de mensagens no direct de uma barbearia" role="img">
+        <div class="zap__cab"><i aria-hidden="true"></i><div>Direct<small>4 conversas novas</small></div></div>
+        <p class="msg">Fala! Quanto tá o degradê?<time>10:01</time></p>
+        <p class="msg">Onde fica a barbearia?<time>10:04</time></p>
+        <p class="msg">Vcs abrem domingo?<time>10:09</time></p>
+        <p class="msg msg--eu msg--tarde">Fala, mano! Degradê é 55. Fica no Cambuí. Domingo não abre<time>11:32</time></p>
+        <p class="msg">Já cortei aqui perto, valeu<time>11:40</time></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-lista">
     <div class="wrap">
-      <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
-      <h2 id="t-caso">Link da bio pra barbearia</h2>
-      <div class="caso__dois">
-        <div>
-          <h3>Antes</h3>
-          <p>A tabela de preço fica numa foto antiga dos destaques. O dono passa o dia respondendo "quanto é?", "onde fica?" e "abre sábado?" no direct, entre um corte e outro, e ninguém sabe qual barbeiro faz degradê.</p>
-        </div>
-        <div>
-          <h3>Com o link da bio</h3>
-          <p>O cliente abre a página pelo Instagram e já vê preço, barbeiro, dia e horário. Quando chama no WhatsApp, a mensagem chega pronta, às vezes até com o nome do barbeiro.</p>
-        </div>
+      <div class="secao__cab">
+        <h2 id="t-lista">Lista de links não responde nada</h2>
+        <p>A maioria dos links da bio é uma pilha de botões iguais. Quanto mais opções iguais na tela, mais a pessoa demora pra escolher. É a Lei de Hick, estudada desde 1952. Por isso a página da Ponto Sete tem uma ação principal: agendar.</p>
       </div>
-      <div class="real">
-        <h3>O que entra na versão real</h3>
-        <ul>
-          <li>Fotos de verdade dos cortes e do salão, enviadas pela barbearia.</li>
-          <li>Endereço completo com link pro mapa e link do Instagram.</li>
-          <li>Botões abrindo a conversa direto com o número da barbearia.</li>
-          <li>Domínio no nome do dono. Pra o cliente marcar sozinho, dá pra somar o <a href="../estudio-estetica/">agendamento online</a>.</li>
-        </ul>
-        <p>Aqui, como a barbearia não existe, os botões abrem o WhatsApp pra você escolher um contato.</p>
-      </div>
-      <div class="caso__preco">
-        <div>
-          <p class="caso__valor">Site ou link da bio a partir de R$&nbsp;690 <span>+ R$ 49/mês de manutenção, obrigatória nos 3 primeiros meses</span></p>
-          <p>Pronto em 5 dias úteis. O mesmo molde vira página de salão, manicure, estúdio de tatuagem ou pet shop: troca nome, cores, preços e horários.</p>
+      <div class="compara">
+        <div class="compara__col">
+          <h3>A lista genérica</h3>
+          <div class="lista-gen" aria-hidden="true">
+            <span class="lista-gen__foto"></span>
+            <b>@pontosete</b>
+            <span>Instagram</span><span>WhatsApp</span><span>Tabela de preços (PDF)</span><span>Localização</span><span>Promoções</span><span>Trabalhe conosco</span>
+          </div>
+          <ul class="compara__nota">
+            <li>Seis botões do mesmo tamanho, nenhum mais importante.</li>
+            <li>O preço está num PDF que abre pequeno no celular.</li>
+            <li>Não diz se está aberto nem quem corta.</li>
+          </ul>
         </div>
-        <div class="caso__botoes">
-          <a class="btn btn--isa" data-whats="Oi, Isa! Vi o caso da barbearia e quero um link da bio assim." href="../../#contato">Quero um link da bio assim</a>
-          <a class="link link--isa" href="../../#casos">Ver os outros casos</a>
+        <div class="compara__col compara__col--nova">
+          <h3>A página da barbearia</h3>
+          <ul class="compara__nota">
+            <li>Um botão que importa: agendar horário.</li>
+            <li>"Aberto agora, fecha às 20h", calculado pelo horário de verdade.</li>
+            <li>Preço e tempo de cada serviço em cards, sem abrir nada.</li>
+            <li>Quem corta o quê, com atalho pra marcar com cada barbeiro.</li>
+            <li>O pedido chega montado no WhatsApp.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="secao" id="demonstracao" aria-labelledby="t-demo">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-demo">Abra e teste</h2>
+        <p>Role a página, escolha um serviço e veja a mensagem que chega pra barbearia. Como a barbearia não existe, o WhatsApp abre pra você escolher um contato.</p>
+      </div>
+      <div class="demo-unica">
+        <div class="aparelho"><iframe src="bio/" title="Página do link da bio da Barbearia Ponto Sete" loading="lazy"></iframe></div>
+        <div class="demo-unica__texto">
+          <p class="mensagem-exemplo"><span>Assim chega no WhatsApp da barbearia</span>Oi! Vim pela página da Barbearia Ponto Sete.<br>Quero marcar corte e barba com o Dito, amanhã à tarde.<br>Tem horário?</p>
+          <p>Toda mensagem que vem da página começa igual. Dá pra saber, sem nenhuma ferramenta de rastreamento, quantos clientes chegaram por ela.</p>
+          <a class="btn btn--sec" href="bio/">Abrir a página em tela cheia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-dec">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-dec">O que eu decidi, e por quê</h2>
+        <p>Cada parte da página responde uma pergunta antes de ela virar mensagem.</p>
+      </div>
+      <div class="decisoes">
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Uma ação principal, no polegar</h3>
+          <p>"Agendar horário" aparece no topo e fica preso embaixo da tela enquanto o cliente rola. Nada compete com ele.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>"Aberto agora" de verdade</h3>
+          <p>A página olha o dia e a hora de Brasília e diz se está aberto, até que horas, ou quando abre. Responde o "vocês abrem hoje?".</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Preço em card, não em PDF</h3>
+          <p>Os mais pedidos viram banners grandes. O resto fica em cards com preço e tempo. Um toque no card já começa o pedido.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Pedido montado em três toques</h3>
+          <p>Serviço, barbeiro e quando. A mensagem sai pronta, com valor e tempo somados. Ninguém precisa digitar nada.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Quem corta o quê</h3>
+          <p>Cada barbeiro com a sua especialidade e um atalho "Agendar com o Dito". Quem tem barbeiro preferido marca direto com ele.</p>
+        </div>
+        <div class="decisao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L4 14h7l-1 7 9-11h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Leve, sem cookies</h3>
+          <p>Sem ferramenta de rastreamento nem cookie de terceiros. A página abre rápido no 4G, e você não precisa de aviso de cookies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-ganho">
+    <div class="wrap">
+      <div class="secao__cab"><h2 id="t-ganho">O que muda no seu dia</h2></div>
+      <div class="ganhos">
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Menos "quanto é?" e "onde fica?" no direct.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A mensagem chega dizendo o serviço, o barbeiro e o período.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>O link da bio passa a ter a cara da barbearia, não de uma lista qualquer.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Mudou o preço? Eu atualizo na manutenção, sem você mexer em nada.</li>
+        </ul>
+        <div class="medir">
+          <h3>O que a gente mede no primeiro mês</h3>
+          <p>Sem promessa de número. As mensagens que vêm da página começam iguais, então dá pra contar.</p>
+          <ol>
+            <li>Quantos pedidos chegaram pela página</li>
+            <li>Quais serviços mais pedem</li>
+            <li>Quais dias e períodos mais procuram</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-real">
+    <div class="wrap">
+      <div class="secao__cab">
+        <h2 id="t-real">Como fica na sua barbearia</h2>
+        <p>A demonstração mostra o molde. A versão de verdade leva as suas fotos, os seus preços e o seu número.</p>
+      </div>
+      <div class="real">
+        <div class="real__col">
+          <h3>Na versão real</h3>
+          <ul>
+            <li><b>Fotos de verdade</b> dos cortes, dos barbeiros e do salão.</li>
+            <li><b>O seu WhatsApp</b> abrindo direto a conversa.</li>
+            <li><b>Endereço com mapa</b> e link do Instagram.</li>
+            <li><b>Um endereço seu</b>, como pontosete.com.br. O registro é pago à parte e fica no seu nome.</li>
+          </ul>
+        </div>
+        <div class="real__col">
+          <h3>O que não está incluído</h3>
+          <ul>
+            <li>Mostrar os horários livres e marcar sozinho. Isso é o <a href="../estudio-estetica/">agendamento online</a>, que dá pra somar depois.</li>
+            <li>Pagamento ou sinal pela página.</li>
+            <li>Produção das fotos. Dá pra começar com as do celular, eu trato e recorto.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="investimento" aria-labelledby="t-inv">
+    <div class="wrap preco">
+      <div>
+        <h2 id="t-inv" class="sr">Investimento</h2>
+        <p class="preco__valor">R$ 690 <small>+ R$ 49/mês de manutenção</small></p>
+        <p class="preco__nota">A manutenção é obrigatória nos 3 primeiros meses, R$ 837 no total. Depois, você cancela quando quiser. O valor final depende de quantas seções e ajustes a sua barbearia precisa.</p>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Página com o nome, as cores e as fotos da barbearia</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Serviços, preços, barbeiros e horários</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Pedido de horário montado pro WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Pronto em 5 dias úteis</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Na manutenção: troca de preço, foto e horário, e cópia de segurança</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fecho" aria-labelledby="t-fecho">
+    <div class="wrap">
+      <div>
+        <h2 id="t-fecho">Quer ver onde o seu atendimento trava?</h2>
+        <p>Me conta como os clientes chegam até você hoje. Eu monto o mapa do seu atendimento e te mostro o que dá pra tirar das suas mãos.</p>
+      </div>
+      <div class="fecho__lado">
+        <a class="btn btn--acento" href="../../diagnostico/?caso=barbearia">Pedir meu diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <small>Grátis, leva 15 minutos e não te obriga a nada.</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="proximo" aria-label="Próximo caso">
+      <span>Próximo caso</span>
+      <a href="../oficina/">Oficina Torque Certo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
 </main>
 
-<footer class="rodape" data-esconde-barra>
-  <div class="wrap"><p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Barbearia Ponto Sete é um negócio fictício.</p></div>
+<footer class="rodape">
+  <div class="wrap">
+    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. A Barbearia Ponto Sete é fictícia, assim como os barbeiros e os preços.</p>
+  </div>
 </footer>
 
-<div class="barra" inert>
-  <a class="btn btn--principal" data-zap="Oi! Quero marcar um horário." href="#onde">Marcar pelo WhatsApp</a>
-</div>
-
-<script src="../../assets/js/contato.js"></script>
-<script src="../../assets/js/isa.js"></script>
-<script src="zap.js"></script>
+<script src="../../assets/js/caso.js"></script>
 </body>
 </html>
