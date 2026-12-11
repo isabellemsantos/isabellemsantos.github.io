@@ -61,6 +61,7 @@ window.ESTUDIO = {
     try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? padrao : v; } catch (e) { return padrao; }
   }
   function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function tirar(k) { try { localStorage.removeItem(k); } catch (e) { /* navegador bloqueou */ } }
 
   var min = function (t) { var p = String(t).split(":"); return +p[0] * 60 + +p[1]; };
   var hhmm = function (m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
@@ -101,7 +102,7 @@ window.ESTUDIO = {
       var status = diff < 0 ? "confirmado" : diff <= 2 && rnd() < 0.3 ? "pendente" : "confirmado";
       lista.push({
         id: "D" + k.replace(/-/g, "") + qtd, demo: true, criado: Date.now(), nome: nome,
-        whats: "119" + String(Math.floor(10000000 + semente(nome)() * 89999999)), email: "", cpf: "",
+        whats: "1190000" + String(Math.floor(1000 + semente(nome)() * 8999)), email: "", cpf: "",
         canal: rnd() < 0.7 ? "whatsapp" : "email", servicos: ids, primeira: [], dia: k, ini: m, fim: m + total,
         status: status, origem: "sistema", obs: ""
       });
@@ -188,7 +189,7 @@ window.ESTUDIO = {
   }
 
   window.MARE = {
-    K: K, ler: ler, gravar: gravar, min: min, hhmm: hhmm, real: real, duracao: duracao, esc: esc, servico: servico,
+    K: K, ler: ler, gravar: gravar, tirar: tirar, min: min, hhmm: hhmm, real: real, duracao: duracao, esc: esc, servico: servico,
     agora: agora, chave: chave, deChave: deChave, diaLongo: diaLongo, diaCurto: diaCurto, DIAS: DIAS, DIAS_LONGOS: DIAS_LONGOS, MESES: MESES,
     prepararDemo: prepararDemo, pedidos: pedidos, salvarPedidos: salvarPedidos, ajustes: ajustes, salvarAjustes: salvarAjustes,
     horarios: horarios, codigo: codigo, novoId: novoId, linhaWhats: linhaWhats, foneBonito: foneBonito, cpfValido: cpfValido,

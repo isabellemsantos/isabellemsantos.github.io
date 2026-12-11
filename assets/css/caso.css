@@ -89,7 +89,7 @@ p{margin:0}
 .zap__cab i{width:34px;height:34px;border-radius:50%;background:#CFC6B8;flex:none}
 .zap__cab small{display:block;font-weight:500;color:var(--tinta-2);font-size:13px}
 .msg{background:#fff;border-radius:4px 16px 16px 16px;padding:9px 13px 7px;max-width:82%;font-size:15.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06);opacity:0;transform:translateY(8px)}
-.msg time{display:block;text-align:right;font-size:11.5px;color:#8B8378;margin-top:2px}
+.msg time{display:block;text-align:right;font-size:11.5px;color:#6A6258;margin-top:2px}
 .msg--eu{justify-self:end;background:#DCF3D9;border-radius:16px 4px 16px 16px}
 .msg--tarde time{color:var(--acento);font-weight:650}
 .zap.ver .msg{animation:msg .5s cubic-bezier(.2,.8,.2,1) forwards}

@@ -2,8 +2,8 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var CASOS = { "estudio-estetica": "Studio Maré (agendamento online)", "barbearia": "Barbearia Ponto Sete (site)", "oficina": "Oficina Torque Certo (painel)" };
-  var caso = CASOS[new URLSearchParams(location.search).get("caso")] || "";
+  var CASOS = { "estudio-estetica": "Studio Maré (agendamento online)", "barbearia": "Barbearia Ponto Sete (link da bio)", "oficina": "Oficina Torque Certo (painel)" };
+  var qc = new URLSearchParams(location.search).get("caso"), caso = Object.prototype.hasOwnProperty.call(CASOS, qc) ? CASOS[qc] : "";
   var form = $("#form-diag");
 
   function marcados(nome) { return $$('input[name="' + nome + '"]:checked').map(function (i) { return i.value; }); }

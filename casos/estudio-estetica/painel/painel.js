@@ -76,7 +76,7 @@
     var msg = ($("#msg-" + id) || {}).value || M.msgConfirmacao(p);
     atualizar(id, { status: "confirmado", avisado: acao === "so" ? "" : acao });
     abertoConfirmar = null;
-    if (acao === "whats") window.open("https://wa.me/" + M.linhaWhats(p.whats) + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    if (acao === "whats") window.open("https://wa.me/" + (p.demo ? "" : M.linhaWhats(p.whats)) + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     render();
     toast(acao === "email" ? "Confirmado. Na versão real, o e-mail sai sozinho; aqui é simulação." : acao === "whats" ? "Confirmado. A mensagem abriu pronta no WhatsApp." : "Confirmado.");
   }
@@ -97,7 +97,7 @@
   }
 
   function montarDia() {
-    var k = diaAgenda, ini = M.min(E.abre), fim = M.min(E.fecha), px = 1.15, a0 = M.min(E.almoco[0]), a1 = M.min(E.almoco[1]);
+    var k = diaAgenda, ini = M.min(E.abre), fim = M.min(E.fecha), px = 1.5, a0 = M.min(E.almoco[0]), a1 = M.min(E.almoco[1]);
     var aberto = E.diasAbertos.indexOf(M.deChave(k).getDay()) > -1;
     var l = M.pedidos().filter(function (p) { return p.dia === k && (p.status === "confirmado" || p.status === "pendente"); }).sort(function (a, b) { return a.ini - b.ini; });
     $("#sub-ag").textContent = cap(M.diaLongo(k)) + " · " + (l.length === 1 ? "1 atendimento" : l.length + " atendimentos");
@@ -193,7 +193,7 @@
     var zerar = $("#zerar"), armado = false;
     zerar.addEventListener("click", function () {
       if (!armado) { armado = true; zerar.textContent = "Toque de novo pra apagar"; setTimeout(function () { armado = false; zerar.textContent = "Recomeçar"; }, 4000); return; }
-      ["mare.pedidos", "mare.diasDemo", "mare.ajustes", "mare.meus", "mare.rascunho"].forEach(function (k) { localStorage.removeItem(k); });
+      ["mare.pedidos", "mare.diasDemo", "mare.ajustes", "mare.meus", "mare.rascunho"].forEach(M.tirar);
       armado = false; zerar.textContent = "Recomeçar";
       M.prepararDemo(); vistos = {}; pendentes().forEach(function (p) { vistos[p.id] = 1; });
       montarAjustes(); render(); toast("Demonstração recomeçada.");
@@ -203,9 +203,11 @@
     window.addEventListener("storage", function (e) {
       if (e.key !== M.K.pedidos) { if (e.key === M.K.ajustes && aba === "ajustes") montarAjustes(); return; }
       var novos = pendentes().filter(function (p) { return !vistos[p.id]; }).map(function (p) { vistos[p.id] = 1; return p; });
+      var ta = abertoConfirmar && $("#msg-" + abertoConfirmar), texto = ta && ta.value;
       render(novos.map(function (p) { return p.id; }));
+      var ta2 = abertoConfirmar && $("#msg-" + abertoConfirmar); if (ta2 && texto != null) ta2.value = texto;
       if (novos.length) toast("Pedido novo de " + novos[0].nome.split(" ")[0] + " · " + M.diaCurto(novos[0].dia) + " às " + M.hhmm(novos[0].ini));
     });
-    setInterval(function () { if (aba === "pedidos" && !abertoConfirmar) montarPedidos(); }, 60000);
+    setInterval(function () { if (aba === "pedidos" && !abertoConfirmar && !$("#pedidos").contains(document.activeElement)) montarPedidos(); }, 60000);
   });
 })();
