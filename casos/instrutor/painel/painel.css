@@ -1,6 +1,6 @@
 /* Volante Calmo (fictício): painel da Lu. Pensado primeiro pro celular, entre uma aula e outra. */
 .painel-app{background:var(--fundo);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-@media (min-width:900px){.painel-app{padding-bottom:0}}
+@media (min-width:760px){.painel-app{padding-bottom:0}}
 .conceito{gap:6px 18px}
 .longo{display:inline}
 @media (max-width:519.98px){.longo{display:none}}
@@ -17,7 +17,7 @@
 .p-abas button:hover{color:var(--tinta)}
 .p-abas button[aria-current="page"]{color:var(--verde-esc);background:var(--verde-claro)}
 .conta{position:absolute;top:5px;left:calc(50% + 6px);font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--amarelo);color:var(--tinta);font:800 12px/20px var(--texto);text-align:center}
-@media (min-width:900px){
+@media (min-width:760px){
   .p-abas{position:sticky;top:0;bottom:auto;display:flex;gap:4px;max-width:calc(1120px + var(--gut)*2);margin:0 auto;padding:8px var(--gut);background:color-mix(in srgb,var(--fundo) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0;border-bottom:1px solid var(--linha);box-shadow:none}
   .p-abas button{flex-direction:row;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-size:15px}
   .p-abas svg{width:19px;height:19px}
@@ -161,9 +161,9 @@
 .p-recomeca{margin-top:28px;text-align:center}
 .aviso-flutua{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:12px 16px;border-radius:14px;background:var(--tinta);color:#fff;font-size:14.5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
 .aviso-flutua button{border:0;background:none;color:var(--amarelo);font:inherit;font-weight:800;cursor:pointer;min-height:40px;padding:0 4px}
-@media (min-width:900px){.aviso-flutua{bottom:28px}}
+@media (min-width:760px){.aviso-flutua{bottom:28px}}
 .curto{display:none}
 @media (max-width:519.98px){.curto{display:inline}.p-topo .marca{font-size:17px}}
-@media (min-width:900px){.p-abas{max-width:none;padding:8px max(var(--gut),calc((100% - 1120px)/2))}}
-@media (max-width:899.98px){.aviso-flutua{left:16px;right:16px;transform:none;max-width:none;justify-content:space-between}}
-@media (min-width:900px){.aviso-flutua{width:max-content;max-width:560px}}
+@media (min-width:760px){.p-abas{max-width:none;padding:8px max(var(--gut),calc((100% - 1120px)/2))}}
+@media (max-width:759.98px){.aviso-flutua{left:16px;right:16px;transform:none;max-width:none;justify-content:space-between}}
+@media (min-width:760px){.aviso-flutua{width:max-content;max-width:560px}}

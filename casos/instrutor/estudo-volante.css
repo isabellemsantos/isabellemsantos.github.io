@@ -1,0 +1,54 @@
+/* Estudo de caso do Volante Calmo: veste a marca da instrutora sobre o modelo estudo.css */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("../../assets/fonts/archivo-latin.woff2") format("woff2")}
+.marca-volante{
+  --fundo:#F4F3EE;
+  --papel:#FFFFFF;
+  --linha:#DEDCD3;
+  --tinta:#16201D;
+  --tinta-2:#55605C;
+  --marca:#1E5D4B;
+  --marca-esc:#0F2F27;
+  --marca-claro:#DDEBE3;
+  --marca-tinta-clara:#B9D3C7;
+  --detalhe:#F2B936;
+  --display:"Archivo","Figtree",system-ui,sans-serif;
+}
+.marca-volante h1,.marca-volante .cap h2{font-weight:800;font-stretch:106%;letter-spacing:-.025em}
+.marca-volante h1 em,.marca-volante .cap h2 em{color:var(--marca)}
+.marca-volante .decisao h3,.marca-volante .fecho h2,.marca-volante .tambem h3,.marca-volante .entra h3{font-weight:750;font-stretch:104%}
+.marca-volante .marca-linha .volante{width:40px;height:40px;flex:none}
+.marca-volante .fecho .btn--claro{background:var(--detalhe);color:var(--tinta)}
+.marca-volante .fecho .btn--claro:hover{background:#F6C95A}
+.marca-volante .preco li svg{color:var(--detalhe)}
+
+/* celular do aluno + painel da Lu, lado a lado */
+.vitrine{display:grid;gap:28px;align-items:start}
+@media (min-width:1100px){.vitrine{grid-template-columns:340px minmax(0,1fr);gap:32px}}
+.vitrine .janela iframe{height:720px;background:#F4F3EE}
+.vitrine .aparelho iframe{height:690px;background:#F4F3EE}
+.vitrine__rotulo{display:block;margin-bottom:10px;font:700 13px/1 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
+@media (max-width:1099.98px){.vitrine{display:none}}
+.vitrine__mais{margin-top:22px;font-size:16px;color:var(--tinta-2)}
+.vitrine__mais a{font-weight:700;color:var(--marca)}
+
+/* dados */
+.dados{display:grid;border-top:1px solid var(--tinta)}
+@media (min-width:900px){.dados{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dado{padding:28px 0 30px;border-bottom:1px solid var(--linha)}
+@media (min-width:900px){.dado{padding:32px 32px 36px 0;border-bottom:0}.dado+.dado{padding-left:32px;border-left:1px solid var(--linha)}}
+.dado__num{display:block;font:800 clamp(68px,7.4vw,112px)/.9 var(--display);font-stretch:100%;letter-spacing:-.04em;color:var(--marca)}
+.dado__num small{font-size:.45em;vertical-align:.8em;margin:0 2px}
+.dado p{margin-top:14px;font-size:18px;line-height:1.45;max-width:30ch}
+.dado cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+
+/* uma pergunta por vez */
+.passos{margin-top:64px;display:grid;gap:36px;align-items:center}
+@media (min-width:900px){.passos{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px}}
+.passos h3{font:750 clamp(28px,3vw,40px)/1.08 var(--display);font-stretch:104%}
+.passos p{margin-top:14px;font-size:18px;color:var(--tinta-2);max-width:46ch}
+.passos cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--tinta-2)}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
+.passos li{counter-increment:p;padding:18px 12px 20px;border-radius:16px;background:var(--papel);border:1px solid var(--linha);font-size:15px;line-height:1.35;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.passos li::before{content:counter(p);font:800 40px/1 var(--display);color:var(--marca)}
+.passos li b{display:block;font-size:16px}
+@media (max-width:599.98px){.passos ol{grid-template-columns:1fr 1fr}}

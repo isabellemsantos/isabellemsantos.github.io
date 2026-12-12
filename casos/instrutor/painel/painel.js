@@ -101,7 +101,7 @@
     return min < 1 ? "chegou agora" : min < 60 ? "chegou há " + min + " min" : min < 1440 ? "chegou há " + Math.round(min / 60) + " h" : "chegou há " + Math.round(min / 1440) + " dias";
   }
   function desenharPedidos() {
-    var l = ordenar(S.aulas.filter(function (a) { return a.status === "pendente"; }));
+    var l = S.aulas.filter(function (a) { return a.status === "pendente"; }).sort(function (x, y) { return (y.criado || 0) - (x.criado || 0); });
     $("#conta").hidden = !l.length; $("#conta").textContent = l.length;
     $("#sub-ped").textContent = l.length ? plural(l.length, "pedido esperando", "pedidos esperando") + " resposta. O horário fica guardado até você responder." : "Tudo respondido.";
     $("#pedidos").innerHTML = l.map(function (aula) {
