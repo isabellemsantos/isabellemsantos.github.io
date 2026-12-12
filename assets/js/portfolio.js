@@ -245,13 +245,15 @@
   /* ---------- Entradas simples (dores, grupos de planos) ---------- */
   /* Dores chegam como mensagens: "digitando…" e depois a frase */
   gsap.set('.dor__frase, .dor__plano', { opacity: 0, y: 10 });
-  ScrollTrigger.batch('.dor', {
+  /* a entrada mexe no <li>, não no cartão: o cartão tem transição de hover e as duas brigavam,
+     deixando cartões fora do lugar e um por cima do outro no tablet */
+  ScrollTrigger.batch('.dores__lista > li', {
     start: 'top 88%', once: true,
     onEnter: function (els) {
-      els.forEach(function (el, i) {
-        var d = i * 0.18;
+      els.forEach(function (li, i) {
+        var d = i * 0.18, el = $('.dor', li);
         gsap.timeline({ delay: d })
-          .from(el, { y: 40, scale: 0.96, opacity: 0, duration: 0.7, ease: 'expo.out', transformOrigin: '0% 100%' })
+          .from(li, { y: 40, scale: 0.96, opacity: 0, duration: 0.7, ease: 'expo.out', transformOrigin: '0% 100%', clearProps: 'transform,opacity' })
           .to($('.dor__digitando', el), { opacity: 1, duration: 0.2 }, 0.15)
           .to($('.dor__digitando', el), { opacity: 0, duration: 0.2 }, 0.85)
           .to($$('.dor__frase, .dor__plano', el), { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'expo.out' }, 0.9);
@@ -366,7 +368,7 @@
   /* ---------- Títulos entram palavra por palavra ---------- */
   function dividir(el) {
     Array.prototype.slice.call(el.childNodes).forEach(function (n) {
-      if (n.nodeType === 1) { if (!n.hasAttribute('data-guia')) dividir(n); return; }
+      if (n.nodeType === 1) { dividir(n); return; }
       if (n.nodeType !== 3) return;
       var frag = document.createDocumentFragment();
       n.textContent.split(/(\s+)/).forEach(function (t) {
@@ -376,11 +378,6 @@
         fora.className = 'pal'; dentro.textContent = t; fora.appendChild(dentro); frag.appendChild(fora);
       });
       n.parentNode.replaceChild(frag, n);
-    });
-    /* o ponto que a bolinha procura fica grudado na última palavra, pra não quebrar linha sozinho */
-    $$('[data-guia]', el).forEach(function (pt) {
-      var ant = pt.previousSibling;
-      if (ant && ant.classList && ant.classList.contains('pal')) ant.firstChild.appendChild(pt);
     });
     return $$('.pal > span', el);
   }
@@ -393,80 +390,16 @@
   var final = $('.final'), conta = $('.conta');
   var cortinaFinal = final && getComputedStyle(final).position === 'sticky';
   var palsFinal = dividir($('#t-final'));
-  var moverGuia = null;
-  var aoMoverFinal = function () { if (moverGuia) moverGuia(); };
   gsap.fromTo('[data-final]', { y: 90, scale: 0.92 }, {
-    y: 0, scale: 1, ease: 'none', onUpdate: aoMoverFinal,
+    y: 0, scale: 1, ease: 'none',
     scrollTrigger: cortinaFinal
       ? { trigger: conta, start: 'bottom bottom', end: 'bottom 25%', scrub: 0.5 }
       : { trigger: final, start: 'top bottom', end: 'top 35%', scrub: 0.5 }
   });
   gsap.from(palsFinal, {
-    yPercent: 110, duration: 0.8, stagger: 0.05, ease: 'expo.out', onUpdate: aoMoverFinal,
+    yPercent: 110, duration: 0.8, stagger: 0.05, ease: 'expo.out',
     scrollTrigger: cortinaFinal ? { trigger: conta, start: 'bottom 60%', once: true } : { trigger: final, start: 'top 70%', once: true }
   });
-
-  /* ---------- Bolinha rosa: sai do ponto do título, passa pelas seções e vira o ponto final ---------- */
-  var guia = $('.guia');
-  if (guia) {
-    var tam = 20;
-    /* um marcador de altura zero ao lado do ponto mostra onde fica a linha de base do texto */
-    $$('.alvo-ponto').forEach(function (pt) { var m = document.createElement('span'); m.className = 'linha-base'; pt.appendChild(m); });
-    function pontoTexto(el) {
-      var r = el.getBoundingClientRect(), fs = parseFloat(getComputedStyle(el).fontSize);
-      var base = $('.linha-base', el).getBoundingClientRect().top;
-      return { x: r.left + r.width / 2, y: base - fs * 0.075, d: fs * 0.16 };
-    }
-    function centro(el, d) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: d }; }
-    var alvos = [
-      { el: function () { return $('.topo__titulo [data-guia]'); }, ponto: pontoTexto },
-      { el: function () { return $('.dica__ponto'); }, ponto: function (el) { return centro(el, el.offsetWidth); } },
-      { el: function () { return $('.como__escolha [aria-checked="true"]'); }, aperta: true,
-        ponto: function (el) { var r = el.getBoundingClientRect(); return { x: r.right - 4, y: r.top + 4, d: 12 }; } },
-      { el: function () { return $('.anel__inicio'); }, ponto: function (el) { return centro(el, el.parentNode.offsetWidth * 0.08); } },
-      { el: function () { return $('#t-final [data-guia]'); }, ponto: pontoTexto, final: true }
-    ].filter(function (a) { return a.el(); });
-    var marcos = [];
-    var entrada = { v: 0 };
-    var apertou = false;
-    function medir() {
-      marcos = alvos.map(function (a) {
-        if (a.final && cortinaFinal) return ScrollTrigger.create({ trigger: conta, start: 'bottom 15%' });
-        return ScrollTrigger.create({ trigger: a.el(), start: 'center center' });
-      }).map(function (st) { var v = Math.max(0, st.start); st.kill(); return v; });
-    }
-    var suave = gsap.parseEase('power2.inOut');
-    function mover() {
-      if (!marcos.length) return;
-      var y = window.scrollY, n = marcos.length, i = 0;
-      while (i < n - 1 && y >= marcos[i + 1]) i++;
-      var a = alvos[i].ponto(alvos[i].el()), p = 0, op = 1, b = a;
-      if (i < n - 1 && y > marcos[i]) {
-        var vao = marcos[i + 1] - marcos[i];
-        p = (y - marcos[i]) / vao;
-        b = alvos[i + 1].ponto(alvos[i + 1].el());
-        /* em trechos longos ela some no meio do caminho e reaparece chegando */
-        var longe = Math.min(y - marcos[i], marcos[i + 1] - y), vh = window.innerHeight;
-        op = Math.max(0, Math.min(1, 1 - (longe - vh * 0.45) / (vh * 0.3)));
-      }
-      var e = suave(p);
-      /* vertical em linha reta mantém a bolinha no meio da tela durante a viagem */
-      gsap.set(guia, { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * p, scale: (a.d + (b.d - a.d) * e) / tam, opacity: op * entrada.v });
-      /* chegando no plano escolhido, ela "aperta" o botão */
-      var alvoAperta = alvos[i + 1] && alvos[i + 1].aperta && p > 0.97;
-      if (alvoAperta && !apertou) { apertou = true; gsap.fromTo(alvos[i + 1].el(), { scale: 0.92 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)', clearProps: 'transform' }); }
-      if (!alvoAperta && !(alvos[i].aperta && p < 0.03)) apertou = false;
-    }
-    ScrollTrigger.addEventListener('refresh', function () { medir(); mover(); });
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: mover });
-    if (escolha) escolha.addEventListener('click', function () { requestAnimationFrame(mover); });
-    window.addEventListener('resize', mover);
-    /* a bolinha aparece no fim da entrada do topo, já no lugar do ponto */
-    moverGuia = mover;
-    tlTopo.eventCallback('onUpdate', mover);
-    gsap.to(entrada, { v: 1, delay: Math.max(0, tlTopo.duration() - 0.5), duration: 0.4, onUpdate: mover });
-    medir(); mover();
-  }
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();

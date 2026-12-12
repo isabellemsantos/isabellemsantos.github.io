@@ -132,6 +132,10 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .topo__ficha span{display:flex;gap:8px;align-items:baseline;width:max-content;max-width:240px;padding:8px 14px;border-radius:12px;background:var(--papel);box-shadow:var(--sombra);font-size:.85rem;color:var(--tinta-2)}
 .topo__ficha span:nth-child(2){margin-left:22px}
 .topo__ficha b{font:800 .95rem var(--f-titulo);color:var(--tinta)}
+/* Tablet em pé: sem a altura de tela inteira, que deixava um vazio enorme em cima e embaixo */
+@media (min-width:861px) and (orientation:portrait){
+  .topo{min-height:auto;padding-top:clamp(72px,9vh,140px);padding-bottom:16px}
+}
 @media (max-width:860px){
   .topo{grid-template-columns:1fr;min-height:auto;padding-top:48px;gap:8px}
   .topo__retrato{order:-1;width:min(58%,250px)}
@@ -375,13 +379,6 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 /* Títulos entram palavra por palavra (o texto continua todo no HTML) */
 .pal{display:inline-block;overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}
 .pal>span{display:inline-block}
-
-/* Bolinha rosa que guia a página: nasce no ponto do título e termina no ponto do final */
-.guia{display:none}
-.anima .guia{display:block;position:fixed;left:0;top:0;z-index:45;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--rosa);pointer-events:none;opacity:0;will-change:transform,opacity}
-.linha-base{display:inline-block;width:0;height:0;vertical-align:baseline}
-.anel__inicio{position:absolute;left:50%;top:7%;width:1px;height:1px}
-
 
 /* Rodapé */
 .rodape{padding:32px var(--pad) calc(110px + env(safe-area-inset-bottom));max-width:calc(var(--larg) + var(--pad)*2);margin:0 auto;display:grid;gap:8px;color:var(--tinta-3);font-size:.9rem;border-top:1px solid var(--linha)}
