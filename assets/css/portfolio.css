@@ -324,7 +324,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
   .caso__telas img.fone{width:150px;max-height:none}
 }
 
-@media (min-width:761px) and (min-height:720px){.caso{position:sticky;top:calc(96px + var(--i,0) * 14px);max-height:calc(100svh - 120px)}}
+@media (min-width:761px) and (min-height:720px){.caso{position:sticky;top:calc(96px + var(--i,0) * 14px);max-height:calc(100svh - 120px);will-change:transform}}
 
 /* Calculadora */
 .conta__grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,4vw,44px);border-radius:28px;background:var(--papel);box-shadow:var(--sombra)}
@@ -354,7 +354,6 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 /* Final */
 .final{max-width:none;padding-left:var(--pad);padding-right:var(--pad)}
 .final__fixa{position:relative;display:grid;place-items:center}
-.final__mini{display:none}
 .final__cartao{position:relative;z-index:2;max-width:760px;text-align:center;padding:clamp(28px,5vw,56px);border-radius:32px;background:var(--papel);box-shadow:var(--sombra-alta)}
 .final__cartao h2{font-size:clamp(2.2rem,5.4vw,4.2rem)}
 .final__cartao p{margin-top:16px;color:var(--tinta-2);font-size:1.15rem}
@@ -362,10 +361,26 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .final__ou{margin-top:24px!important;font-size:1rem!important;color:var(--tinta-3)!important}
 .final__contatos{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .final__contatos a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.anima .final__mini{display:block;position:absolute;left:50%;top:50%;width:100vw;height:100svh;translate:-50% -50%;background:#1F1C22;will-change:transform}
-.final__mini-pagina{position:absolute;inset:0;background:var(--creme);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;overflow:hidden;text-align:center}
-.final__mini-pagina img{width:min(22vh,220px)}
-.final__mini-pagina p{font:800 clamp(1.6rem,4.4vh,3rem)/1 var(--f-titulo);letter-spacing:-.035em;max-width:8ch}
+
+
+/* Final em cortina: a calculadora sobe e revela o contato que já estava por baixo */
+.revela{position:relative}
+.conta{position:relative;z-index:1}
+.conta::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--creme);border-radius:0 0 clamp(28px,5vw,56px) clamp(28px,5vw,56px);box-shadow:0 40px 60px -40px rgba(23,20,26,.28)}
+.final{background:radial-gradient(55% 45% at 18% 25%,rgba(245,232,196,.95),transparent 70%),radial-gradient(50% 50% at 85% 75%,rgba(220,230,242,.95),transparent 70%),var(--rosa-claro)}
+@media (min-height:640px){
+  .anima .final{position:sticky;bottom:0;z-index:0;min-height:100svh;display:grid;place-items:center;align-content:center}
+}
+
+/* Títulos entram palavra por palavra (o texto continua todo no HTML) */
+.pal{display:inline-block;overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}
+.pal>span{display:inline-block}
+
+/* Bolinha rosa que guia a página: nasce no ponto do título e termina no ponto do final */
+.guia{display:none}
+.anima .guia{display:block;position:fixed;left:0;top:0;z-index:45;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--rosa);pointer-events:none;opacity:0;will-change:transform,opacity}
+.linha-base{display:inline-block;width:0;height:0;vertical-align:baseline}
+.anel__inicio{position:absolute;left:50%;top:7%;width:1px;height:1px}
 
 
 /* Rodapé */

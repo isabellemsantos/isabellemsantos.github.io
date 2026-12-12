@@ -85,7 +85,7 @@
   <section class="topo" id="topo" aria-labelledby="t-topo">
     <div class="topo__texto">
       <p class="topo__quem">Isa Mendonça · soluções digitais pra pequeno negócio</p>
-      <h1 id="t-topo" class="topo__titulo">Menos tempo no WhatsApp. <em>Mais cliente na agenda.</em></h1>
+      <h1 id="t-topo" class="topo__titulo">Menos tempo no WhatsApp. <em>Mais cliente na agenda<span class="alvo-ponto" data-guia>.</span></em></h1>
       <p class="topo__apoio">Você atende, corta, pinta, ensina. Enquanto isso, seu WhatsApp, seu site e sua agenda trabalham sozinhos, e você confere tudo de onde estiver.</p>
       <div class="topo__acoes">
         <a class="btn btn--rosa vidro-btn" href="../diagnostico/">Pedir diagnóstico grátis</a>
@@ -146,7 +146,7 @@
     <div class="cabeca">
       <h2 id="t-planos">Seis planos. Cada um soma ao anterior.</h2>
       <p>Todo preço é "a partir de": o valor final sai do diagnóstico grátis, olhando o seu negócio.</p>
-      <p class="dica"><span class="dica__ponto" aria-hidden="true"></span>Toque na aba de cada pasta pra ver o que inclui</p>
+      <p class="dica"><span class="dica__ponto" aria-hidden="true" data-guia></span>Toque na aba de cada pasta pra ver o que inclui</p>
     </div>
 
     <div class="grupo grupo--salvia">
@@ -161,7 +161,7 @@
             </div>
           </div>
           <div class="ticket">
-            <p class="ticket__preco"><small>a partir de</small> R$ 390</p>
+            <p class="ticket__preco"><small>a partir de</small> R$ <span class="ticket__valor">390</span></p>
             <p class="ticket__mes">Acompanhamento opcional: R$ 79/mês</p>
             <p class="ticket__prazo">Pronto em 2 dias úteis</p>
           </div>
@@ -175,7 +175,7 @@
             </div>
           </div>
           <div class="ticket">
-            <p class="ticket__preco"><small>a partir de</small> R$ 990</p>
+            <p class="ticket__preco"><small>a partir de</small> R$ <span class="ticket__valor">990</span></p>
             <p class="ticket__mes">+ R$ 119/mês de Acompanhamento</p>
             <p class="ticket__prazo">7 dias úteis · 3 primeiros meses: R$ 1.347</p>
           </div>
@@ -195,7 +195,7 @@
             </div>
           </div>
           <div class="ticket">
-            <p class="ticket__preco"><small>a partir de</small> R$ 2.490</p>
+            <p class="ticket__preco"><small>a partir de</small> R$ <span class="ticket__valor">2.490</span></p>
             <p class="ticket__mes">+ R$ 149/mês de Acompanhamento</p>
             <p class="ticket__prazo">10 dias úteis · 3 primeiros meses: R$ 2.937</p>
           </div>
@@ -209,7 +209,7 @@
             </div>
           </div>
           <div class="ticket">
-            <p class="ticket__preco"><small>a partir de</small> R$ 2.990</p>
+            <p class="ticket__preco"><small>a partir de</small> R$ <span class="ticket__valor">2.990</span></p>
             <p class="ticket__mes">+ R$ 179/mês de Acompanhamento</p>
             <p class="ticket__prazo">12 dias úteis · 3 primeiros meses: R$ 3.527</p>
           </div>
@@ -229,7 +229,7 @@
             </div>
           </div>
           <div class="ticket">
-            <p class="ticket__preco"><small>a partir de</small> R$ 3.990</p>
+            <p class="ticket__preco"><small>a partir de</small> R$ <span class="ticket__valor">3.990</span></p>
             <p class="ticket__mes">+ R$ 279/mês de Acompanhamento</p>
             <p class="ticket__prazo">15 dias úteis · 3 primeiros meses: R$ 4.827</p>
           </div>
@@ -243,7 +243,7 @@
             </div>
           </div>
           <div class="ticket">
-            <p class="ticket__preco"><small>a partir de</small> R$ 5.490</p>
+            <p class="ticket__preco"><small>a partir de</small> R$ <span class="ticket__valor">5.490</span></p>
             <p class="ticket__mes">+ R$ 369/mês de Acompanhamento</p>
             <p class="ticket__prazo">20 dias úteis · 3 primeiros meses: R$ 6.597</p>
             <p class="ticket__economia">R$ 1.490 a menos que o 4 e o 5 separados</p>
@@ -392,6 +392,7 @@
   </section>
 
   <!-- 7. Calculadora -->
+  <div class="revela">
   <section class="conta" id="conta" aria-labelledby="t-conta">
     <div class="cabeca">
       <h2 id="t-conta">Quanto o atendimento te custa hoje?</h2>
@@ -407,7 +408,7 @@
         <label>Dias que você atende no mês<input type="number" inputmode="numeric" name="dias" min="1" max="31" value="24"></label>
       </form>
       <div class="conta__resultado">
-        <div class="anel" data-anel>
+        <div class="anel" data-anel><span class="anel__inicio" aria-hidden="true" data-guia></span>
           <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="anel__fundo" cx="100" cy="100" r="86"/><circle class="anel__cheio" cx="100" cy="100" r="86" pathLength="100"/></svg>
           <div class="anel__centro"><span class="anel__rotulo">por mês, hoje</span><output class="anel__valor" data-saida="horas">36 h</output><span class="anel__sub">no WhatsApp</span></div>
         </div>
@@ -424,7 +425,7 @@
   <section class="final" id="contato" aria-labelledby="t-final">
     <div class="final__fixa">
       <div class="final__cartao" data-final>
-        <h2 id="t-final">Vamos organizar o seu atendimento?</h2>
+        <h2 id="t-final">Vamos organizar o seu atendimento<span class="alvo-ponto" data-guia>.</span></h2>
         <p>Seis perguntas rápidas, uma por vez. No fim, eu recebo a sua ficha no WhatsApp e te respondo com o plano que faz sentido pro seu negócio. Grátis e sem compromisso.</p>
         <div class="final__acoes">
           <a class="btn btn--rosa vidro-btn" href="../diagnostico/">Fazer o diagnóstico grátis</a>
@@ -437,12 +438,15 @@
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <footer class="rodape">
   <p>Isa Mendonça · soluções digitais pra pequeno negócio. Domínio, código e dados ficam no nome do cliente.</p>
   <p>Os negócios dos casos são fictícios. Este site não usa cookies e não envia nada do que você digita; o GitHub Pages, onde ele fica hospedado, registra dados técnicos de acesso, como o IP.</p>
 </footer>
+
+<span class="guia" aria-hidden="true"></span>
 
 <script src="../assets/vendor/gsap.min.js" defer></script>
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
