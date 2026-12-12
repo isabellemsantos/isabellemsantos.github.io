@@ -26,8 +26,10 @@
   function irPara(alvo) {
     var el = typeof alvo === 'string' ? $(alvo) : alvo;
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.1 });
-    else el.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+    /* Pula direto, sem rolar: passar rolando pela vitrine fazia a animação travar */
+    var y = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 980 ? 96 : 16);
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
   }
 
   /* Links internos passam pelo Lenis, pra rolagem suave combinar com o resto */
@@ -138,6 +140,7 @@
   $$('.pasta').forEach(function (p) {
     var aba = $('.pasta__aba', p);
     aba.addEventListener('click', function () {
+      p.dataset.tocou = '1';
       var aberta = p.classList.toggle('aberta');
       aba.setAttribute('aria-expanded', aberta ? 'true' : 'false');
     });
@@ -240,10 +243,33 @@
   }
 
   /* ---------- Entradas simples (dores, grupos de planos) ---------- */
+  /* Dores chegam como mensagens: "digitando…" e depois a frase */
+  gsap.set('.dor__frase, .dor__plano', { opacity: 0, y: 10 });
   ScrollTrigger.batch('.dor', {
     start: 'top 88%', once: true,
-    onEnter: function (els) { gsap.from(els, { y: 40, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'expo.out' }); }
+    onEnter: function (els) {
+      els.forEach(function (el, i) {
+        var d = i * 0.18;
+        gsap.timeline({ delay: d })
+          .from(el, { y: 40, scale: 0.96, opacity: 0, duration: 0.7, ease: 'expo.out', transformOrigin: '0% 100%' })
+          .to($('.dor__digitando', el), { opacity: 1, duration: 0.2 }, 0.15)
+          .to($('.dor__digitando', el), { opacity: 0, duration: 0.2 }, 0.85)
+          .to($$('.dor__frase, .dor__plano', el), { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'expo.out' }, 0.9);
+      });
+    }
   });
+  /* A primeira pasta abre sozinha uma vez, pra mostrar que a aba mexe */
+  var primeira = $('.pasta');
+  if (primeira) {
+    ScrollTrigger.create({
+      trigger: primeira, start: 'top 60%', once: true,
+      onEnter: function () {
+        if (primeira.dataset.tocou) return;
+        primeira.classList.add('aberta');
+        setTimeout(function () { if (!primeira.dataset.tocou) primeira.classList.remove('aberta'); }, 1800);
+      }
+    });
+  }
   ScrollTrigger.batch('.pasta', {
     start: 'top 85%', once: true,
     onEnter: function (els) { gsap.from(els, { y: 60, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'expo.out' }); }
@@ -293,12 +319,11 @@
       .to({}, { duration: 0.5 });
   }
 
-  /* ---------- Cronograma: barras crescem com a rolagem ---------- */
-  $$('.gantt__trilho').forEach(function (t, i) {
-    gsap.fromTo(t, { clipPath: 'inset(0% 100% 0% 0%)' }, {
-      clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
-      scrollTrigger: { trigger: '.gantt', start: 'top ' + (80 - i * 6) + '%', end: 'top ' + (40 - i * 6) + '%', scrub: 0.5 }
-    });
+  /* ---------- Cronograma: o gráfico se desenha inteiro quando aparece ---------- */
+  gsap.set('.gantt__trilho', { clipPath: 'inset(0% 100% 0% 0%)' });
+  ScrollTrigger.create({
+    trigger: '.gantt', start: 'top 75%', once: true,
+    onEnter: function () { gsap.to('.gantt__trilho', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, stagger: 0.12, ease: 'power3.out' }); }
   });
 
   /* ---------- Casos em camadas: o de baixo afunda quando o próximo cobre ---------- */
@@ -320,47 +345,11 @@
   /* ---------- Calculadora: anel enche quando aparece ---------- */
   ScrollTrigger.create({ trigger: '.conta__grade', start: 'top 70%', once: true, onEnter: function () { contaVista = true; calcular(); } });
 
-  /* ---------- Final: a página entra no computador, no tablet e no celular ---------- */
-  var mini = $('[data-mini]'), cartao = $('[data-final]');
-  if (mini && cartao) {
-    function caixa(tipo) {
-      var vw = window.innerWidth, vh = window.innerHeight, w, h, r;
-      if (tipo === 'pc') { w = Math.min(900, vw * 0.84); h = w * 10 / 16; r = 16; }
-      else if (tipo === 'tab') { w = Math.min(460, vw * 0.7); h = Math.min(w * 1.38, vh * 0.72); r = 28; }
-      else { h = Math.min(vh * 0.7, 560); w = Math.min(h / 2.1, vw * 0.62); r = 40; }
-      var t = (vh - h) / 2, l = (vw - w) / 2;
-      return 'inset(' + t + 'px ' + l + 'px ' + t + 'px ' + l + 'px round ' + r + 'px)';
-    }
-    function caixaTela(tipo) {
-      var b = tipo === 'pc' ? 10 : tipo === 'tab' ? 14 : 9;
-      var vw = window.innerWidth, vh = window.innerHeight, w, h, r;
-      if (tipo === 'pc') { w = Math.min(900, vw * 0.84); h = w * 10 / 16; r = 8; }
-      else if (tipo === 'tab') { w = Math.min(460, vw * 0.7); h = Math.min(w * 1.38, vh * 0.72); r = 16; }
-      else { h = Math.min(vh * 0.7, 560); w = Math.min(h / 2.1, vw * 0.62); r = 31; }
-      var t = (vh - h) / 2 + b, l = (vw - w) / 2 + b;
-      return 'inset(' + t + 'px ' + l + 'px ' + t + 'px ' + l + 'px round ' + r + 'px)';
-    }
-    var pagina = $('.final__mini-pagina', mini);
-    var tlF = gsap.timeline({
-      defaults: { ease: 'power2.inOut' },
-      scrollTrigger: { trigger: '.final', start: 'top top', end: '+=220%', pin: '.final__fixa', scrub: 0.6, invalidateOnRefresh: true }
-    });
-    tlF.set(cartao, { autoAlpha: 0, y: 40 })
-      .fromTo(mini, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: function () { return caixa('pc'); }, duration: 1 })
-      .fromTo(pagina, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: function () { return caixaTela('pc'); }, duration: 1 }, '<')
-      .to(mini, { clipPath: function () { return caixa('tab'); }, duration: 0.8 }, '+=0.2')
-      .to(pagina, { clipPath: function () { return caixaTela('tab'); }, duration: 0.8 }, '<')
-      .to(mini, { clipPath: function () { return caixa('cel'); }, duration: 0.8 }, '+=0.2')
-      .to(pagina, { clipPath: function () { return caixaTela('cel'); }, duration: 0.8 }, '<')
-      .to(mini, { opacity: 0, scale: 0.94, duration: 0.6 }, '+=0.1')
-      .to(cartao, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out' }, '<0.1')
-      .to({}, { duration: 0.4 });
-    /* Quem chega pelo teclado vai direto pro contato aberto */
-    cartao.addEventListener('focusin', function () {
-      var st = tlF.scrollTrigger;
-      if (st && st.progress < 0.95) window.scrollTo(0, st.end);
-    });
-  }
+  /* ---------- Final: o cartão de contato sobe (provisório, até escolher a referência nova) ---------- */
+  gsap.from('[data-final]', {
+    y: 80, scale: 0.94, opacity: 0, duration: 1, ease: 'expo.out',
+    scrollTrigger: { trigger: '.final', start: 'top 75%', once: true }
+  });
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
