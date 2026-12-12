@@ -9,13 +9,13 @@
   var qc = new URLSearchParams(location.search).get("caso"), caso = Object.prototype.hasOwnProperty.call(CASOS, qc) ? CASOS[qc] : "";
 
   var PLANOS = {
-    whats: { n: 1, nome: "WhatsApp organizado", preco: "A partir de R$\u00a0390 (Acompanhamento opcional: R$\u00a079/mês)", caso: ["../casos/esmalteria/", "Ver o case do Ateliê Nácar"] },
-    form: { n: 2, nome: "Formulário", preco: "A partir de R$\u00a0990 + R$\u00a0119/mês", caso: ["../casos/confeitaria/", "Ver o case da Doce Vela"] },
-    site: { n: 3, nome: "Site", preco: "A partir de R$\u00a02.490 + R$\u00a0149/mês", caso: ["../casos/barbearia/", "Ver o case da Barbearia Ponto Sete"] },
-    siteform: { n: 4, nome: "Site + formulário", preco: "A partir de R$\u00a02.990 + R$\u00a0179/mês", caso: ["../casos/banho-e-tosa/", "Ver o case do Rabo Abanando"] },
-    agenda: { n: 5, nome: "Agenda completa", preco: "A partir de R$\u00a03.990 + R$\u00a0279/mês", caso: ["../casos/estudio-estetica/", "Ver o case do Studio Maré"] },
-    completo: { n: 6, nome: "Completo", preco: "A partir de R$\u00a05.490 + R$\u00a0369/mês", caso: ["../casos/instrutor/", "Ver o case do Volante Calmo"] },
-    gestao: { n: 0, nome: "Painel de gestão", preco: "Em breve: o valor sai do diagnóstico", caso: ["../casos/oficina/", "Ver o case da Oficina Torque Certo"] }
+    whats: { n: 1, nome: "WhatsApp organizado", preco: "A partir de R$\u00a0390 (Acompanhamento opcional: R$\u00a079/mês)", caso: ["../casos/esmalteria/", "Ver o exemplo do Ateliê Nácar"] },
+    form: { n: 2, nome: "Formulário", preco: "A partir de R$\u00a0990 + R$\u00a0119/mês", caso: ["../casos/confeitaria/", "Ver o exemplo da Doce Vela"] },
+    site: { n: 3, nome: "Site", preco: "A partir de R$\u00a02.490 + R$\u00a0149/mês", caso: ["../casos/barbearia/", "Ver o exemplo da Barbearia Ponto Sete"] },
+    siteform: { n: 4, nome: "Site + formulário", preco: "A partir de R$\u00a02.990 + R$\u00a0179/mês", caso: ["../casos/banho-e-tosa/", "Ver o exemplo do Rabo Abanando"] },
+    agenda: { n: 5, nome: "Agenda completa", preco: "A partir de R$\u00a03.990 + R$\u00a0279/mês", caso: ["../casos/estudio-estetica/", "Ver o exemplo do Studio Maré"] },
+    completo: { n: 6, nome: "Completo", preco: "A partir de R$\u00a05.490 + R$\u00a0369/mês", caso: ["../casos/instrutor/", "Ver o exemplo do Volante Calmo"] },
+    gestao: { n: 0, nome: "Painel de gestão", preco: "Em breve: o valor sai do diagnóstico", caso: null }
   };
   var TOTAL = 6, FIM = 7;
   var form = $("#form-diag"), etapa = 1;
