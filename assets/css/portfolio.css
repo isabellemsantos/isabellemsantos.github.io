@@ -135,7 +135,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .topo__ficha b{font:800 .95rem var(--f-titulo);color:var(--tinta)}
 @media (max-width:860px){
   .topo{grid-template-columns:1fr;min-height:auto;padding-top:48px;gap:8px}
-  .topo__retrato{order:-1;width:min(78%,340px)}
+  .topo__retrato{order:-1;width:min(58%,250px)}
   .topo__ficha{left:auto;right:-14%;bottom:6%}
   .topo__ficha span{font-size:.78rem;padding:6px 10px}
 }
