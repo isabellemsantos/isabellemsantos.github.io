@@ -136,13 +136,17 @@
     });
   }
 
-  /* ---------- Pastas: toque abre a folha (no mouse, o hover já abre) ---------- */
+  /* ---------- Pastas: o botão puxa a folha pra fora ---------- */
   $$('.pasta').forEach(function (p) {
-    var aba = $('.pasta__aba', p);
-    aba.addEventListener('click', function () {
-      p.dataset.tocou = '1';
+    var btn = $('.pasta__abrir', p);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
       var aberta = p.classList.toggle('aberta');
-      aba.setAttribute('aria-expanded', aberta ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', aberta ? 'true' : 'false');
+      if (aberta && anima) {
+        gsap.fromTo($$('.folha li, .folha__case', p), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, delay: 0.15, ease: 'expo.out', clearProps: 'transform,opacity' });
+      }
+      if (anima) setTimeout(function () { ScrollTrigger.refresh(); }, 600);
     });
   });
 
@@ -260,18 +264,6 @@
       });
     }
   });
-  /* A primeira pasta abre sozinha uma vez, pra mostrar que a aba mexe */
-  var primeira = $('.pasta');
-  if (primeira) {
-    ScrollTrigger.create({
-      trigger: primeira, start: 'top 60%', once: true,
-      onEnter: function () {
-        if (primeira.dataset.tocou) return;
-        primeira.classList.add('aberta');
-        setTimeout(function () { if (!primeira.dataset.tocou) primeira.classList.remove('aberta'); }, 1800);
-      }
-    });
-  }
   /* Pastas chegam e balançam de leve, como papel pendurado, pra mostrar que dá pra mexer */
   ScrollTrigger.batch('.pasta', {
     start: 'top 85%', once: true,
@@ -293,16 +285,6 @@
       });
     }
   });
-
-  /* No toque não existe hover: a folha sai da pasta quando ela passa pelo meio da tela */
-  if (window.matchMedia('(hover: none)').matches) {
-    $$('.pasta').forEach(function (p) {
-      ScrollTrigger.create({
-        trigger: p, start: 'top 65%', end: 'bottom 35%',
-        onToggle: function (st) { p.classList.toggle('aberta', st.isActive); $('.pasta__aba', p).setAttribute('aria-expanded', st.isActive ? 'true' : 'false'); }
-      });
-    });
-  }
 
   /* ---------- Vitrine: computador → tablet → celular ---------- */
   var palco = $('[data-palco]');
