@@ -349,3 +349,4 @@ select.campo{appearance:none;background:var(--papel) url("data:image/svg+xml,%3C
 .agenda__col{min-width:0}
 .pagina-agenda .nav__dir .btn{visibility:hidden}
 #focos input:disabled+span{text-decoration:none;opacity:.45}
+@media (max-width:359.98px){.nav .marca{font-size:17px;white-space:nowrap}.nav .marca svg{width:30px;height:30px}}

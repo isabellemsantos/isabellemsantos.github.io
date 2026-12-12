@@ -5,7 +5,7 @@
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var CASOS = { "estudio-estetica": "Studio Maré (Agenda completa)", "barbearia": "Barbearia Ponto Sete (Site)", "esmalteria": "Vinte Dedos (WhatsApp organizado)", "confeitaria": "Doce Vela (Formulário)", "banho-e-tosa": "Rabo Abanando (Site + formulário)", "oficina": "Oficina Torque Certo (Painel de gestão)" };
+  var CASOS = { "estudio-estetica": "Studio Maré (Agenda completa)", "barbearia": "Barbearia Ponto Sete (Site)", "esmalteria": "Vinte Dedos (WhatsApp organizado)", "confeitaria": "Doce Vela (Formulário)", "banho-e-tosa": "Rabo Abanando (Site + formulário)", "instrutor": "Volante Calmo (Completo)", "oficina": "Oficina Torque Certo (Painel de gestão)" };
   var qc = new URLSearchParams(location.search).get("caso"), caso = Object.prototype.hasOwnProperty.call(CASOS, qc) ? CASOS[qc] : "";
 
   var PLANOS = {
@@ -14,7 +14,7 @@
     site: { n: 3, nome: "Site", preco: "A partir de R$\u00a01.490 + R$\u00a059/mês", caso: ["../casos/barbearia/", "Ver o caso da Barbearia Ponto Sete"] },
     siteform: { n: 4, nome: "Site + formulário", preco: "A partir de R$\u00a01.990 + R$\u00a069/mês", caso: ["../casos/banho-e-tosa/", "Ver o caso do Rabo Abanando"] },
     agenda: { n: 5, nome: "Agenda completa", preco: "A partir de R$\u00a02.990 + R$\u00a0149/mês", caso: ["../casos/estudio-estetica/", "Ver o caso do Studio Maré"] },
-    completo: { n: 6, nome: "Completo", preco: "A partir de R$\u00a03.990 + R$\u00a0189/mês" },
+    completo: { n: 6, nome: "Completo", preco: "A partir de R$\u00a03.990 + R$\u00a0189/mês", caso: ["../casos/instrutor/", "Ver o caso do Volante Calmo"] },
     gestao: { n: 0, nome: "Painel de gestão", preco: "A partir de R$\u00a02.490 + R$\u00a0149/mês", caso: ["../casos/oficina/", "Ver o caso da Oficina Torque Certo"] }
   };
   var TOTAL = 6, FIM = 7;
