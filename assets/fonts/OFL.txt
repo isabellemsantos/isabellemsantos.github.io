@@ -15,6 +15,7 @@ Texto completo da licença: https://openfontlicense.org/open-font-license-offici
 - Gloock — Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)
 - Instrument Serif — Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 - Bodoni Moda — Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+- Archivo — Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 
 Os arquivos .woff2 desta pasta são subconjuntos (só caracteres latinos) das fontes originais,
 baixados do Google Fonts, sem outras alterações.

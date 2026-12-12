@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Marcar aula de direção · Volante Calmo (projeto conceito)</title>
+<meta name="description" content="Marque sua aula prática de direção com a Lu, em Campinas. Escolha o pacote, o dia e o bairro; ela confirma pelo WhatsApp.">
+<meta name="theme-color" content="#F4F3EE">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="../../../assets/js/js.js"></script>
+<script src="../dados.js"></script>
+</head>
+<body class="pagina-agenda">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
+
+<header class="nav" id="nav">
+  <a class="marca" href="index.html" aria-label="Volante Calmo, início"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1E5D4B"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#F4F3EE" stroke-width="2.6"/><circle cx="16" cy="16" r="2.6" fill="#F2B936"/><path d="M6.8 14.2h6.6M18.6 14.2h6.6M16 18.6v6.8" stroke="#F4F3EE" stroke-width="2.6" stroke-linecap="round"/></svg>Volante Calmo</a>
+  <nav aria-label="Páginas do site"><a href="index.html#precos">Aulas e preços</a><a href="cnh.html">Como tirar a CNH</a><a href="index.html#lu">Quem é a Lu</a></nav>
+  <div class="nav__dir">
+    <a class="btn btn--verde btn--peq" href="agendar.html">Marcar aula</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-btn menu-fechar" type="button">Fechar</button>
+  <a href="index.html">Início</a><a href="index.html#precos">Aulas e preços</a><a href="cnh.html">Como tirar a CNH</a><a href="index.html#lu">Quem é a Lu</a>
+  <a class="btn btn--verde" href="agendar.html">Marcar aula</a>
+</div>
+
+<main id="conteudo" class="agenda">
+  <div class="agenda__col">
+    <div class="agenda__cab">
+      <p class="olho">Marcar aula</p>
+      <h1 id="t-agenda">Escolha o dia. <em>A Lu confirma pelo WhatsApp.</em></h1>
+      <p id="agenda-lead">Quatro perguntas rápidas. O horário fica guardado pra você até ela responder, e nada é cobrado agora.</p>
+    </div>
+
+    <section class="pacote-aluno" id="pacote-aluno" hidden aria-labelledby="t-pacote-aluno"></section>
+
+    <form class="form" id="form" novalidate aria-labelledby="t-agenda">
+      <div id="cab-passos">
+        <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+        <p class="etapa-n" id="etapa-n" aria-live="polite">Passo 1 de 4</p>
+      </div>
+
+      <fieldset class="etapa ativa" data-etapa="1">
+        <legend class="etapa__t">Pra que é a aula?</legend>
+        <div class="grupo">
+          <div class="opcoes opcoes--2" role="radiogroup" aria-label="Pra que é a aula">
+            <label><input type="radio" name="tipo" value="primeira"><span><b>Primeira habilitação</b><i>Ainda não tenho CNH</i></span></label>
+            <label><input type="radio" name="tipo" value="habilitado"><span><b>Já tenho CNH</b><i>Quero perder o medo ou voltar a dirigir</i></span></label>
+          </div>
+          <p class="erro" id="tipo-erro" role="alert"></p>
+        </div>
+        <div class="grupo" id="licenca-box" hidden>
+          <p class="grupo__t" id="g-licenca">Você já tem a Licença de Aprendizagem no app CNH do Brasil?</p>
+          <div class="chips" role="radiogroup" aria-labelledby="g-licenca">
+            <label><input type="radio" name="licenca" value="sim"><span>Sim, já tenho</span></label>
+            <label><input type="radio" name="licenca" value="nao"><span>Ainda não</span></label>
+          </div>
+          <p class="erro" id="licenca-erro" role="alert"></p>
+          <div class="aviso" id="sem-licenca" hidden>
+            <b>Antes da aula prática vem a prova teórica.</b>
+            A licença aparece no app quando você passa nela. Com ela em mãos, é só voltar aqui e marcar.
+            <div class="acoes">
+              <a class="btn btn--linha btn--peq" href="cnh.html">Ver o passo a passo</a>
+              <button class="btn btn--linha btn--peq" type="button" id="perguntar">Perguntar à Lu no WhatsApp</button>
+            </div>
+          </div>
+        </div>
+        <p class="ja-aluno">Já tem pacote com a Lu? <a href="agendar.html?aluno=demo">Marcar a próxima aula do pacote</a></p>
+      </fieldset>
+
+      <fieldset class="etapa" data-etapa="2">
+        <legend class="etapa__t">Quantas aulas?</legend>
+        <div class="grupo">
+          <p class="grupo__t" id="g-carro">Em qual carro?</p>
+          <div class="chips" role="radiogroup" aria-labelledby="g-carro" id="carros"></div>
+          <p class="ajuda" id="carro-ajuda"></p>
+        </div>
+        <div class="grupo">
+          <p class="grupo__t" id="g-pacote">Aulas de 1 hora</p>
+          <div class="opcoes" role="radiogroup" aria-labelledby="g-pacote" id="pacotes"></div>
+          <p class="erro" id="pacote-erro" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa" data-etapa="3">
+        <legend class="etapa__t" id="t-quando">Quando e onde?</legend>
+        <div class="grupo">
+          <p class="grupo__t" id="g-dia">Dia <small>próximas duas semanas</small></p>
+          <div class="chips chips--dias" role="radiogroup" aria-labelledby="g-dia" id="dias"></div>
+          <p class="erro" id="dia-erro" role="alert"></p>
+        </div>
+        <div class="grupo" id="horas-box" hidden>
+          <p class="grupo__t" id="g-hora">Horário <small>aula de 1 hora</small></p>
+          <div class="chips chips--horas" role="radiogroup" aria-labelledby="g-hora" id="horas"></div>
+          <p class="erro" id="hora-erro" role="alert"></p>
+        </div>
+        <div class="grupo">
+          <label class="grupo__t" for="bairro">Onde a aula começa</label>
+          <select class="campo" id="bairro" aria-describedby="bairro-ajuda bairro-erro"></select>
+          <p class="ajuda" id="bairro-ajuda">O ponto exato você combina com a Lu pelo WhatsApp.</p>
+          <p class="erro" id="bairro-erro" role="alert"></p>
+        </div>
+        <details class="recolhe">
+          <summary><span>Bom a Lu saber<small>o que você quer treinar · opcional</small></span></summary>
+          <div class="grupo">
+            <p class="sr" id="g-foco">O que você quer treinar, até duas opções</p>
+            <div class="chips" role="group" aria-labelledby="g-foco" id="focos"></div>
+            <p class="ajuda">Escolha até duas.</p>
+          </div>
+        </details>
+      </fieldset>
+
+      <fieldset class="etapa" data-etapa="4">
+        <legend class="etapa__t">Pra quem a Lu confirma?</legend>
+        <div class="grupo">
+          <label class="grupo__t" for="nome">Seu nome</label>
+          <input class="campo" id="nome" type="text" autocomplete="name" maxlength="60" aria-describedby="nome-erro">
+          <p class="erro" id="nome-erro" role="alert"></p>
+        </div>
+        <div class="grupo">
+          <label class="grupo__t" for="whats">WhatsApp com DDD</label>
+          <input class="campo" id="whats" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="(19) 9____-____" aria-describedby="whats-ajuda whats-erro">
+          <p class="ajuda" id="whats-ajuda">É por ele que a Lu confirma a aula e manda o lembrete na véspera.</p>
+          <p class="erro" id="whats-erro" role="alert"></p>
+        </div>
+        <div class="aceite">
+          <label class="caixa"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="../../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+          <p class="erro" id="aceite-erro" role="alert"></p>
+        </div>
+        <div class="ficha ficha-4 so-celular" id="ficha-4"></div>
+      </fieldset>
+
+      <div class="rodape-form">
+        <p class="estimativa"><small>Valor</small><b id="valor">escolha as aulas</b></p>
+        <div class="botoes">
+          <button class="btn btn--linha btn--voltar" type="button" id="voltar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="voltar__txt">Voltar</span></button>
+          <button class="btn btn--verde" type="button" id="seguir">Continuar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="btn btn--verde" type="button" id="pedir" hidden>Pedir a aula <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </form>
+
+    <section class="feito" id="feito" hidden tabindex="-1" aria-labelledby="t-feito">
+      <div class="feito__selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16201D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 id="t-feito">Pedido feito. A Lu confirma pelo WhatsApp.</h2>
+      <p id="feito-txt"></p>
+      <div class="ficha" id="ficha-feito"></div>
+      <div class="acoes" style="margin-top:24px">
+        <a class="btn btn--verde" href="index.html">Voltar pro início</a>
+      </div>
+      <p class="feito__demo"><b>Isto é uma demonstração.</b> Nada foi enviado: o pedido ficou guardado só neste navegador. <a href="../painel/?aba=pedidos">Abra o painel da Lu</a> pra ver ele chegar em Pedidos.</p>
+    </section>
+    <noscript><p class="aviso">Pra marcar pelo site, o navegador precisa estar com JavaScript ligado. Se preferir, chame a Lu pelo WhatsApp.</p></noscript>
+  </div>
+
+  <aside class="lateral" aria-label="Resumo do pedido">
+    <p class="lateral__t">Seu pedido</p>
+    <div class="ficha" id="ficha-lado"></div>
+    <p class="lateral__nota">Nada é cobrado agora. Aula avulsa se paga no dia, por Pix. Pacote pode ser em duas vezes, combinado com a Lu.</p>
+  </aside>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div><b>Volante Calmo</b><p>Aulas práticas de direção com a Lu, instrutora autônoma autorizada pelo Detran. Carro, categoria B, em Campinas.</p></div>
+    <div><b>Horários</b><ul><li>Segunda a sexta, das 7h às 20h</li><li>Sábado, das 7h às 12h</li></ul></div>
+    <div><b>Páginas</b><ul><li><a href="index.html#precos">Aulas e preços</a></li><li><a href="cnh.html">Como tirar a CNH</a></li><li><a href="agendar.html">Marcar aula</a></li></ul></div>
+    <p class="rodape__fim">Negócio fictício, criado por Isa Mendonça como projeto conceito. Preços ilustrativos. Fotos: Ben Elliott, Reed Geiger (Unsplash), Julieta Camila Tosto e Mathias Reding (Pexels).</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script src="agendar.js"></script>
+</body>
+</html>
