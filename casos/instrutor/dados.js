@@ -91,8 +91,8 @@ window.VOLANTE = {
   ];
   // Pedidos novos, esperando a instrutora confirmar.
   var PEDIDOS = [
-    { id: "iris", nome: "Íris Campos", tipo: "primeira", pacote: "p5", carro: "lu", bairro: "Taquaral", dias: 2, h: 15, foco: ["Primeira vez ao volante"] },
-    { id: "joao", nome: "João Pedro Alves", tipo: "habilitado", pacote: "avulsa", carro: "seu", bairro: "Cambuí", dias: 3, h: 18, foco: ["Trânsito do centro"] }
+    { id: "iris", nome: "Íris Campos", tipo: "primeira", pacote: "p5", carro: "lu", bairro: "Taquaral", dias: 2, h: 15, min: 40, foco: ["Primeira vez ao volante"] },
+    { id: "joao", nome: "João Pedro Alves", tipo: "habilitado", pacote: "avulsa", carro: "seu", bairro: "Cambuí", dias: 3, h: 18, min: 190, foco: ["Trânsito do centro"] }
   ];
 
   function fone(id) { return "1990" + String(Math.floor(1000000 + semente("fone" + id)() * 8999999)); }
@@ -131,7 +131,7 @@ window.VOLANTE = {
       // Pagamentos: pacote pago de uma vez ou em duas partes.
       if (b.pago) {
         var metade = b.pago < a.valor;
-        pagamentos.push({ aluno: b.id, valor: b.pago, dia: a.desde, obs: metade ? "Metade do pacote" : "Pacote" });
+        pagamentos.push({ aluno: b.id, valor: b.pago, dia: somaDias(hoje, -(2 + Math.floor(rnd() * 26))), obs: metade ? "Metade do pacote, Pix" : "Pacote, Pix" });
       }
     });
     PEDIDOS.forEach(function (p) {
@@ -142,7 +142,7 @@ window.VOLANTE = {
       var h = horasDoDia(k).indexOf(p.h) > -1 ? p.h : horasDoDia(k)[0];
       if (!livre(k, h)) { var alt = horasDoDia(k).filter(function (x) { return livre(k, x); })[0]; if (alt != null) h = alt; }
       prende(k, h);
-      aulas.push({ id: p.id + "-1", aluno: p.id, dia: k, h: h, status: "pendente", n: 1, foco: p.foco, bairro: p.bairro, criado: Date.now() });
+      aulas.push({ id: p.id + "-1", aluno: p.id, dia: k, h: h, status: "pendente", n: 1, foco: p.foco, bairro: p.bairro, criado: Date.now() - p.min * 60000 });
     });
     return { gerado: hoje, alunos: alunos, aulas: aulas, pagamentos: pagamentos };
   }
