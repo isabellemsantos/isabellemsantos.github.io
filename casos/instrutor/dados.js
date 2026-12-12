@@ -1,0 +1,221 @@
+/* =========================================================
+   VOLANTE CALMO (negócio fictício, projeto conceito)
+   Aulas de direção com a instrutora autônoma Lu Bastos, em Campinas.
+   Configuração + "banco" da demonstração.
+
+   Pra uma cliente nova: troque só o bloco VOLANTE.
+   Na demonstração, tudo fica no navegador de quem testa (localStorage).
+   Na versão real, fica numa planilha na conta Google da instrutora.
+   O registro oficial das aulas continua no app CNH do Brasil: este sistema
+   não fala com o Detran nem com o gov.br.
+   ========================================================= */
+try { if (window.top !== window.self) document.documentElement.classList.add("embutido"); } catch (e) { document.documentElement.classList.add("embutido"); }
+
+window.VOLANTE = {
+  marca: "Volante Calmo",
+  instrutora: "Lu",
+  completo: "Lu Bastos",
+  cidade: "Campinas",
+  fuso: "America/Sao_Paulo",
+  diasAbertos: [1, 2, 3, 4, 5, 6],              // 0 = domingo ... 6 = sábado
+  horas: [7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19], // início de cada aula de 1 hora
+  horasSabado: [7, 8, 9, 10, 11],
+  antecedenciaHoras: 12,     // não deixa marcar em cima da hora
+  cancelaAteHoras: 12,       // desmarcou antes disso, não desconta do pacote
+  diasParaFrente: 14,
+  pacotes: [
+    { id: "avulsa", nome: "Aula avulsa", aulas: 1, preco: { lu: 110, seu: 90 } },
+    { id: "p5", nome: "Pacote de 5 aulas", aulas: 5, preco: { lu: 520, seu: 420 } },
+    { id: "p10", nome: "Pacote de 10 aulas", aulas: 10, preco: { lu: 990, seu: 790 } }
+  ],
+  carros: {
+    lu: { nome: "No carro da Lu", desc: "Hatch manual com pedal duplo do lado da instrutora." },
+    seu: { nome: "No seu carro", desc: "Com documento em dia. A aula sai mais barata." }
+  },
+  bairros: ["Cambuí", "Centro", "Taquaral", "Barão Geraldo", "Guanabara", "Castelo", "Nova Campinas", "Jardim Proença"],
+  focos: ["Primeira vez ao volante", "Embreagem e arrancada", "Baliza", "Ladeira", "Trânsito do centro", "Percurso parecido com o da prova"]
+};
+
+(function () {
+  var V = window.VOLANTE;
+  var K = "volante.v1";
+  var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  var DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+  function ler() { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } }
+  function gravar(v) { try { localStorage.setItem(K, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function zerar() { try { localStorage.removeItem(K); } catch (e) { /* navegador bloqueou */ } }
+
+  var real = function (n) { return "R$ " + Number(n).toLocaleString("pt-BR"); };
+  var hora = function (h) { return String(h).padStart(2, "0") + ":00"; };
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var pacote = function (id) { return V.pacotes.filter(function (p) { return p.id === id; })[0]; };
+  var precoPacote = function (pid, carro) { var p = pacote(pid); return p ? p.preco[carro] : 0; };
+  var primeiro = function (nome) { return String(nome || "").trim().split(/\s+/)[0]; };
+
+  // "Agora" no fuso da instrutora, não no do aparelho de quem abre.
+  function agora() {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: V.fuso, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+    } catch (e) { return new Date(); }
+  }
+  function chave(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function deChave(k) { var p = k.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function hojeChave() { return chave(agora()); }
+  function somaDias(k, n) { var d = deChave(k); d.setDate(d.getDate() + n); return chave(d); }
+  function aberto(k) { return V.diasAbertos.indexOf(deChave(k).getDay()) > -1; }
+  function horasDoDia(k) { return deChave(k).getDay() === 6 ? V.horasSabado : V.horas; }
+  function diaLongo(k) { var d = deChave(k); return DIAS_LONGOS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()]; }
+  function diaCurto(k) { var d = deChave(k); return DIAS[d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); }
+  function quandoTexto(a) { return diaLongo(a.dia) + ", às " + hora(a.h); }
+
+  function semente(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+
+  /* ---------- alunos fictícios da demonstração ----------
+     feitas: aulas já dadas · faltas: faltou sem avisar · futuras: aulas já marcadas
+     hoje: horário da aula de hoje (se o dia estiver aberto) · pago: quanto já entrou */
+  var BASE = [
+    { id: "bruno", nome: "Bruno Siqueira", tipo: "primeira", pacote: "p10", carro: "lu", bairro: "Taquaral", feitas: 6, faltas: 0, futuras: 1, hoje: null, pago: 990 },
+    { id: "ana", nome: "Ana Paula Ribeiro", tipo: "primeira", pacote: "p10", carro: "lu", bairro: "Cambuí", feitas: 2, faltas: 0, futuras: 1, hoje: 7, pago: 495 },
+    { id: "carla", nome: "Carla Menezes", tipo: "habilitado", pacote: "p5", carro: "seu", bairro: "Barão Geraldo", feitas: 0, faltas: 0, futuras: 1, hoje: 14, pago: 420 },
+    { id: "diego", nome: "Diego Rocha", tipo: "primeira", pacote: "p10", carro: "lu", bairro: "Guanabara", feitas: 8, faltas: 1, futuras: 0, hoje: 16, pago: 660 },
+    { id: "elis", nome: "Elis Fonseca", tipo: "habilitado", pacote: "p5", carro: "seu", bairro: "Nova Campinas", feitas: 3, faltas: 0, futuras: 1, hoje: 9, pago: 420 },
+    { id: "fabio", nome: "Fábio Nunes", tipo: "primeira", pacote: "p5", carro: "lu", bairro: "Castelo", feitas: 4, faltas: 0, futuras: 0, hoje: null, pago: 520 },
+    { id: "gabi", nome: "Gabriela Torres", tipo: "primeira", pacote: "p5", carro: "lu", bairro: "Centro", feitas: 1, faltas: 0, futuras: 1, hoje: null, pago: 260 },
+    { id: "heitor", nome: "Heitor Lima", tipo: "habilitado", pacote: "p10", carro: "seu", bairro: "Jardim Proença", feitas: 9, faltas: 0, futuras: 1, hoje: null, pago: 790 }
+  ];
+  // Pedidos novos, esperando a instrutora confirmar.
+  var PEDIDOS = [
+    { id: "iris", nome: "Íris Campos", tipo: "primeira", pacote: "p5", carro: "lu", bairro: "Taquaral", dias: 2, h: 15, foco: ["Primeira vez ao volante"] },
+    { id: "joao", nome: "João Pedro Alves", tipo: "habilitado", pacote: "avulsa", carro: "seu", bairro: "Cambuí", dias: 3, h: 18, foco: ["Trânsito do centro"] }
+  ];
+
+  function fone(id) { return "1990" + String(Math.floor(1000000 + semente("fone" + id)() * 8999999)); }
+
+  function gerar() {
+    var hoje = hojeChave(), agoraH = agora().getHours(), rnd = semente("volante" + hoje);
+    var ocup = {}, aulas = [], pagamentos = [], alunos = [];
+    function livre(k, h) { return !(ocup[k] && ocup[k][h]); }
+    function prende(k, h) { (ocup[k] = ocup[k] || {})[h] = 1; }
+    function achar(passo, de) {
+      for (var t = 0; t < 400; t++) {
+        var k = somaDias(hoje, de + passo * t);
+        if (!aberto(k)) continue;
+        var hs = horasDoDia(k), h = hs[Math.floor(rnd() * hs.length)];
+        if (livre(k, h) && rnd() < 0.55) { prende(k, h); return { dia: k, h: h }; }
+      }
+      return null;
+    }
+    var hojeAberto = aberto(hoje);
+    BASE.forEach(function (b) {
+      var a = { id: b.id, nome: b.nome, whats: fone(b.id), tipo: b.tipo, pacote: b.pacote, carro: b.carro, bairro: b.bairro, total: pacote(b.pacote).aulas, valor: precoPacote(b.pacote, b.carro), desde: somaDias(hoje, -30 - Math.floor(rnd() * 20)), demo: true };
+      alunos.push(a);
+      var n = 0, passadas = [];
+      for (var i = 0; i < b.feitas + b.faltas; i++) { var s = achar(-1, -1 - i * 2); if (s) passadas.push(s); }
+      passadas.sort(function (x, y) { return x.dia < y.dia ? -1 : x.dia > y.dia ? 1 : x.h - y.h; });
+      passadas.forEach(function (s, i) {
+        var faltou = b.faltas && i === passadas.length - 2;
+        aulas.push({ id: b.id + "-p" + i, aluno: b.id, dia: s.dia, h: s.h, status: faltou ? "faltou" : "feita", n: faltou ? null : ++n, foco: [], bairro: b.bairro });
+      });
+      if (b.hoje != null && hojeAberto && horasDoDia(hoje).indexOf(b.hoje) > -1 && livre(hoje, b.hoje)) {
+        prende(hoje, b.hoje);
+        var feita = b.hoje < agoraH;
+        aulas.push({ id: b.id + "-h", aluno: b.id, dia: hoje, h: b.hoje, status: feita ? "feita" : "confirmada", n: ++n, foco: [], bairro: b.bairro });
+      }
+      for (var j = 0; j < b.futuras; j++) { var f = achar(1, 1 + j * 2); if (f) aulas.push({ id: b.id + "-f" + j, aluno: b.id, dia: f.dia, h: f.h, status: "confirmada", n: ++n, foco: [], bairro: b.bairro }); }
+      // Pagamentos: pacote pago de uma vez ou em duas partes.
+      if (b.pago) {
+        var metade = b.pago < a.valor;
+        pagamentos.push({ aluno: b.id, valor: b.pago, dia: a.desde, obs: metade ? "Metade do pacote" : "Pacote" });
+      }
+    });
+    PEDIDOS.forEach(function (p) {
+      var a = { id: p.id, nome: p.nome, whats: fone(p.id), tipo: p.tipo, pacote: p.pacote, carro: p.carro, bairro: p.bairro, total: pacote(p.pacote).aulas, valor: precoPacote(p.pacote, p.carro), desde: hoje, demo: true, novo: true };
+      alunos.push(a);
+      var k = hoje, cont = 0;
+      while (cont < p.dias) { k = somaDias(k, 1); if (aberto(k)) cont++; }
+      var h = horasDoDia(k).indexOf(p.h) > -1 ? p.h : horasDoDia(k)[0];
+      if (!livre(k, h)) { var alt = horasDoDia(k).filter(function (x) { return livre(k, x); })[0]; if (alt != null) h = alt; }
+      prende(k, h);
+      aulas.push({ id: p.id + "-1", aluno: p.id, dia: k, h: h, status: "pendente", n: 1, foco: p.foco, bairro: p.bairro, criado: Date.now() });
+    });
+    return { gerado: hoje, alunos: alunos, aulas: aulas, pagamentos: pagamentos };
+  }
+
+  // Monta a demonstração uma vez por dia (as datas andam junto com o calendário).
+  // O que quem testa criou (pedidos, confirmações) continua até o dia seguinte.
+  function estado() {
+    var s = ler();
+    if (!s || s.gerado !== hojeChave() || !s.alunos) { s = gerar(); gravar(s); }
+    return s;
+  }
+  function salvar(s) { return gravar(s); }
+
+  function aluno(s, id) { return s.alunos.filter(function (a) { return a.id === id; })[0]; }
+  function aulasDo(s, id) { return s.aulas.filter(function (a) { return a.aluno === id; }).sort(function (x, y) { return x.dia < y.dia ? -1 : x.dia > y.dia ? 1 : x.h - y.h; }); }
+  function pagoDo(s, id) { return s.pagamentos.filter(function (p) { return p.aluno === id; }).reduce(function (t, p) { return t + p.valor; }, 0); }
+
+  // Saldo do pacote: feitas + marcadas + o que ainda dá pra marcar.
+  function saldo(s, id) {
+    var a = aluno(s, id), l = aulasDo(s, id);
+    var feitas = l.filter(function (x) { return x.status === "feita"; }).length;
+    var marcadas = l.filter(function (x) { return x.status === "confirmada" || x.status === "pendente"; }).length;
+    var faltas = l.filter(function (x) { return x.status === "faltou"; }).length;
+    var usadas = feitas + marcadas + faltas; // falta sem aviso desconta do pacote
+    return { total: a.total, feitas: feitas, marcadas: marcadas, faltas: faltas, restam: Math.max(0, a.total - usadas), aReceber: Math.max(0, a.valor - pagoDo(s, id)) };
+  }
+
+  // Horário ocupado = aula pendente ou confirmada (o pedido segura o horário até a Lu responder).
+  function horarios(s, k) {
+    var limite = new Date(agora().getTime() + V.antecedenciaHoras * 3600000);
+    return horasDoDia(k).map(function (h) {
+      var q = deChave(k); q.setHours(h, 0, 0, 0);
+      var tomado = s.aulas.some(function (a) { return a.dia === k && a.h === h && (a.status === "pendente" || a.status === "confirmada" || a.status === "feita"); });
+      return { h: h, livre: q >= limite && !tomado, cedo: q < limite };
+    });
+  }
+
+  function linhaWhats(n) {
+    var d = String(n || "").replace(/\D/g, "");
+    if (d.length === 10 || d.length === 11) d = "55" + d;
+    return d;
+  }
+  function foneBonito(n) {
+    var d = String(n || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+    return d.replace(/^(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+  }
+  function novoId() { return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function msgConfirmacao(s, aula) {
+    var a = aluno(s, aula.aluno), sd = saldo(s, aula.aluno), p = pacote(a.pacote);
+    var linhas = [
+      "Oi, " + primeiro(a.nome) + "! Aqui é a " + V.instrutora + ", do " + V.marca + ". Sua aula está confirmada:",
+      "",
+      quandoTexto(aula) + " (1 hora)",
+      "Começa no " + aula.bairro + ". Me manda o ponto exato por aqui.",
+      V.carros[a.carro].nome + (a.carro === "seu" ? " (traz o documento do carro)" : ""),
+      p.aulas > 1 ? "Aula " + aula.n + " de " + p.aulas + " do seu pacote." : "Aula avulsa."
+    ];
+    if (a.tipo === "primeira") linhas.push("", "Traz a Licença de Aprendizagem aberta no app CNH do Brasil.");
+    linhas.push("", "Se precisar desmarcar, me avisa com " + V.cancelaAteHoras + " horas de antecedência e a aula não sai do pacote.");
+    return linhas.join("\n");
+  }
+  function msgLembrete(s, aula) {
+    var a = aluno(s, aula.aluno);
+    return "Oi, " + primeiro(a.nome) + "! Lembrete da sua aula amanhã às " + hora(aula.h) + ", no " + aula.bairro + ". Até lá!";
+  }
+
+  window.VC = {
+    V: V, K: K, DIAS: DIAS, DIAS_LONGOS: DIAS_LONGOS, MESES: MESES, MESES_LONGOS: MESES_LONGOS,
+    real: real, hora: hora, esc: esc, pacote: pacote, precoPacote: precoPacote, primeiro: primeiro,
+    agora: agora, chave: chave, deChave: deChave, hojeChave: hojeChave, somaDias: somaDias, aberto: aberto, horasDoDia: horasDoDia,
+    diaLongo: diaLongo, diaCurto: diaCurto, quandoTexto: quandoTexto,
+    estado: estado, salvar: salvar, zerar: zerar, aluno: aluno, aulasDo: aulasDo, pagoDo: pagoDo, saldo: saldo, horarios: horarios,
+    linhaWhats: linhaWhats, foneBonito: foneBonito, novoId: novoId, msgConfirmacao: msgConfirmacao, msgLembrete: msgLembrete
+  };
+})();
