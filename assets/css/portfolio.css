@@ -142,7 +142,11 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
   .topo__ficha{left:auto;right:-14%;bottom:6%}
   .topo__ficha span{font-size:.78rem;padding:6px 10px}
 }
-@media (max-width:480px){.topo__ficha{display:none}}
+/* Celular estreito: as etiquetas de formação descem pra baixo do retrato em vez de sumir */
+@media (max-width:480px){
+  .topo__ficha{position:relative;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:min(88vw,360px);margin-top:10px;justify-items:center;gap:6px}
+  .topo__ficha span,.topo__ficha span:nth-child(2){margin-left:0;max-width:100%;text-align:center}
+}
 
 /* Dores */
 .dores__lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
