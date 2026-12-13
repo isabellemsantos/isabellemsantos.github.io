@@ -39,27 +39,40 @@
       .fromTo(el, { opacity: 0, y: 5, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out', clearProps: 'opacity,transform,filter' });
   }
 
-  /* Conta até o número que já está no texto (o valor certo fica no HTML; sem movimento, nada muda).
-     Preços contam de 10 em 10 pra não piscar dígito. */
-  function contar(el, op) {
-    if (!anima || !el) return;
+  /* Números entram dígito por dígito, cada um com 40 ms de atraso: sobe de baixo com um desfoque leve.
+     Com texto antigo (op.de), só os dígitos que mudaram rolam: o velho sobe e sai, o novo entra por baixo.
+     O valor certo fica no HTML; sem movimento, nada muda. No fim, volta a ser texto puro (leitor de tela lê normal). */
+  function rolarDigitos(el, op) {
+    if (!el) return;
     op = op || {};
-    var txt = op.texto || el._textoFinal || el.textContent;
-    var m = txt.match(/\d{1,3}(?:\.\d{3})+|\d+/);
-    if (!m) return;
-    el._textoFinal = txt;
-    var fim = +m[0].replace(/\./g, '');
-    var antes = txt.slice(0, m.index), depois = txt.slice(m.index + m[0].length);
-    var passo = fim >= 100 ? 10 : 1;
-    var o = { v: op.de || 0 };
-    function pintar(v) { el.textContent = antes + v.toLocaleString('pt-BR') + depois; }
-    if (el._conta) el._conta.kill();
-    pintar(Math.round(o.v));
-    el._conta = gsap.to(o, {
-      v: fim, duration: op.dur || 0.9, delay: op.delay || 0, ease: 'power3.out',
-      onUpdate: function () { pintar(Math.min(fim, Math.round(o.v / passo) * passo)); },
-      onComplete: function () { el.textContent = txt; el._textoFinal = null; }
-    });
+    var novo = op.texto != null ? op.texto : (el._textoFinal || el.textContent);
+    if (!anima) { el.textContent = novo; return; }
+    if (el._rolo) el._rolo.kill();
+    el._textoFinal = novo;
+    var velho = op.de != null ? op.de : null, entra = [], sai = [];
+    var frag = document.createDocumentFragment();
+    var desloc = velho === null ? 0 : novo.length - velho.length;
+    for (var i = 0; i < novo.length; i++) {
+      var c = novo.charAt(i), j = i - desloc, cv = velho !== null && j >= 0 ? velho.charAt(j) : '';
+      if (!/\d/.test(c) || (velho !== null && cv === c)) { frag.appendChild(document.createTextNode(c)); continue; }
+      var vaga = document.createElement('span');
+      vaga.className = 'dig';
+      var n = document.createElement('span');
+      n.className = 'dig__novo'; n.textContent = c;
+      vaga.appendChild(n); entra.push(n);
+      if (/\d/.test(cv)) {
+        var v = document.createElement('span');
+        v.className = 'dig__velho'; v.textContent = cv;
+        vaga.appendChild(v); sai.push(v);
+      }
+      frag.appendChild(vaga);
+    }
+    el.textContent = '';
+    el.appendChild(frag);
+    var tl = gsap.timeline({ delay: op.delay || 0, onComplete: function () { el.textContent = novo; el._rolo = null; el._textoFinal = null; } });
+    tl.fromTo(entra, { yPercent: 90, opacity: 0, filter: 'blur(3px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.45, stagger: 0.04, ease: 'expo.out' }, 0);
+    if (sai.length) tl.to(sai, { yPercent: -90, opacity: 0, filter: 'blur(3px)', duration: 0.28, stagger: 0.04, ease: 'power2.out' }, 0);
+    el._rolo = tl;
   }
 
   function copiarTexto(t) {
@@ -219,11 +232,10 @@
     acomp.style.setProperty('--tam', 34 - ini - 1);
     /* o prazo rola do número antigo até o novo, junto com as barras */
     var prazo = $('[data-prazo]', gantt);
-    var antigo = +prazo.textContent.replace(/\D/g, '') || 0;
     var novoPrazo = dias + ' dias úteis';
-    if (prazo._conta) { prazo._conta.kill(); prazo._conta = null; prazo._textoFinal = null; }
-    prazo.textContent = novoPrazo;
-    if (porToque && antigo !== dias) contar(prazo, { de: antigo, dur: 0.6, texto: novoPrazo });
+    var antigo = prazo._textoFinal || prazo.textContent;
+    if (porToque && antigo !== novoPrazo) rolarDigitos(prazo, { de: antigo, texto: novoPrazo });
+    else if (!prazo._rolo) prazo.textContent = novoPrazo;
     trocarTexto($('[data-acomp-texto]', gantt), plano === 1 ? 'opcional, R$ 79/mês' : '3 meses no mínimo');
   }
   if (escolha && gantt) {
@@ -275,6 +287,32 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     $('.anel').setAttribute('role', 'img');
     calcular();
+
+    /* Número fora do limite: ajusta, treme (cada vez menos) e avisa em uma linha que some mais rápido do que aparece */
+    var avisoConta = document.createElement('p');
+    avisoConta.className = 'conta__aviso';
+    avisoConta.setAttribute('aria-live', 'polite');
+    form.appendChild(avisoConta);
+    var someAviso = null;
+    form.addEventListener('change', function (e) {
+      var inp = e.target;
+      if (!inp.name || inp.type !== 'number') return;
+      var min = +inp.min, max = +inp.max, bruto = inp.value.trim();
+      var v = parseFloat(bruto.replace(',', '.')), msg = '';
+      if (bruto === '' || !isFinite(v)) { v = min; msg = 'Campo vazio: coloquei ' + min.toLocaleString('pt-BR') + '.'; }
+      else if (v > max) { v = max; msg = 'Ajustei pra ' + max.toLocaleString('pt-BR') + ', que é o máximo.'; }
+      else if (v < min) { v = min; msg = 'Ajustei pra ' + min.toLocaleString('pt-BR') + ', que é o mínimo.'; }
+      if (!msg) return;
+      inp.value = v;
+      inp.classList.remove('erro');
+      void inp.offsetWidth; /* reinicia o tremor se errar de novo */
+      inp.classList.add('erro');
+      avisoConta.textContent = msg;
+      avisoConta.classList.add('mostra');
+      clearTimeout(someAviso);
+      someAviso = setTimeout(function () { avisoConta.classList.remove('mostra'); inp.classList.remove('erro'); }, 2600);
+      calcular();
+    });
   }
 
   /* ---------- Copiar e-mail: sucesso com check desenhado (funciona com e sem movimento) ---------- */
@@ -354,6 +392,9 @@
         if (e.pointerType === 'touch') return;
         var r = d.getBoundingClientRect();
         var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        /* brilho embaixo do cursor (só a camada do brilho repinta) */
+        d.style.setProperty('--gx', ((nx + 0.5) * 100).toFixed(1) + '%');
+        d.style.setProperty('--gy', ((ny + 0.5) * 100).toFixed(1) + '%');
         gsap.to(d, { rotationY: nx * 8, rotationX: -ny * 8, y: -4, transformPerspective: 900, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
         gsap.to(ic, { x: nx * 8, y: ny * 8, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
       }
@@ -398,7 +439,7 @@
   /* Preços contam até o valor quando o ticket aparece (o valor certo já está no HTML) */
   ScrollTrigger.batch('.ticket__valor', {
     start: 'top 92%', once: true,
-    onEnter: function (els) { els.forEach(function (el, i) { contar(el, { delay: i * 0.08 }); }); }
+    onEnter: function (els) { els.forEach(function (el, i) { rolarDigitos(el, { delay: i * 0.08 }); }); }
   });
 
   /* ---------- Vitrine: computador → tablet → celular ---------- */
@@ -457,11 +498,17 @@
     var t = $('.caso__telas > *', c);
     /* a tela sobe uma vez quando o case chega (acompanhar a rolagem pesava no computador) */
     if (t) gsap.from(t, { y: 80, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%', once: true } });
-    /* o texto do case entra em sequência e prazo e preço contam até o valor */
-    gsap.from($$('.caso__texto > *', c), {
-      y: 18, opacity: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out', clearProps: 'transform,opacity',
-      scrollTrigger: { trigger: c, start: 'top 75%', once: true, onEnter: function () { $$('.caso__fatos dd', c).forEach(function (dd, i) { contar(dd, { delay: 0.2 + i * 0.08, dur: 0.8 }); }); } }
-    });
+    /* No celular, o texto do case entra em sequência e prazo e preço rolam dígito por dígito.
+       No computador não: o case já empilha e encolhe com a rolagem, e qualquer animação no texto por cima
+       derrubava de ~54 pra ~43 fps com CPU 4x mais lenta. */
+    if (getComputedStyle(c).position !== 'sticky') {
+      gsap.from($$('.caso__texto > *', c), {
+        y: 18, opacity: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out', clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: c, start: 'top 75%', once: true, onEnter: function () {
+          $$('.caso__fatos dd', c).forEach(function (dd, i) { rolarDigitos(dd, { delay: 0.2 + i * 0.12 }); });
+        } }
+      });
+    }
     /* a tela flutua alguns pixels na direção do mouse, separada do texto (profundidade) */
     var telas = $('.caso__telas', c);
     if (telas && fino) {
