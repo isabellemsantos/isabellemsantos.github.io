@@ -141,9 +141,6 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .topo__placa{position:absolute;inset:14% 6% 0;pointer-events:none;border-radius:999px 999px 28px 28px}
 .topo__placa{background:var(--rosa-claro)}
 .topo__retrato img{position:relative;width:100%;filter:drop-shadow(0 26px 30px rgba(23,20,26,.22))}
-.topo__ficha{position:relative;margin-top:18px;display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--linha-2)}
-.topo__ficha span{display:grid;gap:1px;line-height:1.35;font-size:.88rem;color:var(--tinta-2)}
-.topo__ficha b{font:800 .95rem var(--f-titulo);color:var(--tinta)}
 /* Tablet em pé: sem a altura de tela inteira, que deixava um vazio enorme em cima e embaixo */
 @media (min-width:861px) and (orientation:portrait){
   .topo{min-height:auto;padding-top:clamp(72px,9vh,140px);padding-bottom:16px}
@@ -153,9 +150,6 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
   .topo__retrato{order:-1}
   .topo__retrato{width:100%;display:grid;justify-items:center}
   .topo__foto{width:min(58%,250px)}
-  .topo__ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px;padding-top:10px}
-  .topo__ficha span{font-size:0;gap:0}
-  .topo__ficha b{font-size:.82rem}
 }
 
 /* Dores */
