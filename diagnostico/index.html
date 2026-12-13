@@ -9,7 +9,7 @@
 <meta name="description" content="6 perguntas rápidas sobre como o seu negócio atende hoje. No fim você já vê qual plano combina com você, e as respostas chegam no WhatsApp da Isa. Grátis.">
 <link rel="canonical" href="https://isabellemsantos.github.io/diagnostico/">
 <meta property="og:url" content="https://isabellemsantos.github.io/diagnostico/">
-<meta property="og:image" content="https://isabellemsantos.github.io/share.jpg">
+<meta property="og:image" content="https://isabellemsantos.github.io/share.jpg?v=2">
 <meta name="theme-color" content="#FBFAF8">
 <meta property="og:title" content="Diagnóstico grátis do seu atendimento">
 <meta property="og:description" content="6 perguntas, 1 minuto. Isa Mendonça te mostra onde o seu atendimento trava.">
@@ -33,11 +33,11 @@
   <div class="wrap diag__grade">
     <div class="diag__intro">
       <h1>Onde o seu atendimento trava?</h1>
-      <p class="lead">Responda 6 perguntas rápidas. No fim você já vê qual plano combina com o seu negócio. As respostas chegam no meu WhatsApp, e eu te chamo pra conversar sobre o que faz sentido pro seu negócio, de graça.</p>
+      <p class="lead">6 perguntas rápidas. No fim você vê o plano que combina com o seu negócio, e eu te chamo no WhatsApp para conversar, de graça.</p>
       <ol class="como">
         <li><b>Você responde</b><span>Uma pergunta por vez, mais ou menos 1 minuto.</span></li>
         <li><b>Vê o plano sugerido</b><span>Com o preço "a partir de", na hora.</span></li>
-        <li><b>Eu te chamo no WhatsApp</b><span>15 minutos de conversa, e você recebe a sugestão de plano com o que faz sentido pro seu negócio.</span></li>
+        <li><b>Eu te chamo no WhatsApp</b><span>15 minutos de conversa, e você recebe a sugestão de plano com o que faz sentido para o seu negócio.</span></li>
       </ol>
     </div>
 
@@ -68,7 +68,7 @@
       <fieldset class="etapa" id="q-modo" data-etapa="2" aria-describedby="q-modo-msg">
         <legend tabindex="-1">Como o cliente compra de você?</legend>
         <div class="cartoes">
-          <label><input type="radio" name="modo" value="hora marcada"><span><b>Com hora marcada</b><small>Ele escolhe dia e horário pra ser atendido</small></span></label>
+          <label><input type="radio" name="modo" value="hora marcada"><span><b>Com hora marcada</b><small>Ele escolhe dia e horário para ser atendido</small></span></label>
           <label><input type="radio" name="modo" value="pedido ou encomenda"><span><b>Por pedido ou encomenda</b><small>Ele diz o que quer e quando precisa</small></span></label>
           <label><input type="radio" name="modo" value="orçamento"><span><b>Por orçamento</b><small>Primeiro eu avalio, depois passo o preço</small></span></label>
           <label><input type="radio" name="modo" value="um pouco de cada"><span><b>Um pouco de cada</b></span></label>
@@ -140,12 +140,12 @@
       <div class="etapa etapa--fim" data-etapa="7" role="group" aria-labelledby="t-fim">
         <h3 id="t-fim" tabindex="-1">Pelo que você contou</h3>
         <div class="sugestao" id="sugestao" aria-live="polite">
-          <p class="sugestao__plano" id="sug-plano">Complete as perguntas pra ver o plano sugerido.</p>
+          <p class="sugestao__plano" id="sug-plano">Complete as perguntas para ver o plano sugerido.</p>
           <p class="sugestao__preco" id="sug-preco"></p>
           <p class="sugestao__porque" id="sug-porque"></p>
           <a class="sugestao__caso" id="sug-caso" hidden></a>
         </div>
-        <p class="sugestao__nota">É um ponto de partida. Na conversa eu confirmo o que faz sentido pra você, e pode ser menos do que isso.</p>
+        <p class="sugestao__nota">É um ponto de partida. Na conversa eu confirmo o que faz sentido para você, e pode ser menos do que isso.</p>
 
         <div class="dados">
           <div class="campo-d">
@@ -158,7 +158,7 @@
             <input id="d-negocio" type="text" autocomplete="organization" maxlength="60">
           </div>
           <fieldset class="campo-d" id="q-hora" aria-describedby="q-hora-msg">
-            <legend>Melhor horário pra eu te chamar</legend>
+            <legend>Melhor horário para eu te chamar</legend>
             <div class="cartoes cartoes--3 cartoes--peq">
               <label><input type="radio" name="hora" value="de manhã"><span><b>Manhã</b></span></label>
               <label><input type="radio" name="hora" value="à tarde"><span><b>Tarde</b></span></label>
@@ -175,7 +175,7 @@
 
         <label class="aceite">
           <input type="checkbox" id="d-aceite" aria-describedby="d-aceite-msg">
-          <span>Li o <a href="../privacidade/" target="_blank" rel="noopener">aviso de privacidade</a> e sei que as respostas vão pro WhatsApp da Isa.</span>
+          <span>Li o <a href="../privacidade/" target="_blank" rel="noopener">aviso de privacidade</a> e sei que as respostas vão para o WhatsApp da Isa.</span>
         </label>
         <p class="erro" id="d-aceite-msg"></p>
         <button class="btn btn--pri btn--enviar" type="submit">Enviar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -183,7 +183,8 @@
       </div>
 
       <div class="assist__nav">
-        <button type="button" class="btn btn--linha" id="voltar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar</button>
+        <p class="assist__aviso" id="aviso" aria-live="polite"></p>
+        <button type="button" class="btn btn--linha" id="voltar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rotulo">Voltar</span></button>
         <button type="button" class="btn btn--pri" id="seguir">Continuar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </form>
@@ -191,7 +192,7 @@
 </main>
 
 <footer class="rodape">
-  <div class="wrap"><p>Isa Mendonça · soluções digitais pra pequeno negócio. · <a href="../privacidade/">Privacidade e seus dados</a></p></div>
+  <div class="wrap"><p>Isa Mendonça · soluções digitais para pequeno negócio. · <a href="../privacidade/">Privacidade e seus dados</a></p></div>
 </footer>
 
 <script src="../assets/js/contato.js"></script>
