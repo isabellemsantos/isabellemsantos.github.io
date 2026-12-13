@@ -1,4 +1,4 @@
-/* Simulação do WhatsApp Business organizado da Vinte Dedos (fictícia).
+/* Simulação do WhatsApp Business organizado da Ateliê Nácar (fictícia).
    Mostra o que cada configuração faz: saudação, ausência, resposta rápida, catálogo e etiquetas.
    Não envia nada e não guarda nada: é só uma encenação no navegador. */
 (function () {
@@ -6,8 +6,8 @@
   if (!sim) return;
   var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var SAUDACAO = "Oi! Que bom que você chamou a Vinte Dedos 💅 Atendemos de terça a sábado, das 9h às 19h. Os serviços e preços estão no catálogo. Me diz o serviço e o dia que prefere que eu vejo um horário.";
-  var AUSENCIA = "Oi! A Vinte Dedos está fechada agora, mas sua mensagem chegou. Amanhã, a partir das 9h, a gente responde por ordem de chegada. Enquanto isso, os serviços e preços estão no catálogo.";
+  var SAUDACAO = "Oi! Que bom que você chamou o Ateliê Nácar 💅 Atendemos de terça a sábado, das 9h às 19h. Os serviços e preços estão no catálogo. Me diz o serviço e o dia que prefere que eu vejo um horário.";
+  var AUSENCIA = "Oi! O Ateliê Nácar está fechado agora, mas sua mensagem chegou. Amanhã, a partir das 9h, a gente responde por ordem de chegada. Enquanto isso, os serviços e preços estão no catálogo.";
   var PRECOS = "Pé e mão: R$ 70 (1h20). Mão: R$ 35. Pé: R$ 40. Esmaltação em gel: R$ 90. O resto está no catálogo 💅";
 
   var CENAS = {

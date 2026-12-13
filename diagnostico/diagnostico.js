@@ -178,7 +178,7 @@
       var r = respostas(), falhas = [];
       if (r.nome.length < 2) falhas.push(["d-nome", "Escreva seu nome."]);
       if (!r.hora) falhas.push(["q-hora", "Escolha um horário."]);
-      if (!$("#d-aceite").checked) falhas.push(["d-aceite", "Pra enviar, marque que leu e aceita os Termos de Uso e a Política de Privacidade."]);
+      if (!$("#d-aceite").checked) falhas.push(["d-aceite", "Pra enviar, marque que leu o aviso de privacidade."]);
       falhas.forEach(function (f) { erro(f[0], f[1]); });
       if (falhas.length) {
         var el = $("#" + falhas[0][0]); var foco = el.tagName === "FIELDSET" ? el.querySelector("input") : el;

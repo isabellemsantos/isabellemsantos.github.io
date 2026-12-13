@@ -1,4 +1,4 @@
-/* Estudo de caso da Vinte Dedos: veste a marca da esmalteria sobre o modelo estudo.css */
+/* Estudo de caso da Ateliê Nácar: veste a marca da esmalteria sobre o modelo estudo.css */
 @font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 700;font-display:swap;src:url("../../assets/fonts/bodoni-moda-latin.woff2") format("woff2")}
 @font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 700;font-display:swap;src:url("../../assets/fonts/bodoni-moda-italic-latin.woff2") format("woff2")}
 .marca-vinte{
