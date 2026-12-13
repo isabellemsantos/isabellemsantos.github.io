@@ -359,21 +359,18 @@
   tlTopo.from('.topo__quem, .topo__titulo, .topo__apoio, .topo__acoes, .topo__preco', { y: 28, opacity: 0, duration: 0.9, stagger: 0.06 }, html.classList.contains('primeira') ? 0.35 : 0)
     .from('.topo__placa', { scale: 0.9, opacity: 0, duration: 1 }, '<')
     .from('.topo__retrato img', { y: 40, opacity: 0, duration: 1.1 }, '<0.05')
-    .from('.topo__ficha span', { x: -20, opacity: 0, duration: 0.7, stagger: 0.08 }, '<0.3');
+    .from('.topo__ficha', { opacity: 0, duration: 0.7 }, '<0.3');
 
   var fino = window.matchMedia('(pointer: fine)').matches;
 
-  /* Retrato acompanha o mouse, de leve. Fundo e etiquetas andam em velocidades diferentes (profundidade):
-     o fundo vai pro lado contrário, as etiquetas vão mais que o retrato. Só no layout de computador. */
+  /* Retrato acompanha o mouse, de leve; o fundo vai pro lado contrário. Só no layout de computador. */
   var retrato = $('.topo__retrato img');
   if (retrato && fino) {
     var rx = gsap.quickTo(retrato, 'rotationY', { duration: 0.8, ease: 'power3.out' });
     var ry = gsap.quickTo(retrato, 'rotationX', { duration: 0.8, ease: 'power3.out' });
-    var placa = $('.topo__placa'), ficha = $('.topo__ficha');
+    var placa = $('.topo__placa');
     var px = gsap.quickTo(placa, 'x', { duration: 1.1, ease: 'power3.out' });
     var py = gsap.quickTo(placa, 'y', { duration: 1.1, ease: 'power3.out' });
-    var fx = gsap.quickTo(ficha, 'x', { duration: 0.9, ease: 'power3.out' });
-    var fy = gsap.quickTo(ficha, 'y', { duration: 0.9, ease: 'power3.out' });
     var largo = function () { return window.innerWidth > 860; };
     gsap.set(retrato, { transformPerspective: 900 });
     window.addEventListener('pointermove', function (e) {
@@ -383,10 +380,8 @@
       ry(-ny * 8);
       if (!largo()) return;
       px(-nx * 18); py(-ny * 12);
-      fx(nx * 22); fy(ny * 14);
     }, { passive: true });
-    /* no layout de celular as etiquetas são centralizadas por transform no CSS: devolve pra ele */
-    window.addEventListener('resize', function () { if (!largo()) gsap.set([placa, ficha], { clearProps: 'transform' }); });
+    window.addEventListener('resize', function () { if (!largo()) gsap.set(placa, { clearProps: 'transform' }); });
   }
 
   /* ---------- Cartões das dores: inclinação 3D seguindo o mouse ---------- */
