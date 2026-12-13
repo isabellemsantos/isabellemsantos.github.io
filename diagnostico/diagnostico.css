@@ -2,7 +2,7 @@
 @font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("../assets/fonts/figtree-latin.woff2") format("woff2")}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2")}
 :root{
-  --fundo:#F6F1EA;--papel:#FFFCF7;--areia:#EFE7DC;--linha:#E4DBD0;--linha-2:#D6CBBE;
+  --fundo:#F6F1EA;--papel:#FFFCF7;--areia:#EFE7DC;--linha:#E4DBD0;--linha-2:#D6CBBE;--linha-campo:#958A80;
   --tinta:#17141A;--tinta-2:#4A4450;--acento:#C93469;--acento-esc:#A82556;--acento-claro:#F8DEE7;
   --erro:#B3261E;--titulo:"Bricolage Grotesque",Figtree,system-ui,sans-serif;--gut:20px;--max:1160px;--sai:cubic-bezier(.16,1,.3,1);
 }
@@ -88,7 +88,7 @@ html:not(.js) .assist__nav,html:not(.js) .assist__barra{display:none}
 .cartoes--3 span,.cartoes--4 span{padding:12px 10px;text-align:center;justify-items:center}
 .cartoes b{font-weight:650;font-size:16.5px;line-height:1.3}
 .cartoes small{font-size:14.5px;color:var(--tinta-2);line-height:1.35}
-.cartoes span::after{content:"";position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:1.5px solid var(--linha-2);background:#fff;transition:background-color .2s,border-color .2s}
+.cartoes span::after{content:"";position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:1.5px solid var(--linha-campo);background:#fff;transition:background-color .2s,border-color .2s}
 .cartoes input[type=checkbox]+span::after{border-radius:6px}
 .cartoes--3 span::after,.cartoes--4 span::after{display:none}
 .cartoes span:hover{border-color:var(--tinta-2);transform:translateY(-1px)}
@@ -102,7 +102,7 @@ html:not(.js) .assist__nav,html:not(.js) .assist__barra{display:none}
 .campo-d{display:grid;gap:6px;border:0;padding:0;margin:0;min-width:0}
 .campo-d label,.campo-d legend{font-weight:650;font-size:15px;padding:0;margin-bottom:6px}
 .campo-d .opc{font-weight:500;color:var(--tinta-2)}
-.campo-d input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--linha-2);border-radius:14px;background:#fff;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.campo-d input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--linha-campo);border-radius:14px;background:#fff;font-size:16px;transition:border-color .15s,box-shadow .15s}
 .campo-d input:hover{border-color:var(--tinta-2)}
 .campo-d input:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px var(--areia)}
 .campo-d input[aria-invalid="true"]{border-color:var(--erro)}

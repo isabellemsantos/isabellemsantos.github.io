@@ -8,7 +8,7 @@
 
 :root{
   --creme:#F6F1EA; --papel:#FFFCF7; --tinta:#17141A; --tinta-2:#433D49; --tinta-3:#6A6370;
-  --linha:#E4DBD0; --linha-2:#D6CBBE;
+  --linha:#E4DBD0; --linha-2:#D6CBBE; --linha-campo:#958A80;
   --rosa:#C93469; --rosa-escuro:#A82556; --rosa-claro:#F8DEE7;
   --salvia:#DCE8DF; --salvia-forte:#355E47;
   --ceu:#DCE6F2; --ceu-forte:#2B5480;
@@ -383,7 +383,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .conta__grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,4vw,44px);border-radius:28px;background:var(--papel);box-shadow:var(--sombra)}
 .conta__form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .conta__form label{display:grid;gap:6px;font-weight:600;font-size:.95rem;color:var(--tinta-2)}
-.conta__form input{min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linha-2);background:#fff;font:700 1.15rem var(--f-texto);color:var(--tinta);font-variant-numeric:tabular-nums;width:100%}
+.conta__form input{min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linha-campo);background:#fff;font:700 1.15rem var(--f-texto);color:var(--tinta);font-variant-numeric:tabular-nums;width:100%}
 .conta__form input:hover{border-color:var(--tinta-3)}
 .conta__form input{transition:border-color .25s}
 /* fora do limite: treme cada vez menos e a borda fica rosa; o aviso entra em .25 s e sai em .15 s */
