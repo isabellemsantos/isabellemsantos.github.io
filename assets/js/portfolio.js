@@ -81,6 +81,13 @@
     if (!el) return;
     /* Pula direto, sem rolar: passar rolando pela vitrine fazia a animação travar */
     var y = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 980 ? 96 : 16);
+    /* O contato fica grudado no fim (cortina): a posição dele na tela não é a da página.
+       Vai até onde o bloco calculadora+contato termina, com o contato todo à mostra. */
+    var bloco = el.closest('.revela');
+    if (bloco && getComputedStyle(el).position === 'sticky') {
+      var r = bloco.getBoundingClientRect();
+      y = r.bottom + window.scrollY - window.innerHeight;
+    }
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
     else window.scrollTo(0, y);
   }
