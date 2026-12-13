@@ -23,6 +23,59 @@
     }
   }
 
+  /* ---------- Utilitários de microinteração ---------- */
+  /* Troca um texto curto com fade, desfoque leve e 4 px de deslocamento. Sem movimento: troca na hora.
+     Guarda o alvo pra que duas trocas seguidas (digitando rápido) terminem sempre no texto certo. */
+  function trocarTexto(el, novo) {
+    if (!el) return;
+    if (el._alvoTexto === undefined) el._alvoTexto = el.textContent;
+    if (el._alvoTexto === novo) return;
+    el._alvoTexto = novo;
+    if (!anima) { el.textContent = novo; return; }
+    gsap.killTweensOf(el);
+    gsap.timeline()
+      .to(el, { opacity: 0, y: -4, filter: 'blur(4px)', duration: 0.12, ease: 'power2.out' })
+      .add(function () { el.textContent = novo; })
+      .fromTo(el, { opacity: 0, y: 5, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out', clearProps: 'opacity,transform,filter' });
+  }
+
+  /* Conta até o número que já está no texto (o valor certo fica no HTML; sem movimento, nada muda).
+     Preços contam de 10 em 10 pra não piscar dígito. */
+  function contar(el, op) {
+    if (!anima || !el) return;
+    op = op || {};
+    var txt = op.texto || el._textoFinal || el.textContent;
+    var m = txt.match(/\d{1,3}(?:\.\d{3})+|\d+/);
+    if (!m) return;
+    el._textoFinal = txt;
+    var fim = +m[0].replace(/\./g, '');
+    var antes = txt.slice(0, m.index), depois = txt.slice(m.index + m[0].length);
+    var passo = fim >= 100 ? 10 : 1;
+    var o = { v: op.de || 0 };
+    function pintar(v) { el.textContent = antes + v.toLocaleString('pt-BR') + depois; }
+    if (el._conta) el._conta.kill();
+    pintar(Math.round(o.v));
+    el._conta = gsap.to(o, {
+      v: fim, duration: op.dur || 0.9, delay: op.delay || 0, ease: 'power3.out',
+      onUpdate: function () { pintar(Math.min(fim, Math.round(o.v / passo) * passo)); },
+      onComplete: function () { el.textContent = txt; el._textoFinal = null; }
+    });
+  }
+
+  function copiarTexto(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, erro) {
+      var a = document.createElement('textarea');
+      a.value = t; a.setAttribute('readonly', '');
+      a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.appendChild(a); a.select();
+      var feito = false;
+      try { feito = document.execCommand('copy'); } catch (e) { feito = false; }
+      document.body.removeChild(a);
+      if (feito) ok(); else erro();
+    });
+  }
+
   function irPara(alvo) {
     var el = typeof alvo === 'string' ? $(alvo) : alvo;
     if (!el) return;
@@ -153,7 +206,7 @@
   /* ---------- Cronograma: escolher o plano muda a barra de construção ---------- */
   var escolha = $('.como__escolha');
   var gantt = $('[data-gantt]');
-  function aplicarPlano(btn) {
+  function aplicarPlano(btn, porToque) {
     var dias = +btn.dataset.dias;
     var plano = +btn.dataset.plano;
     $$('button', escolha).forEach(function (b) { b.setAttribute('aria-checked', b === btn ? 'true' : 'false'); b.tabIndex = b === btn ? 0 : -1; });
@@ -164,18 +217,24 @@
     var acomp = $('[data-acomp]', gantt);
     acomp.style.setProperty('--ini', ini + 1);
     acomp.style.setProperty('--tam', 34 - ini - 1);
-    $('[data-prazo]', gantt).textContent = dias + ' dias úteis';
-    $('[data-acomp-texto]', gantt).textContent = plano === 1 ? 'opcional, R$ 79/mês' : '3 meses no mínimo';
+    /* o prazo rola do número antigo até o novo, junto com as barras */
+    var prazo = $('[data-prazo]', gantt);
+    var antigo = +prazo.textContent.replace(/\D/g, '') || 0;
+    var novoPrazo = dias + ' dias úteis';
+    if (prazo._conta) { prazo._conta.kill(); prazo._conta = null; prazo._textoFinal = null; }
+    prazo.textContent = novoPrazo;
+    if (porToque && antigo !== dias) contar(prazo, { de: antigo, dur: 0.6, texto: novoPrazo });
+    trocarTexto($('[data-acomp-texto]', gantt), plano === 1 ? 'opcional, R$ 79/mês' : '3 meses no mínimo');
   }
   if (escolha && gantt) {
     var botoes = $$('button', escolha);
     botoes.forEach(function (b) {
-      b.addEventListener('click', function () { aplicarPlano(b); });
+      b.addEventListener('click', function () { aplicarPlano(b, true); });
       b.addEventListener('keydown', function (e) {
         var i = botoes.indexOf(b), n = null;
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = botoes[(i + 1) % botoes.length];
         if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = botoes[(i - 1 + botoes.length) % botoes.length];
-        if (n) { e.preventDefault(); n.focus(); aplicarPlano(n); }
+        if (n) { e.preventDefault(); n.focus(); aplicarPlano(n, true); }
       });
     });
     aplicarPlano($('[aria-checked="true"]', escolha) || botoes[3]);
@@ -198,7 +257,7 @@
     var perdido = perdidos * valor * 4.3;
     var pct = Math.min(100, horas / (dias * 8) * 100);
     var ficha = mensagens <= 1 ? 'já é 1 mensagem' : '1 mensagem em vez de ' + mensagens;
-    $('[data-saida="ficha"]').textContent = ficha;
+    trocarTexto($('[data-saida="ficha"]'), ficha);
     if (!contaVista) return;
     $('.anel__cheio').style.strokeDashoffset = String(100 - pct);
     var alvo = { horas: horas, perdido: perdido };
@@ -218,6 +277,30 @@
     calcular();
   }
 
+  /* ---------- Copiar e-mail: sucesso com check desenhado (funciona com e sem movimento) ---------- */
+  $$('[data-copiar]').forEach(function (b) {
+    var texto = $('.copiar__texto', b);
+    var aviso = b.parentNode.querySelector('[data-aviso]');
+    var volta = null;
+    function mostrar(msg, ok) {
+      b.classList.toggle('copiado', ok);
+      trocarTexto(texto, msg);
+      if (aviso) aviso.textContent = ok ? 'E-mail copiado.' : 'Não deu pra copiar. O e-mail está escrito logo acima.';
+      clearTimeout(volta);
+      volta = setTimeout(function () {
+        b.classList.remove('copiado');
+        trocarTexto(texto, 'Copiar e-mail');
+        if (aviso) aviso.textContent = '';
+      }, 2400);
+    }
+    b.addEventListener('click', function () {
+      copiarTexto(b.getAttribute('data-copiar')).then(
+        function () { mostrar('E-mail copiado', true); },
+        function () { mostrar('Copie o e-mail acima', false); }
+      );
+    });
+  });
+
   if (!anima) return;
 
   /* ================= A partir daqui, só com movimento ================= */
@@ -233,17 +316,56 @@
     .from('.topo__retrato img', { y: 40, opacity: 0, duration: 1.1 }, '<0.05')
     .from('.topo__ficha span', { x: -20, opacity: 0, duration: 0.7, stagger: 0.08 }, '<0.3');
 
-  /* Retrato acompanha o mouse, de leve */
+  var fino = window.matchMedia('(pointer: fine)').matches;
+
+  /* Retrato acompanha o mouse, de leve. Fundo e etiquetas andam em velocidades diferentes (profundidade):
+     o fundo vai pro lado contrário, as etiquetas vão mais que o retrato. Só no layout de computador. */
   var retrato = $('.topo__retrato img');
-  if (retrato && window.matchMedia('(pointer: fine)').matches) {
+  if (retrato && fino) {
     var rx = gsap.quickTo(retrato, 'rotationY', { duration: 0.8, ease: 'power3.out' });
     var ry = gsap.quickTo(retrato, 'rotationX', { duration: 0.8, ease: 'power3.out' });
+    var placa = $('.topo__placa'), ficha = $('.topo__ficha');
+    var px = gsap.quickTo(placa, 'x', { duration: 1.1, ease: 'power3.out' });
+    var py = gsap.quickTo(placa, 'y', { duration: 1.1, ease: 'power3.out' });
+    var fx = gsap.quickTo(ficha, 'x', { duration: 0.9, ease: 'power3.out' });
+    var fy = gsap.quickTo(ficha, 'y', { duration: 0.9, ease: 'power3.out' });
+    var largo = function () { return window.innerWidth > 860; };
     gsap.set(retrato, { transformPerspective: 900 });
     window.addEventListener('pointermove', function (e) {
       if (window.scrollY > window.innerHeight) return;
-      rx((e.clientX / window.innerWidth - 0.5) * 12);
-      ry(-(e.clientY / window.innerHeight - 0.5) * 8);
+      var nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+      rx(nx * 12);
+      ry(-ny * 8);
+      if (!largo()) return;
+      px(-nx * 18); py(-ny * 12);
+      fx(nx * 22); fy(ny * 14);
     }, { passive: true });
+    /* no layout de celular as etiquetas são centralizadas por transform no CSS: devolve pra ele */
+    window.addEventListener('resize', function () { if (!largo()) gsap.set([placa, ficha], { clearProps: 'transform' }); });
+  }
+
+  /* ---------- Cartões das dores: inclinação 3D seguindo o mouse ---------- */
+  /* No toque fica o afundar do CSS (:active); aqui só mouse/caneta. O ícone anda mais que o cartão. */
+  if (fino) {
+    $$('.dor').forEach(function (d) {
+      var ic = $('.dor__icone', d);
+      d.classList.add('inclina');
+      function mover(e) {
+        if (e.pointerType === 'touch') return;
+        var r = d.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(d, { rotationY: nx * 8, rotationX: -ny * 8, y: -4, transformPerspective: 900, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(ic, { x: nx * 8, y: ny * 8, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+      }
+      d.addEventListener('pointerenter', mover);
+      d.addEventListener('pointermove', mover);
+      d.addEventListener('pointerleave', function () {
+        gsap.to(d, { rotationX: 0, rotationY: 0, y: 0, scale: 1, duration: 0.7, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform' });
+        gsap.to(ic, { x: 0, y: 0, duration: 0.7, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform' });
+      });
+      d.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch') gsap.to(d, { scale: 0.98, duration: 0.1, ease: 'power2.out' }); });
+      d.addEventListener('pointerup', function (e) { if (e.pointerType !== 'touch') gsap.to(d, { scale: 1, duration: 0.3, ease: 'power3.out' }); });
+    });
   }
 
   /* ---------- Entradas simples (dores, grupos de planos) ---------- */
@@ -276,14 +398,7 @@
   /* Preços contam até o valor quando o ticket aparece (o valor certo já está no HTML) */
   ScrollTrigger.batch('.ticket__valor', {
     start: 'top 92%', once: true,
-    onEnter: function (els) {
-      els.forEach(function (el, i) {
-        var fim = +el.textContent.replace(/\D/g, '');
-        var o = { v: 0 };
-        el.textContent = '0';
-        gsap.to(o, { v: fim, duration: 0.9, delay: i * 0.08, ease: 'power3.out', onUpdate: function () { el.textContent = Math.round(o.v / 10) * 10 >= fim ? fim.toLocaleString('pt-BR') : (Math.round(o.v / 10) * 10).toLocaleString('pt-BR'); }, onComplete: function () { el.textContent = fim.toLocaleString('pt-BR'); } });
-      });
-    }
+    onEnter: function (els) { els.forEach(function (el, i) { contar(el, { delay: i * 0.08 }); }); }
   });
 
   /* ---------- Vitrine: computador → tablet → celular ---------- */
@@ -292,7 +407,7 @@
     var pc = $('[data-aparelho="0"]'), tab = $('[data-aparelho="1"]'), cel = $('[data-aparelho="2"]');
     var legendas = $$('[data-legenda]');
     function med(el) { return { w: el.offsetWidth, h: el.offsetHeight }; }
-    function marcarLegenda(i) { legendas.forEach(function (l, j) { l.classList.toggle('ativa', i === j); }); }
+    function marcarLegenda(i) { legendas.forEach(function (l, j) { l.classList.toggle('ativa', i === j); l.classList.toggle('antes', j < i); }); }
     marcarLegenda(0);
     var tlV = gsap.timeline({
       defaults: { ease: 'none' },
@@ -342,6 +457,27 @@
     var t = $('.caso__telas > *', c);
     /* a tela sobe uma vez quando o case chega (acompanhar a rolagem pesava no computador) */
     if (t) gsap.from(t, { y: 80, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%', once: true } });
+    /* o texto do case entra em sequência e prazo e preço contam até o valor */
+    gsap.from($$('.caso__texto > *', c), {
+      y: 18, opacity: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: c, start: 'top 75%', once: true, onEnter: function () { $$('.caso__fatos dd', c).forEach(function (dd, i) { contar(dd, { delay: 0.2 + i * 0.08, dur: 0.8 }); }); } }
+    });
+    /* a tela flutua alguns pixels na direção do mouse, separada do texto (profundidade) */
+    var telas = $('.caso__telas', c);
+    if (telas && fino) {
+      c.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = c.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(telas, { x: nx * 18, y: ny * 14, rotation: nx * 2, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
+      });
+      c.addEventListener('pointerleave', function () { gsap.to(telas, { x: 0, y: 0, rotation: 0, duration: 0.9, ease: 'power3.out', overwrite: 'auto' }); });
+    }
+  });
+
+  /* ---------- Blocos entram com escala, opacidade e deslocamento ---------- */
+  $$('.como__escolha, .gantt, .breve, .acomp, .conta__grade').forEach(function (el) {
+    gsap.from(el, { y: 36, scale: 0.98, opacity: 0, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
 
   /* ---------- Calculadora: anel enche quando aparece ---------- */

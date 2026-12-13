@@ -20,6 +20,8 @@
   --sombra:0 1px 2px rgba(23,20,26,.06),0 12px 32px -12px rgba(23,20,26,.18);
   --sombra-alta:0 2px 4px rgba(23,20,26,.06),0 30px 60px -24px rgba(23,20,26,.32);
   --saida:cubic-bezier(.16,1,.3,1);
+  /* mola amortecida (razão .7): passa 4,6% do alvo e assenta em .5 s; calculada, não desenhada no olho */
+  --mola:linear(0,.059,.195,.363,.531,.681,.805,.899,.965,1.008,1.033,1.044,1.046,1.042,1.035,1.027,1.02,1.013,1.008,1.004,1.001,.999,.998,.998,1);
   --nav-h:60px;
 }
 
@@ -39,6 +41,7 @@ em{font-style:normal;color:var(--rosa)}
 input{caret-color:var(--rosa)}
 .pular{position:absolute;left:12px;top:-60px;z-index:100;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none}
 .pular:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Linhas técnicas do fundo */
 .tecnico{position:fixed;overflow:hidden;inset:0;width:100%;height:100%;color:var(--tinta);opacity:.07;pointer-events:none;z-index:0}
@@ -53,8 +56,9 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .cabeca--centro p{margin-inline:auto}
 
 /* Botões e vidro (vidro só em barras e botões) */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 1rem/1.1 var(--f-texto);text-decoration:none;border:1.5px solid transparent;transition:transform .25s var(--saida),background-color .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 1rem/1.1 var(--f-texto);text-decoration:none;border:1.5px solid transparent;transition:transform .3s var(--saida),background-color .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+/* Aperto: afunda em 100 ms e volta no tempo normal (.3 s), pra o toque parecer físico */
+.btn:active,.nav__cta:active,.nav__menu:active,.pasta__abrir:active,.folha__case:active,.como__escolha button:active,.copiar:active{transform:scale(.97);transition-duration:.1s}
 .btn--rosa{background:var(--rosa);color:#fff;box-shadow:0 10px 22px -12px rgba(23,20,26,.45),inset 0 1px 0 rgba(255,255,255,.3)}
 .btn--rosa:hover{background:var(--rosa-escuro)}
 .btn--linha{border-color:currentColor;color:var(--tinta)}
@@ -74,9 +78,9 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .nav__links a{position:relative;z-index:1;padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;color:var(--tinta-2);transition:color .25s}
 .nav__links a:hover,.nav__links a[aria-current="true"]{color:var(--tinta)}
 .nav__luz{position:absolute;left:0;top:50%;height:44px;width:var(--luz-w,0px);margin-top:-22px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(23,20,26,.08),0 4px 12px -6px rgba(23,20,26,.25);transform:translateX(var(--luz-x,0px));opacity:var(--luz-o,0);transition:transform .5s var(--saida),width .5s var(--saida),opacity .3s}
-.nav__cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.nav__cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:background-color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
 .nav__cta:hover{background:var(--rosa-escuro)}
-.nav__menu{display:none;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:0;background:rgba(23,20,26,.06);font:700 .95rem var(--f-texto);color:var(--tinta);cursor:pointer}
+.nav__menu{display:none;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:0;background:rgba(23,20,26,.06);font:700 .95rem var(--f-texto);color:var(--tinta);cursor:pointer;transition:transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
 .nav__menu-linhas{display:grid;gap:5px;width:18px}
 .nav__menu-linhas i{display:block;height:2px;border-radius:2px;background:currentColor}
 .nav__menu-linhas i:last-child{width:12px}
@@ -154,8 +158,14 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .dores__lista li{grid-column:span 2}
 .dor{display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;min-height:200px;padding:24px;border-radius:var(--raio);text-decoration:none;transition:transform .4s var(--saida),box-shadow .4s var(--saida);position:relative}
 .dor::after{content:"";position:absolute;right:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317141A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .4s var(--saida)}
-.dor:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
-.dor:hover::after{transform:rotate(45deg)}
+/* No toque: o cartão afunda de leve. No mouse: sobe; com movimento, o JS troca a subida por inclinação 3D (.inclina) */
+.dor{-webkit-tap-highlight-color:transparent}
+.dor:active{transform:scale(.98);transition-duration:.12s}
+@media (hover:hover) and (pointer:fine){
+  .dor:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+  .dor:hover::after{transform:rotate(45deg)}
+}
+.dor.inclina{transition:box-shadow .4s var(--saida)}
 .dor__icone{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.7)}
 .dor__icone svg{width:26px;height:26px}
 .dor--salvia .dor__icone{color:var(--salvia-forte)} .dor--ceu .dor__icone{color:var(--ceu-forte)} .dor--manteiga .dor__icone{color:var(--manteiga-forte)}
@@ -178,8 +188,10 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .vitrine .cabeca{margin-bottom:28px}
 .vitrine__legenda{position:relative;min-height:1.6em}
 .vitrine__legenda span{display:block}
-.anima .vitrine__legenda span{position:absolute;inset:0;opacity:0;transition:opacity .4s}
-.anima .vitrine__legenda span.ativa{opacity:1}
+/* Legenda troca com desfoque: a que sai sobe, a que entra vem de baixo (e o contrário ao rolar pra cima) */
+.anima .vitrine__legenda span{position:absolute;inset:0;opacity:0;transform:translateY(.5em);filter:blur(5px);transition:opacity .3s var(--saida),transform .45s var(--saida),filter .35s var(--saida)}
+.anima .vitrine__legenda span.antes{transform:translateY(-.5em)}
+.anima .vitrine__legenda span.ativa{opacity:1;transform:none;filter:blur(0)}
 .palco{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:32px;max-width:var(--larg);margin:0 auto;perspective:1400px}
 .aparelho{position:relative;background:#1F1C22;box-shadow:var(--sombra-alta);flex:none}
 .aparelho__tela{overflow:hidden;background:#fff;height:100%}
@@ -236,7 +248,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 @media (hover:hover){.pasta:hover .pasta__capa{transform:translateY(-3px)}.pasta:hover .pasta__capa::before{transform:translateY(-6px)}}
 .pasta__traz{font:700 clamp(1.2rem,1.8vw,1.42rem)/1.25 var(--f-titulo);letter-spacing:-.012em;color:var(--tinta);text-wrap:pretty;max-width:30ch}
 .pasta__base{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
-.pasta__abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 18px;border-radius:999px;border:1.5px solid var(--tinta);background:transparent;font:700 .95rem var(--f-texto);color:var(--tinta);cursor:pointer;transition:background .25s,color .25s}
+.pasta__abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 18px;border-radius:999px;border:1.5px solid var(--tinta);background:transparent;font:700 .95rem var(--f-texto);color:var(--tinta);cursor:pointer;transition:background-color .25s,color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
 .pasta__abrir:hover{background:var(--tinta);color:#fff}
 .pasta__abrir:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
 .pasta.aberta .pasta__abrir{background:var(--tinta);color:#fff}
@@ -254,7 +266,14 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .folha ul{list-style:none;margin:10px 0 16px;padding:0;display:grid;gap:9px}
 .folha li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;color:var(--tinta-2)}
 .folha li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--salvia) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23355E47' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
-.folha__case{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:700;text-decoration:none}
+/* Ao abrir a pasta, cada check aparece com mola, um depois do outro (confirma o que está incluso) */
+@keyframes marca{from{transform:scale(.3);opacity:0}}
+.anima .pasta.aberta .folha li::before{animation:marca .5s var(--mola) both}
+.anima .pasta.aberta .folha li:nth-child(1)::before{animation-delay:.26s}
+.anima .pasta.aberta .folha li:nth-child(2)::before{animation-delay:.33s}
+.anima .pasta.aberta .folha li:nth-child(3)::before{animation-delay:.4s}
+.anima .pasta.aberta .folha li:nth-child(4)::before{animation-delay:.47s}
+.folha__case{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:700;text-decoration:none;transition:background-color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
 .folha__case:hover{background:var(--rosa-escuro)}
 .folha__case svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.js .pasta__gaveta,.js .folha__dentro,.pasta__capa,.pasta__capa::before{transition:none}}
@@ -278,7 +297,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 
 /* Como funciona: Gantt */
 .como__escolha{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.como__escolha button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--linha-2);background:transparent;font:700 .95rem var(--f-texto);color:var(--tinta-2);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.como__escolha button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--linha-2);background:transparent;font:700 .95rem var(--f-texto);color:var(--tinta-2);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
 .como__escolha button:hover{border-color:var(--tinta)}
 .como__escolha button{border-color:transparent;color:var(--tinta)}
 .como__escolha button:nth-child(-n+2){background:var(--salvia)}
@@ -366,7 +385,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .conta__numeros div{padding:14px 16px;border-radius:14px;background:var(--creme);text-align:left}
 .conta__numeros dt{font-size:.88rem;color:var(--tinta-3)}
 .conta__numeros dd{margin:2px 0 0;font-weight:600}
-.conta__numeros output{font:800 1.25rem var(--f-titulo);font-variant-numeric:tabular-nums}
+.conta__numeros output{display:inline-block;font:800 1.25rem var(--f-titulo);font-variant-numeric:tabular-nums}
 .conta__premissa{font-size:.85rem;color:var(--tinta-3);max-width:46ch}
 @media (max-width:860px){.conta__grade{grid-template-columns:1fr}}
 @media (max-width:420px){.conta__form{grid-template-columns:1fr}}
@@ -381,6 +400,21 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .final__ou{margin-top:24px!important;font-size:1rem!important;color:var(--tinta-3)!important}
 .final__contatos{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .final__contatos a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+/* Copiar e-mail: só existe com JS; ao copiar, o ícone vira um check desenhado e o texto troca */
+.final__copiar{display:none}
+.js .final__copiar{display:block}
+.copiar{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid var(--linha-2);background:rgba(255,252,247,.6);font:700 .95rem var(--f-texto);color:var(--tinta);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
+@media (hover:hover) and (pointer:fine){.copiar:hover{border-color:var(--tinta)}}
+.copiar__icones{position:relative;display:grid;width:20px;height:20px}
+.copiar__icones svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.copiar__copia{transition:opacity .15s,transform .25s var(--saida)}
+.copiar__check{opacity:0;transform:scale(.6);transition:opacity .15s,transform .5s var(--mola)}
+.copiar__check path{stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--saida) .08s}
+.copiar__texto{display:inline-block}
+.copiar.copiado{background:var(--salvia);border-color:var(--salvia);color:var(--salvia-forte)}
+.copiar.copiado .copiar__copia{opacity:0;transform:scale(.6)}
+.copiar.copiado .copiar__check{opacity:1;transform:none}
+.copiar.copiado .copiar__check path{stroke-dashoffset:0}
 
 
 /* Final em cortina: a calculadora sobe e revela o contato que já estava por baixo */
