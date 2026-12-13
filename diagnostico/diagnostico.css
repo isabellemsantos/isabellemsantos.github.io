@@ -137,3 +137,11 @@ html:not(.js) .assist__nav,html:not(.js) .assist__barra{display:none}
   .js .etapa.atual{animation:none}
   *{transition-duration:.01ms!important}
 }
+/* Página de texto (aviso de privacidade) */
+.texto{max-width:calc(720px + var(--gut)*2);padding-top:40px;padding-bottom:56px}
+.texto h1{font:800 clamp(1.9rem,5vw,2.6rem)/1.08 var(--titulo);letter-spacing:-.02em;margin-bottom:16px}
+.texto h2{font:700 1.3rem/1.2 var(--titulo);margin:36px 0 10px}
+.texto p+p{margin-top:12px}
+.texto ul{padding-left:1.2em;margin:0}
+.texto li+li{margin-top:10px}
+.texto .lead{font-size:1.1rem;color:var(--tinta-2)}
