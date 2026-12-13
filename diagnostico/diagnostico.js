@@ -17,6 +17,9 @@
     completo: { n: 6, nome: "Completo", preco: "A partir de R$\u00a05.490 + R$\u00a0369/mês", caso: ["../casos/instrutor/", "Ver o exemplo do Volante Calmo"] },
     gestao: { n: 0, nome: "Painel de gestão", preco: "Em breve: o valor sai do diagnóstico", caso: null }
   };
+  /* um degrau abaixo: para quem quer começar menor e subir depois */
+  var DEGRAU = { completo: "agenda", agenda: "form", siteform: "site", site: "whats", form: "whats"
+  };
   var TOTAL = 6, FIM = 7;
   var form = $("#form-diag"), etapa = 1;
 
@@ -88,6 +91,14 @@
     var m = s.motivos.slice(0, 3);
     $("#sug-porque").textContent = (m.length ? "Porque " + (m.length > 1 ? m.slice(0, -1).join(", ") + " e " + m[m.length - 1] : m[0]) + ". " : "") + s.extra;
     var a = $("#sug-caso");
+    var d = $("#sug-degrau"), menor = PLANOS[DEGRAU[s.id]];
+    if (menor) {
+      d.textContent = "";
+      var b = document.createElement("b");
+      b.textContent = "Plano " + menor.n + " · " + menor.nome;
+      d.append("Quer começar menor? Dá para começar pelo ", b, " (" + menor.preco.split(" (")[0].replace(/^A partir de/, "a partir de") + ") e subir depois.");
+      d.hidden = false;
+    } else d.hidden = true;
     if (s.p.caso) { a.href = s.p.caso[0]; a.textContent = s.p.caso[1] + " →"; a.hidden = false; } else a.hidden = true;
   }
   function previa() { $("#previa-txt").textContent = texto(respostas()); }

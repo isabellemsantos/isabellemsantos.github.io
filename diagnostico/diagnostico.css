@@ -116,6 +116,7 @@ html:not(.js) .assist__nav,html:not(.js) .assist__barra{display:none}
 .sugestao__plano{font:800 clamp(26px,3vw,32px)/1.1 var(--titulo);letter-spacing:-.015em}
 .sugestao__preco{font-weight:650;margin-top:8px;color:#F0C4D3}
 .sugestao__porque{color:#D5CCD0;margin-top:10px;font-size:16px;max-width:52ch}
+.sugestao__degrau{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:15.5px;color:#D5CCD0;max-width:52ch}.sugestao__degrau b{color:#fff;font-weight:650}
 .sugestao__caso{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:650;color:#fff}
 .sugestao__nota{font-size:14.5px;color:var(--tinta-2);margin:12px 0 26px}
 .dados{display:grid;gap:18px;padding-top:22px;border-top:1px solid var(--linha)}
