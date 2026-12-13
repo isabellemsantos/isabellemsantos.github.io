@@ -132,6 +132,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .topo{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(24px,5vw,72px);min-height:100svh;padding-top:120px;padding-bottom:64px}
 .topo__quem{font-weight:600;color:var(--tinta-3);margin-bottom:20px}
 .topo__titulo{font-size:clamp(2.5rem,5.4vw,4.6rem);letter-spacing:-.035em;line-height:.98}
+@media (max-width:760px){.topo__titulo{font-weight:700}}
 .topo__apoio{margin-top:24px;font-size:clamp(1.08rem,1.5vw,1.25rem);color:var(--tinta-2);max-width:52ch}
 .topo__acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .topo__preco{margin-top:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;color:var(--tinta-2)}
