@@ -255,12 +255,12 @@
     start: 'top 88%', once: true,
     onEnter: function (els) {
       els.forEach(function (li, i) {
-        var d = i * 0.18, el = $('.dor', li);
+        var d = i * 0.1, el = $('.dor', li);
         gsap.timeline({ delay: d })
           .from(li, { y: 40, scale: 0.96, opacity: 0, duration: 0.7, ease: 'expo.out', transformOrigin: '0% 100%', clearProps: 'transform,opacity' })
-          .to($('.dor__digitando', el), { opacity: 1, duration: 0.2 }, 0.15)
-          .to($('.dor__digitando', el), { opacity: 0, duration: 0.2 }, 0.85)
-          .to($$('.dor__frase, .dor__plano', el), { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'expo.out' }, 0.9);
+          .to($('.dor__digitando', el), { opacity: 1, duration: 0.15 }, 0.1)
+          .to($('.dor__digitando', el), { opacity: 0, duration: 0.15 }, 0.45)
+          .to($$('.dor__frase, .dor__plano', el), { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'expo.out' }, 0.5);
       });
     }
   });
