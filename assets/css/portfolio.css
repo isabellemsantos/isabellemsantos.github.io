@@ -41,6 +41,10 @@ em{font-style:normal;color:var(--rosa)}
 input{caret-color:var(--rosa)}
 .pular{position:absolute;left:12px;top:-60px;z-index:100;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none}
 .pular:focus{top:12px}
+/* dígitos que rolam (montados pelo JS só durante a animação) */
+.dig{position:relative;display:inline-block}
+.dig__novo{display:inline-block}
+.dig__velho{position:absolute;left:0;top:0}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Linhas técnicas do fundo */
@@ -165,7 +169,10 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
   .dor:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
   .dor:hover::after{transform:rotate(45deg)}
 }
-.dor.inclina{transition:box-shadow .4s var(--saida)}
+.dor.inclina{transition:box-shadow .4s var(--saida);isolation:isolate}
+/* brilho que segue o cursor: fica entre o fundo do cartão e o texto */
+.dor.inclina::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.6),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .4s var(--saida)}
+.dor.inclina:hover::before{opacity:1}
 .dor__icone{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.7)}
 .dor__icone svg{width:26px;height:26px}
 .dor--salvia .dor__icone{color:var(--salvia-forte)} .dor--ceu .dor__icone{color:var(--ceu-forte)} .dor--manteiga .dor__icone{color:var(--manteiga-forte)}
@@ -267,7 +274,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .folha li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;color:var(--tinta-2)}
 .folha li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--salvia) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23355E47' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 /* Ao abrir a pasta, cada check aparece com mola, um depois do outro (confirma o que está incluso) */
-@keyframes marca{from{transform:scale(.3);opacity:0}}
+@keyframes marca{from{transform:scale(.3);opacity:0;filter:blur(6px)}}
 .anima .pasta.aberta .folha li::before{animation:marca .5s var(--mola) both}
 .anima .pasta.aberta .folha li:nth-child(1)::before{animation-delay:.26s}
 .anima .pasta.aberta .folha li:nth-child(2)::before{animation-delay:.33s}
@@ -275,7 +282,13 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .anima .pasta.aberta .folha li:nth-child(4)::before{animation-delay:.47s}
 .folha__case{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:700;text-decoration:none;transition:background-color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
 .folha__case:hover{background:var(--rosa-escuro)}
-.folha__case svg{width:18px;height:18px}
+.folha__case svg{width:18px;height:18px;transition:transform .3s var(--saida)}
+/* seta "abre" na direção em que leva (só com mouse) */
+@media (hover:hover) and (pointer:fine){
+  .folha__case:hover svg{transform:translateX(3px)}
+  .pasta__abrir:hover .pasta__seta{transform:translateY(2px)}
+  .pasta.aberta .pasta__abrir:hover .pasta__seta{transform:rotate(180deg) translateY(2px)}
+}
 @media (prefers-reduced-motion:reduce){.js .pasta__gaveta,.js .folha__dentro,.pasta__capa,.pasta__capa::before{transition:none}}
 .ticket__preco{grid-column:1;font:800 clamp(1.9rem,3vw,2.4rem)/1 var(--f-titulo);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .ticket__preco small{display:block;font:600 .8rem var(--f-texto);letter-spacing:0;color:var(--tinta-3);margin-bottom:4px}
@@ -371,6 +384,12 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .conta__form label{display:grid;gap:6px;font-weight:600;font-size:.95rem;color:var(--tinta-2)}
 .conta__form input{min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linha-2);background:#fff;font:700 1.15rem var(--f-texto);color:var(--tinta);font-variant-numeric:tabular-nums;width:100%}
 .conta__form input:hover{border-color:var(--tinta-3)}
+.conta__form input{transition:border-color .25s}
+/* fora do limite: treme cada vez menos e a borda fica rosa; o aviso entra em .25 s e sai em .15 s */
+@keyframes tremor{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(1.5px)}to{transform:none}}
+.conta__form input.erro{border-color:var(--rosa-escuro);animation:tremor .42s var(--saida)}
+.conta__aviso{grid-column:1/-1;min-height:1.5em;margin:-4px 0 0;font-weight:700;font-size:.92rem;color:var(--rosa-escuro);opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s}
+.conta__aviso.mostra{opacity:1;transform:none;transition:opacity .25s,transform .35s var(--saida)}
 .conta__form input:focus-visible{outline:none;border-color:var(--rosa);box-shadow:0 0 0 4px var(--rosa-claro)}
 .conta__resultado{display:grid;justify-items:center;gap:22px;text-align:center}
 .anel{position:relative;width:min(280px,72vw);aspect-ratio:1}
@@ -407,13 +426,14 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 @media (hover:hover) and (pointer:fine){.copiar:hover{border-color:var(--tinta)}}
 .copiar__icones{position:relative;display:grid;width:20px;height:20px}
 .copiar__icones svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.copiar__copia{transition:opacity .15s,transform .25s var(--saida)}
-.copiar__check{opacity:0;transform:scale(.6);transition:opacity .15s,transform .5s var(--mola)}
+/* troca de ícone com escala e desfoque; o check sai de um desfoque forte */
+.copiar__copia{transition:opacity .15s,transform .25s var(--saida),filter .2s}
+.copiar__check{opacity:0;transform:scale(.6);filter:blur(8px);transition:opacity .15s,transform .5s var(--mola),filter .3s var(--saida)}
 .copiar__check path{stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--saida) .08s}
 .copiar__texto{display:inline-block}
 .copiar.copiado{background:var(--salvia);border-color:var(--salvia);color:var(--salvia-forte)}
-.copiar.copiado .copiar__copia{opacity:0;transform:scale(.6)}
-.copiar.copiado .copiar__check{opacity:1;transform:none}
+.copiar.copiado .copiar__copia{opacity:0;transform:scale(.6);filter:blur(4px)}
+.copiar.copiado .copiar__check{opacity:1;transform:none;filter:blur(0)}
 .copiar.copiado .copiar__check path{stroke-dashoffset:0}
 
 
