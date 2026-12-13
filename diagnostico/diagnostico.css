@@ -145,3 +145,57 @@ html:not(.js) .assist__nav,html:not(.js) .assist__barra{display:none}
 .texto ul{padding-left:1.2em;margin:0}
 .texto li+li{margin-top:10px}
 .texto .lead{font-size:1.1rem;color:var(--tinta-2)}
+
+/* Padrão de formulário aprovado (V-089, V-090): escolha em rosa, botão fixo no celular, efeitos leves */
+.cartoes span::after{transition:background-color .2s,border-color .2s,transform .35s var(--sai)}
+.cartoes input:checked+span{border-color:var(--acento);background:#FDF3F6;box-shadow:0 0 0 3px var(--acento-claro)}
+.cartoes input:checked+span::after{background-color:var(--acento);border-color:var(--acento);animation:marca .4s var(--sai)}
+@keyframes marca{0%{transform:scale(.4)}60%{transform:scale(1.12)}100%{transform:none}}
+.cartoes--3 input:checked+span,.cartoes--4 input:checked+span{background:#FDF3F6;color:var(--tinta)}
+.cartoes span:active{transform:scale(.98)}
+.js .etapa.atual .cartoes label{animation:sobe .45s var(--sai) both}
+.js .etapa.atual .cartoes label:nth-child(2){animation-delay:.04s}.js .etapa.atual .cartoes label:nth-child(3){animation-delay:.08s}.js .etapa.atual .cartoes label:nth-child(4){animation-delay:.12s}.js .etapa.atual .cartoes label:nth-child(5){animation-delay:.16s}.js .etapa.atual .cartoes label:nth-child(6){animation-delay:.2s}.js .etapa.atual .cartoes label:nth-child(7){animation-delay:.24s}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}}
+.assist__barra i{position:relative;overflow:hidden}
+.assist__barra i::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%)}
+.assist__barra.brilho i::after{animation:brilho .9s ease-out}
+@keyframes brilho{to{transform:translateX(260%)}}
+.btn--pri.off{background:var(--linha);color:#6B6058}
+.btn--pri.vivo svg{animation:empurra .7s var(--sai)}
+@keyframes empurra{35%{transform:translateX(5px)}}
+.treme{animation:treme .36s}
+@keyframes treme{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.assist__aviso{flex-basis:100%;order:-1;margin:0;font-size:14px;color:var(--acento-esc);font-weight:600;text-align:center}
+.assist__aviso:empty{display:none}
+@media (min-width:760px){.assist__aviso{display:none}}
+.assist__nav{flex-wrap:wrap}
+.etapa--fim.atual .sugestao{animation:sobe .6s var(--sai) .1s both}
+.campo-d input[aria-invalid="true"]{border-color:var(--acento-esc)}
+.erro{color:var(--acento-esc)}
+@media (max-width:759.98px){
+  .diag{padding:20px 0 0}
+  .diag__grade{gap:18px}
+  .diag h1{font-size:30px;line-height:1.08}
+  .lead{font-size:16px;margin-top:10px}
+  .assist{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+  .assist__passo{margin:10px 0 14px}
+  .etapa>legend,.etapa--fim>h3{font-size:22px;margin-bottom:14px}
+  .cartoes{gap:8px}
+  .cartoes span{min-height:52px;padding:11px 44px 11px 14px;border-radius:14px;background:var(--papel)}
+  .cartoes--3 span,.cartoes--4 span{min-height:44px;padding:8px 6px}
+  .cartoes--peq span{min-height:44px}
+  .cartoes b{font-size:16px}.cartoes small{font-size:14px}
+  .campo-d input{min-height:48px;border-radius:12px}
+  .btn{min-height:46px}
+  .btn--enviar{min-height:50px}
+  .assist__nav{position:sticky;bottom:0;z-index:5;margin:22px calc(var(--gut)*-1) 0;padding:10px var(--gut) calc(14px + env(safe-area-inset-bottom));background:var(--papel);border-top:1px solid var(--linha);gap:10px}
+  .assist__nav .btn{min-width:0}
+  .assist__nav #seguir{flex:1}
+  #voltar{width:46px;padding:0}
+  #voltar .rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .no-fim .assist__nav{position:static;margin-top:16px}
+  .rodape{padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .etapa.atual .cartoes label,.cartoes input:checked+span::after,.btn--pri.vivo svg,.treme,.assist__barra.brilho i::after,.etapa--fim.atual .sugestao{animation:none!important}
+}

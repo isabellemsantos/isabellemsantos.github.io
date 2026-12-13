@@ -25,7 +25,7 @@
 
   /* ---------- Utilitários de microinteração ---------- */
   /* Troca um texto curto com fade, desfoque leve e 4 px de deslocamento. Sem movimento: troca na hora.
-     Guarda o alvo pra que duas trocas seguidas (digitando rápido) terminem sempre no texto certo. */
+     Guarda o alvo para que duas trocas seguidas (digitando rápido) terminem sempre no texto certo. */
   function trocarTexto(el, novo) {
     if (!el) return;
     if (el._alvoTexto === undefined) el._alvoTexto = el.textContent;
@@ -105,7 +105,7 @@
     else window.scrollTo(0, y);
   }
 
-  /* Links internos passam pelo Lenis, pra rolagem suave combinar com o resto */
+  /* Links internos passam pelo Lenis, para rolagem suave combinar com o resto */
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href');
@@ -209,7 +209,7 @@
     });
   }
 
-  /* ---------- Pastas: o botão puxa a folha pra fora ---------- */
+  /* ---------- Pastas: o botão puxa a folha para fora ---------- */
   $$('.pasta').forEach(function (p) {
     var btn = $('.pasta__abrir', p);
     if (!btn) return;
@@ -307,8 +307,8 @@
       var min = +inp.min, max = +inp.max, bruto = inp.value.trim();
       var v = parseFloat(bruto.replace(',', '.')), msg = '';
       if (bruto === '' || !isFinite(v)) { v = min; msg = 'Campo vazio: coloquei ' + min.toLocaleString('pt-BR') + '.'; }
-      else if (v > max) { v = max; msg = 'Ajustei pra ' + max.toLocaleString('pt-BR') + ', que é o máximo.'; }
-      else if (v < min) { v = min; msg = 'Ajustei pra ' + min.toLocaleString('pt-BR') + ', que é o mínimo.'; }
+      else if (v > max) { v = max; msg = 'Ajustei para ' + max.toLocaleString('pt-BR') + ', que é o máximo.'; }
+      else if (v < min) { v = min; msg = 'Ajustei para ' + min.toLocaleString('pt-BR') + ', que é o mínimo.'; }
       if (!msg) return;
       inp.value = v;
       inp.classList.remove('erro');
@@ -330,7 +330,7 @@
     function mostrar(msg, ok) {
       b.classList.toggle('copiado', ok);
       trocarTexto(texto, msg);
-      if (aviso) aviso.textContent = ok ? 'E-mail copiado.' : 'Não deu pra copiar. O e-mail está escrito logo acima.';
+      if (aviso) aviso.textContent = ok ? 'E-mail copiado.' : 'Não deu para copiar. O e-mail está escrito logo acima.';
       clearTimeout(volta);
       volta = setTimeout(function () {
         b.classList.remove('copiado');
@@ -362,7 +362,7 @@
 
   var fino = window.matchMedia('(pointer: fine)').matches;
 
-  /* Retrato acompanha o mouse, de leve; o fundo vai pro lado contrário. Só no layout de computador. */
+  /* Retrato acompanha o mouse, de leve; o fundo vai para o lado contrário. Só no layout de computador. */
   var retrato = $('.topo__retrato img');
   if (retrato && fino) {
     var rx = gsap.quickTo(retrato, 'rotationY', { duration: 0.8, ease: 'power3.out' });
@@ -428,7 +428,7 @@
       });
     }
   });
-  /* Pastas chegam e balançam de leve, como papel pendurado, pra mostrar que dá pra mexer */
+  /* Pastas chegam e balançam de leve, como papel pendurado, para mostrar que dá para mexer */
   ScrollTrigger.batch('.pasta', {
     start: 'top 85%', once: true,
     onEnter: function (els) {
@@ -501,7 +501,7 @@
     if (t) gsap.from(t, { y: 80, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%', once: true } });
     /* No celular, o texto do case entra em sequência e prazo e preço rolam dígito por dígito.
        No computador não: o case já empilha e encolhe com a rolagem, e qualquer animação no texto por cima
-       derrubava de ~54 pra ~43 fps com CPU 4x mais lenta. */
+       derrubava de ~54 para ~43 fps com CPU 4x mais lenta. */
     if (getComputedStyle(c).position !== 'sticky') {
       gsap.from($$('.caso__texto > *', c), {
         y: 18, opacity: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out', clearProps: 'transform,opacity',

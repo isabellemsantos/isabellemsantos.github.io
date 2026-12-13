@@ -74,7 +74,7 @@
       "Já tenho: " + (r.tem.length ? r.tem.join(", ") : "…"),
       "O que mais atrapalha: " + (r.dores.length ? r.dores.join("; ") : "…"),
       "Por semana: " + f(r.volume) + " · Quem atende: " + f(r.equipe),
-      "Melhor horário pra me chamar: " + f(r.hora),
+      "Melhor horário para me chamar: " + f(r.hora),
       "", "Plano que o site sugeriu: " + s.p.nome
     ];
     if (caso) l.push("Vi o caso: " + caso);
@@ -109,15 +109,45 @@
     6: function (r) { return erro("q-volume", !r.volume || !r.equipe ? "Escolha uma faixa e quem atende. Pode ser um chute." : ""); }
   };
 
+  var AVISO = { 1: "Escolha uma opção para seguir.", 2: "Escolha uma opção para seguir.", 3: "Marque pelo menos uma opção para seguir.", 4: "Marque pelo menos uma opção para seguir.", 5: "Escolha pelo menos uma para seguir.", 6: "Escolha uma opção em cada linha para seguir." };
+  function valido(n, r) {
+    if (n === 1) return !!um("tipo");
+    if (n === 2) return !!r.modo;
+    if (n === 3) return r.como.length > 0;
+    if (n === 4) return r.tem.length > 0;
+    if (n === 5) return r.dores.length > 0;
+    if (n === 6) return !!r.volume && !!r.equipe;
+    return true;
+  }
+  function anima(el, cls) { if (!el || calmo) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function estado() {
+    var b = $("#seguir"), off = etapa < FIM && !valido(etapa, respostas()), antes = b.classList.contains("off");
+    b.classList.toggle("off", off);
+    if (antes && !off) { anima(b, "vivo"); $("#aviso").textContent = ""; }
+  }
+  var tc = null;
+  function contar(n) {
+    var el = $("#contador"), de = parseInt((el.textContent.match(/\d+/) || [n])[0], 10);
+    clearInterval(tc);
+    if (n > TOTAL) { el.textContent = "Quase lá: seu plano sugerido"; return; }
+    if (calmo || de === n || !/Pergunta/.test(el.textContent)) { el.textContent = "Pergunta " + n + " de " + TOTAL; return; }
+    var k = de; tc = setInterval(function () { k += n > k ? 1 : -1; el.textContent = "Pergunta " + k + " de " + TOTAL; if (k === n) clearInterval(tc); }, 90);
+  }
+
   function irPara(n, volta) {
+    var mudou = n !== etapa;
     etapa = n;
+    $("#aviso").textContent = "";
     $$(".etapa").forEach(function (el) {
       var atual = +el.getAttribute("data-etapa") === n;
       el.classList.toggle("atual", atual);
       el.classList.toggle("volta", atual && !!volta);
     });
     $("#barra").style.width = Math.round(((n - 1) / TOTAL) * 100) + "%";
-    $("#contador").textContent = n <= TOTAL ? "Pergunta " + n + " de " + TOTAL : "Quase lá: seu plano sugerido";
+    contar(n);
+    form.classList.toggle("no-fim", n === FIM);
+    if (mudou) anima($(".assist__barra"), "brilho");
+    estado();
     $("#voltar").hidden = n === 1;
     $("#seguir").hidden = n === FIM;
     if (n === FIM) { mostrarSugestao(); previa(); }
@@ -129,6 +159,8 @@
 
   function seguir() {
     if (!REGRAS[etapa](respostas())) {
+      $("#aviso").textContent = AVISO[etapa] || "";
+      anima($("#seguir"), "treme");
       var e = document.querySelector('.etapa[data-etapa="' + etapa + '"] input'); if (e) e.focus();
       return;
     }
@@ -162,6 +194,7 @@
       // escolha única avança sozinha (menos o "Outro", que pede texto)
       if ((t.name === "tipo" && t.value !== "Outro") || t.name === "modo") setTimeout(function () { if (etapa === +fs.getAttribute("data-etapa")) irPara(etapa + 1); }, calmo ? 0 : 280);
       if (etapa === FIM) previa();
+      estado();
     });
     form.addEventListener("input", function () { if (etapa === FIM) previa(); });
     form.addEventListener("keydown", function (e) {
@@ -178,8 +211,8 @@
       var r = respostas(), falhas = [];
       if (r.nome.length < 2) falhas.push(["d-nome", "Escreva seu nome."]);
       if (!r.hora) falhas.push(["q-hora", "Escolha um horário."]);
-      if (!$("#d-aceite").checked) falhas.push(["d-aceite", "Pra enviar, marque que leu o aviso de privacidade."]);
-      falhas.forEach(function (f) { erro(f[0], f[1]); });
+      if (!$("#d-aceite").checked) falhas.push(["d-aceite", "Para enviar, marque que leu o aviso de privacidade."]);
+      falhas.forEach(function (f) { erro(f[0], f[1]); anima($("#" + f[0]), "treme"); });
       if (falhas.length) {
         var el = $("#" + falhas[0][0]); var foco = el.tagName === "FIELDSET" ? el.querySelector("input") : el;
         foco.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: calmo ? "auto" : "smooth" });
