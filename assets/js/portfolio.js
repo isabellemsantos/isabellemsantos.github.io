@@ -358,8 +358,7 @@
   }
   tlTopo.from('.topo__quem, .topo__titulo, .topo__apoio, .topo__acoes, .topo__preco', { y: 28, opacity: 0, duration: 0.9, stagger: 0.06 }, html.classList.contains('primeira') ? 0.35 : 0)
     .from('.topo__placa', { scale: 0.9, opacity: 0, duration: 1 }, '<')
-    .from('.topo__retrato img', { y: 40, opacity: 0, duration: 1.1 }, '<0.05')
-    .from('.topo__ficha', { opacity: 0, duration: 0.7 }, '<0.3');
+    .from('.topo__retrato img', { y: 40, opacity: 0, duration: 1.1 }, '<0.05');
 
   var fino = window.matchMedia('(pointer: fine)').matches;
 
