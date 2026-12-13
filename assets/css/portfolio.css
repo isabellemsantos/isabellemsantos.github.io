@@ -8,7 +8,7 @@
 
 :root{
   --creme:#F6F1EA; --papel:#FFFCF7; --tinta:#17141A; --tinta-2:#433D49; --tinta-3:#6A6370;
-  --linha:#E4DBD0; --linha-2:#D6CBBE;
+  --linha:#E4DBD0; --linha-2:#D6CBBE; --linha-campo:#958A80;
   --rosa:#C93469; --rosa-escuro:#A82556; --rosa-claro:#F8DEE7;
   --salvia:#DCE8DF; --salvia-forte:#355E47;
   --ceu:#DCE6F2; --ceu-forte:#2B5480;
@@ -290,7 +290,10 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .ticket__mes{grid-column:1;font-weight:700;color:var(--tinta-2);margin-top:6px}
 .ticket__prazo{grid-column:1;font-size:.9rem;color:var(--tinta-3)}
 .ticket__economia{grid-column:1;margin-top:8px;justify-self:start;padding:4px 10px;border-radius:8px;background:var(--rosa-claro);color:var(--rosa-escuro);font-weight:700;font-size:.9rem}
-.breve{margin-top:32px;padding:18px 22px;border:1.5px dashed var(--linha-2);border-radius:var(--raio);color:var(--tinta-2)}
+.sob-medida{margin-top:32px;padding:24px 26px;border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha);display:grid;gap:10px;justify-items:start}
+.sob-medida h3{font:700 clamp(1.25rem,2vw,1.5rem)/1.15 var(--f-titulo);margin:0}
+.sob-medida p{margin:0;color:var(--tinta-2);max-width:60ch}
+.breve{margin-top:16px;padding:18px 22px;border:1.5px dashed var(--linha-2);border-radius:var(--raio);color:var(--tinta-2)}
 .breve a{font-weight:700;color:var(--tinta)}
 .acomp mark{background:linear-gradient(transparent 45%,#F2D98C 45%,#F2D98C 92%,transparent 92%);color:inherit;font-weight:700;padding:0 2px}
 .acomp{position:relative;isolation:isolate;margin-top:56px;display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--papel);box-shadow:var(--sombra)}
@@ -377,7 +380,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .conta__grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,4vw,44px);border-radius:28px;background:var(--papel);box-shadow:var(--sombra)}
 .conta__form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .conta__form label{display:grid;gap:6px;font-weight:600;font-size:.95rem;color:var(--tinta-2)}
-.conta__form input{min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linha-2);background:#fff;font:700 1.15rem var(--f-texto);color:var(--tinta);font-variant-numeric:tabular-nums;width:100%}
+.conta__form input{min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linha-campo);background:#fff;font:700 1.15rem var(--f-texto);color:var(--tinta);font-variant-numeric:tabular-nums;width:100%}
 .conta__form input:hover{border-color:var(--tinta-3)}
 .conta__form input{transition:border-color .25s}
 /* fora do limite: treme cada vez menos e a borda fica rosa; o aviso entra em .25 s e sai em .15 s */
@@ -414,6 +417,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .final__ou{margin-top:24px!important;font-size:1rem!important;color:var(--tinta-3)!important}
 .final__contatos{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .final__contatos a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.final__contatos{align-items:center}
 /* Copiar e-mail: só existe com JS; ao copiar, o ícone vira um check desenhado e o texto troca */
 .final__copiar{display:none}
 .js .final__copiar{display:block}

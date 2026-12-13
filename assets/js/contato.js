@@ -4,6 +4,6 @@
    E-mail: ex.: "isa@seudominio.com.br"
    ========================================================= */
 window.CONTATO = {
-  whatsapp: "11910340810",
+  whatsapp: "11927886423",
   email: "isamendonca.digital@gmail.com"   // vazio = a linha do e-mail some do site
 };
