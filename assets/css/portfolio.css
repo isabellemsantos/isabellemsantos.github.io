@@ -235,6 +235,7 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .grupo__nome span{font:500 1rem var(--f-texto);letter-spacing:0;color:var(--tinta-3)}
 .grupo--salvia{--g:var(--salvia);--g-forte:var(--salvia-forte);--g-luz:rgba(156,195,169,.75)}
 .grupo--ceu{--g:var(--ceu);--g-forte:var(--ceu-forte);--g-luz:rgba(143,178,218,.75)}
+.grupo--rosa{--g:var(--rosa-claro);--g-forte:var(--rosa-escuro);--g-luz:rgba(201,52,105,.35)}
 .grupo--manteiga{--g:var(--manteiga);--g-forte:var(--manteiga-forte);--g-luz:rgba(235,203,115,.7)}
 /* Pastas dos planos: fechadas mostram o que o plano traz e o preço; o botão puxa a folha pra fora */
 .pastas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px);align-items:start}
@@ -250,9 +251,9 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 @media (hover:hover){.pasta:hover .pasta__capa{transform:translateY(-3px)}.pasta:hover .pasta__capa::before{transform:translateY(-6px)}}
 .pasta__traz{font:700 clamp(1.2rem,1.8vw,1.42rem)/1.25 var(--f-titulo);letter-spacing:-.012em;color:var(--tinta);text-wrap:pretty;max-width:30ch}
 .pasta__base{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
-.pasta__abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 18px;border-radius:999px;border:1.5px solid var(--tinta);background:transparent;font:700 .95rem var(--f-texto);color:var(--tinta);cursor:pointer;transition:background-color .25s,color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
-.pasta__abrir:hover{background:var(--tinta);color:#fff}
-.pasta__abrir:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.pasta__link,.pasta__abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 18px;border-radius:999px;border:1.5px solid var(--tinta);background:transparent;font:700 .95rem var(--f-texto);color:var(--tinta);cursor:pointer;transition:background-color .25s,color .25s,transform .3s var(--saida);-webkit-tap-highlight-color:transparent}
+.pasta__link:hover,.pasta__abrir:hover{background:var(--tinta);color:#fff}
+.pasta__link:focus-visible,.pasta__abrir:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
 .pasta.aberta .pasta__abrir{background:var(--tinta);color:#fff}
 .pasta__seta{width:18px;height:18px;transition:transform .4s var(--saida)}
 .pasta.aberta .pasta__seta{transform:rotate(180deg)}
@@ -290,9 +291,6 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .ticket__mes{grid-column:1;font-weight:700;color:var(--tinta-2);margin-top:6px}
 .ticket__prazo{grid-column:1;font-size:.9rem;color:var(--tinta-3)}
 .ticket__economia{grid-column:1;margin-top:8px;justify-self:start;padding:4px 10px;border-radius:8px;background:var(--rosa-claro);color:var(--rosa-escuro);font-weight:700;font-size:.9rem}
-.sob-medida{margin-top:32px;padding:24px 26px;border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha);display:grid;gap:10px;justify-items:start}
-.sob-medida h3{font:700 clamp(1.25rem,2vw,1.5rem)/1.15 var(--f-titulo);margin:0}
-.sob-medida p{margin:0;color:var(--tinta-2);max-width:60ch}
 .breve{margin-top:16px;padding:18px 22px;border:1.5px dashed var(--linha-2);border-radius:var(--raio);color:var(--tinta-2)}
 .breve a{font-weight:700;color:var(--tinta)}
 .acomp mark{background:linear-gradient(transparent 45%,#F2D98C 45%,#F2D98C 92%,transparent 92%);color:inherit;font-weight:700;padding:0 2px}
@@ -458,3 +456,8 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 .rodape a{color:var(--tinta-2);text-underline-offset:3px;display:inline-block;padding:6px 0}
+
+.pasta__link{text-decoration:none;padding:0 18px}
+#plano-sob-medida .pasta__capa{min-height:0}
+#plano-sob-medida .ticket__preco{font:600 .95rem/1.3 var(--f-texto);color:var(--tinta-2)}
+#plano-sob-medida .ticket__preco small{display:block}
