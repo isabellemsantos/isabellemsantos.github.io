@@ -6,12 +6,13 @@
    ========================================================= */
 
 /* ---------- 1. Faixa do WhatsApp ---------- */
-.zp{
+/* :where() deixa as cores padrão sem peso, para o CSS de cada caso mandar */
+:where(.zp){
   --zp-fundo:#F4F4F1; --zp-cartao:#FFFFFF; --zp-borda:#DEDCD4;
   --zp-tinta:#17141A; --zp-suave:#5E5862; --zp-acento:#1F7A4D; --zp-acento-claro:#E3F2E9;
   --zp-bolha:#E7F6DC;
-  background:var(--zp-fundo);color:var(--zp-tinta)
 }
+.zp{background:var(--zp-fundo);color:var(--zp-tinta)}
 .zp .cab{margin-bottom:clamp(24px,3.4vw,40px)}
 .zp__selo{display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:13.5px;font-weight:700;letter-spacing:.01em;color:var(--zp-acento);background:var(--zp-acento-claro);border-radius:999px;padding:6px 12px 6px 10px}
 .zp__selo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -29,13 +30,13 @@
 .zp__bolha u{text-decoration-thickness:1px;text-underline-offset:2px;color:#0B5C8C;font-weight:600}
 .zp__atalho{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;background:var(--zp-fundo);border-radius:10px;padding:7px 10px}
 .zp__atalho b{font-weight:700;color:var(--zp-acento)}
-.zp__atalho span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--zp-tinta)}
+.zp__atalho span{color:var(--zp-tinta)}
 .zp__item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--zp-borda);padding:6px 0}
 .zp__item:last-child{border-bottom:0}
 .zp__item b{font-weight:700;white-space:nowrap}
 .zp__etiquetas{display:flex;flex-wrap:wrap;gap:6px}
 .zp__etiqueta{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;background:var(--zp-fundo);font-weight:600}
-.zp__etiqueta i{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
+:where(.zp__etiqueta) i{width:9px;height:9px;border-radius:50%;background:#888}
 .zp__nota{margin-top:18px;font-size:14.5px;color:var(--zp-suave);max-width:70ch}
 
 @media (max-width:1100px){

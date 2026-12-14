@@ -235,6 +235,7 @@
   /* ---------- resumo do mês ---------- */
   var textoMes = "";
   var MESES_L = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  function art(wd) { return wd === 0 || wd === 6 ? "o" : "a"; }
   function precoPedido(p) { return p.servicos.reduce(function (s, id) { var x = M.servico(id); return s + (x ? x.preco : 0); }, 0); }
   function montarMes() {
     var hoje = M.agora(); hoje.setHours(0, 0, 0, 0);
@@ -271,7 +272,7 @@
     var nomeTop = top.length ? (M.servico(top[0].id) || { nome: top[0].id }).nome.toLowerCase() : "";
 
     var melhoria = vazio && cheio && vazio.pct < cheio.pct && nDias >= 5
-      ? "A " + M.DIAS_LONGOS[vazio.wd] + " foi o dia mais vazio do mês (" + vazio.pct + "% marcado), e a " + M.DIAS_LONGOS[cheio.wd] + " o mais cheio (" + cheio.pct + "%). Sugestão: na véspera de cada " + M.DIAS_LONGOS[vazio.wd] + ", divulgar os horários livres no status do WhatsApp" + (nomeTop ? ", com destaque para " + nomeTop + ", o serviço mais pedido." : ".")
+      ? cap(art(vazio.wd)) + " " + M.DIAS_LONGOS[vazio.wd] + " foi o dia mais vazio do mês (" + vazio.pct + "% marcado), e " + art(cheio.wd) + " " + M.DIAS_LONGOS[cheio.wd] + " o mais cheio (" + cheio.pct + "%). Sugestão: na véspera de cada " + M.DIAS_LONGOS[vazio.wd] + ", divulgar os horários livres no status do WhatsApp" + (nomeTop ? ", com destaque para " + nomeTop + ", o serviço mais pedido." : ".")
       : "Ainda há poucos dias no mês para comparar. A sugestão aparece quando houver pelo menos uma semana de atendimentos.";
 
     $("#sub-mes").textContent = cap(nomeMes) + " até hoje, com o que já está marcado até o fim do mês.";
