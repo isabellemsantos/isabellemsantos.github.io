@@ -18,10 +18,12 @@
   var S = VC.estado();
   var passos = modoAluno ? [3] : [1, 2, 3, 4];
   var i = 0, tentou = {};
-  var P = { tipo: "", licenca: "", pacote: "", carro: "lu", dia: "", h: null, bairro: "", foco: [] };
+  var P = { tipo: "", licenca: "", pacote: "", carro: "lu", dia: "", h: null, seg: 1, bairro: "", foco: [] };
 
   if (["avulsa", "p5", "p10"].indexOf(q.get("pacote")) > -1) P.pacote = q.get("pacote");
   if (q.get("carro") === "seu") P.carro = "seu";
+  // os cartões do início já chegam com a escolha feita
+  if (["primeira", "habilitado"].indexOf(q.get("tipo")) > -1) P.tipo = q.get("tipo");
 
   // Remarcação: o aluno chega pelo link da mensagem da Lu e só escolhe outro dia.
   if (remarca) {
@@ -69,15 +71,35 @@
     }).join("");
     desenharHoras();
   }
+  // aulas seguidas: só com pacote e com saldo para duas
+  function podeSeguidas() {
+    if (remarca) return false;
+    if (modoAluno) return VC.saldo(S, ALUNO).restam >= 2;
+    return !!P.pacote && VC.pacote(P.pacote).aulas >= 2;
+  }
+  // um horário serve quando ele e os seguintes (se forem 2 aulas) estão livres
+  function horasComSeg() {
+    var hs = VC.horarios(S, P.dia), mapa = {};
+    hs.forEach(function (x) { mapa[x.h] = x; });
+    return hs.map(function (x) {
+      var cabe = x.livre;
+      for (var k = 1; k < P.seg && cabe; k++) cabe = !!(mapa[x.h + k] && mapa[x.h + k].livre);
+      return { h: x.h, livre: cabe, cedo: x.cedo, naoCabe: x.livre && !cabe };
+    });
+  }
   function desenharHoras() {
     var box = $("#horas-box");
     box.hidden = !P.dia;
+    if (!podeSeguidas()) P.seg = 1;
+    $("#seg-box").hidden = !podeSeguidas();
+    var r = $('input[name="seg"][value="' + P.seg + '"]'); if (r) r.checked = true;
+    $("#hora-dica").textContent = P.seg > 1 ? "só os horários em que cabem as " + P.seg : "aula de 1 hora";
     if (!P.dia) return;
-    var hs = VC.horarios(S, P.dia);
+    var hs = horasComSeg();
     if (P.h != null && !hs.some(function (x) { return x.h === P.h && x.livre; })) P.h = null;
     $("#horas").innerHTML = hs.map(function (x) {
       return '<label><input type="radio" name="hora" value="' + x.h + '"' + (P.h === x.h ? " checked" : "") + (x.livre ? "" : " disabled") +
-        ' aria-label="' + VC.hora(x.h) + (x.livre ? "" : x.cedo ? ", em cima da hora" : ", ocupado") + '"><span>' + x.h + "h</span></label>";
+        ' aria-label="' + VC.hora(x.h) + (x.livre ? (P.seg > 1 ? " às " + VC.hora(x.h + P.seg) : "") : x.naoCabe ? ", não cabem " + P.seg + " aulas seguidas" : x.cedo ? ", em cima da hora" : ", ocupado") + '"><span>' + x.h + "h</span></label>";
     }).join("");
   }
   function montarFixos() {
@@ -123,7 +145,8 @@
     if (!modoAluno && P.tipo) L.push(["Para quê", P.tipo === "primeira" ? "Primeira habilitação" : "Já tenho CNH"]);
     if (p) L.push(["Aulas", modoAluno ? "Aula " + (VC.saldo(S, ALUNO).total - VC.saldo(S, ALUNO).restam + 1) + " de " + p.aulas + " do pacote" : p.nome]);
     if (P.pacote) L.push(["Carro", V.carros[P.carro].nome]);
-    if (P.dia) L.push(["Quando", VC.diaLongo(P.dia) + (P.h != null ? ", às " + VC.hora(P.h) : "")]);
+    if (P.dia) L.push(["Quando", P.h != null ? VC.quandoTexto({ dia: P.dia, h: P.h, seg: P.seg }) : VC.diaLongo(P.dia)]);
+    if (P.seg > 1) L.push(["Seguidas", P.seg + " aulas, " + P.seg + " horas"]);
     if (P.bairro) L.push(["Começa no", P.bairro]);
     if (P.foco.length) L.push(["Treinar", P.foco.join(", ")]);
     return L;
@@ -215,7 +238,7 @@
     }
     S = VC.estado();
     // o horário pode ter sido tomado em outra aba
-    if (!VC.horarios(S, P.dia).some(function (x) { return x.h === P.h && x.livre; })) { P.h = null; ir(passos.indexOf(3), true); desenharHoras(); erro("hora-erro", "Esse horário acabou de ser ocupado. Escolha outro."); return; }
+    if (!horasComSeg().some(function (x) { return x.h === P.h && x.livre; })) { P.h = null; ir(passos.indexOf(3), true); desenharHoras(); erro("hora-erro", "Esse horário acabou de ser ocupado. Escolha outro."); return; }
     var id, n = 1;
     if (modoAluno) {
       id = ALUNO; var sd = VC.saldo(S, ALUNO); n = sd.total - sd.restam + 1;
@@ -229,6 +252,11 @@
     var aula = { id: id + "-" + Date.now().toString(36), aluno: id, dia: P.dia, h: P.h, status: "pendente", n: n, foco: P.foco.slice(), bairro: P.bairro, criado: Date.now(), doSite: true };
     if (remarca) aula.remarcaDe = remarca;
     S.aulas.push(aula);
+    // aulas seguidas: cada hora é uma aula do pacote; a segunda anda junto com a primeira no painel
+    if (P.seg > 1) {
+      aula.seg = P.seg;
+      for (var s2 = 1; s2 < P.seg; s2++) S.aulas.push({ id: aula.id + "-" + s2, aluno: id, dia: P.dia, h: P.h + s2, status: "pendente", n: n + s2, foco: P.foco.slice(), bairro: P.bairro, criado: aula.criado, doSite: true, junto: aula.id });
+    }
     var salvou = VC.salvar(S);
     var a = VC.aluno(S, id);
     $("#feito-txt").textContent = "Pedido " + codigo() + ". O horário de " + VC.quandoTexto(aula) +
@@ -255,6 +283,7 @@
       $("#aceite").checked = true;
     }
     montarFixos();
+    if (P.tipo) { var rt = $('input[name="tipo"][value="' + P.tipo + '"]'); if (rt) rt.checked = true; }
     ir(0);
 
     form.addEventListener("change", function (e) {
@@ -262,7 +291,8 @@
       if (nm === "tipo") { P.tipo = el.value; erro("tipo-erro", ""); if (P.tipo !== "primeira") { P.licenca = ""; erro("licenca-erro", ""); } }
       if (nm === "licenca") { P.licenca = el.value; erro("licenca-erro", ""); }
       if (nm === "carro") { P.carro = el.value; desenharPacotes(); }
-      if (nm === "pacote") { P.pacote = el.value; erro("pacote-erro", ""); }
+      if (nm === "pacote") { P.pacote = el.value; erro("pacote-erro", ""); desenharHoras(); }
+      if (nm === "seg") { P.seg = +el.value; erro("hora-erro", ""); desenharHoras(); }
       if (nm === "dia") { P.dia = el.value; P.h = null; erro("dia-erro", ""); erro("hora-erro", ""); desenharHoras(); }
       if (nm === "hora") { P.h = +el.value; erro("hora-erro", ""); }
       if (el.id === "bairro") { P.bairro = el.value; erro("bairro-erro", "", el); }
