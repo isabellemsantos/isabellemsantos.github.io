@@ -1,21 +1,24 @@
-/* Studio Maré Estética (fictício): identidade compartilhada pelo agendamento e pelo painel. */
-@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url("../../assets/fonts/gloock-400-latin.woff2") format("woff2")}
-@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("../../assets/fonts/figtree-latin.woff2") format("woff2")}
+/* Studio Maré Estética (fictício): base do site, do agendamento e do painel.
+   Verde-mar escuro, espuma e pêssego. Títulos em Gloock, texto em Figtree. */
+@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url("../../../assets/fonts/gloock-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("../../../assets/fonts/figtree-latin.woff2") format("woff2")}
 
 :root{
-  --fundo:#F5F0E8;
-  --papel:#FFFDF9;
-  --areia:#EDE4D6;
-  --linha:#DDD3C4;
-  --linha-forte:#B9AE9E;
-  --tinta:#1D2B2A;
-  --tinta-2:#55615F;
-  --mare:#1F4D49;
-  --mare-2:#2C6A64;
+  --fundo:#F2F6F4;
+  --papel:#FFFFFF;
+  --areia:#E2ECE8;
+  --linha:#D2DFDA;
+  --linha-forte:#A7BDB6;
+  --tinta:#0C2A2B;
+  --tinta-2:#4A5F5D;
+  --mare:#0E3A3B;
+  --mare-2:#1D5B57;
   --mare-claro:#DCEAE5;
-  --mare-tinta:#163A37;
-  --coral:#A8492E;
-  --coral-claro:#F6E1D6;
+  --mare-tinta:#082627;
+  --noite:#082627;
+  --pessego:#F6B99E;
+  --coral:#A24A2E;
+  --coral-claro:#FCE3D8;
   --ok:#1E6B45;
   --ok-claro:#DDEFE3;
   --erro:#B3261E;
@@ -23,7 +26,7 @@
   --texto:"Figtree",system-ui,-apple-system,sans-serif;
   --r:14px;
   --r-g:22px;
-  --sombra:0 1px 2px rgba(29,43,42,.06),0 10px 30px -18px rgba(29,43,42,.35);
+  --sombra:0 1px 2px rgba(12,42,43,.06),0 10px 30px -18px rgba(12,42,43,.35);
   --gut:16px;
 }
 @media (min-width:720px){:root{--gut:32px}}
@@ -44,12 +47,12 @@ p{margin:0}
 .skip:focus{top:8px}
 
 /* Faixa da demonstração: deixa claro que é projeto conceito */
-.demo{background:var(--tinta);color:#EDE8DF;font-size:14px;line-height:1.35}
+.demo{background:var(--tinta);color:#DCEAE5;font-size:14px;line-height:1.35}
 .demo__in{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:6px var(--gut);max-width:1180px;margin:0 auto}
 .demo p{flex:1 1 260px;padding:6px 0}
 .demo b{color:#fff;font-weight:650}
 .demo nav{display:flex;gap:4px 18px;flex-wrap:wrap}
-.demo a{display:inline-flex;align-items:center;min-height:44px;color:#F3D9B1;font-weight:600}
+.demo a{display:inline-flex;align-items:center;min-height:44px;color:var(--pessego);font-weight:600}
 
 /* Marca */
 .marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}

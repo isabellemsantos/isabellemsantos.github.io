@@ -23,6 +23,15 @@
     var h = Math.round(m / 60); return h < 24 ? "há " + h + " h" : "há " + Math.round(h / 24) + " dias";
   }
 
+  // Sem estilo inline no HTML (CSP sem unsafe-inline): posição e tamanho vão pelo CSSOM.
+  function posicionar(raiz) {
+    $$("[data-top],[data-alto],[data-w]", raiz).forEach(function (el) {
+      if (el.dataset.top) el.style.top = el.dataset.top + "px";
+      if (el.dataset.alto) el.style.height = el.dataset.alto + "px";
+      if (el.dataset.w) el.style.width = el.dataset.w + "%";
+    });
+  }
+
   /* ---------- pedidos a confirmar ---------- */
   function pendentes() {
     var hoje = hojeK();
@@ -46,7 +55,7 @@
       (p.obs ? '<p class="ped__recado">Recado: ' + esc(p.obs) + "</p>" : "") + "</div>";
     if (abertoConfirmar === p.id) {
       var porEmail = p.canal === "email" && p.email;
-      html += '<div class="confirmar"><h3><label for="msg-' + p.id + '">Mensagem pra ' + esc(p.nome.split(" ")[0]) + "</label></h3>" +
+      html += '<div class="confirmar"><h3><label for="msg-' + p.id + '">Mensagem para ' + esc(p.nome.split(" ")[0]) + "</label></h3>" +
         '<textarea id="msg-' + p.id + '">' + esc(M.msgConfirmacao(p)) + "</textarea>" +
         '<div class="linha">' + (porEmail
           ? '<button class="btn btn--pri" type="button" data-acao="email">' + ICON_MAIL + "Confirmar e enviar e-mail</button>"
@@ -63,7 +72,7 @@
     var l = pendentes();
     $("#sub-ped").textContent = l.length ? (l.length === 1 ? "1 pedido esperando você." : l.length + " pedidos esperando você.") + " O horário fica reservado até você responder." : "";
     $("#pedidos").innerHTML = l.length ? l.map(function (p) { return cartao(p, novos && novos.indexOf(p.id) > -1); }).join("")
-      : '<div class="vazio"><h2>Tudo confirmado</h2><p>Quando uma cliente agendar, o pedido aparece aqui na hora.</p><a class="btn btn--sec" href="../agendar/" target="_blank" rel="noopener">Fazer um agendamento de teste</a></div>';
+      : '<div class="vazio"><h2>Tudo confirmado</h2><p>Quando uma cliente agendar, o pedido aparece aqui na hora.</p><a class="btn btn--sec" href="agendar.html" target="_blank" rel="noopener">Fazer um agendamento de teste</a></div>';
     var n = l.length, c = $("#conta"); c.textContent = n; c.hidden = !n;
     document.title = (n ? "(" + n + ") " : "") + "Painel do Studio Maré (projeto conceito)";
   }
@@ -79,6 +88,40 @@
     if (acao === "whats") window.open("https://wa.me/" + (p.demo ? "" : M.linhaWhats(p.whats)) + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     render();
     toast(acao === "email" ? "Confirmado. Na versão real, o e-mail sai sozinho; aqui é simulação." : acao === "whats" ? "Confirmado. A mensagem abriu pronta no WhatsApp." : "Confirmado.");
+  }
+
+  /* ---------- a maré dos próximos dias ---------- */
+  function ocupacao(k) {
+    var ini = M.min(E.abre), fim = M.min(E.fecha), a0 = M.min(E.almoco[0]), a1 = M.min(E.almoco[1]);
+    var disp = (fim - ini) - (a1 - a0);
+    var usados = M.pedidos().filter(function (p) { return p.dia === k && (p.status === "confirmado" || p.status === "pendente"); })
+      .reduce(function (s, p) { return s + (p.fim - p.ini); }, 0);
+    return Math.min(100, Math.round(usados / disp * 100));
+  }
+  function livresTxt(k) {
+    return M.horarios(k, 60).filter(function (h) { return h.livre; }).map(function (h) { return M.hhmm(h.m).replace(":00", "h").replace(/^0/, ""); });
+  }
+  function montarMare() {
+    var hoje = M.agora(); hoje.setHours(0, 0, 0, 0);
+    var html = "", n = 0;
+    for (var i = 0; n < 6 && i <= E.diasParaFrente; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      n++;
+      var k = M.chave(d), pct = ocupacao(k), baixa = pct < 45 && livresTxt(k).length;
+      var rot = i === 0 ? "hoje" : i === 1 ? "amanhã" : M.DIAS[d.getDay()];
+      html += '<li class="' + (baixa ? "baixa" : "") + '"><div class="mare__onda" role="img" aria-label="' + cap(M.diaLongo(k)) + ": " + pct + '% marcado"><i data-alto-pct="' + pct + '"></i></div>' +
+        "<b>" + pct + "%</b><span>" + rot + " " + d.getDate() + "</span>" +
+        (baixa ? '<button class="btn btn--txt" type="button" data-divulgar="' + k + '">Divulgar livres</button>' : "") + "</li>";
+    }
+    $("#mare").innerHTML = html;
+    $$("[data-alto-pct]", $("#mare")).forEach(function (el) { el.style.height = Math.max(4, +el.dataset.altoPct) + "%"; });
+  }
+  function divulgar(k) {
+    var h = livresTxt(k).slice(0, 6);
+    var txt = "Abriu horário no " + E.completo + "! " + cap(M.diaLongo(k)) + ": " + h.join(", ") + ". Marque online no link da bio.";
+    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    toast("Mensagem pronta para mandar no seu status ou na lista de transmissão.");
   }
 
   /* ---------- agenda ---------- */
@@ -103,22 +146,24 @@
     $("#sub-ag").textContent = cap(M.diaLongo(k)) + " · " + (l.length === 1 ? "1 atendimento" : l.length + " atendimentos");
     // ocupação: minutos marcados sobre minutos disponíveis (sem almoço)
     var disp = (fim - ini) - (a1 - a0), usados = l.reduce(function (s, p) { return s + (p.fim - p.ini); }, 0), pct = aberto && disp ? Math.round(usados / disp * 100) : 0;
-    $("#ocup").innerHTML = '<div class="ocup__num"><span>Ocupação do dia</span><b>' + pct + '%</b></div><div class="ocup__barra" role="img" aria-label="Ocupação de ' + pct + '%"><i style="width:' + pct + '%"></i></div><div class="ocup__num"><span>' + M.duracao(usados) + " marcadas de " + M.duracao(disp) + "</span></div>";
+    $("#ocup").innerHTML = '<div class="ocup__num"><span>Ocupação do dia</span><b>' + pct + '%</b></div><div class="ocup__barra" role="img" aria-label="Ocupação de ' + pct + '%"><i data-w="' + pct + '"></i></div><div class="ocup__num"><span>' + M.duracao(usados) + " marcadas de " + M.duracao(disp) + "</span></div>";
+    posicionar($("#ocup"));
     var h = "";
-    for (var m = ini; m <= fim; m += 60) h += '<div class="tl__hora" style="top:' + (m - ini) * px + 'px"><span>' + (m / 60) + "h</span></div>";
-    h += '<div class="tl__almoco" style="top:' + (a0 - ini) * px + "px;height:" + (a1 - a0) * px + 'px">Almoço</div>';
+    for (var m = ini; m <= fim; m += 60) h += '<div class="tl__hora" data-top="' + (m - ini) * px + '"><span>' + (m / 60) + "h</span></div>";
+    h += '<div class="tl__almoco" data-top="' + (a0 - ini) * px + '" data-alto="' + (a1 - a0) * px + '">Almoço</div>';
     h += l.map(function (p) {
       var alto = (p.fim - p.ini) * px - 3;
-      return '<button type="button" class="bloco bloco--' + p.status + '" data-id="' + p.id + '" aria-pressed="' + (selecionado === p.id) + '" style="top:' + ((p.ini - ini) * px + 1) + "px;height:" + alto + 'px">' +
+      return '<button type="button" class="bloco bloco--' + p.status + '" data-id="' + p.id + '" aria-pressed="' + (selecionado === p.id) + '" data-top="' + ((p.ini - ini) * px + 1) + '" data-alto="' + alto + '">' +
         "<b>" + M.hhmm(p.ini) + " · " + esc(p.nome) + "</b>" + (alto > 40 ? "<span>" + esc(nomesServ(p)) + "</span>" : "") + (alto > 62 && p.status === "pendente" ? "<span>A confirmar</span>" : "") + "</button>";
     }).join("");
-    $("#tl").innerHTML = '<div class="tl__corpo" style="height:' + ((fim - ini) * px + 10) + 'px">' + h + "</div>";
+    $("#tl").innerHTML = '<div class="tl__corpo" data-alto="' + ((fim - ini) * px + 10) + '">' + h + "</div>";
+    posicionar($("#tl"));
     montarDetalhe();
   }
 
   function montarDetalhe() {
     var p = selecionado && M.pedidos().filter(function (x) { return x.id === selecionado; })[0];
-    if (!p || p.dia !== diaAgenda) { $("#detalhe").innerHTML = '<h2>Detalhes</h2><p class="dica">Toque num horário da agenda pra ver a cliente e os serviços.</p>'; return; }
+    if (!p || p.dia !== diaAgenda) { $("#detalhe").innerHTML = '<h2>Detalhes</h2><p class="dica">Toque num horário da agenda para ver a cliente e os serviços.</p>'; return; }
     var t = M.totais(p.servicos, p.primeira);
     $("#detalhe").innerHTML = "<h2>" + esc(p.nome) + '</h2><span class="selo selo--' + p.status + '">' + (p.status === "confirmado" ? "Confirmado" : "A confirmar") + "</span>" +
       "<dl><div><dt>Horário</dt><dd>" + M.hhmm(p.ini) + " às " + M.hhmm(p.fim) + "</dd></div><div><dt>Serviços</dt><dd>" + esc(nomesServ(p)) + (t.aval ? " (com avaliação de 1ª vez)" : "") + "</dd></div>" +
@@ -157,6 +202,7 @@
   /* ---------- geral ---------- */
   function render(novos) {
     montarPedidos(novos);
+    if (aba === "pedidos") montarMare();
     if (aba === "agenda") { montarSemana(); montarDia(); }
     if (aba === "clientes") montarClientes();
   }
@@ -180,6 +226,7 @@
       var b = e.target.closest("[data-acao]"); if (!b) return;
       acaoPedido(b.closest("[data-id]").dataset.id, b.dataset.acao);
     });
+    $("#mare").addEventListener("click", function (e) { var b = e.target.closest("[data-divulgar]"); if (b) divulgar(b.dataset.divulgar); });
     $("#semana").addEventListener("click", function (e) { var b = e.target.closest("[data-dia]"); if (!b) return; diaAgenda = b.dataset.dia; selecionado = null; montarSemana(); montarDia(); });
     $("#tl").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (!b) return; selecionado = b.dataset.id; montarDia(); if (innerWidth < 1100) $("#detalhe").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     $("#detalhe").addEventListener("click", function (e) { var b = e.target.closest("[data-ir-pedido]"); if (!b) return; abertoConfirmar = b.dataset.irPedido; irAba("pedidos"); var ta = $("#msg-" + abertoConfirmar); if (ta) { ta.scrollIntoView({ block: "center" }); ta.focus({ preventScroll: true }); } });
@@ -192,7 +239,7 @@
     });
     var zerar = $("#zerar"), armado = false;
     zerar.addEventListener("click", function () {
-      if (!armado) { armado = true; zerar.textContent = "Toque de novo pra apagar"; setTimeout(function () { armado = false; zerar.textContent = "Recomeçar"; }, 4000); return; }
+      if (!armado) { armado = true; zerar.textContent = "Toque de novo para apagar"; setTimeout(function () { armado = false; zerar.textContent = "Recomeçar"; }, 4000); return; }
       ["mare.pedidos", "mare.diasDemo", "mare.ajustes", "mare.meus", "mare.rascunho"].forEach(M.tirar);
       armado = false; zerar.textContent = "Recomeçar";
       M.prepararDemo(); vistos = {}; pendentes().forEach(function (p) { vistos[p.id] = 1; });

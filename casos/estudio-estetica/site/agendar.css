@@ -97,7 +97,7 @@ fieldset,.passo{min-width:0}
 .hora span:hover{border-color:var(--tinta)}
 .hora input:checked+span{background:var(--mare);border-color:var(--mare);color:#fff}
 .hora input:focus-visible+span{outline:3px solid var(--mare-2);outline-offset:2px}
-.hora input:disabled+span{background:transparent;border-color:var(--linha);color:#A79E91;text-decoration:line-through;cursor:not-allowed}
+.hora input:disabled+span{background:transparent;border-color:var(--linha);color:#9AAEA8;text-decoration:line-through;cursor:not-allowed}
 .vazio{padding:18px;border-radius:var(--r);background:var(--papel);border:1.5px dashed var(--linha-forte);color:var(--tinta-2)}
 
 /* linha do tempo do atendimento */
