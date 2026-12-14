@@ -111,11 +111,13 @@ window.ESTUDIO = {
     return lista;
   }
 
-  // Garante agenda de demonstração da semana passada até o fim da janela de agendamento.
+  // Garante agenda de demonstração do começo do mês (ou da semana passada) até o fim da janela de agendamento.
   function prepararDemo() {
     var hoje = agora(); hoje.setHours(0, 0, 0, 0);
     var feitos = ler(K.dias, {}), pedidos = ler(K.pedidos, []), mudou = false;
-    for (var i = -7; i <= E.diasParaFrente; i++) {
+    // da semana passada (ou do dia 1 do mês, o que vier antes) até o fim da janela: o resumo do mês usa o mês inteiro
+    var desde = Math.min(-7, 1 - hoje.getDate());
+    for (var i = desde; i <= E.diasParaFrente; i++) {
       var d = new Date(hoje); d.setDate(hoje.getDate() + i);
       if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
       var k = chave(d);

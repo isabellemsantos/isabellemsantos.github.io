@@ -283,3 +283,9 @@ html:not(.js) .aparelho iframe{width:100%;height:100%}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js [data-sobe],.js .comp__cel,.js .zap .msg{opacity:1!important;transform:none!important}
 }
+
+/* Faixa do WhatsApp organizado (CSS comum em assets/css/casos-plano.css) */
+.zp{--zp-fundo:var(--gelo-2);--zp-cartao:#FFFFFF;--zp-borda:var(--linha);--zp-tinta:var(--carvao);--zp-suave:var(--carvao-2);--zp-acento:var(--latao);--zp-acento-claro:#F6EFE2;border-top:0}
+.zp__etiqueta--1 i{background:var(--latao-claro)}
+.zp__etiqueta--2 i{background:#3E6B4F}
+.zp__etiqueta--3 i{background:var(--carvao-2)}
