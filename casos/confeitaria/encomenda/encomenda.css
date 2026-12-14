@@ -3,7 +3,8 @@
 @font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("../../../assets/fonts/figtree-latin.woff2") format("woff2")}
 
 :root{
-  --fundo:#FAF5EE;
+  --fundo:#FFFFFF;
+  --pistache:#EFF2E6;
   --papel:#FFFFFF;
   --tinta:#2A1A15;
   --tinta-2:#6A5850;
@@ -198,7 +199,7 @@ legend{padding:0;margin:10px 0 0}
 .campo{min-height:48px;font-size:16px;border-width:1px}
 .btn{min-height:48px;padding:0 22px;font-size:15.5px}
 .grupo__t{font-size:15px;margin-bottom:8px}
-.personalizar{margin-top:26px;border:1px solid var(--linha);border-radius:14px;background:var(--papel)}
+.personalizar{margin-top:26px;border:1px solid var(--linha);border-radius:14px;background:var(--pistache)}
 .personalizar summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;cursor:pointer;font-weight:700;font-size:15.5px;list-style:none}
 .personalizar summary::-webkit-details-marker{display:none}
 .personalizar summary small{display:block;font-weight:500;font-size:13px;color:var(--tinta-2)}
