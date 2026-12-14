@@ -3,48 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Agendar banho e tosa · Rabo Abanando (projeto conceito)</title>
-<meta name="description" content="Agende banho e tosa em quatro passos, com até três pets e leva e traz. A ficha chega pronta no WhatsApp. Negócio fictício, projeto conceito de Isa Mendonça.">
-<meta name="theme-color" content="#F8F6F1">
+<title>Agendar banho · Rabo Abanando, banho e tosa em Curitiba</title>
+<meta name="description" content="Agende banho e tosa no Rabo Abanando em quatro passos: até três pets, preço por porte, dia, horário e leva e traz. O pedido chega pronto no WhatsApp. Site de demonstração, negócio fictício.">
+<link rel="canonical" href="https://isabellemsantos.github.io/casos/banho-e-tosa/site/agendar.html">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A2263">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="rabo.css">
 <script src="../../../assets/js/js.js"></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
-
-<header class="nav" id="nav">
-  <a class="marca" href="index.html" aria-label="Rabo Abanando, início"><span class="marca__rabo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 5-4 6-8s3-7 8-8c-1 3-2 5-4 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Rabo Abanando</a>
-  <nav aria-label="Páginas do site">
-    <a href="servicos.html">Serviços e preços</a>
-    <a href="cuidado.html">Como cuidamos</a>
-    <a href="visite.html">Horários e leva e traz</a>
-  </nav>
-  <div class="nav__dir">
-    <a class="btn btn--agua btn--peq" href="agendar.html" aria-current="page">Agendar banho</a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="demo">Site de demonstração<span class="longo"> · negócio fictício</span> <a href="../" target="_top">Ver o estudo de caso</a></div>
+<header class="topo" id="topo">
+  <div class="topo__in">
+    <a class="marca" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" class="pata"><circle cx="20" cy="20" r="20" fill="#FFD23F"/><ellipse cx="20" cy="25" rx="7.5" ry="6.5" fill="#0A2263"/><circle cx="11" cy="17" r="3.2" fill="#0A2263"/><circle cx="16.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="23.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="29" cy="17" r="3.2" fill="#0A2263"/></svg><span>Rabo Abanando</span></a>
+    <nav class="topo__nav" aria-label="Principal"><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Visite e leva e traz</a></nav>
+    <a class="bt bt--pato topo__cta" href="agendar.html">Agendar banho</a>
+    <button class="menu-bt" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-<div class="menu" id="menu" aria-hidden="true">
-  <a href="index.html">Início</a>
-  <a href="servicos.html">Serviços e preços</a>
-  <a href="cuidado.html">Como cuidamos</a>
-  <a href="visite.html">Horários e leva e traz</a>
-  <a class="btn btn--agua" href="agendar.html">Agendar banho</a>
-</div>
-
-<main id="conteudo">
+<div class="gaveta" id="menu" aria-hidden="true"><nav aria-label="Menu"><a href="index.html">Início</a><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Visite e leva e traz</a><a href="agendar.html" aria-current="page">Agendar banho</a></nav></div>
+<main id="conteudo" class="pg-agendar">
   <section class="agenda" aria-labelledby="t-ag">
     <div>
       <div class="agenda__cab">
         <p class="olho">Agendamento</p>
-        <h1 id="t-ag">Agende o <em>banho</em></h1>
+        <h1 id="t-ag" class="titulo-pg">Agende o banho</h1>
         <p>Quatro passos, até três pets no mesmo pedido. A gente confirma o horário pelo WhatsApp.</p>
       </div>
       <form id="form" class="form" novalidate>
@@ -79,7 +68,7 @@
             </div>
           </div>
           <div class="aviso" id="data-aviso" hidden>
-            <p><b>Pra hoje, a agenda pode já estar cheia.</b> Consulte a vaga antes, ou continue e a gente responde pela ficha.</p>
+            <p><b>Para hoje, a agenda pode já estar cheia.</b> Consulte a vaga antes, ou continue e a gente responde pela ficha.</p>
             <button type="button" class="btn btn--linha btn--peq" id="consultar">Consultar a vaga de hoje</button>
           </div>
           <div class="grupo">
@@ -89,7 +78,7 @@
             <div class="grupo" id="bairro-box" hidden>
               <label class="grupo__t" for="bairro">Bairro</label>
               <select class="campo" id="bairro" aria-describedby="bairro-ajuda bairro-erro"></select>
-              <p class="ajuda" id="bairro-ajuda">R$ 20 por pedido, ida e volta. O endereço completo fica pra conversa.</p>
+              <p class="ajuda" id="bairro-ajuda">R$ 20 por pedido, ida e volta. O endereço completo fica para a conversa.</p>
               <p class="erro" id="bairro-erro" role="alert"></p>
               <p class="aviso" id="bairro-aviso" hidden>A gente confirma pelo WhatsApp se consegue buscar no seu bairro.</p>
             </div>
@@ -109,7 +98,7 @@
           <div class="aceite">
             <label class="caixa">
               <input type="checkbox" id="aceite" aria-describedby="aceite-erro">
-              <span>Li e aceito os <a href="../../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+              <span>Li e aceito os <a href="../../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../../privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
             </label>
             <p class="erro" id="aceite-erro" role="alert"></p>
           </div>
@@ -119,7 +108,7 @@
           <div class="estimativa"><small>Valor estimado</small><b id="valor">escolha o serviço</b></div>
           <div class="botoes">
             <button type="button" class="btn btn--linha btn--voltar" id="voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="voltar__txt">Voltar</span></button>
-            <button type="button" class="btn btn--agua" id="seguir">Continuar</button>
+            <button type="button" class="btn btn--azul" id="seguir">Continuar</button>
             <button type="button" class="btn btn--zap" id="mandar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar<span class="longo">&nbsp;a ficha&nbsp;no WhatsApp</span></button>
           </div>
         </div>
@@ -129,17 +118,21 @@
     <aside class="lateral" aria-label="Prévia da ficha">
       <p class="lateral__t">Sua ficha</p>
       <div class="ficha" id="ficha-lado"></div>
-      <p class="lateral__nota">Nada do que você escolhe fica guardado. A ficha vai do seu celular direto pro WhatsApp.</p>
+      <p class="lateral__nota">Nada do que você escolhe fica guardado. A ficha vai do seu celular direto para o WhatsApp.</p>
     </aside>
   </section>
-</main>
 
+</main>
 <footer class="rodape">
-  <nav class="rodape__nav" aria-label="Páginas do site, no rodapé"><a href="index.html">Início</a><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Horários e leva e traz</a><a href="agendar.html">Agendar banho</a></nav>
-  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. O Rabo Abanando, a equipe, os horários e os preços são fictícios. Sem cookies e sem rastreamento.</p>
-  <p>Fotos ilustrativas de bancos gratuitos: Goochie Poochie Grooming e Gustavo Fring (Pexels), autores do Unsplash.</p>
+  <div class="caixa">
+    <a class="marca" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" class="pata"><circle cx="20" cy="20" r="20" fill="#FFD23F"/><ellipse cx="20" cy="25" rx="7.5" ry="6.5" fill="#0A2263"/><circle cx="11" cy="17" r="3.2" fill="#0A2263"/><circle cx="16.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="23.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="29" cy="17" r="3.2" fill="#0A2263"/></svg><span>Rabo Abanando</span></a>
+    <p>Banho e tosa com hora marcada no Água Verde, em Curitiba. Terça a sexta, das 8h às 18h. Sábado, das 8h às 14h.</p>
+    <nav aria-label="Rodapé"><a href="index.html">Início</a><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Visite e leva e traz</a><a href="agendar.html">Agendar banho</a></nav>
+    <p class="rodape__mini">Site de demonstração feito por <a href="../../../" target="_top">Isa Mendonça</a>. O Rabo Abanando não existe, assim como a equipe, os horários, as avaliações e os preços. Sem cookies e sem rastreamento. Vídeo: Mixkit. Fotos: Goochie Poochie Grooming e Gustavo Fring (Pexels) e autores do Unsplash. WhatsApp é marca da Meta e Google é marca da Google.</p>
+  </div>
 </footer>
-<script src="site.js"></script>
+<script src="dados.js"></script>
+<script src="rabo.js"></script>
 <script src="agendar.js"></script>
 </body>
 </html>
