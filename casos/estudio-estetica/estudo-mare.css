@@ -129,7 +129,7 @@ svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.75;stroke-
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 
 /* abertura */
-.abre{padding:clamp(48px,7vw,96px) 0 0;overflow:hidden;background:radial-gradient(120% 80% at 85% 10%,var(--pessego-claro) 0%,transparent 55%),linear-gradient(180deg,var(--espuma-2) 0%,var(--espuma) 85%)}
+.abre{padding:clamp(48px,7vw,96px) 0 0;overflow:hidden;background:linear-gradient(180deg,var(--espuma-2) 0%,var(--espuma) 85%)}
 .abre__grade{display:grid;gap:48px;align-items:center}
 @media (min-width:1000px){.abre__grade{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px}}
 .marca{display:flex;align-items:center;gap:14px;margin-bottom:26px}
