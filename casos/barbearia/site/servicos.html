@@ -1,149 +1,75 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Serviços e preços · Barbearia Ponto Sete (projeto conceito)</title>
-<meta name="description" content="Corte, barba com toalha quente, degradê navalhado e mais, com preço e tempo de cada serviço. Negócio fictício, projeto conceito de Isa Mendonça.">
+<title>Serviços e preços · Barbearia Ponto Sete (site de demonstração)</title>
+<meta name="description" content="Corte R$ 45, corte e barba R$ 70, barba com toalha quente R$ 35, degradê navalhado R$ 55 e mais, com o tempo de cada serviço. Negócio fictício, site de demonstração de Isa Mendonça.">
 <meta name="theme-color" content="#110E0C">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="ponto.css">
 <script src="../../../assets/js/js.js"></script>
 </head>
-<body>
+<body class="pg-servicos">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
-<div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
-
-<header class="nav" id="nav">
-  <a class="nav__marca" href="index.html" aria-label="Barbearia Ponto Sete, início">Ponto <em>Sete</em></a>
-  <nav aria-label="Páginas do site">
-    <a href="historia.html">Nossa história</a>
-    <a href="servicos.html" aria-current="page">Serviços</a>
-    <a href="equipe.html">Equipe</a>
-    <a href="visite.html">Visite</a>
-  </nav>
-  <div class="nav__dir">
-    <button class="btn btn--latao btn--peq" type="button" data-agendar>Pedir horário</button>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
-  </div>
+<div class="conceito"><span>Site de demonstração · negócio fictício</span><a href="../">Ver o estudo de caso</a></div>
+<header class="nav solida">
+  <a class="marca" href="index.html">Ponto <em>Sete</em></a>
+  <nav aria-label="Páginas"><a href="index.html">Início</a><a href="servicos.html" aria-current="page">Serviços</a><a href="equipe.html">Equipe</a><a href="historia.html">História</a><a href="visite.html">Visite</a></nav>
+  <a class="btn" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%20Queria%20marcar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Pedir horário</a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="gaveta"><i aria-hidden="true"></i>Menu</button>
 </header>
-<div class="menu" id="menu" aria-hidden="true">
-  <a href="index.html">Início</a>
-  <a href="historia.html">Nossa história</a>
-  <a href="servicos.html" aria-current="page">Serviços</a>
-  <a href="equipe.html">Equipe</a>
-  <a href="visite.html">Visite</a>
-  <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
+<div class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="fecha" type="button" aria-label="Fechar o menu">×</button>
+  <a href="index.html">Início</a><a href="servicos.html" aria-current="page">Serviços</a><a href="equipe.html">Equipe</a><a href="historia.html">História</a><a href="visite.html">Visite</a>
+  <a class="btn" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%20Queria%20marcar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Pedir horário no WhatsApp</a>
 </div>
 
 <main id="conteudo">
-  <section class="cab" id="topo" aria-labelledby="t-cab">
-    <picture class="heroi__foto"><img src="img/toalha-1600.webp" srcset="img/toalha-900.webp 900w, img/toalha-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Barbeiro tatuado pondo uma toalha quente no rosto do cliente."></picture>
-    <div class="cab__in">
-      <h1 id="t-cab">Serviços <em>e preços</em></h1>
-      <p class="cab__lead">O preço e o tempo de cada serviço, antes de você sentar. Toque num serviço pra pedir o horário.</p>
-    </div>
-  </section>
-
-  <section class="servicos bloco" id="servicos" aria-labelledby="t-serv">
-    <div class="bloco__in servicos__in">
-      <div class="servicos__lado">
-        <h2 id="t-serv" class="titulo">A <em>tabela</em></h2>
-        <dl class="bom-saber">
-          <div><dt>Pagamento</dt><dd>Pix, cartão ou dinheiro.</dd></div>
-          <div><dt>Corte infantil</dt><dd>Até 10 anos, com um adulto junto.</dd></div>
-          <div><dt>Platinado</dt><dd>O valor final depende do comprimento. A gente avalia antes de começar.</dd></div>
-          <div><dt>Atraso</dt><dd>Mais de 15 minutos, a gente encaixa no próximo horário livre.</dd></div>
-        </dl>
-      </div>
-      <div class="servicos__lista" id="lista-servicos"></div>
-    </div>
-  </section>
-
-  <section class="ritual bloco" id="ritual" aria-labelledby="t-ritual">
-    <div class="bloco__in">
-      <div class="ritual__cab">
-        <h2 id="t-ritual" class="titulo">O <em>ritual</em></h2>
-        <p>Toda barba passa pelas mesmas três etapas, do primeiro cliente do dia ao último.</p>
-      </div>
-      <div class="ritual__grade">
-        <article class="passo">
-          <div class="foto"><img src="img/toalha-900.webp" srcset="img/toalha-900.webp 900w, img/toalha-1600.webp 1600w" sizes="(min-width:860px) 30vw, 100vw" width="900" height="600" alt="Barbeiro tatuado pondo uma toalha quente no rosto do cliente." loading="lazy"></div>
-          <span class="passo__num">01</span>
-          <h3>Toalha <em>quente</em></h3>
-          <p>Abre os poros e amacia o fio. A barba sai mais rente e sem irritar.</p>
-        </article>
-        <article class="passo">
-          <div class="foto"><img src="img/navalha-900.webp" width="900" height="1350" alt="Barba coberta de espuma recebendo o acabamento na navalha." loading="lazy"></div>
-          <span class="passo__num">02</span>
-          <h3>Navalha <em>no acabamento</em></h3>
-          <p>Contorno da barba e do pezinho feito à mão, com lâmina nova pra cada cliente.</p>
-        </article>
-        <article class="passo">
-          <div class="foto"><img src="img/tesoura-900.webp" width="900" height="2328" alt="Mãos cortando uma mecha de cabelo molhado com tesoura." loading="lazy"></div>
-          <span class="passo__num">03</span>
-          <h3>Tesoura <em>sem pressa</em></h3>
-          <p>O tempo de cada serviço já está na tabela. Ninguém te apressa pra chamar o próximo.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="final" aria-labelledby="t-final">
-    <img class="final__foto" src="img/salao-1600.webp" srcset="img/salao-900.webp 900w, img/salao-1600.webp 1600w" sizes="100vw" width="1600" height="747" alt="" loading="lazy">
-    <div class="final__in">
-      <h2 id="t-final" class="titulo">Escolheu? <em>Pede o horário.</em></h2>
-      <p>Marque um ou mais serviços, escolha o barbeiro e quando fica bom. A mensagem chega pronta no nosso WhatsApp.</p>
-      <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
-    </div>
-  </section>
+<header class="capa">
+  <p class="agora" data-agora><span class="pt" aria-hidden="true"></span><span class="t">Terça a sábado, com hora marcada</span></p>
+  <h1>Serviços <em>e preços</em></h1>
+  <p>O preço e o tempo de cada serviço, antes de você sentar. Toque no serviço e a mensagem para o WhatsApp já sai com ele.</p>
+</header>
+<section class="secao tabela" aria-labelledby="t-tabela">
+  <h2 class="sr" id="t-tabela">Tabela de preços</h2>
+  <ul class="servs"><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20corte%20%28R%24%2045%2C%2035%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Corte</b><small>35 min</small><small class="d">Máquina e tesoura, lavado e finalizado.</small></span><span class="pr">R$ 45</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20corte%20e%20barba%20%28R%24%2070%2C%2050%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Corte e barba</b><small>50 min · Combo</small><small class="d">O corte completo com a barba na toalha quente.</small></span><span class="pr">R$ 70</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20barba%20com%20toalha%20quente%20%28R%24%2035%2C%2030%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Barba com toalha quente</b><small>30 min</small><small class="d">Toalha quente, desenho e contorno na navalha.</small></span><span class="pr">R$ 35</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20degrad%C3%AA%20navalhado%20%28R%24%2055%2C%2045%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Degradê navalhado</b><small>45 min</small><small class="d">Degradê do zero, acabado na navalha.</small></span><span class="pr">R$ 55</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20corte%20infantil%2C%20at%C3%A9%2010%20anos%20%28R%24%2040%2C%2030%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Corte infantil, até 10 anos</b><small>30 min</small><small class="d">Com calma, e com um adulto junto.</small></span><span class="pr">R$ 40</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20sobrancelha%20%28R%24%2015%2C%2010%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Sobrancelha</b><small>10 min</small><small class="d">Limpa e alinha, sem mudar o formato.</small></span><span class="pr">R$ 15</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20pezinho%20%28R%24%2015%2C%2010%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Pezinho</b><small>10 min</small><small class="d">Acerto da nuca entre um corte e outro.</small></span><span class="pr">R$ 15</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="serv" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%0AQuero%20marcar%20platinado%20%28a%20partir%20de%20R%24%20120%2C%20120%20min%29.%20Tem%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><span><b>Platinado</b><small>120 min</small><small class="d">Avaliado antes de começar, pelo comprimento.</small></span><span class="pr"><small>a partir de</small>R$ 120</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+  <div class="avisos">
+    <div><b>Pagamento</b><p>Pix, cartão ou dinheiro.</p></div>
+    <div><b>Corte infantil</b><p>Até 10 anos, com um adulto junto.</p></div>
+    <div><b>Platinado</b><p>O valor final depende do comprimento. A gente avalia antes de começar.</p></div>
+    <div><b>Atraso</b><p>Mais de 15 minutos, a gente encaixa no próximo horário livre.</p></div>
+  </div>
+</section>
+<section class="secao" aria-labelledby="t-ritual">
+  <h2 class="titulo" id="t-ritual">O <em>ritual</em></h2>
+  <p class="intro">Toda barba passa pelas mesmas três etapas, do primeiro cliente do dia ao último.</p>
+  <ol class="ritual"><li><img src="img/toalha-900.webp" alt="Barbeiro tatuado pondo uma toalha quente no rosto do cliente." width="900" height="600" loading="lazy"><div><h3>Toalha <em>quente</em></h3><p>Abre os poros e amacia o fio. A barba sai mais rente e sem irritar.</p></div></li><li><img src="img/navalha-900.webp" alt="Barba coberta de espuma recebendo o acabamento na navalha." width="900" height="1350" loading="lazy"><div><h3>Navalha <em>no acabamento</em></h3><p>Contorno da barba e do pezinho feito à mão, com lâmina nova para cada cliente.</p></div></li><li><img src="img/tesoura-900.webp" alt="Mãos cortando uma mecha de cabelo molhado com tesoura." width="900" height="2328" loading="lazy"><div><h3>Tesoura <em>sem pressa</em></h3><p>O tempo de cada serviço já está na tabela. Ninguém apressa você para chamar o próximo.</p></div></li></ol>
+</section>
 </main>
-
+<section class="fecho" aria-labelledby="t-fecho">
+  <img src="img/salao-1600.webp" alt="" loading="lazy" width="1600" height="747">
+  <h2 id="t-fecho">Escolheu? <em>Pede o horário.</em></h2>
+  <p>Fale com a gente no WhatsApp. A casa responde com os horários livres.</p>
+  <a class="btn" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%20Queria%20marcar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/></svg> Pedir horário no WhatsApp</a>
+  <p class="nota">Como a barbearia não existe, o WhatsApp abre para você escolher um contato.</p>
+</section>
 <footer class="rodape">
-  <nav class="rodape__nav" aria-label="Páginas do site, no rodapé"><a href="index.html">Início</a><a href="historia.html">Nossa história</a><a href="servicos.html">Serviços</a><a href="equipe.html">Equipe</a><a href="visite.html">Visite</a></nav>
-  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. A Barbearia Ponto Sete, os barbeiros, a história e os preços são fictícios. Sem cookies e sem rastreamento.</p>
-  <p class="rodape__creditos">Fotos ilustrativas de bancos gratuitos: Redd Francisco, František Čaník, Jarrod Reed, Barney Goodman, T (@tanyabarrow), Josh Marty e Victor Sirbu (Unsplash); Mathias Reding e František Čaník (Pexels).</p>
+  <nav aria-label="Rodapé"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="equipe.html">Equipe</a><a href="historia.html">História</a><a href="visite.html">Visite</a></nav>
+  <p>Ponto Sete · Cambuí, Campinas · terça a sexta das 9h às 20h, sábado das 8h às 18h.</p>
+  <p>Site de demonstração criado por <a href="../../../">Isa Mendonça</a>. A Barbearia Ponto Sete, os barbeiros, a história, as avaliações e os preços são fictícios. Sem cookies e sem rastreamento.</p>
+  <p>Vídeos e quadros de vídeo da Mixkit (licença gratuita). Fotos de bancos gratuitos: Redd Francisco, František Čaník, Jarrod Reed, Barney Goodman, T (@tanyabarrow), Josh Marty e Victor Sirbu (Unsplash); Mathias Reding e František Čaník (Pexels).</p>
 </footer>
-
-<div class="polegar" id="polegar">
-  <button class="btn btn--latao" type="button" data-agendar>Pedir horário</button>
-</div>
-
-<dialog class="folha" id="folha" aria-labelledby="t-folha">
-  <form method="dialog" class="folha__in" id="form-folha">
-    <div class="folha__cab">
-      <h2 id="t-folha">Pedir <em>horário</em></h2>
-      <button class="fechar" type="submit" value="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    </div>
-    <p class="folha__sub">Escolha e mande no WhatsApp. A gente responde com os horários livres.</p>
-    <fieldset class="grupo">
-      <legend>O que você vai fazer? <small>Pode marcar mais de um.</small></legend>
-      <div class="opcoes" id="op-servicos"></div>
-    </fieldset>
-    <fieldset class="grupo">
-      <legend>Com quem?</legend>
-      <div class="opcoes" id="op-barbeiros"></div>
-    </fieldset>
-    <fieldset class="grupo">
-      <legend>Quando fica bom?</legend>
-      <div class="opcoes" id="op-dia"></div>
-      <div class="opcoes opcoes--peq" id="op-periodo"></div>
-    </fieldset>
-    <div class="folha__pe">
-      <p class="resumo" id="resumo" aria-live="polite"></p>
-      <p class="erro" id="folha-erro" role="alert"></p>
-      <button class="btn btn--zap" type="button" id="mandar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar no WhatsApp</button>
-    </div>
-  </form>
-</dialog>
-
-<script src="site.js"></script>
+<nav class="dock" aria-label="Atalhos">
+  <a class="ic" href="servicos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Preços</a>
+  <a class="ic" href="visite.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a>
+  <a class="btn" href="https://wa.me/?text=Oi%21%20Vim%20pelo%20site%20da%20Barbearia%20Ponto%20Sete.%20Queria%20marcar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/></svg> Pedir horário</a>
+</nav>
+<script src="ponto.js"></script>
 </body>
 </html>
