@@ -129,7 +129,7 @@
     }).join("");
   }
   function desenharPedidos() {
-    var l = S.aulas.filter(function (a) { return a.status === "pendente"; }).sort(function (x, y) { return (y.criado || 0) - (x.criado || 0); });
+    var l = S.aulas.filter(function (a) { return a.status === "pendente" && !a.junto; }).sort(function (x, y) { return (y.criado || 0) - (x.criado || 0); });
     $("#conta").hidden = !l.length; $("#conta").textContent = l.length;
     $("#sub-ped").textContent = l.length ? plural(l.length, "pedido esperando", "pedidos esperando") + " resposta. O horário fica guardado até você responder." : "Tudo respondido.";
     $("#pedidos").innerHTML = l.map(function (aula) {
@@ -253,6 +253,8 @@
   }
 
   function achaAula(id) { return S.aulas.filter(function (a) { return a.id === id; })[0]; }
+  // aulas seguidas: a resposta da Lu vale para todas as horas do mesmo pedido
+  function juntas(aula) { return S.aulas.filter(function (a) { return a.junto === aula.id; }); }
 
   document.addEventListener("DOMContentLoaded", function () {
     S = VC.estado();
@@ -301,6 +303,7 @@
         guardaDesfazer();
         var ac = achaAula(d.confirmar), aa = VC.aluno(S, ac.aluno);
         ac.status = "confirmada"; if (aa.novo) aa.novo = false;
+        juntas(ac).forEach(function (x) { x.status = "confirmada"; });
         salvar();
         whats(aa, VC.msgConfirmacao(S, ac));
         desenhar();
@@ -314,6 +317,7 @@
         var ar = achaAula(d.remarcar), alr = VC.aluno(S, ar.aluno);
         ar.status = "recusada";
         if (fecharHorario) (S.fechados = S.fechados || []).push({ dia: ar.dia, h: ar.h });
+        juntas(ar).forEach(function (x) { x.status = "recusada"; if (fecharHorario) S.fechados.push({ dia: x.dia, h: x.h }); });
         (S.remarcacoes = S.remarcacoes || []).push({ aula: ar.id, aluno: ar.aluno, quando: VC.diaCurto(ar.dia) + " às " + hora(ar.h), fechou: fecharHorario });
         whats(alr, VC.msgRemarcar(S, ar, linkRemarcar(ar)));
         remarcando = null; salvar(); desenhar();

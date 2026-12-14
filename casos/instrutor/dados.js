@@ -72,7 +72,8 @@ window.VOLANTE = {
   function horasDoDia(k) { return deChave(k).getDay() === 6 ? V.horasSabado : V.horas; }
   function diaLongo(k) { var d = deChave(k); return DIAS_LONGOS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()]; }
   function diaCurto(k) { var d = deChave(k); return DIAS[d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); }
-  function quandoTexto(a) { return diaLongo(a.dia) + ", às " + hora(a.h); }
+  // aula com seg = 2 são duas aulas seguidas (a segunda fica guardada com "junto" apontando para a primeira)
+  function quandoTexto(a) { return diaLongo(a.dia) + (a.seg > 1 ? ", das " + hora(a.h) + " às " + hora(a.h + a.seg) : ", às " + hora(a.h)); }
 
   function semente(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
 
@@ -197,10 +198,10 @@ window.VOLANTE = {
     var linhas = [
       "Oi, " + primeiro(a.nome) + "! Aqui é a " + V.instrutora + ", do " + V.marca + ". Sua aula está confirmada:",
       "",
-      quandoTexto(aula) + " (1 hora)",
+      quandoTexto(aula) + (aula.seg > 1 ? " (" + aula.seg + " aulas seguidas)" : " (1 hora)"),
       "Começa no " + aula.bairro + ". Me manda o ponto exato por aqui.",
       V.carros[a.carro].nome + (a.carro === "seu" ? " (traz o documento do carro)" : ""),
-      p.aulas > 1 ? "Aula " + aula.n + " de " + p.aulas + " do seu pacote." : "Aula avulsa."
+      p.aulas > 1 ? (aula.seg > 1 ? "Aulas " + aula.n + " e " + (aula.n + 1) : "Aula " + aula.n) + " de " + p.aulas + " do seu pacote." : "Aula avulsa."
     ];
     if (a.tipo === "primeira") linhas.push("", "Traz a Licença de Aprendizagem aberta no app CNH do Brasil.");
     linhas.push("", "Se precisar desmarcar, me avisa com " + V.cancelaAteHoras + " horas de antecedência e a aula não sai do pacote.");
