@@ -468,3 +468,6 @@ html.embutido{scrollbar-width:none}html.embutido::-webkit-scrollbar{display:none
 /* cartão dos tutoriais: lista e título um embaixo do outro (antes a lista ficava por cima do título no celular) */
 .cam--tut{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:18px 20px}
 .cam--tut .cam__lista,.cam--tut .cam__txt{position:static;left:auto;right:auto;top:auto;bottom:auto}
+/* aulas seguidas: escolha antes do horário */
+#seg-box{margin-bottom:20px}
+#seg-box .grupo__t{margin-bottom:8px}
