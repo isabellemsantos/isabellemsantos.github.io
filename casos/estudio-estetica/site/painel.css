@@ -165,3 +165,28 @@ body{background:#EAF1EE}
 .mare__dias .baixa b{color:var(--pessego)}
 .mare .btn--txt{min-height:40px;color:var(--pessego);font-size:13.5px;padding:0 2px}
 @media (max-width:560px){.mare__dias{grid-template-columns:repeat(3,minmax(0,1fr))}.mare__onda{height:80px}}
+
+/* ---------- Resumo do mês ---------- */
+.mes{display:grid;gap:16px}
+.mes__nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mes__nums li{display:grid;gap:4px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-g);padding:16px 18px}
+.mes__nums span{font-size:14px;font-weight:600;color:var(--tinta-2)}
+.mes__nums b{font:400 30px/1.1 var(--titulo);color:var(--tinta);font-variant-numeric:tabular-nums}
+.mes__nums small{font-size:13.5px;color:var(--tinta-2)}
+.mes__grade{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mes__bloco{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-g);padding:18px}
+.mes__bloco h2{font-size:17px;font-weight:700;margin-bottom:12px}
+.mes__barras{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mes__barras li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;align-items:center;gap:10px;font-size:14.5px}
+.mes__barras span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mes__barras i{display:block;height:10px;border-radius:99px;background:var(--areia);overflow:hidden}
+.mes__barras em{display:block;height:100%;border-radius:99px;background:var(--mare)}
+.mes__barras b{text-align:right;font-variant-numeric:tabular-nums}
+.mes__barras li.baixa em{background:var(--coral)}
+.mes__barras li.baixa b{color:var(--coral)}
+.mes__melhoria{background:var(--mare);color:#fff;border-radius:var(--r-g);padding:20px 22px}
+.mes__melhoria h2{font:400 24px/1.1 var(--titulo);margin-bottom:8px}
+.mes__melhoria p{max-width:70ch}
+.mes__nota{margin-top:10px;font-size:14px;color:#CFE0DA}
+@media (max-width:1100px){.mes__nums{grid-template-columns:1fr 1fr}}
+@media (max-width:719px){.mes__grade{grid-template-columns:1fr}.mes__nums b{font-size:24px}}

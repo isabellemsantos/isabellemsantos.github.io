@@ -478,3 +478,9 @@ html:not(.js) .passo+.passo{margin-top:28px}
   .linha>span{transform:none!important}
   .ponto::after{display:none}
 }
+
+/* Faixa do WhatsApp organizado (CSS comum em assets/css/casos-plano.css) */
+.zp{--zp-fundo:var(--caramelo-claro);--zp-cartao:#FFFFFF;--zp-borda:var(--caramelo-tinta);--zp-tinta:var(--texto-n);--zp-suave:var(--texto-n2);--zp-acento:var(--caramelo);--zp-acento-claro:#FFFFFF}
+.zp__etiqueta--1 i{background:var(--mel)}
+.zp__etiqueta--2 i{background:#4F7A3A}
+.zp__etiqueta--3 i{background:var(--caramelo)}

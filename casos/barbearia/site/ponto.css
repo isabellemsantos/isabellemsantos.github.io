@@ -313,3 +313,12 @@ html:not(.js) .legenda{opacity:1;transform:none}
 .embutido .nav{top:0}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cena img{transform:none!important}html{scroll-behavior:auto}}
+/* depoimentos (com autorização do cliente) */
+.depo{margin-top:40px}
+.depo h3{margin:0 0 16px;font:800 24px/1.1 var(--caixa);text-transform:uppercase;letter-spacing:.01em;color:var(--osso)}
+.depo__lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.depo figure{margin:0;padding:24px 24px 20px;border-left:3px solid var(--latao);background:transparent}
+.depo blockquote{margin:0 0 14px;font:400 italic 21px/1.4 var(--ita);color:var(--osso)}
+.depo figcaption{font-size:14px;color:var(--osso2)}
+.depo figcaption b{color:var(--osso)}
+@media(max-width:960px){.depo__lista{grid-template-columns:1fr}}

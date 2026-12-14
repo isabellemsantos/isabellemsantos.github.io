@@ -360,3 +360,11 @@ html:not(.js) .navega,html:not(.js) .abas{display:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js [data-sobe],.js .comp__cel,.js .zap .msg,.js .abre h1{opacity:1!important;transform:none!important}
 }
+
+/* Faixa do WhatsApp organizado (CSS comum em assets/css/casos-plano.css) */
+.zp{--zp-fundo:var(--espuma-2);--zp-cartao:#FFFFFF;--zp-borda:var(--linha);--zp-tinta:var(--mt);--zp-suave:var(--mt-2);--zp-acento:var(--mar);--zp-acento-claro:var(--pessego-claro)}
+.zp__etiqueta--1 i{background:var(--coral)}
+.zp__etiqueta--2 i{background:var(--mar-2)}
+.zp__etiqueta--3 i{background:var(--nevoa-2)}
+/* 7ª decisão (o mês numa tela só) ocupa a linha inteira para não sobrar sozinha */
+@media (min-width:860px){.decisoes li:nth-child(7):last-child{grid-column:1/-1}}

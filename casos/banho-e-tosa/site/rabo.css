@@ -382,3 +382,12 @@ main :focus-visible,.gaveta :focus-visible{outline-color:var(--azul)}
 }
 .demo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:480px){.demo .longo{display:none}}
+/* depoimentos (com autorização do tutor) */
+.depo{margin-top:40px}
+.depo h3{margin:0 0 16px;font:700 clamp(22px,2.4vw,28px)/1.1 var(--f-tit);letter-spacing:-.02em;color:var(--tinta)}
+.depo__lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.depo figure{background:var(--azul);color:#fff;border-radius:22px;padding:24px 24px 20px}
+.depo blockquote{margin:0 0 14px;font-size:18px;line-height:1.5;font-weight:600}
+.depo figcaption{font-size:14px;color:#D5DEF5}
+.depo figcaption b{color:var(--pato)}
+@media (max-width:900px){.depo__lista{grid-template-columns:1fr}}
