@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Formulário para pequenos negócios: estudo de caso Doce Vela (projeto conceito) · Isa Mendonça</title>
-<meta name="description" content="Estudo de caso do plano Formulário: a encomenda de bolo vira uma ficha pronta no WhatsApp da confeitaria. Projeto conceito de Isa Mendonça.">
+<title>Formulário de encomenda: estudo de caso Doce Vela (exemplo fictício) · Isa Mendonça</title>
+<meta name="description" content="Estudo de caso do plano Formulário: a encomenda de bolo passa a chegar como uma ficha pronta no WhatsApp da confeitaria. Exemplo fictício de Isa Mendonça.">
 <link rel="canonical" href="https://isabellemsantos.github.io/casos/confeitaria/">
+<meta name="theme-color" content="#F6F1EA">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://isabellemsantos.github.io/casos/confeitaria/">
-<meta name="theme-color" content="#FAF5EE">
-<meta property="og:title" content="Doce Vela: a encomenda chega como ficha, não como áudio">
-<meta property="og:description" content="Estudo de caso do portfólio de Isa Mendonça. Negócio, preços e sabores fictícios.">
-<meta property="og:image" content="https://isabellemsantos.github.io/casos/confeitaria/share.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Doce Vela: a encomenda de bolo chega numa ficha só">
+<meta property="og:description" content="Estudo de caso do plano 2, Formulário. Negócio, clientes, preços e sabores fictícios.">
+<meta property="og:image" content="https://isabellemsantos.github.io/casos/confeitaria/share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/estudo.css">
-<link rel="stylesheet" href="estudo-vela.css">
+<link rel="stylesheet" href="vela.css">
 <script src="../../assets/js/js.js"></script>
 </head>
-<body class="marca-vela">
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
+<!-- ================= Moldura da Isa (manual da marca v3) ================= -->
+<header class="isa-topo">
   <div class="wrap">
-    <a class="voltar" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Isa Mendonça</a>
-    <small><span class="longo">Estudo de caso · </span>projeto conceito</small>
+    <a class="isa-logo" href="../../"><img src="../../assets/img/marca/assinatura.svg" width="514" height="196" alt="Isa Mendonça, voltar ao início"></a>
+    <span class="isa-topo__rotulo">Estudo de caso<span class="longo"> · exemplo fictício</span></span>
+    <a class="isa-btn isa-btn--rosa isa-topo__cta" href="../../diagnostico/?caso=confeitaria">Diagnóstico grátis</a>
   </div>
 </header>
 
 <nav class="escada" aria-label="Planos e estudos de caso">
   <div class="wrap">
-    <p class="escada__cab"><span><b>6 planos, um estudo de caso pra cada.</b> Este é o plano 2.</span><a href="../oficina/"><span class="longo">Quer organizar o negócio por dentro? Veja o&nbsp;</span>Painel de gestão</a></p>
+    <p class="escada__cab"><b>6 planos, um estudo de caso para cada.</b> Este é o plano 2.</p>
     <ol>
       <li><a href="../esmalteria/"><small>Primeiro passo · 1</small><b>WhatsApp organizado</b></a></li>
       <li><span aria-current="page"><small>Primeiro passo · 2</small><b>Formulário</b></span></li>
@@ -45,249 +48,357 @@
   </div>
 </nav>
 
-<main id="conteudo">
+<!-- ================= Telas da confeitaria (caramelo, chocolate e pistache) ================= -->
+<main id="conteudo" class="vela">
 
   <section class="abre" aria-labelledby="t-abre">
-    <div class="wrap">
-      <div class="abre__grade">
-        <div>
-          <div class="marca-linha" data-entra>
-            <span class="vela" aria-hidden="true"></span>
-            <div><b>Doce Vela</b><span>Confeitaria por encomenda · Pinheiros, São Paulo</span></div>
-          </div>
-          <h1 id="t-abre" data-entra="2">A encomenda chega como ficha, <em>não como áudio de dois minutos.</em></h1>
-          <p class="abre__lead" data-entra="3">Um formulário de encomenda em cinco passos curtos: ocasião, tamanho, sabor, data e a ficha. O cliente vê o valor estimado enquanto escolhe, e a ficha completa chega no WhatsApp da confeitaria. No celular, no tablet e no computador.</p>
-          <div class="acoes" data-entra="3">
-            <a class="btn btn--marca" href="#formulario">Testar o formulário <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="btn btn--linha" href="#investimento">Ver o investimento</a>
+    <div class="wrap abre__grade">
+      <div class="abre__texto">
+        <div class="marca" data-sobe>
+          <svg class="marca__selo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#3A2019"/><rect x="11" y="27" width="26" height="11" rx="3" fill="#F3E3D3"/><rect x="14" y="20" width="20" height="9" rx="3" fill="#C9875E"/><rect x="22.6" y="12" width="2.8" height="8" rx="1.2" fill="#F3E3D3"/><path d="M24 5.5c2 2.3 2.6 3.9 0 5.6-2.6-1.7-2-3.3 0-5.6Z" fill="#E9A23B"/></svg>
+          <div>
+            <b>Doce Vela</b>
+            <span>Confeitaria por encomenda · Pinheiros, São Paulo</span>
           </div>
         </div>
-        <div class="comp" data-entra="2">
-          <div class="comp__janela"><i aria-hidden="true"></i><img src="img/form.webp" width="1600" height="1000" alt="Formulário da Doce Vela no computador: foto de um bolo à esquerda e, à direita, a escolha do sabor, com o valor estimado embaixo."></div>
-          <div class="comp__fone"><img src="img/fone-ocasiao.webp" width="780" height="1688" alt="O mesmo formulário no celular, no primeiro passo: Pra que ocasião?"></div>
+        <h1 id="t-abre" class="titulo" data-linhas>A encomenda de bolo passou a chegar numa ficha só.</h1>
+        <p class="abre__lead" data-sobe>Em sete dias úteis, a Doce Vela ganhou um formulário de encomenda em cinco passos: ocasião, tamanho, sabor, data e a ficha. Quem encomenda vê o valor estimado enquanto escolhe, e a ficha completa chega no WhatsApp da confeiteira.</p>
+        <div class="acoes" data-sobe>
+          <a class="btn btn--marca" href="#simulacao">Ver a simulação <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
+          <a class="btn btn--linha" href="encomenda/">Abrir o formulário</a>
         </div>
+        <ul class="redes" aria-label="Redes da Doce Vela (fictícias)" data-sobe>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.25a2.25 2.25 0 0 0 4.5 0V12a8 8 0 1 0-3.2 6.4"/></svg>@docevela.bolos</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.6A8.5 8.5 0 1 1 20.5 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>Encomendas pelo WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Pinheiros, SP</li>
+        </ul>
       </div>
+      <div class="comp" data-sobe>
+        <div class="comp__foto"><img src="img/bolo-h-1000.webp" width="1000" height="750" alt="Bolo branco com faixa de creme cor de caramelo e lâminas de chocolate dourado no topo, sobre uma tábua de madeira." fetchpriority="high"></div>
+        <div class="comp__fone"><img src="img/fone-tamanho.webp" width="780" height="1560" alt="Formulário da Doce Vela no celular, no passo do tamanho: 20 a 25 pessoas escolhido e o valor estimado de R$ 250 no rodapé."></div>
+      </div>
+    </div>
+    <div class="wrap">
       <dl class="ficha">
         <div><dt>Negócio</dt><dd>Doce Vela<small>Fictícia, uma confeiteira</small></dd></div>
-        <div><dt>Plano</dt><dd>Formulário<small>Termina numa ficha no WhatsApp</small></dd></div>
-        <div><dt>Prazo</dt><dd>7 dias úteis</dd></div>
-        <div><dt>Investimento</dt><dd>A partir de R$ 990<small>+ R$ 119/mês de Acompanhamento</small></dd></div>
+        <div><dt>Plano</dt><dd>2 · Formulário<small>Primeiro passo</small></dd></div>
+        <div><dt>Prazo</dt><dd>7 dias úteis<small>Do cardápio ao link no ar</small></dd></div>
+        <div><dt>Ferramenta</dt><dd>Página de encomenda<small>Abre no navegador e termina no WhatsApp</small></dd></div>
       </dl>
     </div>
   </section>
 
   <nav class="capitulos" aria-label="Capítulos do estudo de caso">
     <ol>
-      <li><a href="#formulario">O formulário</a></li>
+      <li><a href="#negocio">O negócio</a></li>
       <li><a href="#problema">O problema</a></li>
-      <li><a href="#numeros">Os números</a></li>
+      <li><a href="#simulacao">A simulação</a></li>
       <li><a href="#decisoes">As decisões</a></li>
-      <li><a href="#entrega">O que entra</a></li>
-      <li><a href="#investimento">Investimento</a></li>
+      <li><a href="#dias">Os 7 dias</a></li>
+      <li><a href="#conta">A conta</a></li>
+      <li><a href="#depois">Para depois</a></li>
     </ol>
   </nav>
 
-  <section class="cap" id="formulario" aria-labelledby="t-form">
-    <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-form">Faça uma encomenda <em>de mentira</em></h2>
-        <p><span class="so-largo">O mesmo formulário no celular e no computador. Monte um bolo, escolha a data e veja a ficha que chega pra confeitaria.</span><span class="so-estreito">Abra em tela cheia, monte um bolo, escolha a data e veja a ficha que chega pra confeitaria.</span></p>
+  <section class="cap" id="negocio" aria-labelledby="t-negocio">
+    <div class="wrap negocio">
+      <h2 id="t-negocio" class="titulo" data-linhas>Uma confeiteira, uma cozinha em Pinheiros e as encomendas pelo Instagram.</h2>
+      <div class="negocio__texto" data-sobe>
+        <p>A Doce Vela faz bolos de festa, bento cakes e docinhos por encomenda. É uma confeiteira só: ela monta o cardápio, assa, decora, entrega e ainda responde quem quer encomendar.</p>
+        <p>Os pedidos chegam pelo Instagram e por indicação, e quase todos terminam no WhatsApp. Lá, a encomenda era montada detalhe por detalhe: quantas pessoas, qual massa, qual recheio, para que dia, se busca ou se é entrega.</p>
       </div>
-      <p class="lados__dica"><span><b>Dica:</b> tente marcar a festa pra amanhã.</span><span>Como a confeitaria não existe, o WhatsApp abre pra você escolher um contato.</span></p>
-      <div class="lados">
-        <div class="aparelho"><iframe src="encomenda/" title="Formulário de encomenda da Doce Vela no celular" loading="lazy"></iframe></div>
-        <div class="janela">
-          <div class="janela__barra" aria-hidden="true"><i></i><i></i><i></i><span>docevela.com.br/encomenda</span></div>
-          <iframe src="encomenda/" title="Formulário de encomenda da Doce Vela no computador" loading="lazy"></iframe>
-        </div>
-      </div>
-      <div class="lados-movel">
-        <a href="encomenda/"><img src="img/fone-ocasiao.webp" width="780" height="1688" alt="" loading="lazy"><b>Abrir o formulário</b><span>Monte um bolo e veja a ficha pronta.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
+      <figure class="negocio__foto" data-sobe>
+        <img src="img/confeiteira-900.webp" srcset="img/confeiteira-900.webp 900w, img/confeiteira-1600.webp 1600w" sizes="(min-width:1000px) 560px, 92vw" width="900" height="600" alt="Confeiteira de dólmã branco segurando um bolo rosa com calda de chocolate, numa cozinha clara com macarons na bancada." loading="lazy">
+      </figure>
+      <dl class="fatos" data-sobe>
+        <div><dt>Entregas</dt><dd>Terça a sábado</dd></div>
+        <div><dt>Cardápio</dt><dd>6 tamanhos, 7 massas e 11 recheios</dd></div>
+        <div><dt>Antecedência</dt><dd>5 dias, de preferência</dd></div>
+        <div><dt>Antes</dt><dd>Encomenda montada pergunta por pergunta no WhatsApp</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="cap" id="problema" aria-labelledby="t-problema">
+  <section class="cap cap--cor" id="problema" aria-labelledby="t-problema">
     <div class="wrap cena">
       <div class="cena__texto">
-        <h2 id="t-problema" class="sr">O problema</h2>
-        <p>Sexta à noite, forno ligado, três bolos pra entregar no sábado. O celular não para.</p>
-        <p>Uma cliente quer bolo pra 20 pessoas, mas não diz o sabor. Outra manda um áudio de dois minutos e uma foto do Pinterest. A terceira pergunta se dá pra amanhã. Cada encomenda vira dez mensagens, e o detalhe que importa some no meio da conversa.</p>
-        <p class="cena__virada">O problema não é a encomenda. É montar a encomenda pergunta por pergunta.</p>
-        <dl class="troca">
-          <div><dt>Hoje, pelo WhatsApp</dt><dd>Dez mensagens por encomenda</dd></div>
-          <div><dt>Com o formulário</dt><dd>Uma ficha com tudo</dd></div>
-        </dl>
+        <h2 id="t-problema" class="titulo" data-linhas>Sexta à noite, forno ligado e três bolos para entregar no sábado.</h2>
+        <p data-sobe>O celular não para. Uma cliente quer bolo para 20 pessoas, mas não diz o sabor. Outra manda um áudio de dois minutos e uma foto do Pinterest. A terceira pergunta se dá para amanhã.</p>
+        <p data-sobe>Cada encomenda virava umas dez mensagens, e a confeiteira só conseguia responder entre uma fornada e outra. Às vezes, quando ela respondia, a cliente já tinha desistido.</p>
       </div>
-      <div class="zap" id="zap" aria-label="Exemplo de conversa no WhatsApp de uma confeitaria" role="img">
+      <div class="zap" id="zap" role="img" aria-label="Exemplo de conversa antes do formulário: a cliente pergunta o preço às 21h02, manda um áudio, pergunta se dá para sábado, a resposta só sai às 23h40 e ela desiste.">
         <div class="zap__cab"><i aria-hidden="true"></i><div>Cliente nova<small>online</small></div></div>
-        <p class="msg">Oi! Quanto fica um bolo pra umas 20 pessoas?<time>21:02</time></p>
-        <p class="msg">▶ Áudio · 1:58<time>21:03</time></p>
-        <p class="msg">Ah, e dá pra sábado agora?<time>21:05</time></p>
-        <p class="msg msg--eu msg--tarde">Oi! Pra esse sábado já fechei a agenda 😕 Qual sabor você queria?<time>23:40</time></p>
+        <p class="msg">Oi! Quanto fica um bolo para umas 20 pessoas?<time>21:02</time></p>
+        <p class="msg msg--audio"><span class="audio" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><i></i></span>1:58<time>21:03</time></p>
+        <p class="msg">Ah, e dá para sábado agora?<time>21:05</time></p>
+        <p class="msg msg--eu msg--tarde">Oi! Para esse sábado já fechei a agenda. Qual sabor você queria?<time>23:40</time></p>
         <p class="msg">Tá bom, vou ver em outro lugar então<time>23:52</time></p>
       </div>
     </div>
   </section>
 
-  <section class="cap" id="numeros" aria-labelledby="t-numeros">
+  <!-- Simulação: os botões Anterior e Próximo comandam o celular -->
+  <section class="cap sim" id="simulacao" aria-labelledby="t-sim">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-numeros">Por que a encomenda <em>termina no WhatsApp</em></h2>
-        <p>É lá que o cliente já está, e é lá que a confeiteira já trabalha. O formulário só organiza o que chega.</p>
+      <div class="cab">
+        <h2 id="t-sim" class="titulo" data-linhas>Uma encomenda do começo ao fim, no celular de quem encomenda.</h2>
+        <p class="como" data-sobe><span class="como__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span><span><b>Como usar:</b> toque em <b>Próximo</b> para passar de um passo ao outro. Onde aparecer a bolinha, toque no celular para escolher.</span></p>
       </div>
-      <div class="dados">
-        <div class="dado">
-          <span class="dado__num">75<small>%</small></span>
-          <p>já contrataram um serviço pelo WhatsApp.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
+
+      <div class="sim__grade">
+        <div class="abas" role="group" aria-label="Escolher o passo">
+          <button type="button" class="aba" data-ir-passo="0" aria-pressed="true"><span>1</span>Ocasião</button>
+          <button type="button" class="aba" data-ir-passo="1" aria-pressed="false"><span>2</span>Tamanho</button>
+          <button type="button" class="aba" data-ir-passo="2" aria-pressed="false"><span>3</span>Sabor</button>
+          <button type="button" class="aba" data-ir-passo="3" aria-pressed="false"><span>4</span>Data</button>
+          <button type="button" class="aba" data-ir-passo="4" aria-pressed="false"><span>5</span>A ficha</button>
         </div>
-        <div class="dado">
-          <span class="dado__num">61<small>%</small></span>
-          <p>não se sentem à vontade pra mandar dado sensível pelo WhatsApp. Por isso o formulário só pede o nome.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
-        </div>
-        <div class="dado">
-          <span class="dado__num"><small>+</small>80<small>%</small></span>
-          <p>dos pequenos negócios de serviço têm o WhatsApp como canal principal com o cliente.</p>
-          <cite>Sebrae, Pesquisa Serviço 2025</cite>
-        </div>
-      </div>
-      <div class="passos">
-        <div>
-          <h3>Uma pergunta por vez</h3>
-          <p>Quanto mais opções na tela ao mesmo tempo, mais a pessoa demora pra decidir. É a Lei de Hick. Por isso a encomenda é dividida em cinco passos curtos, cada um com uma pergunta só, e o que é opcional fica recolhido até a pessoa abrir.</p>
-          <cite>Hick (1952) e Hyman (1953), Lei de Hick-Hyman</cite>
-        </div>
-        <ol aria-label="Os cinco passos da encomenda">
-          <li><b>Ocasião</b>Um toque e já segue</li>
-          <li><b>Tamanho</b>Quantas pessoas e o formato</li>
-          <li><b>Sabor</b>Massa, recheio e cobertura</li>
-          <li><b>Data</b>Dia, período e retirada</li>
-          <li><b>A ficha</b>Confere e manda</li>
+        <ol class="passos" id="passos" aria-live="polite">
+          <li class="passo ativo" data-cena="ocasiao">
+            <h3>Uma pergunta por tela</h3>
+            <p>O formulário começa pela <b>ocasião</b>. Um toque e já segue, sem campo para digitar.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque numa ocasião no celular.</span></p>
+          </li>
+          <li class="passo" data-cena="tamanho">
+            <h3>O valor aparece na hora</h3>
+            <p>Cada tamanho mostra o preço a partir de. O <b>valor estimado</b> no rodapé muda a cada escolha.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em outro tamanho e veja o valor.</span></p>
+          </li>
+          <li class="passo" data-cena="sabor">
+            <h3>Até dois recheios</h3>
+            <p>Do jeito que a cozinha trabalha. Os recheios especiais mostram <b>quanto somam</b>, e o terceiro fica bloqueado.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em mais de um recheio.</span></p>
+          </li>
+          <li class="passo" data-cena="data">
+            <h3>Em cima da hora vira consulta</h3>
+            <p>Com menos de cinco dias, o formulário não recusa: avisa e oferece um botão para <b>consultar a disponibilidade</b> no WhatsApp.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque num dia perto e depois num dia longe.</span></p>
+          </li>
+          <li class="passo" data-cena="ficha">
+            <h3>A ficha chega pronta</h3>
+            <p>Agora é o celular da confeiteira. A encomenda chega no WhatsApp <b>sempre na mesma ordem</b>, e ela só confirma o valor e a data.</p>
+          </li>
         </ol>
+
+        <div class="palco">
+          <div class="fone-caixa"><div class="fone" id="sim">
+            <div class="tela" id="tela">
+              <div class="t-status" aria-hidden="true"><span id="t-hora">20:14</span><i></i></div>
+
+              <!-- celular de quem encomenda: o formulário -->
+              <section class="v" id="v-form" aria-label="Formulário de encomenda da Doce Vela">
+                <header class="f-cab">
+                  <b>Doce Vela</b>
+                  <small id="f-onde">Passo 1 de 4</small>
+                  <span class="f-barra" aria-hidden="true"><i id="f-barra"></i></span>
+                </header>
+
+                <div class="f-corpo" id="f-corpo">
+                  <div class="f-etapa" data-etapa="ocasiao">
+                    <p class="f-t">Para que ocasião?</p>
+                    <div class="f-chips" role="group" aria-label="Ocasião">
+                      <button type="button" class="chip" data-oc="Aniversário infantil" aria-pressed="false">Aniversário infantil</button>
+                      <button type="button" class="chip" data-oc="Aniversário adulto" aria-pressed="false">Aniversário adulto<span class="ponto" aria-hidden="true"></span></button>
+                      <button type="button" class="chip" data-oc="Casamento" aria-pressed="false">Casamento</button>
+                      <button type="button" class="chip" data-oc="Chá de bebê" aria-pressed="false">Chá de bebê</button>
+                      <button type="button" class="chip" data-oc="Formatura" aria-pressed="false">Formatura</button>
+                      <button type="button" class="chip" data-oc="Empresa ou evento" aria-pressed="false">Empresa ou evento</button>
+                      <button type="button" class="chip" data-oc="Só porque sim" aria-pressed="false">Só porque sim</button>
+                    </div>
+                  </div>
+
+                  <div class="f-etapa" data-etapa="tamanho" hidden>
+                    <p class="f-t">Para quantas pessoas?</p>
+                    <div class="f-tams" role="group" aria-label="Tamanho">
+                      <button type="button" class="tam" data-tam="pp" aria-pressed="false"><b>Até 10 pessoas</b><small>1 kg</small><span>R$ 120</span></button>
+                      <button type="button" class="tam" data-tam="p" aria-pressed="false"><b>Até 15 pessoas</b><small>1,5 kg</small><span>R$ 160</span></button>
+                      <button type="button" class="tam" data-tam="m" aria-pressed="false"><b>20 a 25 pessoas</b><small>2,5 kg</small><span>R$ 250</span></button>
+                      <button type="button" class="tam" data-tam="g" aria-pressed="false"><b>30 a 40 pessoas</b><small>4 kg</small><span>R$ 390</span></button>
+                    </div>
+                  </div>
+
+                  <div class="f-etapa" data-etapa="sabor" hidden>
+                    <p class="f-t">Qual recheio?</p>
+                    <p class="f-sub">Escolha até 2</p>
+                    <div class="f-chips" role="group" aria-label="Recheio">
+                      <button type="button" class="chip" data-rec="Brigadeiro" data-mais="0" aria-pressed="false">Brigadeiro</button>
+                      <button type="button" class="chip" data-rec="Doce de leite" data-mais="0" aria-pressed="false">Doce de leite</button>
+                      <button type="button" class="chip" data-rec="Maracujá" data-mais="0" aria-pressed="false">Maracujá</button>
+                      <button type="button" class="chip" data-rec="Ninho com morango" data-mais="20" aria-pressed="false">Ninho com morango <small>+ R$ 20</small></button>
+                      <button type="button" class="chip" data-rec="Ganache meio amargo" data-mais="20" aria-pressed="false">Ganache meio amargo <small>+ R$ 20</small></button>
+                      <button type="button" class="chip" data-rec="Frutas vermelhas" data-mais="30" aria-pressed="false">Frutas vermelhas <small>+ R$ 30</small></button>
+                    </div>
+                    <p class="f-limite" id="f-limite" role="status" hidden>Até 2 recheios. Tire um para trocar.</p>
+                  </div>
+
+                  <div class="f-etapa" data-etapa="data" hidden>
+                    <p class="f-t">Para que dia?</p>
+                    <p class="f-sub">Terça a sábado, de preferência com 5 dias de antecedência.</p>
+                    <div class="f-dias" id="f-dias" role="group" aria-label="Dia da festa"></div>
+                    <div class="f-aviso" id="f-aviso" role="status" hidden>
+                      <b>Essa data é em cima da hora.</b>
+                      <span>Pode ser que ainda tenha espaço na cozinha. Consulte antes de mandar.</span>
+                      <span class="f-consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.6A8.5 8.5 0 1 1 20.5 12Z"/></svg>Consultar disponibilidade</span>
+                    </div>
+                    <p class="f-ok" id="f-ok" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Data dentro do prazo. Pode seguir.</p>
+                  </div>
+                </div>
+
+                <footer class="f-pe">
+                  <div class="f-valor"><small>Valor estimado</small><b id="f-valor">escolha o tamanho</b></div>
+                  <span class="f-seguir" id="f-seguir">Continuar</span>
+                </footer>
+              </section>
+
+              <!-- celular da confeiteira: a ficha chega no WhatsApp -->
+              <section class="v" id="v-zap" aria-label="WhatsApp da confeiteira" hidden>
+                <header class="t-cab">
+                  <i class="av" aria-hidden="true">M</i>
+                  <div><b>Marina</b><small>cliente nova</small></div>
+                </header>
+                <div class="t-msgs" id="msgs" role="log" aria-live="polite"></div>
+                <div class="t-escrever">
+                  <div class="t-campo"><span>Mensagem</span></div>
+                  <span class="t-env" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.5-6.5z"/></svg></span>
+                </div>
+              </section>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="navega">
+          <button type="button" class="btn btn--linha navega__volta" id="anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
+          <span class="navega__onde sr" id="onde">1 de 5</span>
+          <button type="button" class="repetir" id="repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.5H14M6.5 20.5V17H10"/></svg><span class="repetir__txt">Recomeçar</span></button>
+          <button type="button" class="btn btn--marca navega__vai" id="proximo">Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
+          <a class="btn btn--marca navega__vai" id="fim" href="#decisoes" hidden>Ver as decisões<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
+        </div>
       </div>
+      <p class="sim__aviso">Simulação resumida, feita para este portfólio. O formulário completo também tem formato, massa, cobertura, extras e docinhos: <a href="encomenda/">abrir o formulário inteiro</a>.</p>
     </div>
   </section>
 
-  <section class="cap" id="decisoes" aria-labelledby="t-decisoes">
+  <section class="cap cap--cor" id="decisoes" aria-labelledby="t-decisoes">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-decisoes">Três decisões que poupam a confeiteira</h2>
-        <p>Cada uma tira uma pergunta da conversa antes de ela ser feita.</p>
+      <div class="cab">
+        <h2 id="t-decisoes" class="titulo" data-linhas>O que foi decidido, e por quê.</h2>
       </div>
-
-      <article class="decisao">
-        <div>
-          <h3>O valor aparece enquanto escolhe</h3>
-          <p>Cada tamanho mostra o preço a partir de, e os recheios especiais mostram quanto somam. O cliente sabe a faixa antes de mandar, e a confeiteira confirma o valor final na conversa.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-bolo.webp" width="780" height="1688" alt="Passo do tamanho no celular, com 20 a 25 pessoas escolhido e o valor estimado no rodapé." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>Data em cima da hora vira consulta</h3>
-          <p>Com cinco dias ou mais, a encomenda segue normal. Com menos, o formulário avisa e oferece um botão pra consultar a disponibilidade no WhatsApp. A confeiteira não perde o pedido urgente e não promete o que a cozinha não dá conta.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-data.webp" width="780" height="1688" alt="Passo de data no celular, com o aviso de data em cima da hora e o botão Consultar disponibilidade." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>A ficha chega sempre na mesma ordem</h3>
-          <p>Ocasião, tamanho, massa, recheio, cobertura, data e valor, sempre do mesmo jeito. A confeiteira lê em dez segundos, copia pro caderno e responde só o que falta.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-ficha.webp" width="780" height="1688" alt="Último passo no celular: a ficha da encomenda com todos os itens e o botão Mandar no WhatsApp." loading="lazy"></div>
-      </article>
-
-      <div class="tambem">
-        <h3>E também</h3>
-        <ul>
-          <li><b>Até dois recheios</b>O terceiro fica bloqueado, do jeito que a confeitaria trabalha.</li>
-          <li><b>Foto de referência</b>O cliente marca que tem uma e manda direto na conversa.</li>
-          <li><b>Docinhos no mesmo pedido</b>25, 50 ou 100 unidades, com os sabores combinados na conversa.</li>
-          <li><b>Entrega ou retirada</b>Se for entrega, pede só o bairro. Endereço e taxa ficam pra conversa.</li>
-        </ul>
-      </div>
+      <ol class="decisoes">
+        <li data-sobe><h3>Uma pergunta por passo</h3><p>Com tudo numa tela só, a pessoa trava e volta para o WhatsApp. São cinco passos curtos, e o que é opcional, como tema, escrita no topo e docinhos, fica recolhido até alguém abrir.</p></li>
+        <li data-sobe><h3>Valor estimado, não preço fechado</h3><p>Quem encomenda sabe a faixa antes de mandar, e a pergunta “quanto fica?” some da conversa. O valor final continua com a confeiteira, que confirma na resposta.</p></li>
+        <li data-sobe><h3>Data perto não é recusa</h3><p>A cozinha às vezes tem espaço em cima da hora. Em vez de bloquear, o formulário avisa e abre a consulta. A confeiteira não perde o pedido urgente e não promete o que não dá conta.</p></li>
+        <li data-sobe><h3>A ficha sempre na mesma ordem</h3><p>Ocasião, tamanho, sabor, data, retirada ou entrega e valor. Ela lê em poucos segundos, passa para o caderno de produção e responde só o que falta.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="cap" id="entrega" aria-labelledby="t-entrega">
+  <section class="cap" id="dias" aria-labelledby="t-dias">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-entrega">O que entra, e o que fica de fora</h2>
-        <p>A demonstração mostra como funciona. A versão de verdade leva o cardápio, os preços e o número do seu negócio.</p>
+      <div class="cab">
+        <h2 id="t-dias" class="titulo" data-linhas>Os sete dias de trabalho.</h2>
+      </div>
+      <ol class="tempo">
+        <li data-sobe><span class="tempo__d">Dia 1</span><h3>Cardápio e regras</h3><p>Conversa com a confeiteira: tamanhos, preços, sabores, antecedência e dias de entrega.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 2 a 4</span><h3>Montagem</h3><p>O formulário com o cardápio dela, o valor estimado e a ficha.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 5 e 6</span><h3>Teste com ela</h3><p>Encomendas de mentira pelo celular e ajustes nos textos.</p></li>
+        <li data-sobe><span class="tempo__d">Dia 7</span><h3>Link no ar</h3><p>Na bio do Instagram e na resposta automática do WhatsApp.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cap cap--escuro" id="conta" aria-labelledby="t-conta">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-conta" class="titulo" data-linhas>A conta da confeitaria.</h2>
+        <p data-sobe>No primeiro dia, a conversa também serviu para estimar quanto custava montar cada encomenda pela conversa.</p>
+      </div>
+      <div class="conta" data-sobe>
+        <div class="res">
+          <p class="res__rot">Tempo por mês montando encomenda pelo WhatsApp</p>
+          <p class="res__num"><b data-conta-ate="13">13</b> horas</p>
+          <p class="res__nota">12 encomendas por semana × 15 minutos de conversa × 4,3 semanas</p>
+        </div>
+        <div class="res">
+          <p class="res__rot">Encomendas que escapam por mês</p>
+          <p class="res__num">R$ <b data-conta-ate="946">946</b></p>
+          <p class="res__nota">1 encomenda por semana que desiste pela demora × R$ 220 × 4,3 semanas</p>
+        </div>
+      </div>
+      <p class="conta__aviso" data-sobe><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>Números de um negócio fictício, para mostrar como a conta é feita. É uma estimativa, não um resultado nem uma promessa.</span></p>
+      <a class="link-seta" href="../../#conta" data-sobe>Faça a conta do seu negócio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="cap" id="depois" aria-labelledby="t-depois">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-depois" class="titulo" data-linhas>O que ficou para depois, e os cuidados com os dados.</h2>
+        <p data-sobe>A Doce Vela começou pela encomenda. Estes itens ficaram combinados para quando fizerem sentido.</p>
       </div>
       <div class="entra">
-        <div>
-          <h3>Na versão real</h3>
-          <ul>
-            <li><b>Seu cardápio</b>: tamanhos, sabores, extras e preços do jeito que você vende.</li>
-            <li><b>Suas regras</b> de antecedência, dias de entrega e limites de recheio.</li>
-            <li><b>Seu WhatsApp</b> recebendo a ficha pronta.</li>
-            <li><b>Um link só</b>, pra bio do Instagram e pra resposta automática do WhatsApp Business.</li>
+        <div class="entra__col entra__col--extra" data-sobe>
+          <h3>Para depois</h3>
+          <ul class="lista-mais">
+            <li><b>QR code</b> na caixa do bolo e no cartão que vai junto da entrega.</li>
+            <li><b>Sinal pelo Pix na encomenda</b>: precisa de uma ferramenta de pagamento à parte, por isso ficou para uma segunda etapa.</li>
+            <li><b>Site com cardápio e fotos dos bolos</b>, para quem procura confeitaria no Google.</li>
+            <li><b>Agenda que fecha a data sozinha</b> quando a cozinha lota.</li>
           </ul>
+          <p class="entra__nota">Site com o formulário junto é o <a href="../banho-e-tosa/">plano 4</a>. Agenda que fecha a data é o <a href="../estudio-estetica/">plano 5</a>.</p>
         </div>
-        <div>
-          <h3>Não está incluído</h3>
-          <ul>
-            <li>Site com várias páginas. Isso é o <a href="../barbearia/">plano Site</a>, ou o Site + formulário.</li>
-            <li>Pagamento ou sinal pelo formulário.</li>
-            <li>Agenda que bloqueia a data sozinha. Isso é a <a href="../estudio-estetica/">Agenda completa</a>.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Cuidado com os dados</h3>
-          <ul>
-            <li><b>Só o nome.</b> Sem telefone, sem endereço, sem CPF.</li>
-            <li><b>Nada fica guardado.</b> A ficha vai direto do celular do cliente pro WhatsApp.</li>
-            <li><b>Aceite antes de mandar</b>, com a caixa desmarcada e link pros Termos e pra Política.</li>
+        <div class="entra__col" data-sobe>
+          <h3>Cuidados com os dados de quem encomenda</h3>
+          <ul class="lista-cadeado">
+            <li><b>Só o nome.</b> Sem telefone, endereço ou CPF. Se for entrega, só o bairro. O endereço fica para a conversa.</li>
+            <li><b>Nada fica guardado.</b> A ficha sai do celular de quem encomenda direto para o WhatsApp da confeitaria, sem passar por nenhum sistema no meio.</li>
+            <li><b>Aceite antes de mandar.</b> A caixa vem desmarcada, com link para os termos e a política de privacidade.</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="fecho" id="investimento" aria-labelledby="t-fecho">
-    <div class="wrap">
-      <div class="fecho__grade">
-        <div class="fecho__texto">
-          <h2 id="t-fecho">Quer ver onde o seu atendimento trava?</h2>
-          <p>Me conta como as encomendas chegam até você hoje. Eu monto o mapa do seu atendimento e te mostro o que dá pra tirar das suas mãos.</p>
-          <div class="acoes">
-            <a class="btn btn--claro" href="../../diagnostico/?caso=confeitaria">Pedir meu diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-          <span class="fecho__nota">Grátis, leva 15 minutos e não te obriga a nada.</span>
-        </div>
-        <div class="preco">
-          <p class="preco__plano">Plano 2 · Formulário</p>
-          <p class="preco__valor"><span class="preco__de">a partir de</span>R$ 990 <small>de implantação + R$ 119/mês</small></p>
-          <p class="preco__nota">O Acompanhamento é obrigatório nos 3 primeiros meses, a partir de R$ 1.347 no total. Depois, continua se você quiser, com aviso de 30 dias pra parar. O valor final sai do diagnóstico e depende de quantas opções e regras o seu formulário precisa.</p>
-          <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Formulário com o seu cardápio, preços e regras</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Valor estimado enquanto o cliente escolhe</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ficha pronta no seu WhatsApp</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No Acompanhamento: troca de preço, sabor e regra, e cópia de segurança</li>
-          </ul>
-        </div>
-      </div>
-      <nav class="proximo" aria-label="Próximo caso">
-        <span>Próximo estudo de caso · Plano 3</span>
-        <a href="../barbearia/">Barbearia Ponto Sete <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </nav>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
+<!-- ================= Moldura da Isa: investimento e rodapé ================= -->
+<section class="isa-fecho" id="investimento" aria-labelledby="t-fecho">
+  <div class="wrap isa-fecho__grade">
+    <div>
+      <h2 id="t-fecho" class="isa-titulo" data-linhas>Quer ver onde o seu atendimento trava?</h2>
+      <p class="isa-fecho__lead" data-sobe>Responda o diagnóstico em poucos minutos. Eu já sei que você veio do exemplo da Doce Vela, e a gente conversa 15 minutos pelo WhatsApp.</p>
+      <div class="acoes" data-sobe>
+        <a class="isa-btn isa-btn--rosa isa-btn--grande" href="../../diagnostico/?caso=confeitaria">Fazer o diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="isa-fecho__nota">Grátis e sem compromisso.</p>
+    </div>
+    <div class="isa-preco" data-sobe>
+      <p class="isa-preco__plano">Plano 2 · Formulário</p>
+      <p class="isa-preco__valor"><small>a partir de</small>R$ <b data-conta-ate="990">990</b></p>
+      <p class="isa-preco__mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Acompanhamento: R$ 119/mês</p>
+      <p class="isa-preco__nota">O Acompanhamento é obrigatório nos 3 primeiros meses, R$ 1.347 no total. Depois, continua se você quiser, com aviso de 30 dias para parar. O valor final sai do diagnóstico e depende de quantas opções e regras o seu formulário precisa.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tudo do plano 1, WhatsApp organizado</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Formulário com o seu cardápio, preços e regras</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Valor estimado enquanto o cliente escolhe</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ficha pronta no seu WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pronto em 7 dias úteis</li>
+      </ul>
+    </div>
+  </div>
   <div class="wrap">
-    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. A Doce Vela é fictícia, assim como os preços e os sabores. Foto do formulário: Irina Kapustina (Pexels).</p>
+    <nav class="proximo" aria-label="Próximo estudo de caso">
+      <span>Próximo estudo de caso · Plano 3, Site</span>
+      <a href="../barbearia/">Barbearia Ponto Sete <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</section>
+
+<footer class="isa-rodape">
+  <div class="wrap">
+    <p>Exemplo fictício de <a href="../../">Isa Mendonça</a>. A Doce Vela não existe, assim como os clientes, o @, os preços e os sabores. WhatsApp é marca da Meta; este exemplo não tem ligação com a empresa.</p>
+    <p>Fotos: Irina Kapustina e Gustavo Fring (Pexels). <a href="../../privacidade/">Privacidade e seus dados</a></p>
   </div>
 </footer>
 
-<script src="../../assets/js/contato.js"></script>
-<script src="../../assets/js/isa.js"></script>
-<script src="../../assets/js/estudo.js"></script>
+<script src="vela.js"></script>
 </body>
 </html>
