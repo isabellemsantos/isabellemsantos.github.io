@@ -47,6 +47,33 @@
         ],
         "createdAt": "2026-12-14T04:25:53.144Z",
         "reason": "São as telas de um celular simulado; os cartões fazem parte do aparelho"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "files": [
+          "casos/confeitaria/index.html"
+        ],
+        "createdAt": "2026-12-14T08:28:34.401Z",
+        "reason": "Fraunces é a fonte da marca fictícia Doce Vela, a mesma do formulário de encomenda; caso 2 usa peso 600"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "casos/confeitaria/index.html"
+        ],
+        "createdAt": "2026-12-14T08:28:34.414Z",
+        "reason": "Bolinha que pulsa marca onde tocar na simulação, pedido da Isa (V-111)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "casos/confeitaria/index.html"
+        ],
+        "createdAt": "2026-12-14T08:28:34.424Z",
+        "reason": "Títulos 54px x texto 17-19px; detector conta os textos pequenos do celular simulado"
       }
     ]
   }
