@@ -132,7 +132,8 @@
     var views = { conversa: $("#v-conversa"), catalogo: $("#v-catalogo"), lista: $("#v-lista") };
     var msgs = $("#msgs"), campo = $("#campo"), campoTxt = $("#campo-txt"), atalhos = $("#atalhos"), env = $(".t-env");
     var filtros = $$(".t-filtros button"), linhas = $$(".t-lista li");
-    var nTotal = $("#n-total"), nRotulo = $("#n-rotulo"), hora = $("#t-hora"), rotulo = $("#palco-rotulo");
+    var nTotal = $("#n-total"), nRotulo = $("#n-rotulo"), hora = $("#t-hora"), onde = $("#onde"), abas = $$(".aba"), btAnt = $("#anterior"), btProx = $("#proximo"), btFim = $("#fim");
+    var ORDEM = ["saudacao", "catalogo", "ausencia", "atalho", "etiquetas"];
     var passos = $$(".passo");
     var timers = [], cenaAtual = null;
 
@@ -199,17 +200,15 @@
       if (dica && f === "cobrar") dica.remove();
     }
 
-    var legenda = $("#legenda");
     function marcarPasso(nome) {
-      passos.forEach(function (p) {
-        var ativo = p.getAttribute("data-cena") === nome;
-        p.classList.toggle("ativo", ativo);
-        if (ativo && legenda) {
-          legenda.textContent = "";
-          [].slice.call(p.children).forEach(function (c) { legenda.appendChild(c.cloneNode(true)); });
-          if (!calmo) { legenda.classList.remove("muda"); void legenda.offsetWidth; legenda.classList.add("muda"); }
-        }
-      });
+      var i = ORDEM.indexOf(nome);
+      passos.forEach(function (p) { p.classList.toggle("ativo", p.getAttribute("data-cena") === nome); });
+      abas.forEach(function (a, j) { a.setAttribute("aria-pressed", String(j === i)); if (j === i) a.classList.add("visto"); });
+      var aba = abas[i]; if (aba && aba.parentNode.scrollWidth > aba.parentNode.clientWidth) aba.parentNode.scrollTo({ left: aba.offsetLeft - 20, behavior: calmo ? "auto" : "smooth" });
+      onde.textContent = (i + 1) + " de 5";
+      btAnt.disabled = i === 0;
+      btProx.hidden = i === ORDEM.length - 1;
+      btFim.hidden = i !== ORDEM.length - 1;
     }
 
     function rodar(nome, animar) {
@@ -219,7 +218,6 @@
       cenaAtual = nome;
       marcarPasso(nome);
       hora.textContent = c.hora;
-      rotulo.textContent = c.n + " de 5 · " + c.nome.replace("Mensagem de ausência", "Ausência").replace("Resposta rápida", "Atalho");
 
       if (c.lista) {
         mostrar("lista", animar);
@@ -269,14 +267,23 @@
       });
     }
 
-    /* o passo no meio da tela comanda o celular */
-    if (temIO) {
-      var op = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { var n = e.target.getAttribute("data-cena"); if (n !== cenaAtual) rodar(n, true); }
-        });
-      }, { rootMargin: "-48% 0px -48% 0px" });
-      passos.forEach(function (p) { op.observe(p); });
+    /* os botões comandam o celular; nada muda sozinho ao rolar */
+    function irPara(i) { i = Math.max(0, Math.min(ORDEM.length - 1, i)); btProx.classList.toggle("chama", false); rodar(ORDEM[i], true); trazer(); }
+    function trazer() {
+      if (innerWidth >= 1000) return;
+      var r = abas[0].parentNode.getBoundingClientRect();
+      if (r.top < 40 || r.top > 140) window.scrollBy({ top: r.top - 64, behavior: calmo ? "auto" : "smooth" });
+    }
+    btProx.addEventListener("click", function () { irPara(ORDEM.indexOf(cenaAtual) + 1); });
+    btAnt.addEventListener("click", function () { irPara(ORDEM.indexOf(cenaAtual) - 1); });
+    abas.forEach(function (a, j) { a.addEventListener("click", function () { irPara(j); }); });
+
+    /* a primeira situação toca sozinha uma vez, quando o celular aparece */
+    if (temIO && !calmo) {
+      var primeira = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { primeira.disconnect(); if (cenaAtual === "saudacao") rodar("saudacao", true); btProx.classList.add("chama"); }
+      }, { threshold: 0.5 });
+      primeira.observe(sim);
     }
 
     $("#repetir").addEventListener("click", function () { rodar(cenaAtual || "saudacao", true); });
@@ -292,7 +299,7 @@
       parar();
       var p = ir.querySelector(".ponto"); if (p) p.remove();
       mostrar(alvo, true);
-      if (alvo === "catalogo") { rotulo.textContent = "Catálogo aberto"; views.catalogo.querySelector(".t-volta").focus({ preventScroll: true }); }
+      if (alvo === "catalogo") { views.catalogo.querySelector(".t-volta").focus({ preventScroll: true }); }
       else { var card = msgs.querySelector(".b__card"); if (card) card.focus({ preventScroll: true }); }
     });
 
