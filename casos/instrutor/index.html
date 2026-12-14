@@ -3,37 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Site, agendamento e painel para instrutor de direção: estudo de caso Volante Calmo (projeto conceito) · Isa Mendonça</title>
-<meta name="description" content="Estudo de caso do plano Completo: uma instrutora autônoma de direção com site, agendamento com saldo do pacote, painel do dia e WhatsApp organizado. Projeto conceito de Isa Mendonça.">
+<title>Site, agenda e painel para instrutor de direção: estudo de caso Volante Calmo (exemplo fictício) · Isa Mendonça</title>
+<meta name="description" content="Estudo de caso do plano Completo: uma instrutora autônoma de direção troca o caderno por um site com preços, uma página de marcar aula com saldo do pacote e um painel para confirmar, remarcar e cobrar. Exemplo fictício de Isa Mendonça.">
 <link rel="canonical" href="https://isabellemsantos.github.io/casos/instrutor/">
+<meta name="theme-color" content="#0F2F27">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://isabellemsantos.github.io/casos/instrutor/">
-<meta name="theme-color" content="#F4F3EE">
-<meta property="og:title" content="Volante Calmo: o aluno vê quantas aulas faltam">
-<meta property="og:description" content="Estudo de caso do portfólio de Isa Mendonça. Negócio, preços e horários fictícios.">
-<meta property="og:image" content="https://isabellemsantos.github.io/casos/instrutor/share.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Volante Calmo: do caderno no porta-luvas para um painel com o saldo de cada aluno">
+<meta property="og:description" content="Estudo de caso do plano 6, Completo. Negócio, alunos, avaliações e preços fictícios.">
+<meta property="og:image" content="https://isabellemsantos.github.io/casos/instrutor/share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/estudo.css">
 <link rel="stylesheet" href="estudo-volante.css">
+<link rel="stylesheet" href="../../assets/css/casos-plano.css">
 <script src="../../assets/js/js.js"></script>
 </head>
-<body class="marca-volante">
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
+<!-- ================= Moldura da Isa (manual da marca v3) ================= -->
+<header class="isa-topo">
   <div class="wrap">
-    <a class="voltar" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Isa Mendonça</a>
-    <small><span class="longo">Estudo de caso · </span>projeto conceito</small>
+    <a class="isa-logo" href="../../"><img src="../../assets/img/marca/assinatura.svg" width="514" height="196" alt="Isa Mendonça, voltar ao início"></a>
+    <span class="isa-topo__rotulo">Estudo de caso<span class="longo"> · exemplo fictício</span></span>
+    <a class="isa-btn isa-btn--rosa isa-topo__cta" href="../../diagnostico/?caso=instrutor">Diagnóstico grátis</a>
   </div>
 </header>
 
 <nav class="escada" aria-label="Planos e estudos de caso">
   <div class="wrap">
-    <p class="escada__cab"><span><b>6 planos, um estudo de caso pra cada.</b> Este é o plano 6.</span><a href="../oficina/"><span class="longo">Quer organizar o negócio por dentro? Veja o&nbsp;</span>Painel de gestão</a></p>
+    <p class="escada__cab"><b>6 planos, um estudo de caso para cada.</b> Este é o plano 6.</p>
     <ol>
       <li><a href="../esmalteria/"><small>Primeiro passo · 1</small><b>WhatsApp organizado</b></a></li>
       <li><a href="../confeitaria/"><small>Primeiro passo · 2</small><b>Formulário</b></a></li>
@@ -45,255 +49,357 @@
   </div>
 </nav>
 
-<main id="conteudo">
+<!-- ================= Volante Calmo (verde, amarelo e areia) ================= -->
+<main id="conteudo" class="volante">
 
   <section class="abre" aria-labelledby="t-abre">
-    <div class="wrap">
-      <div class="abre__grade">
-        <div>
-          <div class="marca-linha" data-entra>
-            <svg class="volante" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1E5D4B"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#F4F3EE" stroke-width="2.6"/><circle cx="16" cy="16" r="2.6" fill="#F2B936"/><path d="M6.8 14.2h6.6M18.6 14.2h6.6M16 18.6v6.8" stroke="#F4F3EE" stroke-width="2.6" stroke-linecap="round"/></svg>
-            <div><b>Volante Calmo</b><span>Aulas de direção com a Lu · Campinas</span></div>
-          </div>
-          <h1 id="t-abre" data-entra="2">O aluno vê quantas aulas faltam. <em>A Lu vê o dia inteiro.</em></h1>
-          <p class="abre__lead" data-entra="3">Site, agendamento e painel juntos, pra uma instrutora autônoma de direção. O aluno escolhe o pacote, o dia e o bairro. A Lu confirma com um toque e a mensagem sai pronta no WhatsApp. No painel ela vê as aulas do dia, o saldo de cada pacote, quem falta pagar e o resumo do mês. No celular, no tablet e no computador.</p>
-          <div class="acoes" data-entra="3">
-            <a class="btn btn--marca" href="#demo">Testar o sistema <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="btn btn--linha" href="#investimento">Ver o investimento</a>
-          </div>
+    <div class="wrap abre__grade">
+      <div>
+        <div class="marca" data-sobe>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1E5D4B"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#F4F3EE" stroke-width="2.6"/><circle cx="16" cy="16" r="2.6" fill="#F2B936"/><path d="M6.8 14.2h6.6M18.6 14.2h6.6M16 18.6v6.8" stroke="#F4F3EE" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <div><b>Volante Calmo</b><span>Aulas de direção com a Lu · Campinas</span></div>
         </div>
-        <div class="comp" data-entra="2">
-          <div class="comp__janela"><i aria-hidden="true"></i><img src="img/painel.webp" width="1600" height="1000" alt="Painel da Lu no computador, na aba Hoje: a próxima aula em destaque, às 16h com o Diego, e a lista das aulas do dia com as que já foram dadas."></div>
-          <div class="comp__fone"><img src="img/fone-agendar.webp" width="780" height="1688" alt="Página de marcar aula no celular, no passo Quantas aulas, com o pacote de 5 aulas escolhido e o valor no rodapé."></div>
+        <h1 id="t-abre">Do caderno no porta-luvas <em>para um painel com o saldo de cada aluno.</em></h1>
+        <p class="abre__lead" data-sobe>Em vinte dias úteis, a Lu ganhou um site com lições e preços, uma página de marcar aula e um painel no celular. O aluno vê quantas aulas faltam e quanto falta pagar. A Lu confirma num toque, remarca sem vai e vem e vê o mês numa tela.</p>
+        <div class="acoes" data-sobe>
+          <a class="btn btn--marca" href="#simulacao">Testar os dois lados <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
+          <a class="btn btn--linha" href="site/">Abrir o site da Lu</a>
         </div>
       </div>
+      <div class="comp" data-sobe>
+        <div class="comp__pc"><img src="img/tela-pc.webp" width="1200" height="750" alt="Site do Volante Calmo no computador: o título “Aprenda a dirigir sem pressa” sobre o vídeo de uma estrada vista de cima e a nota 4,9 de exemplo." fetchpriority="high"></div>
+        <div class="comp__cel"><img src="img/tela-cel.webp" width="600" height="1299" alt="O mesmo site no celular, com o título sobre o vídeo da estrada e os botões para ver preços e marcar aula."></div>
+      </div>
+    </div>
+    <div class="wrap">
       <dl class="ficha">
-        <div><dt>Negócio</dt><dd>Volante Calmo<small>Fictício, instrutora autônoma</small></dd></div>
-        <div><dt>Plano</dt><dd>Completo<small>Site, agendamento, painel e WhatsApp</small></dd></div>
-        <div><dt>Prazo</dt><dd>20 dias úteis</dd></div>
-        <div><dt>Investimento</dt><dd>A partir de R$ 5.490<small>+ R$ 369/mês de Acompanhamento</small></dd></div>
+        <div><dt>Negócio</dt><dd>Volante Calmo<small>Fictício, instrutora autônoma em Campinas</small></dd></div>
+        <div><dt>Plano</dt><dd>6 · Completo<small>Gestão completa</small></dd></div>
+        <div><dt>Prazo</dt><dd>20 dias úteis<small>Da conversa ao sistema no ar</small></dd></div>
+        <div><dt>Entrega</dt><dd>Site, agenda e painel<small>Com pacotes, saldo, cobranças e WhatsApp organizado</small></dd></div>
       </dl>
     </div>
   </section>
 
   <nav class="capitulos" aria-label="Capítulos do estudo de caso">
     <ol>
-      <li><a href="#demo">O sistema</a></li>
+      <li><a href="#negocio">O negócio</a></li>
       <li><a href="#problema">O problema</a></li>
-      <li><a href="#numeros">Os números</a></li>
+      <li><a href="#antes">Antes e depois</a></li>
+      <li><a href="#simulacao">Os dois lados</a></li>
+      <li><a href="#whatsapp">O WhatsApp</a></li>
       <li><a href="#decisoes">As decisões</a></li>
-      <li><a href="#entrega">O que entra</a></li>
-      <li><a href="#investimento">Investimento</a></li>
+      <li><a href="#dias">Os 20 dias</a></li>
+      <li><a href="#conta">A conta</a></li>
+      <li><a href="#depois">Para depois</a></li>
     </ol>
   </nav>
 
-  <section class="cap" id="demo" aria-labelledby="t-demo">
-    <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-demo">Peça uma aula <em>e veja ela chegar</em></h2>
-        <p><span class="so-largo">À esquerda, o celular do aluno. À direita, o painel da Lu. Faça um pedido e ele aparece em Pedidos na mesma hora.</span><span class="so-estreito">Três telas de um sistema só. Abra cada uma em tela cheia: faça um pedido como aluno e depois confirme como a Lu.</span></p>
+  <section class="cap" id="negocio" aria-labelledby="t-negocio">
+    <div class="wrap negocio">
+      <h2 id="t-negocio" class="titulo">Uma instrutora, um carro com pedal duplo <em>e alunos que compram aula em pacote.</em></h2>
+      <div class="negocio__texto" data-sobe>
+        <p>O Volante Calmo é o trabalho da Lu Bastos, instrutora autônoma de direção em Campinas. Ela dá aula de segunda a sábado, a partir das 7h, no carro dela ou no carro do aluno, saindo do bairro que o aluno escolhe.</p>
+        <p>Com a regra nova da CNH (Resolução Contran nº 1.020/2025), o mínimo de aula prática passou a ser de duas horas, e o aluno pode contratar o instrutor direto. Muita gente compra pacote de 5 ou 10 aulas, paga em duas vezes e marca uma aula por vez. Tudo isso morava num caderno e no WhatsApp.</p>
       </div>
-      <p class="lados__dica"><span><b>Dica:</b> depois do pedido, toque em Confirmar e avisar no painel.</span><span>Como o negócio não existe, o WhatsApp abre pra você escolher um contato.</span></p>
-      <div class="vitrine">
-        <div><span class="vitrine__rotulo">O aluno</span><div class="aparelho"><iframe src="site/agendar.html" title="Página de marcar aula, no celular do aluno" loading="lazy"></iframe></div></div>
-        <div>
-          <span class="vitrine__rotulo">A Lu</span>
-          <div class="janela">
-            <div class="janela__barra" aria-hidden="true"><i></i><i></i><i></i><span>Painel da Lu</span></div>
-            <iframe src="painel/?aba=pedidos" title="Painel da Lu, aberto em Pedidos" loading="lazy"></iframe>
-          </div>
-        </div>
-      </div>
-      <p class="vitrine__mais so-largo">O site completo tem três páginas: <a href="site/">início com os preços</a>, <a href="site/cnh.html">como tirar a CNH pela regra nova</a> e <a href="site/agendar.html">marcar aula</a>.</p>
-      <div class="lados-movel">
-        <a href="site/agendar.html"><img src="img/fone-licenca.webp" width="780" height="1688" alt="" loading="lazy"><b>Marcar uma aula</b><span>Como aluno, em quatro passos.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="painel/?aba=pedidos"><img src="img/fone-pedidos.webp" width="780" height="1688" alt="" loading="lazy"><b>Abrir o painel da Lu</b><span>Confirme o pedido e veja o dia, os alunos e o mês.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="site/"><img src="img/fone-site.webp" width="780" height="1688" alt="" loading="lazy"><b>Ver o site</b><span>Preços, regra nova da CNH e quem é a Lu.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
+      <figure class="negocio__foto" data-sobe>
+        <img src="site/img/por-do-sol-900.webp" srcset="site/img/por-do-sol-900.webp 900w, site/img/por-do-sol-1600.webp 1600w" sizes="(min-width:1000px) 560px, 92vw" width="1600" height="1068" alt="Motorista segurando o volante, vista de trás do banco, com o céu do fim de tarde no para-brisa." loading="lazy">
+      </figure>
+      <dl class="fatos" data-sobe>
+        <div><dt>Horário</dt><dd>Segunda a sábado, desde 7h</dd></div>
+        <div><dt>Aulas</dt><dd>Avulsa, 5 ou 10</dd></div>
+        <div><dt>Carro</dt><dd>Da Lu ou do aluno</dd></div>
+        <div><dt>Antes</dt><dd>Caderno e WhatsApp</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="cap" id="problema" aria-labelledby="t-problema">
-    <div class="wrap cena">
-      <div class="cena__texto">
-        <h2 id="t-problema" class="sr">O problema</h2>
-        <p>Terça, 18h40. A Lu acabou de deixar um aluno em casa e para o carro pra olhar o celular.</p>
-        <p>Um aluno quer saber quantas aulas ainda tem. Outra pergunta se dá pra amanhã às 7h, e a Lu precisa abrir o caderno pra ver. Um pai quer marcar pra filha, que ainda nem fez a prova teórica. E alguém pagou metade do pacote mês passado, mas quem mesmo?</p>
-        <p class="cena__virada">Com a regra nova, mais gente vai procurar instrutor autônomo direto. O que trava não é falta de aluno. É controlar pacote, horário e pagamento de cabeça, entre uma aula e outra.</p>
-        <dl class="troca">
-          <div><dt>Hoje</dt><dd>Caderno, planilha e conversa</dd></div>
-          <div><dt>Com o sistema</dt><dd>Um painel no celular</dd></div>
-        </dl>
+    <div class="wrap problema">
+      <div class="problema__texto">
+        <h2 id="t-problema" class="titulo">Terça, 18h40. <em>A Lu para o carro para olhar o celular.</em></h2>
+        <p data-sobe>Entre uma aula e outra, as mensagens se acumulavam. Um aluno queria saber quantas aulas ainda tinha. Outro perguntava se dava para amanhã às 7h, e a Lu precisava abrir o caderno. Uma mãe queria marcar para a filha, que ainda não tinha feito a prova teórica.</p>
+        <p class="forte" data-sobe>Faltar aluno não era o problema. O problema era controlar pacote, horário e pagamento de cabeça, entre uma aula e outra.</p>
       </div>
-      <div class="zap" id="zap" aria-label="Exemplo de conversa no WhatsApp de uma instrutora de direção" role="img">
+      <div class="zap" data-zap role="img" aria-label="Exemplo de conversa antes do sistema: às 17h12 o aluno pergunta quantas aulas ainda tem, se tem vaga amanhã às 7h e se já pagou metade do pacote. A Lu só responde às 18h41, e ele precisava saber antes.">
         <div class="zap__cab"><i aria-hidden="true"></i><div>Aluno<small>online</small></div></div>
-        <p class="msg">Oi Lu! Quantas aulas ainda tenho no pacote?<time>17:12</time></p>
+        <p class="msg">Oi, Lu! Quantas aulas ainda tenho no pacote?<time>17:12</time></p>
         <p class="msg">E amanhã às 7h, tem vaga?<time>17:13</time></p>
-        <p class="msg">Ah, eu paguei a metade já né?<time>17:20</time></p>
-        <p class="msg msg--eu msg--tarde">Oi! Tô voltando de aula, deixa eu ver no caderno e já te falo 🙏<time>18:41</time></p>
-        <p class="msg">Blz, só preciso saber hoje pra avisar no trabalho<time>18:44</time></p>
+        <p class="msg">Ah, eu já paguei a metade, né?<time>17:20</time></p>
+        <p class="msg msg--eu msg--tarde">Oi! Estou voltando de uma aula, deixa eu ver no caderno<time>18:41</time></p>
+        <p class="msg">Tranquilo, só precisava saber antes das 18h para avisar no trabalho<time>18:44</time></p>
       </div>
     </div>
   </section>
 
-  <section class="cap" id="numeros" aria-labelledby="t-numeros">
+  <!-- Antes e depois da agenda: régua de arrastar -->
+  <section class="cap antes" id="antes" aria-labelledby="t-antes">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-numeros">Por que pacote e <em>WhatsApp, juntos</em></h2>
-        <p>O aluno já conversa pelo WhatsApp, e a regra nova deixa o número de aulas na mão dele. O sistema organiza as duas coisas sem tirar a Lu do canal que ela já usa.</p>
+      <div class="cab">
+        <h2 id="t-antes" class="titulo">Antes e depois <em>do painel.</em></h2>
+        <p data-sobe>A mesma terça-feira, no caderno e no painel. Arraste a régua para comparar.</p>
       </div>
-      <div class="dados">
-        <div class="dado">
-          <span class="dado__num">77<small>%</small></span>
-          <p>de quem usa WhatsApp no Brasil conversa com empresas pelo app.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
+      <div class="regua" data-regua data-sobe>
+        <div class="regua__lado regua__depois" aria-hidden="true">
+          <div class="pn">
+            <div class="pn__cab"><b>Terça, 15 de dezembro</b><span class="pn__ocup">Aulas marcadas <strong>4 de 6</strong></span></div>
+            <ol class="pn__dia">
+              <li class="pn__b pn__b--ok"><time>7h</time><span><b>Bruno R.</b> Aula 7 de 10 · Cambuí<small>Pacote pago</small></span><em>Confirmada</em></li>
+              <li class="pn__b pn__b--pend"><time>8h</time><span><b>Marina S.</b> 1ª aula · já tem a licença<small>Pacote de 5 · falta R$ 260</small></span><em>A confirmar</em></li>
+              <li class="pn__b pn__b--fech"><time>15h</time><span><b>Fechado</b> Diego pediu outro horário<small>Mensagem com 3 horários livres enviada</small></span><em>Remarcando</em></li>
+              <li class="pn__b pn__b--ok"><time>17h</time><span><b>Ana P.</b> Aula 3 de 10 · Taquaral<small>Falta R$ 495</small></span><em>Confirmada</em></li>
+              <li class="pn__livre"><time>18h</time><span>Livre até 20h</span></li>
+            </ol>
+          </div>
+          <p class="regua__rot regua__rot--depois">Depois: o painel</p>
         </div>
-        <div class="dado">
-          <span class="dado__num">2<small>h</small></span>
-          <p>é o mínimo de aula prática por categoria. Quantas mais fazer, o aluno decide. É aí que o pacote e o saldo visível ajudam.</p>
-          <cite>Resolução Contran nº 1.020/2025</cite>
+        <div class="regua__lado regua__antes" aria-hidden="true">
+          <div class="caderno">
+            <p class="caderno__dia">terça 15/12</p>
+            <ul>
+              <li>7h Bruno, aula 7? ou 8?</li>
+              <li>8h Marina 1ª aula, tem licença??</li>
+              <li><s>15h Diego</s> remarcar, ver quinta</li>
+              <li>17h Ana, pagou metade? ver Pix</li>
+              <li>18h ??? pai da Júlia, responder</li>
+            </ul>
+            <p class="caderno__post">conferir quem<br>falta pagar!!</p>
+          </div>
+          <p class="regua__rot regua__rot--antes">Antes: o caderno</p>
         </div>
-        <div class="dado">
-          <span class="dado__num">61<small>%</small></span>
-          <p>não se sentem à vontade pra mandar dado sensível pelo WhatsApp. Por isso o pedido leva só nome e WhatsApp, sem CPF e sem senha nenhuma.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
-        </div>
+        <label class="regua__ctrl"><span class="sr">Arraste para comparar o caderno com o painel</span><input type="range" min="0" max="100" value="50" data-regua-input></label>
+        <span class="regua__linha" aria-hidden="true"><i></i></span>
       </div>
-      <div class="passos">
-        <div>
-          <h3>Uma pergunta por vez</h3>
-          <p>Quanto mais opções na tela ao mesmo tempo, mais a pessoa demora pra decidir. É a Lei de Hick. Por isso marcar aula tem quatro passos curtos, e o aluno que já tem pacote pula direto pro dia.</p>
-          <cite>Hick (1952) e Hyman (1953), Lei de Hick-Hyman</cite>
+      <p class="antes__nota">No caderno, o número da aula e o que falta pagar dependem da memória. No painel, cada aula já mostra em que ponto do pacote o aluno está.</p>
+    </div>
+  </section>
+
+  <!-- Simulação: os dois lados, um celular por vez, no mesmo esquema do caso 1 -->
+  <section class="cap sim" id="simulacao" aria-labelledby="t-sim">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-sim" class="titulo">Os dois lados, <em>funcionando de verdade.</em></h2>
+        <p>O site do aluno e o painel da Lu, os dois de verdade. Toque em <b>Próximo</b> e marque uma aula de mentira: ela chega no painel na hora. Onde aparecer a bolinha, toque.</p>
+      </div>
+
+      <div class="sim__grade" data-sim>
+        <div class="abas" role="group" aria-label="Escolher o passo">
+          <button type="button" class="aba" data-ir-passo="0" aria-pressed="true"><span>1</span>Preços</button>
+          <button type="button" class="aba" data-ir-passo="1" aria-pressed="false"><span>2</span>Licença</button>
+          <button type="button" class="aba" data-ir-passo="2" aria-pressed="false"><span>3</span>Ficha</button>
+          <button type="button" class="aba" data-ir-passo="3" aria-pressed="false"><span>4</span>Remarcar</button>
+          <button type="button" class="aba" data-ir-passo="4" aria-pressed="false"><span>5</span>Saldo</button>
+          <button type="button" class="aba" data-ir-passo="5" aria-pressed="false"><span>6</span>Mês</button>
         </div>
-        <ol aria-label="Os quatro passos para marcar aula">
-          <li><b>Pra quê</b>Primeira habilitação ou já tem CNH</li>
-          <li><b>Quantas aulas</b>E em qual carro</li>
-          <li><b>Quando e onde</b>Dia, horário e bairro</li>
-          <li><b>Pra quem</b>Nome e WhatsApp</li>
+        <ol class="passos" aria-live="polite">
+          <li class="passo ativo" data-lado="cliente" data-ir-cliente="site/index.html" data-dica-cliente='[data-pac="p5"]'>
+            <p class="passo__quem">No celular do aluno</p>
+            <h3>Escolha o pacote</h3>
+            <p>Lições e preços numa lista só, com o valor por aula. Trocar para “No seu carro” muda os preços na hora.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Começar</b> no Pacote de 5 aulas.</span></p>
+          </li>
+          <li class="passo" data-lado="cliente" data-ir-cliente="site/agendar.html?pacote=p5" data-dica-cliente='label:has(input[name="licenca"][value="nao"]) || label:has(input[name="tipo"][value="primeira"])'>
+            <p class="passo__quem">No celular do aluno</p>
+            <h3>Sem licença, sem pedido</h3>
+            <p>Quem vai tirar a primeira habilitação responde se já tem a Licença de Aprendizagem. Sem ela, o site mostra o caminho da prova teórica em vez de aceitar uma aula que a Lu teria que recusar.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Primeira habilitação</b> e depois em <b>Ainda não</b>.</span></p>
+          </li>
+          <li class="passo" data-lado="cliente" data-ir-cliente="site/agendar.html?pacote=p5" data-dica-cliente="#mandar-ficha || #pedir">
+            <p class="passo__quem">No celular do aluno</p>
+            <h3>O pedido vira ficha no WhatsApp</h3>
+            <p>O aluno escolhe dia, horário e bairro, e o pedido sai como uma ficha pronta para mandar à Lu. Não precisa digitar nada: use o exemplo.</p>
+            <p class="passo__acao"><button type="button" class="exemplo" data-exemplo>Preencher com um exemplo</button></p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Depois, toque em <b>Pedir a aula</b> e em <b>Mandar a ficha</b>.</span></p>
+          </li>
+          <li class="passo" data-lado="dona" data-ir-dona="painel/index.html?aba=pedidos" data-dica-dona="[data-remarcar] || [data-recusar]">
+            <p class="passo__quem">No celular da Lu</p>
+            <h3>O horário não dá? Remarque</h3>
+            <p>O pedido chega em Pedidos. “Não consigo esse horário” traz a mensagem com três horários livres e o link para o aluno escolher outro, e fecha aquele horário na agenda.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Não consigo esse horário</b> e depois em <b>Mandar no WhatsApp</b>.</span></p>
+          </li>
+          <li class="passo" data-lado="cliente" data-ir-cliente="site/agendar.html?aluno=demo">
+            <p class="passo__quem">No celular do aluno</p>
+            <h3>O aluno vê o próprio saldo</h3>
+            <p>Pelo link que a Lu manda, o aluno vê as aulas feitas, as marcadas e as que faltam, e quanto falta pagar do pacote. A pergunta “quantas aulas eu ainda tenho?” sai do WhatsApp.</p>
+          </li>
+          <li class="passo" data-lado="dona" data-ir-dona="painel/index.html?aba=mes" data-dica-dona="[data-cobrar]">
+            <p class="passo__quem">No celular da Lu</p>
+            <h3>O mês, e quem falta pagar</h3>
+            <p>Na aba Mês: aulas dadas, faltas, recebido, a receber e a melhoria sugerida do mês. Em “A receber”, o lembrete de pagamento sai pronto, com o valor.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Lembrar</b>.</span></p>
+          </li>
         </ol>
+        <div class="palco">
+          <div class="fone-caixa"><div class="fone"><div class="tela" data-tela>
+            <iframe data-aparelho="cliente" class="ativo" src="site/index.html" title="Site do Volante Calmo (demonstração)"></iframe>
+            <iframe data-aparelho="dona" src="painel/index.html?aba=pedidos" title="Painel da Lu (demonstração)"></iframe>
+          </div></div></div>
+        </div>
+        <div class="navega">
+          <button type="button" class="btn btn--claro navega__volta" data-ant disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
+          <span class="navega__onde" data-onde>1 de 6</span>
+          <button type="button" class="btn btn--pessego navega__vai" data-prox>Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
+          <button type="button" class="btn btn--pessego navega__vai" data-recomecar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Recomeçar</button>
+        </div>
       </div>
+      <p class="resumo-linha">Em resumo: o aluno marca e vê o próprio saldo, e a Lu confirma, remarca e cobra num toque, sem caderno.</p>
+      <p class="sim__aviso">Instrutora, alunos, avaliações e preços são fictícios. Os pedidos de teste ficam só neste navegador, e no último passo dá para recomeçar a demonstração. <a href="site/">Abrir o site em tela cheia</a> · <a href="site/tutoriais.html">Ver os tutoriais da CNH</a> · <a href="painel/">Abrir o painel em tela cheia</a></p>
+    </div>
+  </section>
+
+  <!-- O plano 1 dentro deste plano (V-119) -->
+  <section class="cap zp" id="whatsapp" aria-labelledby="t-whatsapp">
+    <div class="wrap">
+      <div class="cab">
+        <span class="zp__selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a2 2 0 0 1-1-1.7z"/></svg>Incluído no plano 6 · WhatsApp organizado</span>
+        <h2 id="t-whatsapp" class="titulo" data-linhas>E o WhatsApp da Lu também ficou pronto.</h2>
+        <p data-sobe>O plano 6 leva junto tudo dos planos 4 e 5. Nos mesmos vinte dias, o WhatsApp Business do Volante Calmo ganhou as cinco peças do atendimento, e a saudação já entrega o link para marcar aula.</p>
+      </div>
+      <ul class="zp__grade" aria-label="As cinco peças do WhatsApp organizado">
+        <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a2 2 0 0 1-1-1.7z"/></svg>Saudação</h3><p>Para quem escreve pela primeira vez.</p><div class="zp__amostra"><p class="zp__bolha">Oi! Aqui é a Lu, do Volante Calmo. Preços, pacotes e horários livres estão neste link, e você já marca a aula por lá: <u>Marcar aula</u></p></div></li>
+        <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"/></svg>Ausência</h3><p>Fora do horário e durante as aulas.</p><div class="zp__amostra"><p class="zp__bolha">Estou dando aula agora ou fora do horário (segunda a sábado, desde as 7h). Pelo link você já marca, e eu confirmo assim que estacionar.</p></div></li>
+        <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>Respostas rápidas</h3><p>Texto pronto num atalho, editável antes de enviar.</p><div class="zp__amostra"><div class="zp__atalho"><b>/licenca</b><span>O tutorial da Licença de Aprendizagem no app</span></div><div class="zp__atalho"><b>/saldo</b><span>O link para ver as aulas e o saldo do pacote</span></div><div class="zp__atalho"><b>/bairros</b><span>Os bairros de Campinas onde a aula começa</span></div></div></li>
+        <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v13h-15zM4.5 10h15M9.5 10v8.5"/></svg>Catálogo</h3><p>Os três jeitos de comprar aula, no carro da Lu.</p><div class="zp__amostra"><div class="zp__item"><span>Aula avulsa</span><b>R$ 110</b></div><div class="zp__item"><span>Pacote de 5 aulas</span><b>R$ 520</b></div><div class="zp__item"><span>Pacote de 10 aulas</span><b>R$ 990</b></div></div></li>
+        <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V4.5h7.7l9.3 9.3-7.7 7.7zM8 8.5h.01"/></svg>Etiquetas</h3><p>Três etiquetas, uma para lembrar quem ainda paga parte do pacote.</p><div class="zp__amostra"><div class="zp__etiquetas"><span class="zp__etiqueta zp__etiqueta--1"><i></i>Sem licença ainda</span><span class="zp__etiqueta zp__etiqueta--2"><i></i>Pacote ativo</span><span class="zp__etiqueta zp__etiqueta--3"><i></i>Falta pagar</span></div></div></li>
+      </ul>
+      <p class="zp__dica" aria-hidden="true">Deslize para ver as cinco <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></p>
+      <p class="zp__nota">Tudo configurado no WhatsApp Business que o negócio já usava, no celular da Lu e junto com ela. Sem senha e sem código por mensagem. Textos de exemplo, de um negócio fictício.</p>
     </div>
   </section>
 
   <section class="cap" id="decisoes" aria-labelledby="t-decisoes">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-decisoes">Três decisões que devolvem o tempo da Lu</h2>
-        <p>Cada uma tira uma conversa do WhatsApp sem tirar o aluno de lá.</p>
+      <div class="cab">
+        <h2 id="t-decisoes" class="titulo">O que foi decidido, <em>e por quê.</em></h2>
       </div>
-
-      <article class="decisao">
-        <div>
-          <h3>Sem licença, sem pedido</h3>
-          <p>Quem vai tirar a primeira habilitação responde se já tem a Licença de Aprendizagem no app. Se ainda não tem, o site explica que a prova teórica vem antes e mostra o passo a passo, em vez de aceitar um pedido que a Lu teria que recusar.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-licenca.webp" width="780" height="1688" alt="Primeiro passo no celular, com Primeira habilitação escolhida, a resposta Ainda não sobre a licença e o aviso Antes da aula prática vem a prova teórica." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>O pacote aparece pro aluno</h3>
-          <p>O aluno entra pelo link que a Lu manda e vê as aulas feitas, as marcadas e as que faltam, com a próxima aula logo embaixo. A pergunta "quantas aulas eu ainda tenho?" some do WhatsApp.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-pacote.webp" width="780" height="1688" alt="Tela do aluno Bruno no celular: faltam 3 de 10 aulas, um contador com 6 feitas e 1 marcada, a próxima aula e o passo Quando e onde." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>Confirmar é um toque</h3>
-          <p>Cada pedido chega com tudo o que a Lu precisa pra responder. Confirmar e avisar marca a aula e abre o WhatsApp com a mensagem pronta: dia, bairro, carro, número da aula no pacote e a regra de desmarcação. Se o horário não der, o painel sugere três horários livres.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-pedidos.webp" width="780" height="1688" alt="Painel da Lu no celular, em Pedidos: o pedido da Marina, com dia, bairro, pacote e WhatsApp, e os botões Confirmar e avisar e Propor outro horário." loading="lazy"></div>
-      </article>
-
-      <div class="tambem">
-        <h3>E também</h3>
-        <ul>
-          <li><b>Lembrete na véspera</b>Um toque por aluno, com a mensagem pronta.</li>
-          <li><b>Quem falta pagar</b>Cada aluno mostra o valor a receber, e o Pix entra com um toque.</li>
-          <li><b>Pacote acabando</b>O painel avisa quem está nas últimas aulas. Bom momento pra oferecer mais.</li>
-          <li><b>Resumo do mês</b>Aulas dadas, faltas, recebido e a receber, prontos pra copiar.</li>
-        </ul>
-      </div>
+      <ol class="decisoes">
+        <li data-sobe><h3>Sem licença, sem pedido</h3><p>A primeira habilitação pergunta pela Licença de Aprendizagem antes de tudo. Quem ainda não tem vai para o tutorial da prova teórica, e a Lu não recebe pedido que teria que recusar.</p></li>
+        <li data-sobe><h3>O saldo à vista do aluno</h3><p>Aulas feitas, marcadas e que faltam, e quanto falta pagar, numa tela que o aluno abre pelo link. Quem já tem pacote pula direto para escolher o dia.</p></li>
+        <li data-sobe><h3>Confirmar é um toque</h3><p>Cada pedido chega com dia, bairro, carro e o número da aula no pacote. “Confirmar e avisar” marca a aula e abre o WhatsApp com a mensagem pronta.</p></li>
+        <li data-sobe><h3>Remarcar sem vai e vem</h3><p>Quando o horário não dá, a mensagem já leva três horários livres e o link. O horário recusado fica fechado na agenda, e o painel mostra se o aluno já escolheu outro.</p></li>
+        <li data-sobe><h3>Cobrar sem constrangimento</h3><p>Cada aluno mostra quanto pagou e quanto falta. O lembrete sai pronto e educado, com o valor, e a Lu só aperta enviar.</p></li>
+        <li data-sobe><h3>O mês numa tela só</h3><p>A aba Mês soma aulas dadas, faltas, recebido, a receber e a ocupação. Com esses números sai a melhoria sugerida do mês, e o resumo pode ser copiado inteiro.</p></li>
+        <li data-sobe><h3>Tutoriais da CNH, e o registro oficial no app</h3><p>O site tem o passo a passo do app CNH do Brasil e do Detran-SP, cada um com o link oficial e a data em que foi conferido. A aula continua registrada no app, com biometria e localização: o painel organiza a agenda e o dinheiro da Lu e não se conecta ao Detran nem ao gov.br.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="cap" id="entrega" aria-labelledby="t-entrega">
+  <section class="cap" id="dias" aria-labelledby="t-dias">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-entrega">O que entra, e o que fica de fora</h2>
-        <p>A demonstração mostra como funciona. A versão de verdade leva os seus pacotes, preços, bairros e horários.</p>
+      <div class="cab">
+        <h2 id="t-dias" class="titulo">Os vinte dias <em>de trabalho.</em></h2>
+      </div>
+      <ol class="tempo">
+        <li data-sobe><span class="tempo__d">Dias 1 a 4</span><h3>Conversa e regras</h3><p>Pacotes, preços nos dois carros, bairros, horários, regra de desmarcação e o jeito de cobrar. O WhatsApp da Lu organizado com respostas rápidas.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 5 a 12</span><h3>Montagem</h3><p>O site com lições e preços, os tutoriais da CNH, a página de marcar aula e o painel, tudo numa conta no nome da Lu.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 13 a 17</span><h3>Teste com alunos de confiança</h3><p>Quatro alunos marcaram, remarcaram e conferiram o saldo pelo celular. A Lu confirmou e cobrou pelo painel, e os textos das mensagens foram ajustados.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 18 a 20</span><h3>No ar</h3><p>Link na bio do Instagram e no WhatsApp Business, login da Lu no painel, treinamento e a primeira cópia de segurança feita.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cap conta-bloco" id="conta" aria-labelledby="t-conta">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-conta" class="titulo">A conta <em>da Lu.</em></h2>
+        <p data-sobe>Na primeira conversa, a Lu estimou quanto tempo ia para responder saldo, horário e pagamento pelo WhatsApp, e quantas aulas ficavam vagas porque a resposta demorou.</p>
+      </div>
+      <div class="conta" data-sobe>
+        <div class="res">
+          <p class="res__rot">Tempo por mês respondendo saldo, horário e pagamento</p>
+          <p class="res__num"><b data-conta-ate="13">13</b> <small>horas</small></p>
+          <p class="res__nota">30 conversas por semana × 6 minutos × 4,3 semanas = 774 minutos</p>
+        </div>
+        <div class="res">
+          <p class="res__rot">Aulas que ficavam vagas esperando resposta, por mês</p>
+          <p class="res__num"><small>R$</small> <b data-conta-ate="894">894</b></p>
+          <p class="res__nota">2 aulas por semana × R$ 104 por aula no pacote de 5 × 4,3 semanas</p>
+        </div>
+      </div>
+      <p class="conta__aviso" data-sobe><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>Números de um negócio fictício, para mostrar como a conta é feita. É uma estimativa, não um resultado nem uma promessa.</span></p>
+      <a class="link-seta" href="../../#conta" data-sobe>Faça a conta do seu negócio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="cap" id="depois" aria-labelledby="t-depois">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-depois" class="titulo">O que ficou para depois, <em>e os cuidados.</em></h2>
+        <p data-sobe>A Lu começou pelo site, pela agenda e pelo painel. Estes itens ficaram combinados para quando fizerem sentido.</p>
       </div>
       <div class="entra">
-        <div>
-          <h3>Na versão real</h3>
+        <div class="entra__col" data-sobe>
+          <h3>Para depois</h3>
           <ul>
-            <li><b>Seu site</b> com os preços, o passo a passo da CNH e a sua apresentação.</li>
-            <li><b>Marcar aula</b> com os seus pacotes, carros, bairros e horários.</li>
-            <li><b>Seu painel</b>, que só você acessa, com a sua conta Google, no celular e no computador.</li>
-            <li><b>Seu WhatsApp Business organizado</b>: saudação, ausência, respostas rápidas e etiquetas.</li>
+            <li><b>Pix confirmado sozinho no pagamento do pacote</b>: precisa de uma ferramenta de pagamento à parte. Hoje a Lu marca no painel o Pix que recebeu.</li>
+            <li><b>Lembrete automático na véspera</b> pelo WhatsApp: exige a API paga da Meta. Hoje a mensagem sai pronta num toque.</li>
+            <li><b>Lista de espera</b> para os horários das 7h e das 18h, os mais disputados.</li>
+            <li><b>Fotos de alunos aprovados no site</b>, com a autorização de cada um.</li>
           </ul>
         </div>
-        <div>
-          <h3>Não está incluído</h3>
+        <div class="entra__col" data-sobe>
+          <h3>Cuidados com os dados</h3>
           <ul>
-            <li><b>Registro oficial das aulas.</b> Continua no sistema do governo, pelo app. O painel não se conecta ao Detran nem ao gov.br.</li>
-            <li>Pagamento pelo site. O Pix é registrado à mão no painel.</li>
-            <li>Envio automático de mensagem. A mensagem abre pronta e você aperta enviar.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Cuidado com os dados</h3>
-          <ul>
-            <li><b>Só nome e WhatsApp.</b> Sem CPF, sem endereço e nunca a senha do gov.br.</li>
-            <li><b>Aceite antes de pedir</b>, com a caixa desmarcada e link pros Termos e pra Política.</li>
-            <li><b>Os dados ficam no seu Google</b>, com cópia de segurança semanal no Acompanhamento.</li>
+            <li><b>Só o necessário:</b> nome e WhatsApp. Sem CPF, sem endereço e nunca a senha do gov.br.</li>
+            <li><b>A licença é só uma pergunta.</b> O aluno responde sim ou não; o site não pede número nem documento.</li>
+            <li><b>Aceite antes de pedir</b>, com a caixa desmarcada e link para os Termos e a Política de Privacidade.</li>
+            <li><b>Painel com login</b> só da Lu, por código no e-mail, sem senha nova.</li>
+            <li><b>Dados na conta da Lu</b>, na Cloudflare, com cópia de segurança toda semana e teste de restauração a cada três meses.</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="fecho" id="investimento" aria-labelledby="t-fecho">
-    <div class="wrap">
-      <div class="fecho__grade">
-        <div class="fecho__texto">
-          <h2 id="t-fecho">Quer ver onde o seu atendimento trava?</h2>
-          <p>Me conta como os alunos marcam aula com você hoje. Eu monto o mapa do seu atendimento e te mostro o que dá pra tirar das suas mãos.</p>
-          <div class="acoes">
-            <a class="btn btn--claro" href="../../diagnostico/?caso=instrutor">Pedir meu diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-          <span class="fecho__nota">Grátis, leva 15 minutos e não te obriga a nada.</span>
-        </div>
-        <div class="preco">
-          <p class="preco__plano">Plano 6 · Completo</p>
-          <p class="preco__valor"><span class="preco__de">a partir de</span>R$ 5.490 <small>de implantação + R$ 369/mês</small></p>
-          <p class="preco__nota">O Acompanhamento é obrigatório nos 3 primeiros meses, a partir de R$ 6.597 no total. Depois, continua se você quiser, com aviso de 30 dias pra parar. O valor final sai do diagnóstico e depende de quantos pacotes, regras e páginas o seu negócio precisa.</p>
-          <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Site com as suas páginas, preços e fotos</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Marcar aula com pacote e saldo do aluno</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Painel com o dia, os pedidos, os alunos e o mês</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>WhatsApp Business organizado</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No Acompanhamento: ajustes, cópia de segurança semanal e resumo mensal</li>
-          </ul>
-        </div>
-      </div>
-      <nav class="proximo" aria-label="Outro estudo de caso">
-        <span>Fora da escada · Painel de gestão</span>
-        <a href="../oficina/">Oficina Torque Certo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </nav>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
+<!-- ================= Moldura da Isa: investimento e rodapé ================= -->
+<section class="isa-fecho" id="investimento" aria-labelledby="t-fecho">
+  <div class="wrap isa-fecho__grade">
+    <div>
+      <h2 id="t-fecho" class="isa-titulo">Quer ver onde o seu atendimento trava?</h2>
+      <p class="isa-fecho__lead" data-sobe>Responda o diagnóstico em poucos minutos. Eu já sei que você veio do exemplo do Volante Calmo, e a gente conversa 15 minutos pelo WhatsApp.</p>
+      <div class="acoes" data-sobe>
+        <a class="isa-btn isa-btn--rosa isa-btn--grande" href="../../diagnostico/?caso=instrutor">Fazer o diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="isa-fecho__nota">Grátis e sem compromisso.</p>
+    </div>
+    <div class="isa-preco" data-sobe>
+      <p class="isa-preco__plano">Plano 6 · Completo</p>
+      <p class="isa-preco__valor"><small>a partir de</small>R$ <b data-conta-ate="5490">5.490</b></p>
+      <p class="isa-preco__mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Acompanhamento: R$ 369/mês</p>
+      <p class="isa-preco__eco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>R$ 1.490 a menos que o 4 e o 5 separados</p>
+      <p class="isa-preco__nota">O Acompanhamento é obrigatório nos 3 primeiros meses, R$ 6.597 no total. Depois, continua se você quiser, com aviso de 30 dias para parar. O valor final sai do diagnóstico e depende de quantos pacotes, regras e páginas o seu negócio precisa.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tudo dos planos 4 e 5: WhatsApp organizado, site de até 5 páginas, agenda com horário livre de verdade e painel</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pacotes com saldo que o cliente vê pelo link</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cobranças: quanto falta de cada cliente e lembrete pronto no WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pronto para o Google, com avaliações do Google e depoimentos de clientes</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Manual de operação, demonstração e simulação do dia a dia, até 90 minutos</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pronto em 20 dias úteis, no celular, tablet e computador</li>
+      </ul>
+      <p class="isa-preco__sub">No Acompanhamento</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>4 ajustes por mês e suporte pelo WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cópia de segurança toda semana, com teste de restauração a cada 3 meses</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Resumo do mês e uma melhoria sugerida todo mês, com até 2 horas de implementação</li>
+      </ul>
+    </div>
+  </div>
   <div class="wrap">
-    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. O Volante Calmo e a Lu são fictícios, assim como os alunos, os preços e os horários. Fotos do site: Ben Elliott e Reed Geiger (Unsplash), Julieta Camila Tosto e Mathias Reding (Pexels). WhatsApp é marca da Meta.</p>
+    <nav class="proximo proximo--fim" aria-label="Outros estudos de caso">
+      <span>Este é o último plano da escada</span>
+      <a href="../../#casos">Ver os 6 estudos de caso <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</section>
+
+<footer class="isa-rodape">
+  <div class="wrap">
+    <p>Exemplo fictício de <a href="../../">Isa Mendonça</a>. O Volante Calmo e a Lu não existem, assim como os alunos, as avaliações, a nota e os preços. WhatsApp é marca da Meta, Google é marca da Google e CNH do Brasil é um aplicativo do governo federal; este exemplo não tem ligação com eles.</p>
+    <p>Vídeo da estrada: Mixkit. Fotos: Ben Elliott, Reed Geiger (Unsplash), Julieta Camila Tosto e Mathias Reding (Pexels). <a href="../../privacidade/">Privacidade e seus dados</a></p>
   </div>
 </footer>
 
-<script src="../../assets/js/contato.js"></script>
-<script src="../../assets/js/isa.js"></script>
-<script src="../../assets/js/estudo.js"></script>
+<script src="estudo-volante.js"></script>
 </body>
 </html>

@@ -3,9 +3,9 @@
    Aulas de direção com a instrutora autônoma Lu Bastos, em Campinas.
    Configuração + "banco" da demonstração.
 
-   Pra uma cliente nova: troque só o bloco VOLANTE.
+   Para uma cliente nova: troque só o bloco VOLANTE.
    Na demonstração, tudo fica no navegador de quem testa (localStorage).
-   Na versão real, fica numa planilha na conta Google da instrutora.
+   Na versão real, fica num banco de dados na conta da instrutora (Cloudflare, V-109).
    O registro oficial das aulas continua no app CNH do Brasil: este sistema
    não fala com o Detran nem com o gov.br.
    ========================================================= */
@@ -160,7 +160,7 @@ window.VOLANTE = {
   function aulasDo(s, id) { return s.aulas.filter(function (a) { return a.aluno === id; }).sort(function (x, y) { return x.dia < y.dia ? -1 : x.dia > y.dia ? 1 : x.h - y.h; }); }
   function pagoDo(s, id) { return s.pagamentos.filter(function (p) { return p.aluno === id; }).reduce(function (t, p) { return t + p.valor; }, 0); }
 
-  // Saldo do pacote: feitas + marcadas + o que ainda dá pra marcar.
+  // Saldo do pacote: feitas + marcadas + o que ainda dá para marcar.
   function saldo(s, id) {
     var a = aluno(s, id), l = aulasDo(s, id);
     var feitas = l.filter(function (x) { return x.status === "feita"; }).length;
@@ -175,7 +175,8 @@ window.VOLANTE = {
     var limite = new Date(agora().getTime() + V.antecedenciaHoras * 3600000);
     return horasDoDia(k).map(function (h) {
       var q = deChave(k); q.setHours(h, 0, 0, 0);
-      var tomado = s.aulas.some(function (a) { return a.dia === k && a.h === h && (a.status === "pendente" || a.status === "confirmada" || a.status === "feita"); });
+      var tomado = s.aulas.some(function (a) { return a.dia === k && a.h === h && (a.status === "pendente" || a.status === "confirmada" || a.status === "feita"); }) ||
+        (s.fechados || []).some(function (f) { return f.dia === k && f.h === h; });
       return { h: h, livre: q >= limite && !tomado, cedo: q < limite };
     });
   }
@@ -205,6 +206,28 @@ window.VOLANTE = {
     linhas.push("", "Se precisar desmarcar, me avisa com " + V.cancelaAteHoras + " horas de antecedência e a aula não sai do pacote.");
     return linhas.join("\n");
   }
+  // Remarcação: a Lu não pode no horário pedido. Vai com 3 horários livres e o link para o aluno escolher.
+  function livresPerto(s, k, quantos) {
+    var l = [];
+    // um horário por dia, para o aluno ter dias diferentes para escolher
+    for (var n = 0; n < 10 && l.length < (quantos || 3); n++) {
+      var d = somaDias(k, n); if (!aberto(d)) continue;
+      var x = horarios(s, d).filter(function (y) { return y.livre; })[0];
+      if (x) l.push(diaCurto(d) + " às " + hora(x.h));
+    }
+    return l;
+  }
+  function msgRemarcar(s, aula, link) {
+    var a = aluno(s, aula.aluno), sug = livresPerto(s, aula.dia, 3);
+    return ["Oi, " + primeiro(a.nome) + "! Aqui é a " + V.instrutora + ". " + quandoTexto(aula).replace(/^./, function (c) { return c.toUpperCase(); }) + " não vai dar para mim, desculpa.",
+      "", sug.length ? "Tenho estes horários livres:\n" + sug.join("\n") : "Esta semana está cheia, mas a próxima já tem horário.",
+      "", "Escolha o que fica melhor por este link, seus dados já estão lá:", link,
+      "", "Seu pacote continua o mesmo."].join("\n");
+  }
+  function msgCobranca(s, id) {
+    var a = aluno(s, id), sd = saldo(s, id);
+    return "Oi, " + primeiro(a.nome) + "! Aqui é a " + V.instrutora + ". Passando para lembrar da segunda parte do seu pacote: " + real(sd.aReceber) + ". Pode ser por Pix, a chave é a de sempre. Obrigada!";
+  }
   function msgLembrete(s, aula) {
     var a = aluno(s, aula.aluno);
     return "Oi, " + primeiro(a.nome) + "! Lembrete da sua aula amanhã às " + hora(aula.h) + ", no " + aula.bairro + ". Até lá!";
@@ -216,6 +239,6 @@ window.VOLANTE = {
     agora: agora, chave: chave, deChave: deChave, hojeChave: hojeChave, somaDias: somaDias, aberto: aberto, horasDoDia: horasDoDia,
     diaLongo: diaLongo, diaCurto: diaCurto, quandoTexto: quandoTexto,
     estado: estado, salvar: salvar, zerar: zerar, aluno: aluno, aulasDo: aulasDo, pagoDo: pagoDo, saldo: saldo, horarios: horarios,
-    linhaWhats: linhaWhats, foneBonito: foneBonito, novoId: novoId, msgConfirmacao: msgConfirmacao, msgLembrete: msgLembrete
+    linhaWhats: linhaWhats, foneBonito: foneBonito, novoId: novoId, msgConfirmacao: msgConfirmacao, msgLembrete: msgLembrete, livresPerto: livresPerto, msgRemarcar: msgRemarcar, msgCobranca: msgCobranca
   };
 })();
