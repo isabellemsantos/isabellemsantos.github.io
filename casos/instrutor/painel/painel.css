@@ -1,4 +1,4 @@
-/* Volante Calmo (fictício): painel da Lu. Pensado primeiro pro celular, entre uma aula e outra. */
+/* Volante Calmo (fictício): painel da Lu. Pensado primeiro para o celular, entre uma aula e outra. */
 .painel-app{background:var(--fundo);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media (min-width:760px){.painel-app{padding-bottom:0}}
 .conceito{gap:6px 18px}
@@ -167,3 +167,24 @@
 @media (min-width:760px){.p-abas{max-width:none;padding:8px max(var(--gut),calc((100% - 1120px)/2))}}
 @media (max-width:759.98px){.aviso-flutua{left:16px;right:16px;transform:none;max-width:none;justify-content:space-between}}
 @media (min-width:760px){.aviso-flutua{width:max-content;max-width:560px}}
+/* remarcação, fechado, melhoria e prévia do WhatsApp (14/12) */
+.selo--fechado{background:#E7E5DE;color:var(--tinta-2)}
+.selo--espera{background:#E6ECF7;color:#22385F}
+.linha--fechado{opacity:.85}
+.ped__remarca{margin:6px 0 10px;font-size:14px;font-weight:700;color:#22385F;background:#E6ECF7;border-radius:8px;padding:6px 10px;width:max-content;max-width:100%}
+.remarcar{margin-top:14px;padding:16px;border-radius:14px;background:var(--fundo);border:1px solid var(--linha)}
+.remarcar__t{font-weight:700;font-size:15px}
+.remarcar__msg{margin:10px 0 12px;padding:12px 14px;border-radius:12px 12px 12px 4px;background:#DCF8C6;color:#16201D;font:15px/1.45 var(--texto);white-space:pre-wrap;overflow-wrap:anywhere}
+.remarcar__caixa{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:12px}
+.remarcar__caixa input{width:20px;height:20px;margin-top:2px;accent-color:var(--verde)}
+.remarcacoes{margin-top:18px}
+.lista-curta em.selo{font-style:normal;white-space:nowrap}
+.melhoria{margin-bottom:16px;background:var(--amarelo-claro);border-color:#EED9A0}
+.melhoria__t{font:750 20px/1.2 var(--display);margin:6px 0 6px}
+.melhoria p{color:var(--tinta);max-width:62ch}
+.melhoria__por{margin-top:8px;font-size:14px;color:var(--tinta-2)!important}
+.zap-prev{position:fixed;inset:0;z-index:90;display:grid;place-items:end center;padding:16px;background:rgba(10,22,18,.45)}
+.zap-prev__caixa{width:min(100%,460px);padding:16px;border-radius:18px;background:#EFEAE2;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.zap-prev__cab{font-size:14px;color:var(--tinta-2)}
+.zap-prev__msg{margin:10px 0;padding:12px 14px;border-radius:12px 12px 4px 12px;background:#DCF8C6;white-space:pre-wrap;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.zap-prev__nota{font-size:13px;color:var(--tinta-2);margin-bottom:12px}

@@ -13,13 +13,25 @@
 
   var q = new URLSearchParams(location.search);
   var modoAluno = q.get("aluno") === "demo";   // aluno de exemplo: Bruno, pacote de 10
-  var ALUNO = "bruno";
+  var ALUNO = "ana";
+  var remarca = q.get("r"), velha = null;
   var S = VC.estado();
   var passos = modoAluno ? [3] : [1, 2, 3, 4];
   var i = 0, tentou = {};
   var P = { tipo: "", licenca: "", pacote: "", carro: "lu", dia: "", h: null, bairro: "", foco: [] };
 
   if (["avulsa", "p5", "p10"].indexOf(q.get("pacote")) > -1) P.pacote = q.get("pacote");
+  if (q.get("carro") === "seu") P.carro = "seu";
+
+  // Remarcação: o aluno chega pelo link da mensagem da Lu e só escolhe outro dia.
+  if (remarca) {
+    velha = S.aulas.filter(function (x) { return x.id === remarca; })[0] || null;
+    if (velha) {
+      var av = VC.aluno(S, velha.aluno);
+      P.tipo = av.tipo; P.licenca = "sim"; P.pacote = av.pacote; P.carro = av.carro; P.bairro = velha.bairro; P.foco = (velha.foco || []).slice();
+      passos = [3, 4];
+    } else remarca = null;
+  }
 
   // ---------- passo 2: carro e pacotes ----------
   function desenharPacotes() {
@@ -29,7 +41,7 @@
     $("#carro-ajuda").textContent = V.carros[P.carro].desc;
     $("#pacotes").innerHTML = V.pacotes.map(function (p) {
       var v = p.preco[P.carro], por = p.aulas > 1 ? real(Math.round(v / p.aulas)) + " por aula" : "paga no dia";
-      var sub = p.id === "avulsa" ? "Pra treinar um ponto ou conhecer a Lu" : p.id === "p5" ? "O mínimo da regra mais três horas" : "Pra quem nunca dirigiu ou quer perder o medo";
+      var sub = p.id === "avulsa" ? "Para treinar um ponto ou conhecer a Lu" : p.id === "p5" ? "O mínimo da regra mais três horas" : "Para quem nunca dirigiu ou quer perder o medo";
       return '<label><input type="radio" name="pacote" value="' + p.id + '"' + (P.pacote === p.id ? " checked" : "") + "><span><b>" + esc(p.nome) + "</b><i>" + esc(sub) + "</i><strong>" + real(v) + "<small>" + por + "</small></strong></span></label>";
     }).join("");
   }
@@ -88,18 +100,19 @@
     $("#pacote-aluno").innerHTML =
       '<p class="pacote-aluno__t" id="t-pacote-aluno">Oi, ' + esc(VC.primeiro(a.nome)) + ". Faltam " + sd.restam + " de " + sd.total + " aulas.</p>" +
       "<p>" + esc(p.nome) + ", " + esc(V.carros[a.carro].nome.replace(/^N/, "n")) + ".</p>" +
-      '<div class="contador" role="img" aria-label="' + sd.feitas + " feitas, " + sd.marcadas + " marcadas, " + sd.restam + ' pra marcar">' + cont + "</div>" +
-      '<p class="legenda"><span class="l-feita">' + (sd.feitas + sd.faltas) + ' feitas</span><span class="l-marcada">' + sd.marcadas + " marcada" + (sd.marcadas === 1 ? "" : "s") + "</span><span>" + sd.restam + " pra marcar</span></p>" +
+      '<div class="contador" role="img" aria-label="' + sd.feitas + " feitas, " + sd.marcadas + " marcadas, " + sd.restam + ' para marcar">' + cont + "</div>" +
+      '<p class="legenda"><span class="l-feita">' + (sd.feitas + sd.faltas) + ' feitas</span><span class="l-marcada">' + sd.marcadas + " marcada" + (sd.marcadas === 1 ? "" : "s") + "</span><span>" + sd.restam + " para marcar</span></p>" +
+      '<p class="pacote-aluno__pag">' + (sd.aReceber ? "Pago " + real(a.valor - sd.aReceber) + " de " + real(a.valor) + ". Falta <b>" + real(sd.aReceber) + "</b>, por Pix, combinado com a Lu." : "Pacote pago.") + "</p>" +
       (prox ? '<p class="pacote-aluno__prox">Próxima: <b>' + esc(VC.quandoTexto(prox)) + "</b>, no " + esc(prox.bairro) + (prox.status === "pendente" ? " (esperando a Lu confirmar)" : "") + ".</p>" : "") +
-      '<button type="button" class="sair-aluno" id="sair-aluno">Não sou o Bruno, quero marcar do começo</button>';
+      '<button type="button" class="sair-aluno" id="sair-aluno">Não sou ' + (a.nome.indexOf("Ana") === 0 ? "a " : "o ") + esc(VC.primeiro(a.nome)) + ', quero marcar do começo</button>';
     $("#pacote-aluno").hidden = false;
     $("#t-agenda").innerHTML = "Marcar a próxima aula <em>do seu pacote.</em>";
     $("#agenda-lead").textContent = "Aluno de exemplo da demonstração. No site de verdade, o aluno entra pelo link que a Lu manda no WhatsApp.";
     $("#cab-passos").hidden = true;
-    $(".lateral__nota").textContent = "A aula já está paga no pacote. Desmarcou com " + V.cancelaAteHoras + " horas de antecedência, ela volta pro pacote.";
+    $(".lateral__nota").textContent = "A aula já está paga no pacote. Desmarcou com " + V.cancelaAteHoras + " horas de antecedência, ela volta para o pacote.";
     if (!sd.restam) {
       $("#form").hidden = true;
-      $("#pacote-aluno").insertAdjacentHTML("beforeend", '<p class="pacote-aluno__prox">As aulas do pacote já estão todas marcadas. Pra comprar mais, <a href="agendar.html" style="color:#fff;font-weight:700">comece um pacote novo</a>.</p>');
+      $("#pacote-aluno").insertAdjacentHTML("beforeend", '<p class="pacote-aluno__prox">As aulas do pacote já estão todas marcadas. Para comprar mais, <a class="link-claro" href="agendar.html">comece um pacote novo</a>.</p>');
     }
   }
 
@@ -107,7 +120,7 @@
   function preco() { return P.pacote ? VC.precoPacote(P.pacote, P.carro) : 0; }
   function linhas() {
     var L = [], p = VC.pacote(P.pacote);
-    if (!modoAluno && P.tipo) L.push(["Pra quê", P.tipo === "primeira" ? "Primeira habilitação" : "Já tenho CNH"]);
+    if (!modoAluno && P.tipo) L.push(["Para quê", P.tipo === "primeira" ? "Primeira habilitação" : "Já tenho CNH"]);
     if (p) L.push(["Aulas", modoAluno ? "Aula " + (VC.saldo(S, ALUNO).total - VC.saldo(S, ALUNO).restam + 1) + " de " + p.aulas + " do pacote" : p.nome]);
     if (P.pacote) L.push(["Carro", V.carros[P.carro].nome]);
     if (P.dia) L.push(["Quando", VC.diaLongo(P.dia) + (P.h != null ? ", às " + VC.hora(P.h) : "")]);
@@ -118,13 +131,13 @@
   function htmlFicha(titulo) {
     var L = linhas();
     return '<div class="ficha__cab">' + esc(titulo || "Pedido de aula") + "<small>" + (modoAluno ? "pacote" : "prévia") + "</small></div>" +
-      (L.length ? "<dl>" + L.map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("") + "</dl>" : '<p class="ficha__vazio">Comece dizendo pra que é a aula. O pedido vai se montando aqui.</p>') +
+      (L.length ? "<dl>" + L.map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("") + "</dl>" : '<p class="ficha__vazio">Comece dizendo para que é a aula. O pedido vai se montando aqui.</p>') +
       (modoAluno ? '<div class="ficha__total"><small>Valor</small><b>já no pacote</b></div>' : '<div class="ficha__total"><small>Valor</small><b>' + (P.pacote ? real(preco()) : "…") + "</b></div>");
   }
   function atualizar() {
     $("#valor").textContent = modoAluno ? "já no pacote" : P.pacote ? real(preco()) + (VC.pacote(P.pacote).aulas > 1 ? " · " + VC.pacote(P.pacote).aulas + " aulas" : "") : "escolha as aulas";
     $("#ficha-lado").innerHTML = htmlFicha();
-    if (passos[i] === 4) $("#ficha-4").innerHTML = htmlFicha() + '<div style="padding:4px 20px 12px"><button type="button" class="ficha__editar" data-ir="1">Mudar as aulas</button> · <button type="button" class="ficha__editar" data-ir="2">Mudar o dia</button></div>';
+    if (passos[i] === 4) $("#ficha-4").innerHTML = htmlFicha() + '<div class="ficha__mudar"><button type="button" class="ficha__editar" data-ir="1">Mudar as aulas</button> · <button type="button" class="ficha__editar" data-ir="2">Mudar o dia</button></div>';
     $("#licenca-box").hidden = P.tipo !== "primeira";
     $("#sem-licenca").hidden = !(P.tipo === "primeira" && P.licenca === "nao");
   }
@@ -138,11 +151,11 @@
   function digitos() { return $("#whats").value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, ""); }
   function msgWhats() {
     var d = digitos();
-    if (!d) return "Diga seu WhatsApp pra Lu confirmar a aula.";
+    if (!d) return "Diga seu WhatsApp para Lu confirmar a aula.";
     if (d.length < 10 || d.length > 11) return "Confira o número: DDD e mais 8 ou 9 dígitos.";
     return "";
   }
-  function msgNome() { return $("#nome").value.trim().length >= 2 ? "" : "Diga seu nome pra Lu saber com quem fala."; }
+  function msgNome() { return $("#nome").value.trim().length >= 2 ? "" : "Diga seu nome para Lu saber com quem fala."; }
   function checar(n) {
     var ok = true;
     if (n === 1) {
@@ -161,7 +174,7 @@
     if (n === 4) {
       ok = erro("nome-erro", msgNome(), $("#nome"));
       ok = erro("whats-erro", msgWhats(), $("#whats")) && ok;
-      ok = erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política pra pedir a aula.") && ok;
+      ok = erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política para pedir a aula.") && ok;
     }
     if (!ok) {
       var p = $(".etapa.ativa .erro:not(:empty)");
@@ -192,6 +205,7 @@
     if (scrollY > topo) scrollTo({ top: topo, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
+  var fichaTexto = "";
   function codigo() { return "VC-" + Math.random().toString(36).slice(2, 6).toUpperCase(); }
 
   function pedir() {
@@ -205,18 +219,25 @@
     var id, n = 1;
     if (modoAluno) {
       id = ALUNO; var sd = VC.saldo(S, ALUNO); n = sd.total - sd.restam + 1;
+    } else if (remarca) {
+      id = velha.aluno; n = velha.n || 1;
     } else {
       id = VC.novoId();
       S.alunos.push({ id: id, nome: $("#nome").value.trim().replace(/\s+/g, " "), whats: digitos(), tipo: P.tipo, pacote: P.pacote, carro: P.carro, bairro: P.bairro,
         total: VC.pacote(P.pacote).aulas, valor: preco(), desde: VC.hojeChave(), novo: true, doSite: true });
     }
     var aula = { id: id + "-" + Date.now().toString(36), aluno: id, dia: P.dia, h: P.h, status: "pendente", n: n, foco: P.foco.slice(), bairro: P.bairro, criado: Date.now(), doSite: true };
+    if (remarca) aula.remarcaDe = remarca;
     S.aulas.push(aula);
     var salvou = VC.salvar(S);
     var a = VC.aluno(S, id);
     $("#feito-txt").textContent = "Pedido " + codigo() + ". O horário de " + VC.quandoTexto(aula) +
-      " fica guardado pra você até a Lu responder. A confirmação chega no WhatsApp " + (modoAluno ? "que ela já tem." : VC.foneBonito(a.whats) + ".");
+      " fica guardado para você até a Lu responder. A confirmação chega no WhatsApp " + (modoAluno ? "que ela já tem." : VC.foneBonito(a.whats) + ".");
     $("#ficha-feito").innerHTML = htmlFicha("Pedido de " + VC.primeiro(a.nome));
+    var cod = $("#feito-txt").textContent.match(/VC-\w+/);
+    fichaTexto = ["Pedido de aula " + (cod ? cod[0] : "") + (remarca ? " (remarcação)" : ""), ""].concat(linhas().map(function (l) { return l[0] + ": " + l[1]; }))
+      .concat(["Nome: " + a.nome, "WhatsApp: " + VC.foneBonito(a.whats)]).join("\n");
+    $("#zap-texto").textContent = fichaTexto;
     if (!salvou) $(".feito__demo").innerHTML = "<b>Isto é uma demonstração.</b> Nada foi enviado, e este navegador não deixou guardar o pedido, então ele não vai aparecer no painel.";
     $("#form").hidden = true; $("#pacote-aluno").hidden = true; $(".agenda__cab").hidden = true; $(".lateral").hidden = true;
     var f = $("#feito"); f.hidden = false; f.focus({ preventScroll: true });
@@ -226,6 +247,13 @@
   document.addEventListener("DOMContentLoaded", function () {
     var form = $("#form");
     if (modoAluno) desenharPacoteAluno();
+    if (remarca) {
+      var ar = VC.aluno(S, velha.aluno);
+      $("#t-agenda").innerHTML = "Escolha outro horário. <em>O pacote continua o mesmo.</em>";
+      $("#agenda-lead").textContent = VC.quandoTexto(velha).replace(/^./, function (c) { return c.toUpperCase(); }) + " não deu para a Lu. Escolha outro dia e horário; seus dados já estão aqui.";
+      $("#nome").value = ar.nome; $("#whats").value = VC.foneBonito(ar.whats);
+      $("#aceite").checked = true;
+    }
     montarFixos();
     ir(0);
 
@@ -254,7 +282,7 @@
       if (b) ir(passos.indexOf(+b.getAttribute("data-ir") === 1 ? 2 : 3), true);
     });
     $("#perguntar").addEventListener("click", function () {
-      var t = "Oi, Lu! Vim pelo site do " + V.marca + ". Ainda não tenho a Licença de Aprendizagem. Posso já deixar as aulas combinadas pra depois da prova teórica?";
+      var t = "Oi, Lu! Vim pelo site do " + V.marca + ". Ainda não tenho a Licença de Aprendizagem. Posso já deixar as aulas combinadas para depois da prova teórica?";
       window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
     });
     $("#seguir").addEventListener("click", function () { tentou[passos[i]] = true; if (checar(passos[i])) ir(i + 1); });
@@ -263,6 +291,13 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); });
     form.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox" && e.target.type !== "radio") { e.preventDefault(); (i < passos.length - 1 ? $("#seguir") : $("#pedir")).click(); }
+    });
+    $("#mandar-ficha").addEventListener("click", function () {
+      var emb = document.documentElement.classList.contains("embutido");
+      $("#zap-previa").hidden = false;
+      if (!emb) window.open("https://wa.me/?text=" + encodeURIComponent(fichaTexto), "_blank", "noopener");
+      $("#mandar-ficha").textContent = "Ficha enviada para a Lu";
+      $("#mandar-ficha").disabled = true;
     });
     var sair = $("#sair-aluno");
     if (sair) sair.addEventListener("click", function () { location.href = "agendar.html"; });
