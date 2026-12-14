@@ -1,7 +1,8 @@
 /* =========================================================
    RABO ABANANDO (fictício): agendamento de banho e tosa.
-   Pra um cliente novo, troque só o bloco RABO.
-   Nada fica guardado: a ficha sai do celular do tutor direto pro WhatsApp.
+   Para um cliente novo, troque só o bloco RABO.
+   Nada fica guardado: a ficha sai do celular do tutor direto para o WhatsApp.
+   Aceita ?porte=p|m|g|gg|gato e ?bairro=Nome vindos da régua, da galeria e do cartão do bairro.
    ========================================================= */
 var RABO = {
   nome: "Rabo Abanando",
@@ -124,14 +125,16 @@ var RABO = {
   // ---------- passo 3: dia, horário e leva e traz ----------
   function desenharHorarios() {
     var d = lerData($("#data").value), box = $("#horario"), atual = ($('input[name="horario"]:checked') || {}).value;
-    if (!d || !C.horarios[d.getDay()]) { box.innerHTML = '<p class="ajuda" style="margin:0">Escolha o dia pra ver os horários.</p>'; return; }
+    if (!d || !C.horarios[d.getDay()]) { box.innerHTML = '<p class="ajuda">Escolha o dia para ver os horários.</p>'; return; }
     var lista = C.horarios[d.getDay()];
     if (temGato()) lista = lista.filter(function (h) { return C.gatos.horarios.indexOf(h) >= 0; });
     box.innerHTML = lista.map(function (h) { return '<label><input type="radio" name="horario" value="' + h + '"' + (h === atual ? " checked" : "") + "><span>" + h + "</span></label>"; }).join("");
   }
   function montarFixos() {
-    $("#modo").innerHTML = radios("modo", [{ id: "eu", t: "Eu levo e busco" }, { id: "leva", t: "Quero leva e traz" }], "", function (x) { return x.t + (x.id === "leva" ? " <small>+ " + real(C.levaTraz.preco) + "</small>" : ""); });
+    var mAtual = ($('input[name="modo"]:checked') || {}).value || "", bAtual = $("#bairro").value;
+    $("#modo").innerHTML = radios("modo", [{ id: "eu", t: "Eu levo e busco" }, { id: "leva", t: "Quero leva e traz" }], mAtual, function (x) { return x.t + (x.id === "leva" ? " <small>+ " + real(C.levaTraz.preco) + "</small>" : ""); });
     $("#bairro").innerHTML = '<option value="">Escolha o bairro</option>' + C.levaTraz.bairros.map(function (b) { return "<option>" + esc(b) + "</option>"; }).join("") + '<option value="outro">Outro bairro</option>';
+    $("#bairro").value = bAtual;
     $("#data").min = iso(hoje());
     $("#data-ajuda").textContent = temGato() ? "Com gato no pedido: terça ou quinta, de manhã." : "De terça a sábado. Domingo e segunda a casa fecha.";
   }
@@ -171,7 +174,7 @@ var RABO = {
       if (p.saber.length) t.push("Bom saber: " + p.saber.join(", ").toLowerCase());
       L.push([p.nome || "Pet " + (i + 1), t.join("\n")]);
     });
-    if (g.data) L.push(["Dia", dataBonita(g.data) + (g.horario ? ", às " + g.horario : "") + (emCimaDaHora(g.data) ? " (pra hoje: confirmar a vaga)" : "")]);
+    if (g.data) L.push(["Dia", dataBonita(g.data) + (g.horario ? ", às " + g.horario : "") + (emCimaDaHora(g.data) ? " (para hoje: confirmar a vaga)" : "")]);
     if (g.modo) L.push(["Leva e traz", g.modo === "leva" ? (g.bairro ? (g.bairro === "outro" ? "sim, outro bairro (confirmar se atende)" : "sim, bairro " + g.bairro) : "sim") : "não, eu levo e busco"]);
     return L;
   }
@@ -237,7 +240,7 @@ var RABO = {
       if (g.data && !g.horario && !$("#data-erro").textContent) ok = erro("horario-erro", "Escolha o horário de entrada.") && ok;
       if (g.modo === "leva") ok = erro("bairro-erro", g.bairro ? "" : "Escolha o bairro.", $("#bairro")) && ok;
     }
-    if (n === 4) ok = erro("nome-erro", g.nome ? "" : "Diga seu nome pra gente saber com quem fala.", $("#nome")) & erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política pra mandar.");
+    if (n === 4) ok = erro("nome-erro", g.nome ? "" : "Diga seu nome para a gente saber com quem fala.", $("#nome")) & erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política para mandar.");
     if (!ok) {
       var p = $(".etapa.ativa .erro:not(:empty)");
       if (p) { var alvo = p.closest(".grupo, .aceite"); var f = alvo && $("input:not([disabled]), select", alvo); if (f) f.focus(); p.scrollIntoView({ block: "center", behavior: "smooth" }); }
@@ -267,7 +270,15 @@ var RABO = {
 
   document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.classList.add("js");
-    desenharPets(); montarFixos(); ir(1);
+    var q = new URLSearchParams(location.search), qp = q.get("porte"), qb = q.get("bairro");
+    if (qp === "gato") pets[0].especie = "gato";
+    else if (C.portes.some(function (x) { return x.id === qp; })) { pets[0].especie = "cao"; pets[0].porte = qp; }
+    desenharPets(); montarFixos();
+    if (qb && C.levaTraz.bairros.indexOf(qb) >= 0) {
+      var mLeva = $('input[name="modo"][value="leva"]'); if (mLeva) mLeva.checked = true;
+      $("#bairro").value = qb;
+    }
+    ir(1);
     var form = $("#form");
 
     form.addEventListener("input", function (e) {
@@ -279,7 +290,7 @@ var RABO = {
     form.addEventListener("focusout", function (e) {
       var i = petDe(e.target);
       if (i >= 0 && e.target.getAttribute("data-campo") === "nome" && tentou[1]) erro("p" + i + "-nome-erro", pets[i].nome ? "" : "Diga o nome do pet.", e.target);
-      if (e.target.id === "nome" && tentou[4]) erro("nome-erro", e.target.value.trim() ? "" : "Diga seu nome pra gente saber com quem fala.", e.target);
+      if (e.target.id === "nome" && tentou[4]) erro("nome-erro", e.target.value.trim() ? "" : "Diga seu nome para a gente saber com quem fala.", e.target);
     });
     form.addEventListener("change", function (e) {
       var el = e.target, i = petDe(el), nm = el.name || "";
@@ -321,7 +332,7 @@ var RABO = {
     });
     $("#consultar").addEventListener("click", function () {
       var num = String(C.whatsapp || "").replace(/\D/g, "");
-      var t = "Oi! Vim pelo site do " + C.nome + ". Queria saber se ainda tem vaga pra banho hoje" + (pets[0] && pets[0].nome ? " pro " + pets[0].nome : "") + ".";
+      var t = "Oi! Vim pelo site do " + C.nome + ". Queria saber se ainda tem vaga para banho hoje" + (pets[0] && pets[0].nome ? " para o " + pets[0].nome : "") + ".";
       window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(t), "_blank", "noopener");
     });
     $("#seguir").addEventListener("click", function () { tentou[etapa] = true; if (checar(etapa)) ir(etapa + 1); });

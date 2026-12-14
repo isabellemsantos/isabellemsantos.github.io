@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Site com agendamento para pequenos negócios: estudo de caso Rabo Abanando (projeto conceito) · Isa Mendonça</title>
-<meta name="description" content="Estudo de caso do plano Site + formulário: um banho e tosa com site de cinco páginas e agendamento que chega pronto no WhatsApp. Projeto conceito de Isa Mendonça.">
+<title>Site com agendamento para banho e tosa: estudo de caso Rabo Abanando (exemplo fictício) · Isa Mendonça</title>
+<meta name="description" content="Estudo de caso do plano Site + formulário: um banho e tosa de bairro ganha um site de cinco páginas com preço por porte, leva e traz por bairro e agendamento de até três pets que chega pronto no WhatsApp. Exemplo fictício de Isa Mendonça.">
 <link rel="canonical" href="https://isabellemsantos.github.io/casos/banho-e-tosa/">
+<meta name="theme-color" content="#EEF3FF">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://isabellemsantos.github.io/casos/banho-e-tosa/">
-<meta name="theme-color" content="#F8F6F1">
-<meta property="og:title" content="Rabo Abanando: três pets, uma mensagem só">
-<meta property="og:description" content="Estudo de caso do portfólio de Isa Mendonça. Negócio, preços e horários fictícios.">
-<meta property="og:image" content="https://isabellemsantos.github.io/casos/banho-e-tosa/share.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rabo Abanando: três pets, um gato no meio e um pedido só">
+<meta property="og:description" content="Estudo de caso do plano 4, Site + formulário. Negócio, equipe, avaliações e preços fictícios.">
+<meta property="og:image" content="https://isabellemsantos.github.io/casos/banho-e-tosa/share.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/estudo.css">
 <link rel="stylesheet" href="estudo-rabo.css">
 <script src="../../assets/js/js.js"></script>
 </head>
-<body class="marca-rabo">
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
+<!-- ================= Moldura da Isa (manual da marca v3) ================= -->
+<header class="isa-topo">
   <div class="wrap">
-    <a class="voltar" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Isa Mendonça</a>
-    <small><span class="longo">Estudo de caso · </span>projeto conceito</small>
+    <a class="isa-logo" href="../../"><img src="../../assets/img/marca/assinatura.svg" width="514" height="196" alt="Isa Mendonça, voltar ao início"></a>
+    <span class="isa-topo__rotulo">Estudo de caso<span class="longo"> · exemplo fictício</span></span>
+    <a class="isa-btn isa-btn--rosa isa-topo__cta" href="../../diagnostico/?caso=banho-e-tosa">Diagnóstico grátis</a>
   </div>
 </header>
 
 <nav class="escada" aria-label="Planos e estudos de caso">
   <div class="wrap">
-    <p class="escada__cab"><span><b>6 planos, um estudo de caso pra cada.</b> Este é o plano 4.</span><a href="../oficina/"><span class="longo">Quer organizar o negócio por dentro? Veja o&nbsp;</span>Painel de gestão</a></p>
+    <p class="escada__cab"><b>6 planos, um estudo de caso para cada.</b> Este é o plano 4.</p>
     <ol>
       <li><a href="../esmalteria/"><small>Primeiro passo · 1</small><b>WhatsApp organizado</b></a></li>
       <li><a href="../confeitaria/"><small>Primeiro passo · 2</small><b>Formulário</b></a></li>
@@ -45,248 +48,255 @@
   </div>
 </nav>
 
-<main id="conteudo">
+<!-- ================= Rabo Abanando (branco, azul e amarelo) ================= -->
+<main id="conteudo" class="rabo">
 
   <section class="abre" aria-labelledby="t-abre">
-    <div class="wrap">
-      <div class="abre__grade">
-        <div>
-          <div class="marca-linha" data-entra>
-            <span class="rabo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 5-4 6-8s3-7 8-8c-1 3-2 5-4 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><b>Rabo Abanando</b><span>Banho e tosa · Água Verde, Curitiba</span></div>
-          </div>
-          <h1 id="t-abre" data-entra="2">Três pets, um gato no meio, <em>e uma mensagem só.</em></h1>
-          <p class="abre__lead" data-entra="3">Um site de cinco páginas com o agendamento dentro. O tutor vê o preço pelo porte, escolhe o serviço de cada pet, o horário e o leva e traz, e a ficha chega pronta no WhatsApp do banho e tosa. No celular, no tablet e no computador.</p>
-          <div class="acoes" data-entra="3">
-            <a class="btn btn--marca" href="#site">Testar o site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="btn btn--linha" href="#investimento">Ver o investimento</a>
-          </div>
+    <div class="wrap abre__grade">
+      <div>
+        <div class="marca" data-sobe>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FFD23F"/><ellipse cx="20" cy="25" rx="7.5" ry="6.5" fill="#0A2263"/><circle cx="11" cy="17" r="3.2" fill="#0A2263"/><circle cx="16.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="23.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="29" cy="17" r="3.2" fill="#0A2263"/></svg>
+          <div><b>Rabo Abanando</b><span>Banho e tosa · Água Verde, Curitiba</span></div>
         </div>
-        <div class="comp" data-entra="2">
-          <div class="comp__janela"><i aria-hidden="true"></i><img src="img/form.webp" width="1600" height="1000" alt="Agendamento do Rabo Abanando no computador: à esquerda, o serviço de cada pet com o preço; à direita, a ficha se montando com dois pets e o valor estimado."></div>
-          <div class="comp__fone"><img src="img/fone-pets.webp" width="780" height="1688" alt="O agendamento no celular, no primeiro passo, com dois pets no mesmo pedido: a Mel, um cachorro, e a Nina, uma gata."></div>
+        <h1 id="t-abre">Três pets, um gato no meio <em>e um pedido só.</em></h1>
+        <p class="abre__lead" data-sobe>Em doze dias úteis, o Rabo Abanando ganhou um site de cinco páginas com o agendamento dentro. O tutor vê o preço pelo porte, confere se o bairro tem leva e traz e manda a ficha pronta no WhatsApp da casa.</p>
+        <div class="acoes" data-sobe>
+          <a class="btn btn--marca" href="#simulacao">Usar o site aqui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
+          <a class="btn btn--linha" href="site/">Abrir o site</a>
         </div>
       </div>
+      <div class="comp" data-sobe>
+        <div class="comp__pc"><img src="img/tela-pc.webp" width="1200" height="750" alt="Início do site do Rabo Abanando no computador: o título “Banho marcado sem esperar resposta” sobre o vídeo da tosa e, ao lado, o cartão “Seu bairro tem leva e traz?”." fetchpriority="high"></div>
+        <div class="comp__cel"><img src="img/tela-cel.webp" width="600" height="1299" alt="O mesmo início no celular, com o vídeo em cima e os botões Agendar banho e Ver preços por porte abaixo do título."></div>
+      </div>
+    </div>
+    <div class="wrap">
       <dl class="ficha">
         <div><dt>Negócio</dt><dd>Rabo Abanando<small>Fictício, banho e tosa de bairro</small></dd></div>
-        <div><dt>Plano</dt><dd>Site + formulário<small>5 páginas e agendamento no WhatsApp</small></dd></div>
-        <div><dt>Prazo</dt><dd>12 dias úteis</dd></div>
-        <div><dt>Investimento</dt><dd>A partir de R$ 2.990<small>+ R$ 179/mês de Acompanhamento</small></dd></div>
+        <div><dt>Plano</dt><dd>4 · Site + formulário<small>Presença on-line</small></dd></div>
+        <div><dt>Prazo</dt><dd>12 dias úteis<small>Da conversa ao site no Google</small></dd></div>
+        <div><dt>Entrega</dt><dd>Site de 5 páginas<small>Com agendamento de até 3 pets e ficha no WhatsApp</small></dd></div>
       </dl>
     </div>
   </section>
 
   <nav class="capitulos" aria-label="Capítulos do estudo de caso">
     <ol>
-      <li><a href="#site">O site</a></li>
+      <li><a href="#negocio">O negócio</a></li>
       <li><a href="#problema">O problema</a></li>
-      <li><a href="#numeros">Os números</a></li>
+      <li><a href="#simulacao">O site</a></li>
       <li><a href="#decisoes">As decisões</a></li>
-      <li><a href="#entrega">O que entra</a></li>
-      <li><a href="#investimento">Investimento</a></li>
+      <li><a href="#dias">Os 12 dias</a></li>
+      <li><a href="#conta">A conta</a></li>
+      <li><a href="#depois">Para depois</a></li>
     </ol>
   </nav>
 
-  <section class="cap" id="site" aria-labelledby="t-site">
-    <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-site">Agende um banho <em>de mentira</em></h2>
-        <p><span class="so-largo">O site no computador e o agendamento no celular. Navegue pelas páginas, marque dois pets e veja a ficha que chega pro banho e tosa.</span><span class="so-estreito">Abra em tela cheia, marque dois pets e veja a ficha que chega pro banho e tosa.</span></p>
+  <section class="cap" id="negocio" aria-labelledby="t-negocio">
+    <div class="wrap negocio">
+      <h2 id="t-negocio" class="titulo">Duas banhistas, uma tosadora <em>e muita família com mais de um pet.</em></h2>
+      <div class="negocio__texto" data-sobe>
+        <p>O Rabo Abanando é um banho e tosa de bairro no Água Verde, em Curitiba. Atende com hora marcada, de terça a sábado, e reserva as manhãs de terça e quinta só para gatos, sem latido nem secador de cachorro ligado por perto.</p>
+        <p>Boa parte dos clientes são famílias da vizinhança com dois ou três bichos, às vezes cachorro e gato na mesma casa. Muitos usam o leva e traz, que busca e devolve o pet em cinco bairros. Antes do site, a casa tinha o Instagram, o WhatsApp no celular da recepção e a tabela de preços impressa no balcão.</p>
       </div>
-      <p class="lados__dica"><span><b>Dica:</b> coloque um cachorro e um gato no mesmo pedido.</span><span>Como o negócio não existe, o WhatsApp abre pra você escolher um contato.</span></p>
-      <div class="vitrine">
-        <div class="janela">
-          <div class="janela__barra" aria-hidden="true"><i></i><i></i><i></i><span>raboabanando.com.br</span></div>
-          <iframe src="site/" title="Site do Rabo Abanando no computador" loading="lazy"></iframe>
-        </div>
-        <div class="aparelho"><iframe src="site/agendar.html" title="Agendamento do Rabo Abanando no celular" loading="lazy"></iframe></div>
-      </div>
-      <div class="lados-movel">
-        <a href="site/"><img src="img/fone-site.webp" width="780" height="1688" alt="" loading="lazy"><b>Abrir o site em tela cheia</b><span>Navegue e agende um banho de mentira.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
+      <figure class="negocio__foto" data-sobe>
+        <img src="site/img/banho-900.webp" srcset="site/img/banho-900.webp 900w, site/img/banho-1600.webp 1600w" sizes="(min-width:1000px) 560px, 92vw" width="1600" height="1068" alt="Banhista de luvas lavando um cachorro na banheira do salão." loading="lazy">
+      </figure>
+      <dl class="fatos" data-sobe>
+        <div><dt>Horário</dt><dd>Terça a sábado</dd></div>
+        <div><dt>Serviços</dt><dd>4 por porte e 3 para gatos</dd></div>
+        <div><dt>Leva e traz</dt><dd>R$ 20 em 5 bairros</dd></div>
+        <div><dt>Antes</dt><dd>Preço só por mensagem</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="cap" id="problema" aria-labelledby="t-problema">
-    <div class="wrap cena">
-      <div class="cena__texto">
-        <h2 id="t-problema" class="sr">O problema</h2>
-        <p>Sábado, oito da manhã. A banhista está com um golden na mesa, e o celular vibra no bolso do avental.</p>
-        <p>Uma tutora quer saber quanto fica o banho do shih-tzu. Outro pergunta se dá pra buscar em casa. Um terceiro manda foto da gata e quer saber se pode levar junto com o cachorro. Responder é parar o banho. Não responder é perder o cliente pro pet shop da esquina.</p>
-        <p class="cena__virada">O problema não é o preço. É o preço depender do porte, do pelo e do serviço, e cada combinação virar uma conversa.</p>
-        <dl class="troca">
-          <div><dt>Hoje, pelo WhatsApp</dt><dd>Seis perguntas até marcar</dd></div>
-          <div><dt>Com o site</dt><dd>Uma ficha com tudo</dd></div>
-        </dl>
+    <div class="wrap problema">
+      <div class="problema__texto">
+        <h2 id="t-problema" class="titulo">Sábado, oito da manhã. Um golden na mesa <em>e o celular vibrando no avental.</em></h2>
+        <p data-sobe>Uma tutora queria saber quanto ficava o banho do shih-tzu. Outro perguntava se dava para buscar em casa. Um terceiro mandava foto da gata e queria levar junto com o cachorro. Responder era parar o banho. Não responder era perder o cliente.</p>
+        <p class="forte" data-sobe>O preço não era o problema. O problema era ele depender do porte, do pelo e do serviço, e cada combinação virar uma conversa.</p>
       </div>
-      <div class="zap" id="zap" aria-label="Exemplo de conversa no WhatsApp de um banho e tosa" role="img">
-        <div class="zap__cab"><i aria-hidden="true"></i><div>Tutor novo<small>online</small></div></div>
-        <p class="msg">Bom dia! Quanto é o banho?<time>08:04</time></p>
-        <p class="msg">É um shih-tzu, uns 7 kg<time>08:04</time></p>
-        <p class="msg">Ah, e tenho uma gata também, dá pra levar junto?<time>08:06</time></p>
-        <p class="msg msg--eu msg--tarde">Bom dia! Banho do shih-tzu é R$ 55. Gato a gente atende terça e quinta 😊<time>10:41</time></p>
-        <p class="msg">Ah, sábado não dá então. Obrigado<time>10:50</time></p>
+      <div class="zap" data-zap role="img" aria-label="Exemplo de conversa antes do site: às 8h04 a tutora pergunta o preço do banho do shih-tzu e se pode levar a gata junto, a resposta só sai às 10h41 dizendo que gato é só terça e quinta, e ela desiste do sábado.">
+        <div class="zap__cab"><i aria-hidden="true"></i><div>Tutora nova<small>online</small></div></div>
+        <p class="msg">Bom dia! Quanto é o banho? É um shih-tzu, uns 7 kg<time>08:04</time></p>
+        <p class="msg">E tenho uma gata, dá para levar junto?<time>08:06</time></p>
+        <p class="msg">Vocês buscam no Batel?<time>08:06</time></p>
+        <p class="msg msg--eu msg--tarde">Bom dia! Banho do shih-tzu é R$ 55. Gato a gente atende terça e quinta<time>10:41</time></p>
+        <p class="msg">Ah, sábado não dá então. Obrigada<time>10:50</time></p>
       </div>
     </div>
   </section>
 
-  <section class="cap" id="numeros" aria-labelledby="t-numeros">
+  <!-- Simulação: o site de verdade, dentro de um celular, de um tablet ou de um computador -->
+  <section class="cap sim" id="simulacao" aria-labelledby="t-sim">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-numeros">Por que o agendamento <em>termina no WhatsApp</em></h2>
-        <p>O tutor já conversa por lá, e o banho e tosa já trabalha por lá. O site responde o básico e entrega o pedido pronto no canal que os dois usam.</p>
+      <div class="cab">
+        <h2 id="t-sim" class="titulo">O site funcionando, <em>com o agendamento dentro.</em></h2>
+        <p>Este é o site inteiro, não uma imagem. Escolha a tela e use como um tutor: veja o preço do seu porte, confira o bairro e agende um banho de mentira.</p>
       </div>
-      <div class="dados">
-        <div class="dado">
-          <span class="dado__num">77<small>%</small></span>
-          <p>de quem usa WhatsApp no Brasil conversa com empresas pelo app.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
+      <div class="sim__grade">
+        <div class="sim__lado">
+          <div class="telas" role="group" aria-label="Tela do aparelho">
+            <button type="button" data-tela="cel" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Celular</button>
+            <button type="button" data-tela="tab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Tablet</button>
+            <button type="button" data-tela="pc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/></svg>Computador</button>
+          </div>
+          <ol class="testar">
+            <li><span><b>No início, toque no seu bairro.</b> O cartão responde na hora se tem leva e traz.</span></li>
+            <li><span><b>Na régua, troque o porte.</b> A tabela inteira muda o preço e o tempo. Toque em Gato para ver os dias dele.</span></li>
+            <li><span><b>Agende um cachorro e um gato no mesmo pedido.</b> Só aparecem terça e quinta de manhã, e a ficha sai pronta para o WhatsApp.</span></li>
+          </ol>
+          <div class="atalhos">
+            <p>Ir direto para</p>
+            <div>
+              <button type="button" data-ir="index.html" aria-pressed="true">Início com vídeo</button>
+              <button type="button" data-ir="index.html#regua" aria-pressed="false">Régua do porte</button>
+              <button type="button" data-ir="index.html#duvidas" aria-pressed="false">Dúvidas do tutor</button>
+              <button type="button" data-ir="agendar.html" aria-pressed="false">Agendamento</button>
+              <button type="button" data-ir="servicos.html" aria-pressed="false">Serviços</button>
+              <button type="button" data-ir="visite.html" aria-pressed="false">Visite</button>
+            </div>
+          </div>
+          <a class="sim__abrir" href="site/">Abrir o site em tela cheia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v5.5H4.5V6H10"/></svg></a>
         </div>
-        <div class="dado">
-          <span class="dado__num">61<small>%</small></span>
-          <p>não se sentem à vontade pra mandar dado sensível pelo WhatsApp. Por isso o agendamento pede só o nome do tutor.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
-        </div>
-        <div class="dado">
-          <span class="dado__num"><small>+</small>80<small>%</small></span>
-          <p>dos pequenos negócios de serviço têm o WhatsApp como canal principal com o cliente.</p>
-          <cite>Sebrae, Pesquisa Serviço 2025</cite>
+        <div class="palco">
+          <div class="aparelho" data-tela="cel" data-aparelho>
+            <div class="aparelho__tela"><iframe src="site/index.html" title="Site do Rabo Abanando (demonstração)" loading="lazy"></iframe></div>
+          </div>
+          <p class="palco__legenda" data-legenda aria-live="polite">No celular, a barra com Preços, Leva e traz e Agendar banho aparece no pé da tela depois do início.</p>
         </div>
       </div>
-      <div class="passos">
-        <div>
-          <h3>Uma pergunta por vez</h3>
-          <p>Quanto mais opções na tela ao mesmo tempo, mais a pessoa demora pra decidir. É a Lei de Hick. Por isso o agendamento tem quatro passos curtos, e o que é opcional fica recolhido até o tutor abrir.</p>
-          <cite>Hick (1952) e Hyman (1953), Lei de Hick-Hyman</cite>
-        </div>
-        <ol aria-label="Os quatro passos do agendamento">
-          <li><b>Os pets</b>Nome, cachorro ou gato, porte</li>
-          <li><b>O serviço</b>De cada um, com extras</li>
-          <li><b>Dia e horário</b>E o leva e traz</li>
-          <li><b>A ficha</b>Confere e manda</li>
-        </ol>
-      </div>
+      <p class="sim__aviso">Banho e tosa, equipe, avaliações e preços são fictícios. Como o Rabo Abanando não existe, o WhatsApp abre para você escolher um contato, e a mensagem só sai se você mandar.</p>
     </div>
   </section>
 
   <section class="cap" id="decisoes" aria-labelledby="t-decisoes">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-decisoes">Três decisões que poupam a banhista</h2>
-        <p>Cada uma responde uma pergunta antes de ela chegar no WhatsApp.</p>
+      <div class="cab">
+        <h2 id="t-decisoes" class="titulo">O que foi decidido, <em>e por quê.</em></h2>
       </div>
-
-      <article class="decisao">
-        <div>
-          <h3>O preço segue o porte</h3>
-          <p>O tutor escolhe o porte no primeiro passo, e cada serviço já aparece com o preço daquele porte. Pelo longo soma R$ 15, e o valor estimado no rodapé acompanha cada toque.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-servico.webp" width="780" height="1688" alt="Passo do serviço no celular, com os preços do porte pequeno e a tosa na tesoura escolhida." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>Gato entra no horário dos gatos</h3>
-          <p>Com um gato no pedido, o formulário só aceita terça ou quinta e mostra só os horários da manhã. A regra da casa vale sozinha, sem ninguém precisar explicar.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-dia.webp" width="780" height="1688" alt="Passo do dia no celular, com o aviso Com gato no pedido: terça ou quinta, de manhã, e só os horários 8h e 10h." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>Três pets, uma mensagem</h3>
-          <p>Cada pet ganha o seu bloco na ficha: o que é, o serviço, os extras e o que a banhista precisa saber. A família que tem cachorro e gato marca tudo de uma vez.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-ficha.webp" width="780" height="1688" alt="Último passo no celular: a ficha com a Mel e a Nina, o dia, o leva e traz e o valor estimado." loading="lazy"></div>
-      </article>
-
-      <div class="tambem">
-        <h3>E também</h3>
-        <ul>
-          <li><b>Leva e traz por bairro</b>Pede só o bairro. Fora da lista, vira consulta.</li>
-          <li><b>Bom a gente saber</b>Medo de secador, patas sensíveis, idade. A banhista lê antes.</li>
-          <li><b>Pra hoje vira consulta</b>Um botão pergunta se ainda tem vaga, sem prometer.</li>
-          <li><b>Primeira vez</b>A ficha já avisa que o tutor leva a carteirinha de vacinação.</li>
-        </ul>
-      </div>
+      <ol class="decisoes">
+        <li data-sobe><h3>O porte decide o preço, e a régua mostra</h3><p>Em vez de uma tabela de quatro colunas, o tutor toca no tamanho do pet e vê só o que vale para ele, com o tempo que leva. A tabela inteira continua na página de serviços, para quem quer comparar.</p></li>
+        <li data-sobe><h3>Leva e traz respondido no início</h3><p>“Vocês buscam no meu bairro?” era a pergunta mais repetida. O cartão do início responde num toque e, se o bairro tem, abre o agendamento com o leva e traz marcado.</p></li>
+        <li data-sobe><h3>Gato entra no horário dos gatos</h3><p>Com um gato no pedido, o agendamento só aceita terça ou quinta e mostra só os horários da manhã. A regra da casa vale sozinha, sem ninguém precisar explicar.</p></li>
+        <li data-sobe><h3>Até três pets numa ficha só</h3><p>Cada pet ganha o seu bloco na ficha: porte, serviço, extras e o que a banhista precisa saber. A família que tem cachorro e gato marca tudo de uma vez, em quatro passos curtos.</p></li>
+        <li data-sobe><h3>As dúvidas que ninguém pergunta</h3><p>Medo de secador, quanto tempo o pet fica, nó no pelo. Cada dúvida virou um balão no site, com a resposta da casa, e o agendamento tem um espaço para o tutor avisar antes.</p></li>
+        <li data-sobe><h3>Para hoje vira consulta</h3><p>Um pedido para o mesmo dia não é recusado nem confirmado sozinho. O site oferece um botão que pergunta se ainda tem vaga, e a casa responde pelo WhatsApp.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="cap" id="entrega" aria-labelledby="t-entrega">
+  <section class="cap" id="dias" aria-labelledby="t-dias">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-entrega">O que entra, e o que fica de fora</h2>
-        <p>A demonstração mostra como funciona. A versão de verdade leva as fotos, os preços, as regras e o número do seu negócio.</p>
+      <div class="cab">
+        <h2 id="t-dias" class="titulo">Os doze dias <em>de trabalho.</em></h2>
+      </div>
+      <ol class="tempo">
+        <li data-sobe><span class="tempo__d">Dias 1 e 2</span><h3>Conversa e regras</h3><p>Tabela por porte, extras, tempos, as regras dos gatos e os bairros do leva e traz. O WhatsApp da casa organizado com respostas rápidas.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 3 a 7</span><h3>Montagem</h3><p>As cinco páginas, o vídeo do início, a régua do porte e o agendamento com cada regra da casa.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 8 a 10</span><h3>Teste com a equipe</h3><p>As banhistas mandaram fichas de mentira do próprio celular, com um, dois e três pets, e os textos foram ajustados.</p></li>
+        <li data-sobe><span class="tempo__d">Dias 11 e 12</span><h3>No ar e no Google</h3><p>Endereço próprio, link no Perfil da Empresa no Google e na bio do Instagram, e o site enviado ao Google.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cap conta-bloco" id="conta" aria-labelledby="t-conta">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-conta" class="titulo">A conta <em>do banho e tosa.</em></h2>
+        <p data-sobe>Na primeira conversa, a equipe estimou quanto tempo ia para responder preço, horário e leva e traz, e quantos pedidos se perdiam esperando resposta.</p>
+      </div>
+      <div class="conta" data-sobe>
+        <div class="res">
+          <p class="res__rot">Tempo por mês respondendo preço, horário e bairro no WhatsApp</p>
+          <p class="res__num"><b data-conta-ate="9">9</b> <small>horas</small></p>
+          <p class="res__nota">30 perguntas por semana × 4 minutos × 4,3 semanas = 516 minutos</p>
+        </div>
+        <div class="res">
+          <p class="res__rot">Pedidos que desistem esperando resposta, por mês</p>
+          <p class="res__num"><small>R$</small> <b data-conta-ate="903">903</b></p>
+          <p class="res__nota">3 pedidos por semana × R$ 70 de valor médio × 4,3 semanas</p>
+        </div>
+      </div>
+      <p class="conta__aviso" data-sobe><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>Números de um negócio fictício, para mostrar como a conta é feita. É uma estimativa, não um resultado nem uma promessa.</span></p>
+      <a class="link-seta" href="../../#conta" data-sobe>Faça a conta do seu negócio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="cap" id="depois" aria-labelledby="t-depois">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-depois" class="titulo">O que ficou para depois, <em>e os cuidados.</em></h2>
+        <p data-sobe>O Rabo Abanando começou por ser encontrado e receber o pedido pronto. Estes itens ficaram combinados para quando fizerem sentido.</p>
       </div>
       <div class="entra">
-        <div>
-          <h3>Na versão real</h3>
+        <div class="entra__col" data-sobe>
+          <h3>Para depois</h3>
           <ul>
-            <li><b>Suas páginas</b>: início, serviços, como você cuida e horários, com as suas fotos.</li>
-            <li><b>Sua tabela</b> por porte, seus extras e suas regras de horário.</li>
-            <li><b>Seu WhatsApp</b> recebendo a ficha pronta.</li>
-            <li><b>Um endereço só</b>, pra bio do Instagram, Google e cartão.</li>
+            <li><b>Agenda que bloqueia o horário sozinha</b>, em que o tutor vê só os horários livres de verdade.</li>
+            <li><b>Sinal pelo Pix no agendamento</b>, para segurar o horário de sábado: precisa de uma ferramenta de pagamento à parte.</li>
+            <li><b>Histórico de cada pet</b>, com a última tosa e a carteirinha de vacinação, num painel da casa.</li>
+            <li><b>Antes e depois com fotos da casa</b>, tiradas pela equipe, no lugar das imagens de banco usadas no exemplo.</li>
           </ul>
+          <p class="entra__nota">Agenda com horários livres de verdade e painel da casa são o <a href="../estudio-estetica/">plano 5</a>.</p>
         </div>
-        <div>
-          <h3>Não está incluído</h3>
+        <div class="entra__col" data-sobe>
+          <h3>Cuidados com quem agenda</h3>
           <ul>
-            <li>Agenda que bloqueia o horário sozinha. Isso é a <a href="../estudio-estetica/">Agenda completa</a>.</li>
-            <li>Pagamento ou sinal pelo site.</li>
-            <li>Histórico de cada pet guardado no sistema.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Cuidado com os dados</h3>
-          <ul>
-            <li><b>Só o nome do tutor.</b> Sem telefone, sem endereço, sem CPF.</li>
-            <li><b>Nada fica guardado.</b> A ficha vai direto do celular do tutor pro WhatsApp.</li>
-            <li><b>Aceite antes de mandar</b>, com a caixa desmarcada e link pros Termos e pra Política.</li>
+            <li><b>Só o nome do tutor.</b> O agendamento não pede telefone, endereço nem CPF: a conversa continua no WhatsApp.</li>
+            <li><b>Nada fica guardado.</b> A ficha vai direto do celular do tutor para o WhatsApp da casa.</li>
+            <li><b>Aceite antes de mandar</b>, com a caixa desmarcada e link para os Termos e a Política de Privacidade.</li>
+            <li><b>Sem cookies e sem rastreamento.</b> As visitas são medidas pelo Google Search Console, sem seguir ninguém.</li>
+            <li><b>Avaliações só do Google</b> e fotos e vídeo com licença, com o crédito no rodapé.</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="fecho" id="investimento" aria-labelledby="t-fecho">
-    <div class="wrap">
-      <div class="fecho__grade">
-        <div class="fecho__texto">
-          <h2 id="t-fecho">Quer ver onde o seu atendimento trava?</h2>
-          <p>Me conta como os agendamentos chegam até você hoje. Eu monto o mapa do seu atendimento e te mostro o que dá pra tirar das suas mãos.</p>
-          <div class="acoes">
-            <a class="btn btn--claro" href="../../diagnostico/?caso=banho-e-tosa">Pedir meu diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-          <span class="fecho__nota">Grátis, leva 15 minutos e não te obriga a nada.</span>
-        </div>
-        <div class="preco">
-          <p class="preco__plano">Plano 4 · Site + formulário</p>
-          <p class="preco__valor"><span class="preco__de">a partir de</span>R$ 2.990 <small>de implantação + R$ 179/mês</small></p>
-          <p class="preco__nota">O Acompanhamento é obrigatório nos 3 primeiros meses, a partir de R$ 3.527 no total. Depois, continua se você quiser, com aviso de 30 dias pra parar. O valor final sai do diagnóstico e depende de quantas páginas, serviços e regras o seu site precisa.</p>
-          <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Site de até 5 páginas com as suas fotos e textos</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Agendamento com os seus preços e regras</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ficha pronta no seu WhatsApp</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No Acompanhamento: troca de preço, foto e horário, e cópia de segurança</li>
-          </ul>
-        </div>
-      </div>
-      <nav class="proximo" aria-label="Próximo caso">
-        <span>Próximo estudo de caso · Plano 5</span>
-        <a href="../estudio-estetica/">Studio Maré Estética <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </nav>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
+<!-- ================= Moldura da Isa: investimento e rodapé ================= -->
+<section class="isa-fecho" id="investimento" aria-labelledby="t-fecho">
+  <div class="wrap isa-fecho__grade">
+    <div>
+      <h2 id="t-fecho" class="isa-titulo">Quer ver onde o seu atendimento trava?</h2>
+      <p class="isa-fecho__lead" data-sobe>Responda o diagnóstico em poucos minutos. Eu já sei que você veio do exemplo do Rabo Abanando, e a gente conversa 15 minutos pelo WhatsApp.</p>
+      <div class="acoes" data-sobe>
+        <a class="isa-btn isa-btn--rosa isa-btn--grande" href="../../diagnostico/?caso=banho-e-tosa">Fazer o diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="isa-fecho__nota">Grátis e sem compromisso.</p>
+    </div>
+    <div class="isa-preco" data-sobe>
+      <p class="isa-preco__plano">Plano 4 · Site + formulário</p>
+      <p class="isa-preco__valor"><small>a partir de</small>R$ <b data-conta-ate="2990">2.990</b></p>
+      <p class="isa-preco__mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Acompanhamento: R$ 179/mês</p>
+      <p class="isa-preco__nota">O Acompanhamento é obrigatório nos 3 primeiros meses, R$ 3.527 no total. Depois, continua se você quiser, com aviso de 30 dias para parar. O valor final sai do diagnóstico e depende de quantas páginas, serviços e regras o seu site e o seu agendamento precisam.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tudo do plano 1, WhatsApp organizado</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Site de até 5 páginas, no celular, tablet e computador</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Agendamento com os seus preços e regras, com a ficha pronta no seu WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pronto para o Google, com botão “Avaliar no Google”</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pronto em 12 dias úteis</li>
+      </ul>
+    </div>
+  </div>
   <div class="wrap">
-    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. O Rabo Abanando é fictício, assim como os preços e os horários. Fotos do site: Goochie Poochie Grooming e Gustavo Fring (Pexels) e autores do Unsplash.</p>
+    <nav class="proximo" aria-label="Próximo estudo de caso">
+      <span>Próximo estudo de caso · Plano 5, Agenda completa</span>
+      <a href="../estudio-estetica/">Studio Maré <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</section>
+
+<footer class="isa-rodape">
+  <div class="wrap">
+    <p>Exemplo fictício de <a href="../../">Isa Mendonça</a>. O Rabo Abanando não existe, assim como a equipe, as avaliações, a nota e os preços. WhatsApp é marca da Meta e Google é marca da Google; este exemplo não tem ligação com as empresas.</p>
+    <p>Vídeo da Mixkit. Fotos: Goochie Poochie Grooming e Gustavo Fring (Pexels) e autores do Unsplash. <a href="../../privacidade/">Privacidade e seus dados</a></p>
   </div>
 </footer>
 
-<script src="../../assets/js/contato.js"></script>
-<script src="../../assets/js/isa.js"></script>
-<script src="../../assets/js/estudo.js"></script>
+<script src="estudo-rabo.js"></script>
 </body>
 </html>
