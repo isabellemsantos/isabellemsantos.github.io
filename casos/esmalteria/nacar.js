@@ -199,8 +199,17 @@
       if (dica && f === "cobrar") dica.remove();
     }
 
+    var legenda = $("#legenda");
     function marcarPasso(nome) {
-      passos.forEach(function (p) { p.classList.toggle("ativo", p.getAttribute("data-cena") === nome); });
+      passos.forEach(function (p) {
+        var ativo = p.getAttribute("data-cena") === nome;
+        p.classList.toggle("ativo", ativo);
+        if (ativo && legenda) {
+          legenda.textContent = "";
+          [].slice.call(p.children).forEach(function (c) { legenda.appendChild(c.cloneNode(true)); });
+          if (!calmo) { legenda.classList.remove("muda"); void legenda.offsetWidth; legenda.classList.add("muda"); }
+        }
+      });
     }
 
     function rodar(nome, animar) {
@@ -210,7 +219,7 @@
       cenaAtual = nome;
       marcarPasso(nome);
       hora.textContent = c.hora;
-      rotulo.textContent = c.n + " de 5 · " + c.nome;
+      rotulo.textContent = c.n + " de 5 · " + c.nome.replace("Mensagem de ausência", "Ausência").replace("Resposta rápida", "Atalho");
 
       if (c.lista) {
         mostrar("lista", animar);
@@ -266,7 +275,7 @@
         es.forEach(function (e) {
           if (e.isIntersecting) { var n = e.target.getAttribute("data-cena"); if (n !== cenaAtual) rodar(n, true); }
         });
-      }, { rootMargin: innerWidth < 1000 ? "-74% 0px -18% 0px" : "-48% 0px -48% 0px" });
+      }, { rootMargin: "-48% 0px -48% 0px" });
       passos.forEach(function (p) { op.observe(p); });
     }
 
