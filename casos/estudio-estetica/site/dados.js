@@ -132,7 +132,7 @@ window.ESTUDIO = {
 
   // Horário ocupado = pedido pendente ou confirmado (pendente segura o horário até a dona responder).
   function ocupados(k, ignorarId) {
-    return pedidos().filter(function (p) { return p.dia === k && p.id !== ignorarId && (p.status === "pendente" || p.status === "confirmado"); });
+    return pedidos().filter(function (p) { return p.dia === k && p.id !== ignorarId && (p.status === "pendente" || p.status === "confirmado" || (p.status === "recusado" && p.fechado)); });
   }
 
   // Lista de horários de início que cabem a duração total, sem bater em almoço, outro atendimento ou fechamento.
@@ -188,6 +188,29 @@ window.ESTUDIO = {
       "Se precisar remarcar, é só responder esta mensagem. Até lá!";
   }
 
+  // Até "qtd" horários livres em que os serviços cabem, a partir de hoje (para a mensagem de remarcar).
+  function sugestoes(ids, primeira, qtd) {
+    var t = totais(ids, primeira || []).min, hoje = agora(), out = [];
+    hoje.setHours(0, 0, 0, 0);
+    for (var i = 0; i <= E.diasParaFrente && out.length < qtd; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      var k = chave(d), livres = horarios(k, t).filter(function (h) { return h.livre; });
+      if (livres.length) out.push({ dia: k, m: livres[0].m });
+      if (livres.length > 2 && out.length < qtd) out.push({ dia: k, m: livres[livres.length - 1].m });
+    }
+    return out.slice(0, qtd);
+  }
+
+  // Mensagem pronta quando a dona não consegue o horário: pede desculpa, sugere horários e manda o link para remarcar.
+  function msgRemarcar(p, link) {
+    var nomes = p.servicos.map(function (id) { return servico(id).nome; }).join(" + ");
+    var sug = sugestoes(p.servicos, p.primeira, 3).map(function (s) { return "• " + diaCurto(s.dia) + " às " + hhmm(s.m); }).join("\n");
+    return "Oi, " + p.nome.split(" ")[0] + "! Infelizmente não vou conseguir te atender " + diaLongo(p.dia) + " às " + hhmm(p.ini) + " (" + nomes + ").\n\n" +
+      (sug ? "Tenho estes horários livres:\n" + sug + "\n\n" : "") +
+      "Para remarcar, é só escolher o melhor horário neste link, com os mesmos serviços já marcados:\n" + link + "\n\nDesculpe o transtorno!";
+  }
+
   // Primeiro horário livre em que cabe o tempo pedido, a partir de hoje (para o site mostrar "próximo: sáb 10h30").
   function proximoLivre(ids) {
     var t = totais(ids, []).min, hoje = agora(); hoje.setHours(0, 0, 0, 0);
@@ -210,6 +233,6 @@ window.ESTUDIO = {
     agora: agora, chave: chave, deChave: deChave, diaLongo: diaLongo, diaCurto: diaCurto, DIAS: DIAS, DIAS_LONGOS: DIAS_LONGOS, MESES: MESES,
     prepararDemo: prepararDemo, pedidos: pedidos, salvarPedidos: salvarPedidos, ajustes: ajustes, salvarAjustes: salvarAjustes,
     horarios: horarios, codigo: codigo, novoId: novoId, linhaWhats: linhaWhats, foneBonito: foneBonito, cpfValido: cpfValido,
-    cpfMascarado: cpfMascarado, totais: totais, msgConfirmacao: msgConfirmacao, proximoLivre: proximoLivre, quandoCurto: quandoCurto
+    cpfMascarado: cpfMascarado, totais: totais, msgConfirmacao: msgConfirmacao, msgRemarcar: msgRemarcar, sugestoes: sugestoes, proximoLivre: proximoLivre, quandoCurto: quandoCurto
   };
 })();

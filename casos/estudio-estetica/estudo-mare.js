@@ -89,7 +89,7 @@
     /* tela estreita: o painel da dona também vira celular, para dar para ler */
     var dona = innerWidth < 760 ? "cel" : innerWidth < 1280 ? "tab" : "pc";
     /* altura mínima para o texto de dentro continuar legível; a página rola se precisar */
-    var altura = Math.max(640, Math.min(innerHeight * 0.88, 880));
+    var altura = Math.max(480, Math.min(innerHeight - (innerWidth < 1100 ? 96 : 72), 880));
     aparelhos.forEach(function (a) {
       var tipo = a.lado === "dona" ? dona : "cel";
       if (a.ap.getAttribute("data-tela") !== tipo) {

@@ -56,6 +56,27 @@ body{background:#EAF1EE}
 .confirmar textarea{width:100%;min-height:150px;padding:12px 14px;border:1.5px solid var(--linha-forte);border-radius:12px;background:#fff;font:15px/1.5 var(--texto);resize:vertical}
 .confirmar textarea:focus{outline:none;border-color:var(--mare);box-shadow:0 0 0 3px var(--mare-claro)}
 .confirmar .linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.confirmar--recusar{background:#FDF3EE}
+.confirmar__fechar{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:600;cursor:pointer}
+.confirmar__fechar input{width:18px;height:18px;margin-top:2px;accent-color:var(--mare)}
+.bloco--fechado{cursor:default;background:repeating-linear-gradient(135deg,#F1E7E1 0 8px,#FBF5F1 8px 16px);color:#7A3420;box-shadow:inset 0 0 0 1px #E2C9BC}
+.bloco--fechado:hover{box-shadow:inset 0 0 0 1px #E2C9BC}
+.confirmar__nota{font-size:13.5px;color:var(--tinta-2,#355553);line-height:1.45}
+.chip--remarca{background:#E3EEEA;color:#1F4D49}
+.remarcar{grid-column:1/-1;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r-g);padding:16px 18px}
+.remarcar h2{font-size:17px;font-weight:700}
+.remarcar ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.remarcar li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:#F6FAF8;border:1px dashed var(--linha-forte)}
+.remarcar li div{display:grid;gap:2px;font-size:14px}
+.remarcar li span{color:#56716E}
+.remarcar__sit{font-weight:600;color:#A24A2E!important}
+.remarcar__sit.ok{color:#1F5A40!important}
+.remarcar .btn{min-height:40px;padding:0 14px;font-size:14px}
+.devolvidos{border-top:1px solid var(--linha);padding-top:10px}
+.devolvidos h3{font-size:14.5px;font-weight:700}
+.devolvidos ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.devolvidos li{display:grid;gap:1px}
+.devolvidos li span{color:#56716E}
 .vazio{padding:28px 22px;border-radius:var(--r-g);border:1.5px dashed var(--linha-forte);background:var(--papel);display:grid;gap:10px;justify-items:start;max-width:620px}
 .vazio h2{font:400 22px/1.2 var(--titulo)}
 .vazio p{color:var(--tinta-2)}
