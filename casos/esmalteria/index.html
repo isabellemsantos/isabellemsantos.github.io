@@ -122,45 +122,44 @@
     <div class="wrap">
       <div class="cab">
         <h2 id="t-sim" class="titulo" data-linhas>Cinco situações do dia, com o celular já arrumado.</h2>
-        <p class="como" data-sobe><span class="como__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></span><span><b>Como usar:</b> role a página devagar. O celular fica parado e cada situação acontece nele. Onde aparecer a bolinha pulsando, toque para testar.</span></p>
+        <p class="como" data-sobe><span class="como__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span><span><b>Como usar:</b> toque em <b>Próximo</b> para ver cada situação acontecer no celular. Onde aparecer a bolinha vermelha, toque no celular para testar.</span></p>
       </div>
 
       <div class="sim__grade">
-        <ol class="passos" id="passos">
-          <li class="passo" data-cena="saudacao">
-            <span class="passo__n">1</span>
+        <div class="abas" role="group" aria-label="Escolher a situação">
+          <button type="button" class="aba" data-ir-passo="0" aria-pressed="true"><span>1</span>Saudação</button>
+          <button type="button" class="aba" data-ir-passo="1" aria-pressed="false"><span>2</span>Catálogo</button>
+          <button type="button" class="aba" data-ir-passo="2" aria-pressed="false"><span>3</span>Ausência</button>
+          <button type="button" class="aba" data-ir-passo="3" aria-pressed="false"><span>4</span>Resposta rápida</button>
+          <button type="button" class="aba" data-ir-passo="4" aria-pressed="false"><span>5</span>Etiquetas</button>
+        </div>
+        <ol class="passos" id="passos" aria-live="polite">
+          <li class="passo ativo" data-cena="saudacao">
             <h3>Cliente nova manda oi</h3>
-            <p>A <b>saudação</b> vai sozinha para quem escreve pela primeira vez, ou depois de 14 dias sem conversa. Já diz o horário e aponta o catálogo.</p>
+            <p>A <b>saudação</b> responde sozinha quem escreve pela primeira vez. Já diz o horário e mostra o catálogo.</p>
             <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Ver catálogo</b> no celular.</span></p>
           </li>
           <li class="passo" data-cena="catalogo">
-            <span class="passo__n">2</span>
             <h3>Ela abre o catálogo</h3>
-            <p>Cada serviço com foto, preço e duração, em três grupos: mãos, pés, alongamento e arte. Menos opções na tela ao mesmo tempo, decisão mais rápida. Quando o preço muda, muda num lugar só.</p>
+            <p>Cada serviço com foto, preço e duração, em três grupos. A cliente vê o preço sem precisar perguntar.</p>
             <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Role a lista dentro do celular.</span></p>
           </li>
           <li class="passo" data-cena="ausencia">
-            <span class="passo__n">3</span>
             <h3>Mensagem às 21h40</h3>
-            <p>A <b>mensagem de ausência</b> liga sozinha fora do horário do perfil. A dona estava em casa e não precisou pegar o celular. A cliente sabe quando vai ter resposta.</p>
+            <p>Fora do horário, a <b>mensagem de ausência</b> avisa quando o ateliê volta. A dona não precisa pegar o celular em casa.</p>
           </li>
           <li class="passo" data-cena="atalho">
-            <span class="passo__n">4</span>
             <h3>“Quanto tá pé e mão?”</h3>
-            <p>A <b>resposta rápida</b> não é robô. Ela digita a barra, escolhe /precos, pode editar e envia. Dois toques no lugar de um parágrafo.</p>
-            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Repetir</b> para ver de novo.</span></p>
+            <p>Com a <b>resposta rápida</b>, ela digita /precos e o texto pronto aparece. Pode editar antes de enviar. Não é robô.</p>
           </li>
           <li class="passo" data-cena="etiquetas">
-            <span class="passo__n">5</span>
             <h3>Fim do dia: quem falta pagar?</h3>
-            <p>Cada conversa ganha uma <b>etiqueta</b>: Nova cliente, Agendada ou A cobrar. Um filtro mostra só quem ainda deve, sem rolar a lista atrás de comprovante.</p>
+            <p>Cada conversa ganha uma <b>etiqueta</b>. O filtro “A cobrar” mostra só quem ainda deve.</p>
             <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque nos filtros do celular.</span></p>
           </li>
         </ol>
 
         <div class="palco">
-          <div class="palco__fixo">
-            <div class="palco__legenda" id="legenda" aria-hidden="true"></div>
             <div class="fone-caixa"><div class="fone" id="sim">
               <div class="tela" id="tela">
                 <div class="t-status" aria-hidden="true"><span id="t-hora">14:12</span><i></i></div>
@@ -233,11 +232,14 @@
                 </section>
               </div>
             </div></div>
-            <div class="palco__barra">
-              <span class="palco__rotulo" id="palco-rotulo" aria-live="polite">1 de 5 · Saudação</span>
-              <button type="button" class="repetir" id="repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.5H14M6.5 20.5V17H10"/></svg>Repetir</button>
-            </div>
-          </div>
+        </div>
+
+        <div class="navega">
+          <button type="button" class="btn btn--linha navega__volta" id="anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
+          <span class="navega__onde sr" id="onde">1 de 5</span>
+          <button type="button" class="repetir" id="repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.5H14M6.5 20.5V17H10"/></svg><span class="repetir__txt">Ver de novo</span></button>
+          <button type="button" class="btn btn--vinho navega__vai" id="proximo">Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
+          <a class="btn btn--vinho navega__vai" id="fim" href="#conta" hidden>Fazer a conta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
         </div>
       </div>
       <p class="sim__aviso">Simulação feita para este portfólio. O aplicativo de verdade tem outra cara, mas as funções são estas.</p>
