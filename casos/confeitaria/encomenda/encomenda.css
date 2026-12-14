@@ -234,3 +234,4 @@ legend{padding:0;margin:10px 0 0}
 }
 .tamanhos strong{align-self:flex-start;grid-row:auto;grid-column:auto}
 @media (max-width:999.98px){.vitrine__in{padding-top:84px}}
+.ficha__acoes{padding:0 20px 12px}
