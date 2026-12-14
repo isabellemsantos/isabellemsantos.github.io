@@ -213,7 +213,10 @@ section{padding:clamp(72px,11vw,140px) var(--pad);max-width:calc(var(--larg) + v
 .anima .aparelho{position:absolute;left:50%;top:50%;translate:-50% -50%;will-change:transform,opacity}
 .anima .aparelho--pc{width:min(820px,88vw,calc(min(62svh,560px) * 1.5))}
 .anima .aparelho--tab,.anima .aparelho--cel{opacity:0}
-/* Celular: a seção dos aparelhos cabe inteira na tela, acima do menu de baixo, e a legenda tem espaço pra duas linhas */
+/* tablet e celular nunca passam da altura do palco: em tela baixa o celular subia por cima do título */
+.anima .aparelho--tab{width:min(560px,86vw,calc(min(62svh,560px) * 1.43))}
+.anima .aparelho--cel{width:auto;height:min(100%,541px)}
+/* Celular: a seção dos aparelhos cabe inteira na tela, acima do menu de baixo, e a legenda tem espaço para duas linhas */
 @media (max-width:760px){
   .anima .vitrine__fixa{padding-top:20px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .vitrine h2{font-size:clamp(1.75rem,7.4vw,2.3rem)}
