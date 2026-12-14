@@ -1,7 +1,7 @@
 /* =========================================================
    DOCE VELA (fictícia): formulário de encomenda.
-   Pra um cliente novo, troque só o bloco DOCE_VELA.
-   Nada fica guardado: a ficha sai do celular de quem encomenda direto pro WhatsApp.
+   Para um cliente novo, troque só o bloco DOCE_VELA.
+   Nada fica guardado: a ficha sai do celular de quem encomenda direto para o WhatsApp.
    ========================================================= */
 var DOCE_VELA = {
   nome: "Doce Vela",
@@ -10,7 +10,7 @@ var DOCE_VELA = {
   dias: [2, 3, 4, 5, 6],   // 0 = domingo ... 6 = sábado
   ocasioes: ["Aniversário infantil", "Aniversário adulto", "Casamento", "Noivado", "Chá de bebê ou revelação", "Batizado", "Formatura", "Empresa ou evento", "Só porque sim", "Outra ocasião"],
   tamanhos: [
-    { id: "b", nome: "Bento cake", peso: "pra 2 pessoas, na marmitinha", preco: 60 },
+    { id: "b", nome: "Bento cake", peso: "para 2 pessoas, na marmitinha", preco: 60 },
     { id: "pp", nome: "Até 10 pessoas", peso: "1 kg", preco: 120 },
     { id: "p", nome: "Até 15 pessoas", peso: "1,5 kg", preco: 160 },
     { id: "m", nome: "20 a 25 pessoas", peso: "2,5 kg", preco: 250 },
@@ -25,7 +25,7 @@ var DOCE_VELA = {
     { nome: "Ninho com morango", mais: 20 }, { nome: "Doce de leite com nozes", mais: 20 }, { nome: "Ganache meio amargo", mais: 20 }, { nome: "Frutas vermelhas", mais: 30 }
   ],
   coberturas: [{ nome: "Chantininho", mais: 0 }, { nome: "Ganache de chocolate", mais: 0 }, { nome: "Buttercream liso", mais: 0 }, { nome: "Naked cake", mais: 0 }, { nome: "Pasta americana", mais: 60 }],
-  extras: [{ nome: "Topo de papel personalizado", mais: 25 }, { nome: "Flores naturais", mais: 40 }, { nome: "Velas de número", mais: 12 }, { nome: "Caixa pra presente", mais: 15 }],
+  extras: [{ nome: "Topo de papel personalizado", mais: 25 }, { nome: "Flores naturais", mais: 40 }, { nome: "Velas de número", mais: 12 }, { nome: "Caixa para presente", mais: 15 }],
   docinhos: [{ nome: "Sem docinhos", n: 0, mais: 0 }, { nome: "25 unidades", n: 25, mais: 55 }, { nome: "50 unidades", n: 50, mais: 105 }, { nome: "100 unidades", n: 100, mais: 200 }],
   periodos: ["Manhã", "Tarde"],
   modos: ["Retirar no ateliê", "Entrega"]
@@ -159,7 +159,7 @@ var DOCE_VELA = {
   }
   function checar(n) {
     var v = valores(), ok = true;
-    if (n === 1) ok = erro("e1-erro", v.ocasiao ? "" : "Escolha a ocasião pra continuar.");
+    if (n === 1) ok = erro("e1-erro", v.ocasiao ? "" : "Escolha a ocasião para continuar.");
     if (n === 2) ok = erro("tamanho-erro", v.tamanho ? "" : "Escolha o tamanho.");
     if (n === 3) {
       ok = erro("massa-erro", v.massa ? "" : "Escolha a massa.") &
@@ -169,7 +169,7 @@ var DOCE_VELA = {
       ok = checarData() & erro("modo-erro", v.modo ? "" : "Diga se vai retirar ou receber.");
       if (v.modo === "Entrega") ok = erro("bairro-erro", v.bairro ? "" : "Diga o bairro da entrega.", $("#bairro")) && ok;
     }
-    if (n === 5) ok = erro("nome-erro", v.nome ? "" : "Diga seu nome pra confeitaria saber com quem fala.", $("#nome")) & erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política pra mandar.");
+    if (n === 5) ok = erro("nome-erro", v.nome ? "" : "Diga seu nome para a confeitaria saber com quem fala.", $("#nome")) & erro("aceite-erro", $("#aceite").checked ? "" : "Marque que leu os Termos e a Política para mandar.");
     if (!ok) { var p = $('.etapa.ativa .erro:not(:empty)'); if (p) { var alvo = p.closest(".grupo, .aceite, fieldset"); var f = alvo && $("input:not([disabled])", alvo); if (f) f.focus(); } }
     return !!ok;
   }
@@ -212,7 +212,7 @@ var DOCE_VELA = {
     $("#data").addEventListener("change", function () { if ($("#data").value) checarData(); });
     $("#consultar").addEventListener("click", function () {
       var d = lerData($("#data").value), num = String(C.whatsapp || "").replace(/\D/g, "");
-      var t = "Oi! Vim pelo site da " + C.nome + ". Preciso de um bolo pra " + (d ? dataBonita(d) : "uma data próxima") + ". Vocês ainda têm disponibilidade?";
+      var t = "Oi! Vim pelo site da " + C.nome + ". Preciso de um bolo para " + (d ? dataBonita(d) : "uma data próxima") + ". Vocês ainda têm disponibilidade?";
       window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(t), "_blank", "noopener");
     });
     $("#seguir").addEventListener("click", function () { if (checar(etapa)) ir(etapa + 1); });
