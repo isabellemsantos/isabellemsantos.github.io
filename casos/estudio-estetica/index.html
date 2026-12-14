@@ -187,16 +187,17 @@
           <ol class="guia__pontos" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
         </div>
         <ol class="guia__passos">
-          <li data-passo="1" data-lado="cliente" data-ir-cliente="index.html#servicos"><b>Escolha dois serviços.</b> Na lista, toque em Limpeza de pele e em Design de sobrancelha. Cada linha já mostra o próximo horário livre.</li>
-          <li data-passo="2" data-lado="cliente" data-ir-cliente="agendar.html?s=limpeza,sobrancelha" hidden><b>Veja só o que cabe.</b> A barra somou 1h30 e R$ 195. Na agenda, os horários em que os dois serviços não cabem seguidos aparecem riscados.</li>
-          <li data-passo="3" data-lado="cliente" hidden><b>Envie o pedido.</b> Escolha um horário, preencha um nome e um WhatsApp de mentira e envie. O horário fica reservado.</li>
+          <li data-passo="1" data-lado="cliente" data-ir-cliente="index.html#servicos" data-dica-cliente='[data-serv="limpeza"]'><b>Escolha dois serviços.</b> Na lista, toque em Limpeza de pele e em Design de sobrancelha. Cada linha já mostra o próximo horário livre.</li>
+          <li data-passo="2" data-lado="cliente" data-ir-cliente="agendar.html?s=limpeza,sobrancelha" data-dica-cliente=".hora:has(input:not(:disabled))" hidden><b>Veja só o que cabe.</b> A barra somou 1h30 e R$ 195. Na agenda, os horários em que os dois serviços não cabem seguidos aparecem riscados.</li>
+          <li data-passo="3" data-lado="cliente" data-dica-cliente="#seguir" hidden><b>Envie o pedido.</b> Escolha um horário, preencha um nome e um WhatsApp de mentira e envie. O horário fica reservado. <button type="button" class="guia__exemplo" data-exemplo>Preencher com um exemplo</button></li>
           <li data-passo="4" data-lado="dona" data-ir-dona="painel.html" hidden><b>O pedido chega no painel.</b> Ele aparece em “A confirmar”, com os serviços, o horário e o jeito que a cliente quer ser avisada.</li>
-          <li data-passo="5" data-lado="dona" hidden><b>Confirme num toque.</b> Toque em Confirmar: a mensagem para a cliente já vem escrita. Embaixo, a maré mostra quanto de cada dia já está marcado.</li>
+          <li data-passo="5" data-lado="dona" data-dica-dona="[data-acao=abrir]" hidden><b>Confirme num toque.</b> Toque em Confirmar: a mensagem para a cliente já vem escrita. Embaixo, a maré mostra quanto de cada dia já está marcado.</li>
           <li data-passo="6" data-lado="cliente" hidden><b>A cliente vê o status mudar.</b> Volte ao celular: o pedido passou de “Aguardando o estúdio” para confirmado, sem ninguém trocar mensagem.</li>
         </ol>
         <div class="guia__botoes">
           <button type="button" class="btn btn--claro" data-guia-ant disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
           <button type="button" class="btn btn--pessego" data-guia-prox>Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
+          <button type="button" class="btn btn--pessego" data-guia-recomecar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Recomeçar a demonstração</button>
         </div>
       </div>
 
@@ -220,7 +221,7 @@
         </figure>
       </div>
       <p class="resumo-linha">Em resumo: a cliente marca sem esperar resposta, e a dona confirma num toque, sem caderno.</p>
-      <p class="sim__aviso">Estúdio, clientes, avaliações e preços são fictícios. Os pedidos de teste ficam só neste navegador; no painel, em Ajustes, dá para recomeçar a demonstração. <a href="site/">Abrir a página da cliente em tela cheia</a> · <a href="site/painel.html">Abrir o painel em tela cheia</a></p>
+      <p class="sim__aviso">Estúdio, clientes, avaliações e preços são fictícios. Os pedidos de teste ficam só neste navegador, e no último passo dá para recomeçar a demonstração. <a href="site/">Abrir a página da cliente em tela cheia</a> · <a href="site/painel.html">Abrir o painel em tela cheia</a></p>
     </div>
   </section>
 

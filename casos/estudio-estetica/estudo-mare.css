@@ -260,7 +260,18 @@ svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.75;stroke-
 .guia__passos b{display:block;margin-bottom:4px;font:400 25px/1.15 var(--f-tit);color:#fff}
 .js .guia__passos li:not([hidden]){animation:passo .5s var(--saida)}
 @keyframes passo{from{opacity:0;transform:translateY(8px)}}
+.guia{scroll-margin-top:62px}
 .guia__botoes{display:flex;gap:10px;flex-wrap:wrap}
+.guia__exemplo{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;border:0;border-radius:99px;background:var(--mar-2);box-shadow:inset 0 0 0 1px rgba(246,185,158,.5);font:700 15px var(--f-texto);color:var(--pessego)}
+.guia__exemplo:hover{background:#1C5859}
+.guia__exemplo[data-feito]{box-shadow:none;color:var(--nevoa)}
+/* no celular e no tablet, Anterior e Próximo ficam presos no pé da tela enquanto a simulação está à vista */
+@media (max-width:1099.98px){
+  .guia.fixa .guia__botoes{position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:center;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:var(--noite);border-top:1px solid var(--mar-2)}
+  .guia.fixa .guia__botoes .btn{flex:1;max-width:220px}
+  .guia.fixa .guia__botoes [data-guia-recomecar]{max-width:none}
+  .sim{padding-bottom:calc(clamp(72px,10vw,136px) + 76px)}
+}
 html:not(.js) .guia__botoes,html:not(.js) .guia__topo,html:not(.js) .lados{display:none}
 html:not(.js) .guia__passos li[hidden]{display:block!important;margin-top:12px}
 
@@ -273,7 +284,7 @@ html:not(.js) .guia__passos li[hidden]{display:block!important;margin-top:12px}
 @media (min-width:1100px){.palcos{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px;margin-top:40px}}
 @media (max-width:1099.98px){.palcos[data-ver=cliente] .palco--dona,.palcos[data-ver=dona] .palco--cliente{display:none}}
 .palco{display:grid;justify-items:center;gap:14px;margin:0;transition:opacity .4s}
-@media (min-width:1100px){.palcos[data-ver=cliente] .palco--dona,.palcos[data-ver=dona] .palco--cliente{opacity:.78}.palco:hover{opacity:1!important}}
+@media (min-width:1100px){.palcos[data-ver=cliente] .palco--dona,.palcos[data-ver=dona] .palco--cliente{opacity:.88}.palco:hover{opacity:1!important}}
 .palco figcaption{font-size:14.5px;color:var(--nevoa);text-align:center;max-width:46ch}
 .aparelho{position:relative;background:#03141A;box-shadow:0 0 0 1px #24504F,0 50px 90px -40px rgba(0,0,0,.9);transition:box-shadow .3s}
 .palcos[data-ver=cliente] .palco--cliente .aparelho,.palcos[data-ver=dona] .palco--dona .aparelho{box-shadow:0 0 0 2px var(--pessego),0 50px 90px -40px rgba(0,0,0,.9)}

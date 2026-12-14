@@ -118,23 +118,79 @@
   if (guia) {
     var passos = $$(".guia__passos li", guia), pontos = $$(".guia__pontos li", guia);
     var ant = $("[data-guia-ant]", guia), prox = $("[data-guia-prox]", guia), n = $("[data-guia-n]", guia);
-    var atual = 0;
+    var recomecar = $("[data-guia-recomecar]", guia), exemplo = $("[data-exemplo]", guia);
+    var atual = 0, tentativa = 0;
+
+    /* bolinha de "toque aqui" dentro do aparelho (mesma origem, só troca de classe) */
+    var docDe = function (a) { try { return a.frame.contentDocument; } catch (e) { return null; } };
+    var marcaDica = function () {
+      var li = passos[atual], falta = false, minha = ++tentativa;
+      aparelhos.forEach(function (a) {
+        var d = docDe(a); if (!d || !d.body) { falta = true; return; }
+        $$(".dica-alvo", d).forEach(function (e) { e.classList.remove("dica-alvo"); });
+        var sel = li.getAttribute("data-dica-" + a.lado); if (!sel) return;
+        var alvo = d.querySelector(sel);
+        if (!alvo || !alvo.getClientRects().length) { falta = true; return; }
+        alvo.classList.add("dica-alvo");
+        alvo.addEventListener("click", function () { alvo.classList.remove("dica-alvo"); }, { once: true });
+      });
+      if (falta) setTimeout(function () { if (minha === tentativa) marcaDica(); }, 400);
+    };
+    aparelhos.forEach(function (a) { a.frame.addEventListener("load", function () { setTimeout(marcaDica, 300); }); });
+
+    /* passo 3: preenche um pedido de mentira para ninguém precisar digitar */
+    if (exemplo) exemplo.addEventListener("click", function () {
+      var a = aparelhos[0], d = docDe(a); if (!d) return;
+      var hora = d.querySelector(".hora input:checked") || d.querySelector(".hora input:not(:disabled)");
+      if (hora && !hora.checked) hora.click();
+      [["#nome", "Cliente de teste"], ["#whats", "(11) 91234-5678"]].forEach(function (c) {
+        var el = d.querySelector(c[0]); if (!el) return;
+        el.value = c[1];
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      var ac = d.querySelector("#aceite"); if (ac && !ac.checked) ac.click();
+      exemplo.setAttribute("data-feito", "");
+      exemplo.textContent = "Pronto: agora toque no botão do pé da tela até enviar";
+      marcaDica();
+    });
+
+    /* recomeçar: apaga os pedidos de teste deste navegador e volta ao passo 1 */
+    recomecar.addEventListener("click", function () {
+      try { ["mare.pedidos", "mare.diasDemo", "mare.ajustes", "mare.meus", "mare.rascunho"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      if (exemplo) { exemplo.removeAttribute("data-feito"); exemplo.textContent = "Preencher com um exemplo"; }
+      aparelhos[1].frame.src = "site/painel.html";
+      vai(0, true); prox.focus();
+    });
+
+    /* no celular e no tablet, os botões ficam no pé da tela enquanto a simulação aparece */
+    if (temIO) {
+      var of = new IntersectionObserver(function (es) { guia.classList.toggle("fixa", es[0].isIntersecting); }, { rootMargin: "-30% 0px -20% 0px" });
+      of.observe($("#simulacao"));
+    }
     var vai = function (i, abrir) {
       atual = Math.max(0, Math.min(passos.length - 1, i));
       var li = passos[atual];
       passos.forEach(function (p, k) { p.hidden = k !== atual; });
       pontos.forEach(function (p, k) { p.className = k < atual ? "feito" : k === atual ? "agora" : ""; });
       n.textContent = "Passo " + (atual + 1) + " de " + passos.length;
+      var ultimo = atual === passos.length - 1;
       ant.disabled = atual === 0;
-      prox.disabled = atual === passos.length - 1;
+      prox.hidden = ultimo;
+      recomecar.hidden = !ultimo;
       mostraLado(li.getAttribute("data-lado"));
-      if (abrir) aparelhos.forEach(function (a) {
-        var destino = li.getAttribute("data-ir-" + a.lado);
-        if (destino) a.frame.src = "site/" + destino;
-      });
+      if (abrir) {
+        aparelhos.forEach(function (a) {
+          var destino = li.getAttribute("data-ir-" + a.lado);
+          if (destino) a.frame.src = "site/" + destino;
+        });
+        /* no celular e no tablet, a página acompanha o passo */
+        if (innerWidth < 1100) guia.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+      }
+      marcaDica();
     };
     ant.addEventListener("click", function () { vai(atual - 1, true); });
-    prox.addEventListener("click", function () { vai(atual + 1, true); });
+    prox.addEventListener("click", function () { vai(atual + 1, true); if (prox.hidden) recomecar.focus(); });
     vai(0, false);
   }
 
