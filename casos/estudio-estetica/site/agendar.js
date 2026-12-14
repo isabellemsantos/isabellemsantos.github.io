@@ -65,7 +65,7 @@
     if (on && s.junto) {
       s.junto.filter(function (j) { return st.servicos.indexOf(j) === -1; }).slice(0, 1).forEach(function (j) {
         var o = M.servico(j);
-        html += '<div class="sugere"><span>Dá pra fazer junto: <b>' + esc(o.nome) + "</b> (+" + M.duracao(o.min) + ", " + M.real(o.preco) + ')</span><button type="button" data-junto="' + j + '">Adicionar</button></div>';
+        html += '<div class="sugere"><span>Dá para fazer junto: <b>' + esc(o.nome) + "</b> (+" + M.duracao(o.min) + ", " + M.real(o.preco) + ')</span><button type="button" data-junto="' + j + '">Adicionar</button></div>';
       });
     }
     extra.innerHTML = html; extra.hidden = !html;
@@ -121,7 +121,7 @@
   }
 
   function montarHoras() {
-    if (!st.dia) { $("#horas").innerHTML = '<p class="vazio">Não tem um horário seguido pra esse tempo nos próximos ' + E.diasParaFrente + " dias. Tire um serviço ou fale com o estúdio.</p>"; montarLinhaTempo(); return; }
+    if (!st.dia) { $("#horas").innerHTML = '<p class="vazio">Não tem um horário seguido para esse tempo nos próximos ' + E.diasParaFrente + " dias. Tire um serviço ou fale com o estúdio.</p>"; montarLinhaTempo(); return; }
     var lista = M.horarios(st.dia, totais().min);
     var turnos = [["Manhã", 0, 720], ["Tarde", 720, 1020], ["Fim do dia", 1020, 1440]];
     $("#horas").innerHTML = turnos.map(function (tu) {
@@ -131,7 +131,7 @@
         return '<label class="hora"><input type="radio" name="hora" value="' + h.m + '"' + (h.m === st.hora ? " checked" : "") + (h.livre ? "" : " disabled") +
           ' aria-label="' + M.hhmm(h.m) + (h.livre ? "" : ", ocupado") + '"><span>' + M.hhmm(h.m) + "</span></label>";
       }).join("") + "</div></div>";
-    }).join("") || '<p class="vazio">Esse dia não tem mais horário pra esse tempo.</p>';
+    }).join("") || '<p class="vazio">Esse dia não tem mais horário para esse tempo.</p>';
     montarLinhaTempo();
   }
 
@@ -154,7 +154,7 @@
     cpf: function (v) {
       var d = v.replace(/\D/g, "");
       if (ajustes.cpf === "nao") return "";
-      if (!d) return ajustes.cpf === "obrigatorio" ? "Digite seu CPF. O estúdio usa só pra identificar você." : "";
+      if (!d) return ajustes.cpf === "obrigatorio" ? "Digite seu CPF. O estúdio usa só para identificar você." : "";
       return M.cpfValido(d) ? "" : "Confira o CPF: algum número não bate.";
     }
   };
@@ -246,6 +246,15 @@
       '<div class="ficha__total"><span>Total a pagar no estúdio</span><b>' + M.real(t.preco) + "</b></div>";
   }
 
+  function prepararRemarcar(id) {
+    var p = M.pedidos().filter(function (x) { return x.id === id && x.status === "recusado" && !x.remarcadoPara; })[0];
+    if (!p) return;
+    st.remarcando = p.id;
+    if (!$("#nome").value) $("#nome").value = p.nome;
+    if (!$("#whats").value) $("#whats").value = M.foneBonito(p.whats);
+    toast("Remarcando o pedido " + M.codigo(p.id) + ": escolha outro horário.");
+  }
+
   function dadosForm() {
     return {
       nome: $("#nome").value.trim().replace(/\s+/g, " "), whats: $("#whats").value.replace(/\D/g, ""), canal: canal(),
@@ -268,7 +277,7 @@
   /* ---------- envio ---------- */
   function enviar(botao) {
     if (!$("#aceite").checked) {
-      $("#aceite-msg").textContent = "Pra enviar, marque que leu e aceita os Termos de Uso e a Política de Privacidade.";
+      $("#aceite-msg").textContent = "Para enviar, marque que leu e aceita os Termos de Uso e a Política de Privacidade.";
       $("#aceite").focus(); return;
     }
     var t = totais();
@@ -281,8 +290,12 @@
       servicos: st.servicos.slice(), primeira: st.primeira.slice(), dia: st.dia, ini: st.hora, fim: st.hora + t.min,
       status: "pendente", origem: ajustes.fim, obs: d.obs
     };
-    var lista = M.pedidos(); lista.push(p);
-    if (!M.salvarPedidos(lista)) { botao.removeAttribute("aria-busy"); toast("Não deu pra salvar neste navegador. Tente de novo."); return; }
+    if (st.remarcando) p.remarcaDe = st.remarcando;
+    var lista = M.pedidos();
+    if (st.remarcando) lista.forEach(function (x) { if (x.id === st.remarcando) x.remarcadoPara = p.id; });
+    st.remarcando = null;
+    lista.push(p);
+    if (!M.salvarPedidos(lista)) { botao.removeAttribute("aria-busy"); toast("Não deu para salvar neste navegador. Tente de novo."); return; }
     if ($("#lembrar").checked) salvarDados(); else M.tirar(K_EU);
     var meus = M.ler(K_MEUS, []); meus.push(p.id); M.gravar(K_MEUS, meus);
     M.tirar(K_RASCUNHO);
@@ -316,12 +329,13 @@
       passos += '<li class="feito">' + ck + "<div><b>Confirmado pelo estúdio</b><span>Te esperamos " + esc(quando) + ".</span></div></li>";
       if (p.avisado) passos += '<li class="feito">' + ck + "<div><b>Confirmação enviada</b><span>Por " + esc(p.avisado === "email" ? "e-mail (" + p.email + ")" : "WhatsApp " + M.foneBonito(p.whats)) + ".</span></div></li>";
     } else {
-      passos += '<li class="feito">' + ck + "<div><b>O estúdio não conseguiu esse horário</b><span>Escolha outro, os serviços continuam selecionados.</span></div></li>";
+      passos += '<li class="feito">' + ck + "<div><b>O estúdio não conseguiu esse horário</b><span>" + (p.avisadoRemarcar === "whats" ? "Mandamos uma mensagem no seu WhatsApp com horários livres. " : "") + "Escolha outro horário, os serviços continuam selecionados.</span></div></li>";
+      if (p.remarcadoPara) passos += '<li class="feito">' + ck + "<div><b>Você já remarcou</b><span>O novo pedido está com o estúdio.</span></div></li>";
     }
     $("#status").innerHTML = passos;
     var acoes = "";
     if (p.status === "confirmado") acoes += '<button class="btn btn--pri" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 12v5M9.5 14.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Salvar na minha agenda</button>';
-    if (p.status === "recusado") acoes += '<button class="btn btn--pri" type="button" id="outro-horario">Escolher outro horário</button>';
+    if (p.status === "recusado" && !p.remarcadoPara) acoes += '<button class="btn btn--pri" type="button" id="outro-horario">Escolher outro horário</button>';
     if (porWhats && p.status === "pendente") acoes += '<a class="btn btn--whats" href="https://wa.me/?text=' + encodeURIComponent(textoWhats(p)) + '" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>';
     $("#fim-acoes").innerHTML = acoes;
     $(".fim__demo").hidden = p.status !== "pendente";
@@ -368,7 +382,7 @@
   function seguir() {
     var msg = $("#seguir-msg"); msg.textContent = "";
     if (st.passo === 1) { if (!st.servicos.length) { msg.textContent = "Escolha pelo menos um serviço."; return; } irPara(2); }
-    else if (st.passo === 2) { if (st.hora == null) { msg.textContent = "Escolha um horário pra continuar."; var h = $(".hora input:not(:disabled)"); if (h) h.focus(); return; } irPara(3); }
+    else if (st.passo === 2) { if (st.hora == null) { msg.textContent = "Escolha um horário para continuar."; var h = $(".hora input:not(:disabled)"); if (h) h.focus(); return; } irPara(3); }
     else if (st.passo === 3) { if (dadosValidos()) irPara(4); }
     else if (st.passo === 4) enviar($("#seguir"));
   }
@@ -432,7 +446,15 @@
     M.prepararDemo();
     montarFiltros(); montarServicos(); prepararCampos();
     st.iniciando = true; irPara(1, true); st.iniciando = false;
-    oferecerRascunho(); lembrarPedido();
+    // Veio do site com serviços escolhidos (agendar.html?s=limpeza,sobrancelha): já abre nos horários.
+    var pre = [];
+    try { pre = (new URLSearchParams(location.search).get("s") || "").split(",").filter(function (id, i, l) { return M.servico(id) && l.indexOf(id) === i; }); } catch (e) { pre = []; }
+    // Veio do link de remarcar (&r=pedido): guarda de qual pedido é e já preenche nome e WhatsApp.
+    var rem = null;
+    try { rem = new URLSearchParams(location.search).get("r"); } catch (e) { rem = null; }
+    if (rem) prepararRemarcar(rem);
+    if (pre.length) { st.servicos = pre; montarServicos(); irPara(2, true); lembrarPedido(); }
+    else { oferecerRascunho(); lembrarPedido(); }
 
     $("#filtros").addEventListener("click", function (e) {
       var b = e.target.closest("[data-filtro]"); if (!b) return;
@@ -473,7 +495,7 @@
       if (e.target.closest("#ics")) baixarIcs();
       if (e.target.closest("#outro-horario")) {
         var p = M.pedidos().filter(function (x) { return x.id === st.pedidoId; })[0];
-        if (p) { st.servicos = p.servicos.slice(); st.primeira = p.primeira.slice(); st.dia = p.dia; st.hora = null; montarServicos(); irPara(2); }
+        if (p) { st.servicos = p.servicos.slice(); st.primeira = p.primeira.slice(); st.dia = p.dia; st.hora = null; prepararRemarcar(p.id); montarServicos(); irPara(2); }
       }
     });
     $("#novo").addEventListener("click", function () {

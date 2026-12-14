@@ -74,6 +74,33 @@
         ],
         "createdAt": "2026-12-14T08:28:34.424Z",
         "reason": "Títulos 54px x texto 17-19px; detector conta os textos pequenos do celular simulado"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "casos/estudio-estetica/index.html"
+        ],
+        "createdAt": "2026-12-14T16:24:22.772Z",
+        "reason": "small dentro de .res__num tem .4em de 60-92px (24px+), não é texto pequeno"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "casos/estudio-estetica/index.html"
+        ],
+        "createdAt": "2026-12-14T16:24:22.783Z",
+        "reason": "anéis sólidos de 2-3px sem desfoque marcam o aparelho ativo e a alça da régua; não são brilho"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "casos/estudio-estetica/index.html"
+        ],
+        "createdAt": "2026-12-14T16:24:22.793Z",
+        "reason": "o cartão dentro da régua é a maquete do painel da dona, de propósito"
       }
     ]
   }
