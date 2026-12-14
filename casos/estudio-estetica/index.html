@@ -173,52 +173,72 @@
     </div>
   </section>
 
-  <!-- Simulação: os dois lados, a cliente no celular e a dona no computador -->
+  <!-- Simulação: os dois lados, um celular por vez, no mesmo esquema do caso 1 -->
   <section class="cap sim" id="simulacao" aria-labelledby="t-sim">
     <div class="wrap">
       <div class="cab">
         <h2 id="t-sim" class="titulo">Os dois lados, <em>funcionando de verdade.</em></h2>
-        <p>De um lado, a página da cliente; do outro, o painel da dona. Siga os passos com os botões e faça um agendamento de mentira: ele chega no painel na hora.</p>
+        <p>A página da cliente e o painel da dona, os dois de verdade. Toque em <b>Próximo</b> e faça um agendamento de mentira: ele chega no painel na hora. Onde aparecer a bolinha, toque.</p>
       </div>
 
-      <div class="guia" data-guia>
-        <div class="guia__topo">
-          <p class="guia__n" data-guia-n>Passo 1 de 6</p>
-          <ol class="guia__pontos" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      <div class="sim__grade" data-sim>
+        <div class="abas" role="group" aria-label="Escolher o passo">
+          <button type="button" class="aba" data-ir-passo="0" aria-pressed="true"><span>1</span>Serviços</button>
+          <button type="button" class="aba" data-ir-passo="1" aria-pressed="false"><span>2</span>Horários</button>
+          <button type="button" class="aba" data-ir-passo="2" aria-pressed="false"><span>3</span>Pedido</button>
+          <button type="button" class="aba" data-ir-passo="3" aria-pressed="false"><span>4</span>Painel</button>
+          <button type="button" class="aba" data-ir-passo="4" aria-pressed="false"><span>5</span>Confirmar</button>
+          <button type="button" class="aba" data-ir-passo="5" aria-pressed="false"><span>6</span>Status</button>
         </div>
-        <ol class="guia__passos">
-          <li data-passo="1" data-lado="cliente" data-ir-cliente="index.html#servicos" data-dica-cliente='[data-serv="limpeza"]'><b>Escolha dois serviços.</b> Na lista, toque em Limpeza de pele e em Design de sobrancelha. Cada linha já mostra o próximo horário livre.</li>
-          <li data-passo="2" data-lado="cliente" data-ir-cliente="agendar.html?s=limpeza,sobrancelha" data-dica-cliente=".hora:has(input:not(:disabled))" hidden><b>Veja só o que cabe.</b> A barra somou 1h30 e R$ 195. Na agenda, os horários em que os dois serviços não cabem seguidos aparecem riscados.</li>
-          <li data-passo="3" data-lado="cliente" data-dica-cliente="#seguir" hidden><b>Envie o pedido.</b> Escolha um horário, preencha um nome e um WhatsApp de mentira e envie. O horário fica reservado. <button type="button" class="guia__exemplo" data-exemplo>Preencher com um exemplo</button></li>
-          <li data-passo="4" data-lado="dona" data-ir-dona="painel.html" hidden><b>O pedido chega no painel.</b> Ele aparece em “A confirmar”, com os serviços, o horário e o jeito que a cliente quer ser avisada.</li>
-          <li data-passo="5" data-lado="dona" data-dica-dona="[data-acao=abrir]" hidden><b>Confirme num toque.</b> Toque em Confirmar: a mensagem para a cliente já vem escrita. Se não der, “Não consigo esse horário” traz pronta a mensagem para remarcar, com horários livres e o link. Embaixo, a maré mostra quanto de cada dia já está marcado.</li>
-          <li data-passo="6" data-lado="cliente" hidden><b>A cliente vê o status mudar.</b> Volte ao celular: o pedido passou de “Aguardando o estúdio” para confirmado, sem ninguém trocar mensagem.</li>
+        <ol class="passos" aria-live="polite">
+          <li class="passo ativo" data-lado="cliente" data-ir-cliente="index.html#servicos" data-dica-cliente='[data-serv="limpeza"]'>
+            <p class="passo__quem">No celular da cliente</p>
+            <h3>Escolha dois serviços</h3>
+            <p>Cada linha da lista já mostra o próximo horário livre, antes de a cliente começar a escolher.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Limpeza de pele</b> e em <b>Design de sobrancelha</b>.</span></p>
+          </li>
+          <li class="passo" data-lado="cliente" data-ir-cliente="agendar.html?s=limpeza,sobrancelha" data-dica-cliente=".hora:has(input:not(:disabled))">
+            <p class="passo__quem">No celular da cliente</p>
+            <h3>Só aparece o que cabe</h3>
+            <p>A barra somou 1h30 e R$ 195. Os horários em que os dois serviços não cabem seguidos aparecem riscados.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque num horário livre.</span></p>
+          </li>
+          <li class="passo" data-lado="cliente" data-dica-cliente="#seguir">
+            <p class="passo__quem">No celular da cliente</p>
+            <h3>Envie o pedido</h3>
+            <p>O horário fica reservado enquanto o estúdio responde. Não precisa digitar nada: use o exemplo.</p>
+            <p class="passo__acao"><button type="button" class="exemplo" data-exemplo>Preencher com um exemplo</button></p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Depois, toque no botão do pé da tela até enviar.</span></p>
+          </li>
+          <li class="passo" data-lado="dona" data-ir-dona="painel.html">
+            <p class="passo__quem">No celular da dona</p>
+            <h3>O pedido chega no painel</h3>
+            <p>Aparece em “A confirmar”, com os serviços, o horário e o jeito que a cliente quer ser avisada. No computador, o painel é o mesmo, com mais espaço.</p>
+          </li>
+          <li class="passo" data-lado="dona" data-dica-dona="[data-acao=abrir]">
+            <p class="passo__quem">No celular da dona</p>
+            <h3>Confirme ou peça para remarcar</h3>
+            <p>Confirmar traz a mensagem pronta. “Não consigo esse horário” traz a mensagem para remarcar, com horários livres e o link.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Confirmar</b>.</span></p>
+          </li>
+          <li class="passo" data-lado="cliente">
+            <p class="passo__quem">No celular da cliente</p>
+            <h3>A cliente vê o status mudar</h3>
+            <p>O pedido passou de “Aguardando o estúdio” para confirmado, sem ninguém trocar mensagem.</p>
+          </li>
         </ol>
-        <div class="guia__botoes">
-          <button type="button" class="btn btn--claro" data-guia-ant disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
-          <button type="button" class="btn btn--pessego" data-guia-prox>Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
-          <button type="button" class="btn btn--pessego" data-guia-recomecar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Recomeçar a demonstração</button>
+        <div class="palco">
+          <div class="fone-caixa"><div class="fone"><div class="tela" data-tela>
+            <iframe data-aparelho="cliente" class="ativo" src="site/index.html#servicos" title="Página de agendamento do Studio Maré (demonstração)"></iframe>
+            <iframe data-aparelho="dona" src="site/painel.html" title="Painel do Studio Maré (demonstração)"></iframe>
+          </div></div></div>
         </div>
-      </div>
-
-      <div class="lados" role="group" aria-label="Qual lado mostrar">
-        <button type="button" data-ver="cliente" aria-pressed="true">Lado da cliente</button>
-        <button type="button" data-ver="dona" aria-pressed="false">Lado da dona</button>
-      </div>
-
-      <div class="palcos" data-palcos data-ver="cliente">
-        <figure class="palco palco--cliente">
-          <div class="aparelho" data-tela="cel" data-aparelho="cliente">
-            <div class="aparelho__tela"><iframe src="site/index.html" title="Página de agendamento do Studio Maré (demonstração)" loading="lazy"></iframe></div>
-          </div>
-          <figcaption>A cliente, no celular</figcaption>
-        </figure>
-        <figure class="palco palco--dona">
-          <div class="aparelho" data-tela="pc" data-aparelho="dona">
-            <div class="aparelho__tela"><iframe src="site/painel.html" title="Painel do Studio Maré (demonstração)" loading="lazy"></iframe></div>
-          </div>
-          <figcaption data-legenda-dona>A dona, no computador. No celular e no tablet, o painel funciona igual.</figcaption>
-        </figure>
+        <div class="navega">
+          <button type="button" class="btn btn--claro navega__volta" data-ant disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
+          <span class="navega__onde" data-onde>1 de 6</span>
+          <button type="button" class="btn btn--pessego navega__vai" data-prox>Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
+          <button type="button" class="btn btn--pessego navega__vai" data-recomecar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Recomeçar</button>
+        </div>
       </div>
       <p class="resumo-linha">Em resumo: a cliente marca sem esperar resposta, e a dona confirma num toque, sem caderno.</p>
       <p class="sim__aviso">Estúdio, clientes, avaliações e preços são fictícios. Os pedidos de teste ficam só neste navegador, e no último passo dá para recomeçar a demonstração. <a href="site/">Abrir a página da cliente em tela cheia</a> · <a href="site/painel.html">Abrir o painel em tela cheia</a></p>
