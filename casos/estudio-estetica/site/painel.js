@@ -232,6 +232,82 @@
       (p.status === "pendente" ? '<button class="btn btn--pri" type="button" data-ir-pedido="' + p.id + '">Confirmar este pedido</button>' : "");
   }
 
+  /* ---------- resumo do mês ---------- */
+  var textoMes = "";
+  var MESES_L = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  function art(wd) { return wd === 0 || wd === 6 ? "o" : "a"; }
+  function precoPedido(p) { return p.servicos.reduce(function (s, id) { var x = M.servico(id); return s + (x ? x.preco : 0); }, 0); }
+  function montarMes() {
+    var hoje = M.agora(); hoje.setHours(0, 0, 0, 0);
+    var hk = M.chave(hoje), pref = hk.slice(0, 7), nomeMes = MESES_L[hoje.getMonth()];
+    var doMes = M.pedidos().filter(function (p) { return p.dia.slice(0, 7) === pref; });
+    var feitos = doMes.filter(function (p) { return p.status === "confirmado" && p.dia < hk; });
+    var marcados = doMes.filter(function (p) { return (p.status === "confirmado" || p.status === "pendente") && p.dia >= hk; });
+    var remarc = doMes.filter(function (p) { return p.status === "recusado"; }).length;
+    var receita = feitos.reduce(function (s, p) { return s + precoPedido(p); }, 0);
+    var previsto = marcados.reduce(function (s, p) { return s + precoPedido(p); }, 0);
+    var horas = feitos.reduce(function (s, p) { return s + (p.fim - p.ini); }, 0) / 60;
+
+    // ocupação por dia da semana, nos dias abertos já passados do mês
+    var porDia = {}, somaOc = 0, nDias = 0;
+    for (var d = new Date(hoje.getFullYear(), hoje.getMonth(), 1); d < hoje; d.setDate(d.getDate() + 1)) {
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      var oc = ocupacao(M.chave(d));
+      (porDia[d.getDay()] = porDia[d.getDay()] || []).push(oc); somaOc += oc; nDias++;
+    }
+    var media = nDias ? Math.round(somaOc / nDias) : 0;
+    var semana = E.diasAbertos.map(function (wd) {
+      var l = porDia[wd] || [];
+      return { wd: wd, pct: l.length ? Math.round(l.reduce(function (s, x) { return s + x; }, 0) / l.length) : null };
+    });
+    var comDado = semana.filter(function (s) { return s.pct !== null; });
+    var vazio = comDado.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
+    var cheio = comDado.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
+
+    // serviços mais pedidos no mês (feitos e já marcados)
+    var cont = {};
+    feitos.concat(marcados).forEach(function (p) { p.servicos.forEach(function (id) { cont[id] = (cont[id] || 0) + 1; }); });
+    var top = Object.keys(cont).map(function (id) { return { id: id, n: cont[id] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 4);
+    var max = top.length ? top[0].n : 1;
+    var nomeTop = top.length ? (M.servico(top[0].id) || { nome: top[0].id }).nome.toLowerCase() : "";
+
+    var melhoria = vazio && cheio && vazio.pct < cheio.pct && nDias >= 5
+      ? cap(art(vazio.wd)) + " " + M.DIAS_LONGOS[vazio.wd] + " foi o dia mais vazio do mês (" + vazio.pct + "% marcado), e " + art(cheio.wd) + " " + M.DIAS_LONGOS[cheio.wd] + " o mais cheio (" + cheio.pct + "%). Sugestão: na véspera de cada " + M.DIAS_LONGOS[vazio.wd] + ", divulgar os horários livres no status do WhatsApp" + (nomeTop ? ", com destaque para " + nomeTop + ", o serviço mais pedido." : ".")
+      : "Ainda há poucos dias no mês para comparar. A sugestão aparece quando houver pelo menos uma semana de atendimentos.";
+
+    $("#sub-mes").textContent = cap(nomeMes) + " até hoje, com o que já está marcado até o fim do mês.";
+    var nums = [
+      ["Atendimentos feitos", String(feitos.length), Math.round(horas) + " horas de atendimento"],
+      ["Recebido no mês", M.real(receita), "pelos preços da tabela"],
+      ["Ocupação média", media + "%", "dos horários abertos até hoje"],
+      ["Marcado até o fim do mês", M.real(previsto), marcados.length + " atendimentos" + (remarc ? " · " + remarc + (remarc > 1 ? " remarcações" : " remarcação") : "")]
+    ];
+    $("#mes").innerHTML =
+      '<ul class="mes__nums">' + nums.map(function (n) { return "<li><span>" + n[0] + "</span><b>" + esc(n[1]) + "</b><small>" + esc(n[2]) + "</small></li>"; }).join("") + "</ul>" +
+      '<div class="mes__grade">' +
+        '<section class="mes__bloco" aria-labelledby="t-mes-serv"><h2 id="t-mes-serv">Serviços mais pedidos</h2><ol class="mes__barras">' +
+          top.map(function (t) { var s = M.servico(t.id); return "<li><span>" + esc(s ? s.nome : t.id) + '</span><i><em data-w-pct="' + Math.round(t.n / max * 100) + '"></em></i><b>' + t.n + "</b></li>"; }).join("") +
+        "</ol></section>" +
+        '<section class="mes__bloco" aria-labelledby="t-mes-sem"><h2 id="t-mes-sem">Ocupação por dia da semana</h2><ol class="mes__barras">' +
+          semana.map(function (s) { return "<li" + (vazio && s.wd === vazio.wd && nDias >= 5 ? ' class="baixa"' : "") + "><span>" + cap(M.DIAS_LONGOS[s.wd]) + '</span><i><em data-w-pct="' + (s.pct || 0) + '"></em></i><b>' + (s.pct === null ? "sem dado" : s.pct + "%") + "</b></li>"; }).join("") +
+        "</ol></section>" +
+      "</div>" +
+      '<section class="mes__melhoria" aria-labelledby="t-mes-mel"><h2 id="t-mes-mel">Melhoria sugerida</h2><p>' + esc(melhoria) + '</p><p class="mes__nota">Sugestão feita a partir dos números do mês. No Acompanhamento, ela chega comentada, com até 2 horas para colocar em prática.</p></section>';
+    $$("[data-w-pct]", $("#mes")).forEach(function (el) { el.style.width = Math.max(2, +el.dataset.wPct) + "%"; });
+
+    textoMes = E.completo + ": resumo de " + nomeMes + " até hoje\n" +
+      "Atendimentos feitos: " + feitos.length + " (" + Math.round(horas) + " h)\n" +
+      "Recebido: " + M.real(receita) + "\nOcupação média: " + media + "%\n" +
+      "Marcado até o fim do mês: " + marcados.length + " atendimentos, " + M.real(previsto) + "\n" +
+      "Mais pedidos: " + top.map(function (t) { var s = M.servico(t.id); return (s ? s.nome : t.id) + " (" + t.n + ")"; }).join(", ") + "\n" +
+      "Melhoria sugerida: " + melhoria;
+  }
+  function copiarMes() {
+    var falhou = function () { toast("Não deu para copiar neste navegador."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(textoMes).then(function () { toast("Resumo copiado. Cole onde quiser guardar."); }, falhou);
+    else falhou();
+  }
+
   /* ---------- clientes ---------- */
   function montarClientes() {
     var busca = ($("#busca").value || "").trim().toLowerCase(), hoje = hojeK(), por = {};
@@ -265,6 +341,7 @@
     if (aba === "pedidos") montarMare();
     if (aba === "agenda") { montarSemana(); montarDia(); }
     if (aba === "clientes") montarClientes();
+    if (aba === "mes") montarMes();
   }
 
   function irAba(nova, foco) {
@@ -291,6 +368,7 @@
     $("#tl").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (!b) return; selecionado = b.dataset.id; montarDia(); if (innerWidth < 1100) $("#detalhe").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     $("#detalhe").addEventListener("click", function (e) { var b = e.target.closest("[data-ir-pedido]"); if (!b) return; abertoConfirmar = b.dataset.irPedido; irAba("pedidos"); var ta = $("#msg-" + abertoConfirmar); if (ta) { ta.scrollIntoView({ block: "center" }); ta.focus({ preventScroll: true }); } });
     $("#busca").addEventListener("input", montarClientes);
+    $("#copiar-mes").addEventListener("click", copiarMes);
     $$('input[name="fim"],input[name="cpf"]').forEach(function (r) {
       r.addEventListener("change", function () {
         var a = M.ajustes(); a[r.name] = r.value; M.salvarAjustes(a);

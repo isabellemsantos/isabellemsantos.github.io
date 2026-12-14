@@ -43,6 +43,9 @@
       <button type="button" data-aba="clientes">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span>Clientes</span></button>
+      <button type="button" data-aba="mes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Mês</span></button>
       <button type="button" data-aba="ajustes">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span>Ajustes</span></button>
@@ -98,6 +101,17 @@
           <tbody id="clientes"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="aba" data-aba="mes" aria-labelledby="t-mes" hidden>
+      <div class="aba__cab aba__cab--linha">
+        <div>
+          <h1 id="t-mes" tabindex="-1">Resumo do mês</h1>
+          <p class="sub" id="sub-mes"></p>
+        </div>
+        <button class="btn btn--sec" type="button" id="copiar-mes">Copiar resumo</button>
+      </div>
+      <div class="mes" id="mes"></div>
     </section>
 
     <section class="aba" data-aba="ajustes" aria-labelledby="t-aj" hidden>
