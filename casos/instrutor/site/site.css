@@ -465,3 +465,6 @@ html.embutido{scrollbar-width:none}html.embutido::-webkit-scrollbar{display:none
 .zap-ficha__cab{font-size:13px;color:var(--tinta-2);margin-bottom:8px}
 .zap-ficha__msg{padding:12px 14px;border-radius:12px 12px 4px 12px;background:#DCF8C6;white-space:pre-wrap;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .pacote-aluno__pag{margin-top:10px;font-size:15px}
+/* cartão dos tutoriais: lista e título um embaixo do outro (antes a lista ficava por cima do título no celular) */
+.cam--tut{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:18px 20px}
+.cam--tut .cam__lista,.cam--tut .cam__txt{position:static;left:auto;right:auto;top:auto;bottom:auto}
