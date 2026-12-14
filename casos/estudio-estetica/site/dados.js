@@ -2,9 +2,9 @@
    STUDIO MARÉ ESTÉTICA (negócio fictício, projeto conceito)
    Configuração do estúdio + "banco" da demonstração.
 
-   Pra um cliente novo: troque só o bloco ESTUDIO.
+   Para um cliente novo: troque só o bloco ESTUDIO.
    Na demonstração, os pedidos ficam no navegador de quem testa
-   (localStorage). Na versão real, ficam na conta Google do estúdio.
+   (localStorage). Na versão real, ficam num banco de dados na conta do estúdio (V-109).
    ========================================================= */
 try { if (window.top !== window.self) document.documentElement.classList.add("embutido"); } catch (e) { document.documentElement.classList.add("embutido"); }
 
@@ -32,11 +32,11 @@ window.ESTUDIO = {
   // junto: serviços que fazem sentido no mesmo horário (aparecem como sugestão)
   servicos: [
     { id: "limpeza", cat: "rosto", nome: "Limpeza de pele", min: 60, preco: 140, desc: "Extração, máscara calmante e protetor solar.", junto: ["sobrancelha"] },
-    { id: "peeling", cat: "rosto", nome: "Limpeza com peeling", min: 90, preco: 220, desc: "Limpeza completa com peeling suave pra renovar a pele.", avaliacao: true },
-    { id: "hidratacao", cat: "rosto", nome: "Hidratação facial", min: 45, preco: 110, desc: "Máscara e massagem facial pra pele ressecada." },
+    { id: "peeling", cat: "rosto", nome: "Limpeza com peeling", min: 90, preco: 220, desc: "Limpeza completa com peeling suave para renovar a pele.", avaliacao: true },
+    { id: "hidratacao", cat: "rosto", nome: "Hidratação facial", min: 45, preco: 110, desc: "Máscara e massagem facial para pele ressecada." },
     { id: "sobrancelha", cat: "sobrancelha", nome: "Design de sobrancelha", min: 30, preco: 55, desc: "Pinça e linha, com mapeamento do formato.", junto: ["lifting"] },
     { id: "henna", cat: "sobrancelha", nome: "Design com henna", min: 45, preco: 75, desc: "Design mais henna, dura de 7 a 15 dias." },
-    { id: "brow", cat: "sobrancelha", nome: "Brow lamination", min: 60, preco: 150, desc: "Fios alinhados e penteados pra cima.", avaliacao: true },
+    { id: "brow", cat: "sobrancelha", nome: "Brow lamination", min: 60, preco: 150, desc: "Fios alinhados e penteados para cima.", avaliacao: true },
     { id: "lifting", cat: "cilios", nome: "Lash lifting", min: 60, preco: 140, desc: "Curvatura dos seus fios, sem extensão.", avaliacao: true, junto: ["sobrancelha"] },
     { id: "extensao", cat: "cilios", nome: "Extensão fio a fio", min: 120, preco: 220, desc: "Um fio sintético em cada fio natural.", avaliacao: true },
     { id: "drenagem", cat: "corpo", nome: "Drenagem linfática", min: 60, preco: 120, desc: "Pressão leve, corpo todo." },
@@ -132,7 +132,7 @@ window.ESTUDIO = {
 
   // Horário ocupado = pedido pendente ou confirmado (pendente segura o horário até a dona responder).
   function ocupados(k, ignorarId) {
-    return pedidos().filter(function (p) { return p.dia === k && p.id !== ignorarId && (p.status === "pendente" || p.status === "confirmado"); });
+    return pedidos().filter(function (p) { return p.dia === k && p.id !== ignorarId && (p.status === "pendente" || p.status === "confirmado" || (p.status === "recusado" && p.fechado)); });
   }
 
   // Lista de horários de início que cabem a duração total, sem bater em almoço, outro atendimento ou fechamento.
@@ -180,7 +180,7 @@ window.ESTUDIO = {
     return t;
   }
 
-  // Mensagem de confirmação que a dona manda pra cliente.
+  // Mensagem de confirmação que a dona manda para a cliente.
   function msgConfirmacao(p) {
     var nomes = p.servicos.map(function (id) { return servico(id).nome; }).join(" + ");
     return "Oi, " + p.nome.split(" ")[0] + "! Seu horário no " + E.completo + " está confirmado:\n\n" +
@@ -188,11 +188,51 @@ window.ESTUDIO = {
       "Se precisar remarcar, é só responder esta mensagem. Até lá!";
   }
 
+  // Até "qtd" horários livres em que os serviços cabem, a partir de hoje (para a mensagem de remarcar).
+  function sugestoes(ids, primeira, qtd) {
+    var t = totais(ids, primeira || []).min, hoje = agora(), out = [];
+    hoje.setHours(0, 0, 0, 0);
+    for (var i = 0; i <= E.diasParaFrente && out.length < qtd; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      var k = chave(d), livres = horarios(k, t).filter(function (h) { return h.livre; });
+      if (livres.length) out.push({ dia: k, m: livres[0].m });
+      if (livres.length > 2 && out.length < qtd) out.push({ dia: k, m: livres[livres.length - 1].m });
+    }
+    return out.slice(0, qtd);
+  }
+
+  // Mensagem pronta quando a dona não consegue o horário: pede desculpa, sugere horários e manda o link para remarcar.
+  function msgRemarcar(p, link) {
+    var nomes = p.servicos.map(function (id) { return servico(id).nome; }).join(" + ");
+    var sug = sugestoes(p.servicos, p.primeira, 3).map(function (s) { return "• " + diaCurto(s.dia) + " às " + hhmm(s.m); }).join("\n");
+    return "Oi, " + p.nome.split(" ")[0] + "! Infelizmente não vou conseguir te atender " + diaLongo(p.dia) + " às " + hhmm(p.ini) + " (" + nomes + ").\n\n" +
+      (sug ? "Tenho estes horários livres:\n" + sug + "\n\n" : "") +
+      "Para remarcar, é só escolher o melhor horário neste link, com os mesmos serviços já marcados:\n" + link + "\n\nDesculpe o transtorno!";
+  }
+
+  // Primeiro horário livre em que cabe o tempo pedido, a partir de hoje (para o site mostrar "próximo: sáb 10h30").
+  function proximoLivre(ids) {
+    var t = totais(ids, []).min, hoje = agora(); hoje.setHours(0, 0, 0, 0);
+    for (var i = 0; i <= E.diasParaFrente; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      var k = chave(d), h = horarios(k, t).filter(function (x) { return x.livre; })[0];
+      if (h) return { k: k, m: h.m, i: i };
+    }
+    return null;
+  }
+  function quandoCurto(x) {
+    if (!x) return "";
+    var d = deChave(x.k), rot = x.i === 0 ? "hoje" : x.i === 1 ? "amanhã" : DIAS[d.getDay()];
+    return rot + " " + hhmm(x.m).replace(":00", "h").replace(/^0/, "").replace(/:(\d\d)$/, "h$1");
+  }
+
   window.MARE = {
     K: K, ler: ler, gravar: gravar, tirar: tirar, min: min, hhmm: hhmm, real: real, duracao: duracao, esc: esc, servico: servico,
     agora: agora, chave: chave, deChave: deChave, diaLongo: diaLongo, diaCurto: diaCurto, DIAS: DIAS, DIAS_LONGOS: DIAS_LONGOS, MESES: MESES,
     prepararDemo: prepararDemo, pedidos: pedidos, salvarPedidos: salvarPedidos, ajustes: ajustes, salvarAjustes: salvarAjustes,
     horarios: horarios, codigo: codigo, novoId: novoId, linhaWhats: linhaWhats, foneBonito: foneBonito, cpfValido: cpfValido,
-    cpfMascarado: cpfMascarado, totais: totais, msgConfirmacao: msgConfirmacao
+    cpfMascarado: cpfMascarado, totais: totais, msgConfirmacao: msgConfirmacao, msgRemarcar: msgRemarcar, sugestoes: sugestoes, proximoLivre: proximoLivre, quandoCurto: quandoCurto
   };
 })();
