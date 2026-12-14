@@ -3,149 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Rabo Abanando · Banho e tosa no Água Verde, Curitiba (projeto conceito)</title>
-<meta name="description" content="Banho e tosa com hora marcada no Água Verde, em Curitiba. Leva e traz em 5 bairros e horário só pra gatos. Projeto conceito de Isa Mendonça.">
-<meta name="theme-color" content="#F8F6F1">
+<title>Rabo Abanando · Banho e tosa no Água Verde, Curitiba</title>
+<meta name="description" content="Banho e tosa com hora marcada no Água Verde, em Curitiba. Preço por porte, gatos com horário próprio, leva e traz em 5 bairros e agendamento pelo WhatsApp. Site de demonstração, negócio fictício.">
+<link rel="canonical" href="https://isabellemsantos.github.io/casos/banho-e-tosa/site/">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A2263">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/banheira-1100.webp">
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="video/poster.jpg" as="image" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" href="video/poster-vert.jpg" as="image" media="(max-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="rabo.css">
 <script src="../../../assets/js/js.js"></script>
 </head>
-<body class="com-polegar">
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="conceito"><span>Site de demonstração<span class="longo"> · negócio fictício</span></span><a href="../">Ver o estudo<span class="longo">&nbsp;de caso</span></a></div>
-
-<header class="nav" id="nav">
-  <a class="marca" href="index.html" aria-label="Rabo Abanando, início"><span class="marca__rabo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 5-4 6-8s3-7 8-8c-1 3-2 5-4 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Rabo Abanando</a>
-  <nav aria-label="Páginas do site">
-    <a href="servicos.html">Serviços e preços</a>
-    <a href="cuidado.html">Como cuidamos</a>
-    <a href="visite.html">Horários e leva e traz</a>
-  </nav>
-  <div class="nav__dir">
-    <a class="btn btn--agua btn--peq" href="agendar.html">Agendar banho</a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="demo">Site de demonstração<span class="longo"> · negócio fictício</span> <a href="../" target="_top">Ver o estudo de caso</a></div>
+<header class="topo topo--video" id="topo">
+  <div class="topo__in">
+    <a class="marca" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" class="pata"><circle cx="20" cy="20" r="20" fill="#FFD23F"/><ellipse cx="20" cy="25" rx="7.5" ry="6.5" fill="#0A2263"/><circle cx="11" cy="17" r="3.2" fill="#0A2263"/><circle cx="16.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="23.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="29" cy="17" r="3.2" fill="#0A2263"/></svg><span>Rabo Abanando</span></a>
+    <nav class="topo__nav" aria-label="Principal"><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Visite e leva e traz</a></nav>
+    <a class="bt bt--pato topo__cta" href="agendar.html">Agendar banho</a>
+    <button class="menu-bt" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-<div class="menu" id="menu" aria-hidden="true">
-  <a href="index.html" aria-current="page">Início</a>
-  <a href="servicos.html">Serviços e preços</a>
-  <a href="cuidado.html">Como cuidamos</a>
-  <a href="visite.html">Horários e leva e traz</a>
-  <a class="btn btn--agua" href="agendar.html">Agendar banho</a>
-</div>
-
+<div class="gaveta" id="menu" aria-hidden="true"><nav aria-label="Menu"><a href="index.html" aria-current="page">Início</a><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Visite e leva e traz</a><a href="agendar.html">Agendar banho</a></nav></div>
 <main id="conteudo">
-  <section class="heroi" aria-labelledby="t-heroi">
-    <div>
-      <p class="olho">Banho e tosa · Água Verde, Curitiba</p>
-      <h1 id="t-heroi">Banho e tosa <em>com hora marcada</em></h1>
-      <p class="heroi__lead">Escolha o serviço de cada pet, o dia e o horário, e se quer que a gente busque em casa. A confirmação chega pelo WhatsApp, e a foto de quando fica pronto também.</p>
+<section class="heroi" aria-labelledby="t-heroi">
+  <picture class="heroi__poster"><source media="(max-aspect-ratio: 4/5)" srcset="video/poster-vert.jpg"><img src="video/poster.jpg" alt="" width="1280" height="720"></picture>
+  <video class="heroi__video" muted loop playsinline preload="none" aria-hidden="true" data-video data-h="video/hero-1280.mp4" data-v="video/hero-vert.mp4"></video>
+  <div class="caixa heroi__palco">
+    <div class="heroi__texto">
+      <p class="aberto" data-aberto><i aria-hidden="true"></i><span>Terça a sábado, com hora marcada</span></p>
+      <h1 id="t-heroi"><span>Banho marcado</span> <span class="amarelo">sem esperar resposta.</span></h1>
+      <p class="heroi__sub">Banho e tosa no Água Verde, em Curitiba. Veja o preço pelo porte, escolha o horário de cada pet e mande o pedido pronto no nosso WhatsApp.</p>
       <div class="acoes">
-        <a class="btn btn--agua" href="agendar.html">Agendar banho <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn--linha" href="servicos.html">Ver preços</a>
+        <a class="bt bt--pato" href="agendar.html">Agendar banho</a>
+        <a class="bt bt--vidro" href="#regua">Ver preços por porte</a>
       </div>
-      <ul class="fatos">
-        <li><b>Ter a sáb</b>a partir das 8h</li>
-        <li><b>Leva e traz</b>em 5 bairros</li>
-        <li><b>Gatos</b>com horário só deles</li>
+      <ul class="prova">
+        <li><span class="amarelo" aria-hidden="true">★</span> <b>4,9</b> no Google, 212 avaliações</li>
+        <li><b>Ter a sáb</b>, a partir das 8h</li>
+        <li><b>Gatos</b> ter e qui de manhã</li>
       </ul>
     </div>
-    <div class="foto heroi__foto"><img src="img/banheira-1100.webp" srcset="img/banheira-700.webp 700w, img/banheira-1100.webp 1100w" sizes="(min-width:900px) 44vw, 100vw" width="1100" height="1650" alt="Cachorro de pelo marrom apoiado na borda da banheira, com uma toalha verde-água pendurada." fetchpriority="high"><span class="bolhas" aria-hidden="true"><i style="left:14%;--t:16px;--d:8s;--a:0s;--x:14px"></i><i style="left:30%;--t:24px;--d:9s;--a:2.4s;--x:-18px"></i><i style="left:52%;--t:12px;--d:7s;--a:1.2s;--x:10px"></i><i style="left:68%;--t:20px;--d:10s;--a:3.6s;--x:-12px"></i><i style="left:82%;--t:14px;--d:8.5s;--a:5s;--x:16px"></i><i style="left:44%;--t:10px;--d:7.5s;--a:6.2s;--x:-8px"></i></span></div>
-  </section>
-
-  <section class="bloco" aria-labelledby="t-serv">
-    <div class="bloco__cab">
-      <h2 id="t-serv" class="titulo">Os mais <em>pedidos</em></h2>
-      <p>Preços pra porte pequeno. Corte de unhas e limpeza de ouvido entram em todos.</p>
+    <div class="bairro" data-bairros>
+  <h2 class="bairro__t">Seu bairro tem leva e traz?</h2>
+  <p class="bairro__d">Toque no seu bairro.</p>
+  <div class="chips"><button class="chip" type="button" aria-pressed="false">Água Verde</button><button class="chip" type="button" aria-pressed="false">Batel</button><button class="chip" type="button" aria-pressed="false">Rebouças</button><button class="chip" type="button" aria-pressed="false">Vila Izabel</button><button class="chip" type="button" aria-pressed="false">Portão</button><button class="chip" type="button" aria-pressed="false" data-outro>Outro bairro</button></div>
+  <div class="bairro__r" aria-live="polite"><p>Buscamos o pet em casa e devolvemos limpinho, por R$ 20 a ida e a volta.</p></div>
+</div>
+  </div>
+</section>
+<section class="regua" id="regua" aria-labelledby="t-regua" data-regua>
+  <div class="caixa regua__grade">
+    <div class="regua__cab">
+      <h2 id="t-regua" class="titulo">Quanto fica o banho do seu?</h2>
+      <p>Toque no tamanho do seu pet. A tabela inteira muda junto, com o preço e o tempo que leva.</p>
     </div>
-    <div class="cartoes">
-        <a class="cartao" href="servicos.html">
-          <span class="cartao__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <h3>Banho</h3>
-          <p>Xampu pro tipo de pelo, secagem no secador e escovação.</p>
-          <span class="cartao__preco">a partir de <b>R$ 55</b></span>
-        </a>
-        <a class="cartao" href="servicos.html">
-          <span class="cartao__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-          <h3>Banho e tosa higiênica</h3>
-          <p>Banho completo e acabamento na barriga, patas e região íntima.</p>
-          <span class="cartao__preco">a partir de <b>R$ 70</b></span>
-        </a>
-        <a class="cartao" href="servicos.html">
-          <span class="cartao__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="8" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3h10v4H7z M10 3v4M14 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-          <h3>Tosa na máquina</h3>
-          <p>Pelo curto e igual no corpo todo, bom pro calor.</p>
-          <span class="cartao__preco">a partir de <b>R$ 85</b></span>
-        </a>
-        <a class="cartao" href="servicos.html">
-          <span class="cartao__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 16 19 3M16 16 5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <h3>Tosa na tesoura</h3>
-          <p>Acabamento à mão, do jeito que a raça pede ou do seu jeito.</p>
-          <span class="cartao__preco">a partir de <b>R$ 110</b></span>
-        </a>
+    <div class="regua__portes" role="tablist" aria-label="Porte do pet"><button type="button" role="tab" data-porte="p" aria-selected="true"><b>Pequeno</b><small>até 10 kg</small></button><button type="button" role="tab" data-porte="m" aria-selected="false"><b>Médio</b><small>10 a 25 kg</small></button><button type="button" role="tab" data-porte="g" aria-selected="false"><b>Grande</b><small>25 a 40 kg</small></button><button type="button" role="tab" data-porte="gg" aria-selected="false"><b>Gigante</b><small>acima de 40 kg</small></button><button type="button" role="tab" data-porte="gato" aria-selected="false"><b>Gato</b><small>qualquer porte</small></button></div>
+    <div class="regua__palco" aria-hidden="true">
+      <div class="regua__bicho" data-bicho><svg class="bicho bicho--cao" viewBox="0 0 220 160" aria-hidden="true"><rect x="60" y="62" width="112" height="50" rx="25"/><rect x="72" y="96" width="17" height="54" rx="8.5"/><rect x="142" y="96" width="17" height="54" rx="8.5"/><path d="M166 76c14-6 22-22 26-40 2-8 12-6 11 2-3 24-14 42-34 48Z"/><circle cx="60" cy="56" r="30"/><ellipse cx="30" cy="68" rx="22" ry="15"/><path class="orelha" d="M64 30c16-6 28 6 23 26-2 10-11 14-17 7-5-6-9-20-6-33Z"/><circle class="olho" cx="50" cy="50" r="4"/><circle class="olho" cx="11" cy="64" r="5.5"/></svg><svg class="bicho bicho--gato" viewBox="0 0 220 160" aria-hidden="true"><path d="M70 70c24-8 62-8 84 2 12 6 18 16 18 30v8c0 6-4 10-10 10h-4v26a8 8 0 0 1-16 0v-24h-56v24a8 8 0 0 1-16 0v-26c-8-2-14-10-14-20V94c0-12 4-20 14-24Z"/><path d="M168 100c18-4 30-20 34-44 2-8 12-6 12 2-2 30-20 50-44 54Z"/><circle cx="62" cy="58" r="26"/><path d="M40 44 36 12l22 18Z"/><path d="M84 44l4-32-22 18Z"/><circle class="olho" cx="52" cy="56" r="3.5"/><circle class="olho" cx="72" cy="56" r="3.5"/></svg></div>
+      <p class="regua__nome" data-nome>Pequeno <small>até 10 kg</small></p>
     </div>
-    <div class="bloco__pe"><a class="mais" href="servicos.html">Ver a tabela por porte <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-  </section>
-
-  <section class="bloco" style="padding-top:0" aria-labelledby="t-como">
-    <div class="bloco__cab">
-      <h2 id="t-como" class="titulo">Do agendamento <em>à foto</em></h2>
+    <div class="regua__lista">
+      <ul data-lista aria-live="polite"><li><div><b>Banho</b><span>Xampu, secador na mão e escovação</span></div><div class="regua__v"><strong data-preco>R$ 55</strong><small data-tempo>cerca de 1h</small></div></li><li><div><b>Banho e tosa higiênica</b><span>Barriga, patas e região íntima</span></div><div class="regua__v"><strong data-preco>R$ 70</strong><small data-tempo>cerca de 1h30</small></div></li><li><div><b>Tosa na máquina</b><span>Pelo curto e igual no corpo todo</span></div><div class="regua__v"><strong data-preco>R$ 85</strong><small data-tempo>cerca de 2h</small></div></li><li><div><b>Tosa na tesoura</b><span>Acabamento à mão, do jeito da raça</span></div><div class="regua__v"><strong data-preco>R$ 110</strong><small data-tempo>cerca de 2h30</small></div></li></ul>
+      <label class="pelo"><input type="checkbox" data-pelo> <span>Pelo longo ou com subpelo <small>mais R$ 15 em cada serviço</small></span></label>
+      <p class="regua__nota" data-nota>Corte de unhas e limpeza de ouvido entram em todos os serviços.</p>
+      <a class="bt bt--azul" data-agendar href="agendar.html?porte=p">Agendar para um pequeno <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
     </div>
-    <ol class="passos">
-      <li><h3>Você agenda</h3><p>Pet, serviço, dia e horário em quatro passos. Dá pra marcar até três pets juntos.</p></li>
-      <li><h3>A gente confirma</h3><p>A ficha chega no nosso WhatsApp e a confirmação volta por lá.</p></li>
-      <li><h3>Banho sem pressa</h3><p>Secador na mão, nunca caixa de secagem. Cada pet com o seu tempo.</p></li>
-      <li><h3>Foto de pronto</h3><p>Avisamos com uma foto quando ele estiver pronto pra ir pra casa.</p></li>
-    </ol>
-  </section>
-
-  <section class="bloco" style="padding-top:0" aria-labelledby="t-gatos">
-    <div class="dupla">
-      <div class="foto"><img src="img/tosa-900.webp" srcset="img/tosa-900.webp 900w, img/tosa-1600.webp 1600w" sizes="(min-width:900px) 46vw, 100vw" width="1600" height="1068" alt="Tosadora acertando com a tesoura o pelo do rosto de um yorkshire." loading="lazy"></div>
-      <div class="dupla__txt">
-        <h2 id="t-gatos" class="titulo">Gato tem <em>horário só dele</em></h2>
-        <p>Terça e quinta de manhã a casa fica só pros gatos: sem latido por perto e sem secador de cachorro ligado. O agendamento já mostra esses horários quando você escolhe um gato.</p>
-        <span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Banho de gato a partir de R$ 90</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa" aria-labelledby="t-leva">
+  </div>
+</section>
+<section class="duvidas" id="duvidas" aria-labelledby="t-duvidas" data-duvidas>
+  <div class="caixa duvidas__grade">
     <div>
-      <h2 id="t-leva" class="titulo">Leva e traz <em>por R$&nbsp;20</em></h2>
-      <p>A gente busca o seu pet em casa e devolve limpinho. É só marcar no agendamento e dizer o bairro. O endereço completo fica pra conversa.</p>
+      <h2 id="t-duvidas" class="titulo">O que todo tutor quer saber <span class="azul">e não pergunta.</span></h2>
+      <p class="lead">Toque numa dúvida para ver como a casa resolve.</p>
     </div>
+    <ul class="conversa"><li><button type="button" class="balao" aria-expanded="false" aria-controls="r-duvidas-0">Ele tem pavor de secador.</button><p class="resposta" id="r-duvidas-0" hidden>A gente seca com o secador na mão, morno e longe do rosto, sem caixa de secagem. Se ele não aguentar, termina na toalha e avisa você.</p></li><li><button type="button" class="balao" aria-expanded="false" aria-controls="r-duvidas-1">Ele vai ficar o dia todo aí?</button><p class="resposta" id="r-duvidas-1" hidden>Não. Banho leva de 1h a 2h30, conforme o porte. Mandamos foto quando fica pronto, e você busca ou a gente leva.</p></li><li><button type="button" class="balao" aria-expanded="false" aria-controls="r-duvidas-2">E se o pelo tiver nó?</button><p class="resposta" id="r-duvidas-2" hidden>A gente mostra o nó e diz o valor do desembolo antes de começar. Sem surpresa na hora de pagar.</p></li><li><button type="button" class="balao" aria-expanded="false" aria-controls="r-duvidas-3">Posso levar a gata junto com o cachorro?</button><p class="resposta" id="r-duvidas-3" hidden>Pode, no mesmo pedido. Só que gato toma banho terça e quinta de manhã, quando a casa fica só para eles.</p></li></ul>
+  </div>
+</section>
+<section class="galeria" id="saiu" aria-labelledby="t-saiu">
+  <div class="caixa">
+    <div class="sec-cab"><h2 id="t-saiu" class="titulo">Saiu assim.</h2><p class="lead">Viu um que é a cara do seu? Toque em “Quero esse” e o agendamento já abre com o porte certo.</p></div>
+    <ul class="galeria__lista"><li class="peca">
+  <img src="img/bichon-700.webp" width="1100" height="1550" alt="Bichon branco sentado depois do banho, com bandana azul." loading="lazy">
+  <div><b>Bichon pronto, de bandana</b><span>Banho e tosa higiênica · pequeno</span><a class="bt bt--mini" href="agendar.html?porte=p">Quero esse</a></div>
+</li><li class="peca">
+  <img src="img/poodle-q-900.webp" width="900" height="900" alt="Poodle branco recebendo acabamento na tesoura." loading="lazy">
+  <div><b>Poodle na tesoura</b><span>Tosa na tesoura · pequeno</span><a class="bt bt--mini" href="agendar.html?porte=p">Quero esse</a></div>
+</li><li class="peca">
+  <img src="img/banheira-700.webp" width="1100" height="1650" alt="Cachorro de pelo marrom e branco espiando da banheira, com toalha verde." loading="lazy">
+  <div><b>Saiu do banho</b><span>Banho · médio</span><a class="bt bt--mini" href="agendar.html?porte=m">Quero esse</a></div>
+</li><li class="peca">
+  <img src="img/tesoura-800.webp" width="1200" height="914" alt="Yorkshire com o pelo penteado, ao lado da tesoura." loading="lazy">
+  <div><b>Yorkshire no acabamento</b><span>Tosa na tesoura · pequeno</span><a class="bt bt--mini" href="agendar.html?porte=p">Quero esse</a></div>
+</li></ul>
+  </div>
+</section>
+<section class="gatos" aria-labelledby="t-gatos">
+  <div class="caixa gatos__grade">
+    <img src="img/tosa-900.webp" srcset="img/tosa-900.webp 900w, img/tosa-1600.webp 1600w" sizes="(min-width:900px) 50vw, 100vw" width="1600" height="1068" alt="Banhista fazendo o acabamento num yorkshire, com o secador ao fundo." loading="lazy">
     <div>
-      <ul class="bairros" aria-label="Bairros atendidos">
-        <li>Água Verde</li><li>Batel</li><li>Rebouças</li><li>Vila Izabel</li><li>Portão</li>
-      </ul>
-      <div class="acoes"><a class="btn btn--sol" href="agendar.html">Agendar com leva e traz</a></div>
+      <h2 id="t-gatos" class="titulo">Gato tem horário só dele.</h2>
+      <p class="lead">Terça e quinta de manhã, a casa fica só para os gatos: sem latido por perto e sem secador de cachorro ligado. O agendamento mostra esses horários sozinho quando você escolhe um gato.</p>
+      <p class="selo">Banho de gato a partir de R$ 90</p>
     </div>
-  </section>
-
-  <div class="bloco" style="padding-bottom:0"></div>
-  <section class="final" aria-labelledby="t-final">
-    <div class="foto"><img src="img/poodle-900.webp" srcset="img/poodle-900.webp 900w, img/poodle-1600.webp 1600w" sizes="(min-width:900px) 50vw, 100vw" width="1600" height="1067" alt="" loading="lazy"></div>
-    <div class="final__in">
-      <h2 id="t-final" class="titulo">O próximo banho <em>em quatro passos</em></h2>
-      <p>Escolha o serviço, o dia e o horário. A ficha chega pronta no nosso WhatsApp, e a gente confirma por lá.</p>
-      <div class="acoes"><a class="btn btn--agua" href="agendar.html">Agendar banho <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+<section class="avaliacoes" aria-labelledby="t-av">
+  <div class="caixa">
+    <div class="sec-cab">
+      <h2 id="t-av" class="titulo">4,9 no Google.</h2>
+      <p class="lead">212 avaliações de tutores do bairro.</p>
     </div>
-  </section>
+    <ul class="av"><li><p class="av__cab"><span class="estrelas" aria-hidden="true">★★★★★</span><span class="sr">5 de 5 estrelas</span><b>Carla M.</b><small>há 2 semanas</small></p><p>Marquei pelo site em dois minutos, com o cachorro e a gata no mesmo pedido. Chegou foto dos dois prontos.</p></li><li><p class="av__cab"><span class="estrelas" aria-hidden="true">★★★★★</span><span class="sr">5 de 5 estrelas</span><b>Rodrigo T.</b><small>há 1 mês</small></p><p>O Thor tem medo de secador e eles secaram na mão, com calma. O preço foi o mesmo que estava no site.</p></li><li><p class="av__cab"><span class="estrelas" aria-hidden="true">★★★★★</span><span class="sr">5 de 5 estrelas</span><b>Juliana P.</b><small>há 3 meses</small></p><p>Uso o leva e traz no Batel. Buscam no horário e devolvem cheiroso.</p></li></ul>
+    <div class="acoes"><a class="bt bt--linha-azul" href="https://www.google.com/maps/search/?api=1&amp;query=banho+e+tosa+%C3%81gua+Verde+Curitiba" target="_blank" rel="noopener">Ver no Google</a></div>
+    <p class="mini">Nota e avaliações fictícias, só para a demonstração. Num cliente real, entram as avaliações de verdade do Perfil da Empresa no Google.</p>
+  </div>
+</section>
+<section class="chamada" aria-labelledby="t-cham">
+  <div class="caixa chamada__in">
+    <h2 id="t-cham" class="titulo">Marque o próximo banho.</h2>
+    <p>Escolha o serviço de cada pet, o dia e o horário. O pedido chega pronto no nosso WhatsApp e a gente confirma por lá.</p>
+    <a class="bt bt--pato bt--grande" href="agendar.html">Agendar banho <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
 </main>
-
+<nav class="polegar" id="polegar" aria-label="Atalhos">
+  <a href="servicos.html#regua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Preços</a>
+  <a href="visite.html#leva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15V8h11v7M14 11h4l3 3v1h-7"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></svg>Leva e traz</a>
+  <a class="polegar__cta" href="agendar.html">Agendar banho</a>
+</nav>
 <footer class="rodape">
-  <nav class="rodape__nav" aria-label="Páginas do site, no rodapé"><a href="index.html">Início</a><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Horários e leva e traz</a><a href="agendar.html">Agendar banho</a></nav>
-  <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. O Rabo Abanando, a equipe, os horários e os preços são fictícios. Sem cookies e sem rastreamento.</p>
-  <p>Fotos ilustrativas de bancos gratuitos: Goochie Poochie Grooming e Gustavo Fring (Pexels), autores do Unsplash.</p>
+  <div class="caixa">
+    <a class="marca" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" class="pata"><circle cx="20" cy="20" r="20" fill="#FFD23F"/><ellipse cx="20" cy="25" rx="7.5" ry="6.5" fill="#0A2263"/><circle cx="11" cy="17" r="3.2" fill="#0A2263"/><circle cx="16.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="23.5" cy="11.5" r="3.2" fill="#0A2263"/><circle cx="29" cy="17" r="3.2" fill="#0A2263"/></svg><span>Rabo Abanando</span></a>
+    <p>Banho e tosa com hora marcada no Água Verde, em Curitiba. Terça a sexta, das 8h às 18h. Sábado, das 8h às 14h.</p>
+    <nav aria-label="Rodapé"><a href="index.html">Início</a><a href="servicos.html">Serviços e preços</a><a href="cuidado.html">Como cuidamos</a><a href="visite.html">Visite e leva e traz</a><a href="agendar.html">Agendar banho</a></nav>
+    <p class="rodape__mini">Site de demonstração feito por <a href="../../../" target="_top">Isa Mendonça</a>. O Rabo Abanando não existe, assim como a equipe, os horários, as avaliações e os preços. Sem cookies e sem rastreamento. Vídeo: Mixkit. Fotos: Goochie Poochie Grooming e Gustavo Fring (Pexels) e autores do Unsplash. WhatsApp é marca da Meta e Google é marca da Google.</p>
+  </div>
 </footer>
-<div class="polegar" id="polegar"><a class="btn btn--agua" href="agendar.html">Agendar banho <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-<script src="site.js"></script>
+<script src="dados.js"></script>
+<script src="rabo.js"></script>
 </body>
 </html>
