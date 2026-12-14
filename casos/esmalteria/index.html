@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>WhatsApp Business organizado: estudo de caso Ateliê Nácar (projeto conceito) · Isa Mendonça</title>
-<meta name="description" content="Estudo de caso do plano WhatsApp organizado: saudação, mensagem de ausência, respostas rápidas, catálogo e etiquetas no celular de uma esmalteria. Projeto conceito de Isa Mendonça.">
+<title>WhatsApp Business organizado: estudo de caso Ateliê Nácar (exemplo fictício) · Isa Mendonça</title>
+<meta name="description" content="Estudo de caso do plano WhatsApp organizado: saudação, mensagem de ausência, respostas rápidas, catálogo e etiquetas no celular de uma esmalteria. Exemplo fictício de Isa Mendonça.">
 <link rel="canonical" href="https://isabellemsantos.github.io/casos/esmalteria/">
+<meta name="theme-color" content="#F6F1EA">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://isabellemsantos.github.io/casos/esmalteria/">
-<meta name="theme-color" content="#FBF6F4">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Ateliê Nácar: o WhatsApp responde enquanto a manicure trabalha">
-<meta property="og:description" content="Estudo de caso do portfólio de Isa Mendonça. Negócio, clientes e preços fictícios.">
+<meta property="og:description" content="Estudo de caso do plano 1, WhatsApp organizado. Negócio, clientes e preços fictícios.">
 <meta property="og:image" content="https://isabellemsantos.github.io/casos/esmalteria/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/young-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/estudo.css">
-<link rel="stylesheet" href="estudo-vinte.css">
+<link rel="stylesheet" href="nacar.css">
 <script src="../../assets/js/js.js"></script>
 </head>
-<body class="marca-vinte">
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
+<!-- ================= Moldura da Isa (manual da marca v3) ================= -->
+<header class="isa-topo">
   <div class="wrap">
-    <a class="voltar" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Isa Mendonça</a>
-    <small><span class="longo">Estudo de caso · </span>projeto conceito</small>
+    <a class="isa-logo" href="../../"><img src="../../assets/img/marca/assinatura.svg" width="514" height="196" alt="Isa Mendonça, voltar ao início"></a>
+    <span class="isa-topo__rotulo">Estudo de caso<span class="longo"> · exemplo fictício</span></span>
+    <a class="isa-btn isa-btn--rosa isa-topo__cta" href="../../diagnostico/?caso=esmalteria">Diagnóstico grátis</a>
   </div>
 </header>
 
 <nav class="escada" aria-label="Planos e estudos de caso">
   <div class="wrap">
-    <p class="escada__cab"><span><b>6 planos, um estudo de caso pra cada.</b> Este é o plano 1.</span><a href="../oficina/"><span class="longo">Quer organizar o negócio por dentro? Veja o&nbsp;</span>Painel de gestão</a></p>
+    <p class="escada__cab"><b>6 planos, um estudo de caso para cada.</b> Este é o plano 1.</p>
     <ol>
       <li><span aria-current="page"><small>Primeiro passo · 1</small><b>WhatsApp organizado</b></span></li>
       <li><a href="../confeitaria/"><small>Primeiro passo · 2</small><b>Formulário</b></a></li>
@@ -45,329 +48,340 @@
   </div>
 </nav>
 
-<main id="conteudo">
+<!-- ================= Telas do ateliê (vinho, fundo branco) ================= -->
+<main id="conteudo" class="nacar">
 
   <section class="abre" aria-labelledby="t-abre">
-    <div class="wrap">
-      <div class="abre__grade">
-        <div>
-          <div class="marca-linha" data-entra>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7C1D3A"/><rect x="13" y="5" width="6" height="9" rx="1.6" fill="#F6E4E6"/><rect x="9.5" y="13" width="13" height="14" rx="4" fill="#F6E4E6"/><rect x="12.5" y="17" width="7" height="6" rx="2" fill="#C2475E"/></svg>
-            <div><b>Ateliê Nácar</b><span>Esmalteria · Savassi, Belo Horizonte</span></div>
-          </div>
-          <h1 id="t-abre" data-entra="2">A cliente pergunta o preço às 21h40. <em>O WhatsApp já respondeu.</em></h1>
-          <p class="abre__lead" data-entra="3">O WhatsApp Business configurado no celular que a esmalteria já usa: saudação pra cliente nova, mensagem de ausência fora do horário, respostas rápidas, catálogo com preços e etiquetas pra saber quem falta pagar. Sem site, sem aplicativo novo e sem mensalidade obrigatória.</p>
-          <div class="acoes" data-entra="3">
-            <a class="btn btn--marca" href="#simulacao">Testar a simulação <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="btn btn--linha" href="#investimento">Ver o investimento</a>
+    <div class="wrap abre__grade">
+      <div class="abre__texto">
+        <div class="marca" data-sobe>
+          <svg class="marca__selo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#7C1D3A"/><rect x="19.5" y="8" width="9" height="12" rx="2.4" fill="#F6E4E6"/><rect x="14" y="19" width="20" height="21" rx="6" fill="#F6E4E6"/><rect x="18.5" y="25" width="11" height="9" rx="3" fill="#C2475E"/></svg>
+          <div>
+            <b>Ateliê Nácar</b>
+            <span>Esmalteria · Savassi, Belo Horizonte</span>
           </div>
         </div>
-        <div class="comp" data-entra="2">
-          <div class="comp__foto"><img src="img/vinho-1400.webp" srcset="img/vinho-800.webp 800w, img/vinho-1400.webp 1400w" sizes="(min-width:1000px) 560px, 92vw" width="1400" height="1062" alt="Mão de cliente com as unhas pintadas num tom vinho, apoiada sobre o colo."></div>
-          <div class="comp__fone"><img src="img/fone-saudacao.webp" width="700" height="1320" alt="Conversa no celular: a cliente pergunta se a esmalteria faz gel e recebe na hora a saudação automática, com o horário e um botão Ver catálogo."></div>
+        <h1 id="t-abre" class="titulo" data-linhas>O WhatsApp passou a responder enquanto as manicures trabalham.</h1>
+        <p class="abre__lead" data-sobe>Em dois dias, o WhatsApp Business que o ateliê já usava ganhou saudação para cliente nova, aviso fora do horário, respostas rápidas, catálogo com preços e etiquetas para saber quem falta pagar. Sem site e sem aplicativo novo.</p>
+        <div class="acoes" data-sobe>
+          <a class="btn btn--vinho" href="#simulacao">Ver a simulação <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
         </div>
+        <ul class="redes" aria-label="Redes do Ateliê Nácar (fictícias)" data-sobe>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.25a2.25 2.25 0 0 0 4.5 0V12a8 8 0 1 0-3.2 6.4"/></svg>@atelie.nacar</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.6A8.5 8.5 0 1 1 20.5 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>WhatsApp Business</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Savassi, BH</li>
+        </ul>
       </div>
+      <div class="comp" data-sobe>
+        <div class="comp__foto"><img src="img/vinho-1400.webp" srcset="img/vinho-800.webp 800w, img/vinho-1400.webp 1400w" sizes="(min-width:1000px) 560px, 92vw" width="1400" height="1062" alt="Mão de cliente com as unhas pintadas num tom vinho, apoiada sobre o colo." fetchpriority="high"></div>
+        <div class="comp__fone"><img src="img/fone-saudacao.webp" width="700" height="1320" alt="Conversa no celular: a cliente pergunta se o ateliê faz gel e recebe na hora a saudação automática, com o horário e um botão Ver catálogo."></div>
+      </div>
+    </div>
+    <div class="wrap">
       <dl class="ficha">
-        <div><dt>Negócio</dt><dd>Ateliê Nácar<small>Fictícia, duas manicures</small></dd></div>
-        <div><dt>Plano</dt><dd>WhatsApp organizado<small>No celular que ela já usa</small></dd></div>
-        <div><dt>Prazo</dt><dd>2 dias úteis</dd></div>
-        <div><dt>Investimento</dt><dd>A partir de R$ 390<small>Acompanhamento opcional: R$ 79/mês</small></dd></div>
+        <div><dt>Negócio</dt><dd>Ateliê Nácar<small>Fictício, duas manicures</small></dd></div>
+        <div><dt>Plano</dt><dd>1 · WhatsApp organizado<small>Primeiro passo</small></dd></div>
+        <div><dt>Prazo</dt><dd>2 dias úteis<small>Com a dona, no celular dela</small></dd></div>
+        <div><dt>Ferramenta</dt><dd>WhatsApp Business<small>Aplicativo gratuito</small></dd></div>
       </dl>
     </div>
   </section>
 
   <nav class="capitulos" aria-label="Capítulos do estudo de caso">
     <ol>
-      <li><a href="#simulacao">A simulação</a></li>
+      <li><a href="#negocio">O negócio</a></li>
       <li><a href="#problema">O problema</a></li>
-      <li><a href="#numeros">Os números</a></li>
+      <li><a href="#simulacao">A simulação</a></li>
       <li><a href="#decisoes">As decisões</a></li>
-      <li><a href="#entrega">O que entra</a></li>
-      <li><a href="#investimento">Investimento</a></li>
+      <li><a href="#dias">Os 2 dias</a></li>
+      <li><a href="#conta">A conta</a></li>
+      <li><a href="#depois">Para depois</a></li>
     </ol>
   </nav>
 
-  <section class="cap" id="simulacao" aria-labelledby="t-sim">
-    <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-sim">Veja o celular <em>trabalhando sozinho</em></h2>
-        <p>Escolha uma situação e veja o que a cliente recebe, ou o que a dona encontra no fim do dia.</p>
+  <section class="cap" id="negocio" aria-labelledby="t-negocio">
+    <div class="wrap negocio">
+      <h2 id="t-negocio" class="titulo" data-linhas>Duas manicures, uma sala na Savassi e um celular que não para.</h2>
+      <div class="negocio__texto" data-sobe>
+        <p>O Ateliê Nácar faz mão, pé, gel, alongamento e decoração. São duas manicures, e a dona cuida também do atendimento: é ela quem responde o WhatsApp, marca os horários e confere os Pix.</p>
+        <p>As clientes chegam pelo Instagram e pela indicação de quem já é cliente. Quase todas mandam a primeira mensagem pelo WhatsApp, com as mesmas perguntas: quanto custa, se tem horário e onde fica.</p>
       </div>
-
-      <div class="sim" id="sim">
-        <div class="sim__roteiro">
-          <div class="sim__opcoes" role="group" aria-label="Situações da simulação">
-            <button type="button" class="sim__op" data-cena="saudacao" aria-pressed="true"><span>1</span><b>Cliente nova manda oi</b><small>Saudação</small></button>
-            <button type="button" class="sim__op" data-cena="ausencia" aria-pressed="false"><span>2</span><b>Mensagem às 21h40</b><small>Ausência</small></button>
-            <button type="button" class="sim__op" data-cena="atalho" aria-pressed="false"><span>3</span><b>Pergunta de preço</b><small>Resposta rápida</small></button>
-            <button type="button" class="sim__op" data-cena="etiquetas" aria-pressed="false"><span>4</span><b>Quem falta pagar?</b><small>Etiquetas</small></button>
-          </div>
-          <div class="sim__nota" id="sim-nota" aria-live="polite">
-            <b>Saudação</b>
-            <p>Vai sozinha pra quem escreve pela primeira vez, ou depois de 14 dias sem conversa. Já diz o horário e aponta o catálogo. Toque em Ver catálogo.</p>
-          </div>
-          <p class="sim__aviso">Simulação feita pra este portfólio. O aplicativo de verdade tem outra cara, mas as funções são estas.</p>
-        </div>
-
-        <div class="sim__fone">
-          <div class="tela" id="tela">
-
-            <section class="v" id="v-conversa" aria-label="Conversa">
-              <header class="t-cab">
-                <i class="av" id="c-av" aria-hidden="true">J</i>
-                <div><b id="c-nome">Juliana</b><small id="c-sub">cliente nova</small></div>
-              </header>
-              <div class="t-msgs" id="msgs" role="log">
-                <p class="b b--in">Oi, boa tarde! Vocês fazem esmaltação em gel?<time>14:12</time></p>
-                <div class="b b--out b--auto"><span class="b__tag">Automática</span><p>Oi! Que bom que você chamou o Ateliê Nácar 💅 Atendemos de terça a sábado, das 9h às 19h. Os serviços e preços estão no catálogo. Me diz o serviço e o dia que prefere que eu vejo um horário.</p><button type="button" class="b__card" data-ir="catalogo">Ver catálogo</button><time>14:12</time></div>
-              </div>
-              <div class="t-escrever">
-                <div class="t-atalhos" id="atalhos" hidden>
-                  <p>Respostas rápidas</p>
-                  <ul>
-                    <li data-atalho="precos"><b>/precos</b><span>Pé e mão: R$ 70. Mão: R$ 35…</span></li>
-                    <li><b>/horarios</b><span>Terça a sábado, das 9h às 19h…</span></li>
-                    <li><b>/endereco</b><span>Estamos na Savassi, perto da praça…</span></li>
-                    <li><b>/pix</b><span>A chave Pix e o nome que aparece…</span></li>
-                  </ul>
-                </div>
-                <div class="t-campo" id="campo"><span id="campo-txt">Mensagem</span></div>
-                <span class="t-env" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></span>
-              </div>
-            </section>
-
-            <section class="v" id="v-catalogo" aria-label="Catálogo" hidden>
-              <header class="t-cab">
-                <button type="button" class="t-volta" data-ir="conversa" aria-label="Voltar pra conversa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                <div><b>Catálogo</b><small>Ateliê Nácar · 9 serviços</small></div>
-              </header>
-              <div class="t-cat">
-                <h3>Mãos</h3>
-                <ul>
-                  <li><img src="img/c-mao.webp" width="240" height="240" alt=""><div><b>Mão</b><small>40 min</small></div><span>R$ 35</span></li>
-                  <li><img src="img/c-gel.webp" width="240" height="240" alt=""><div><b>Esmaltação em gel</b><small>1h15 · dura até 3 semanas</small></div><span>R$ 90</span></li>
-                  <li><i class="cor" style="--c:#2B1418"></i><div><b>Remoção de gel</b><small>30 min</small></div><span>R$ 30</span></li>
-                </ul>
-                <h3>Pés</h3>
-                <ul>
-                  <li><i class="cor" style="--c:#C98A86"></i><div><b>Pé</b><small>45 min</small></div><span>R$ 40</span></li>
-                  <li><i class="cor" style="--c:#7C1D3A"></i><div><b>Pé e mão</b><small>1h20</small></div><span>R$ 70</span></li>
-                  <li><i class="cor" style="--c:#E3B7A8"></i><div><b>Spa dos pés</b><small>50 min · esfoliação e hidratação</small></div><span>R$ 60</span></li>
-                </ul>
-                <h3>Alongamento e arte</h3>
-                <ul>
-                  <li><img src="img/c-alongamento.webp" width="240" height="240" alt=""><div><b>Alongamento em gel</b><small>2h30</small></div><span>R$ 180</span></li>
-                  <li><i class="cor" style="--c:#B9898F"></i><div><b>Manutenção do alongamento</b><small>1h40 · a cada 3 semanas</small></div><span>R$ 120</span></li>
-                  <li><img src="img/c-decoracao.webp" width="240" height="240" alt=""><div><b>Decoração</b><small>por unha</small></div><span>a partir de R$ 5</span></li>
-                </ul>
-              </div>
-            </section>
-
-            <section class="v" id="v-lista" aria-label="Lista de conversas" hidden>
-              <header class="t-cab t-cab--lista"><b>Ateliê Nácar</b><small>Conversas</small></header>
-              <div class="t-filtros" role="group" aria-label="Filtrar por etiqueta">
-                <button type="button" data-f="todas" aria-pressed="true">Todas</button>
-                <button type="button" data-f="nova" aria-pressed="false">Nova cliente</button>
-                <button type="button" data-f="agendada" aria-pressed="false">Agendada</button>
-                <button type="button" data-f="cobrar" aria-pressed="false">A cobrar</button>
-              </div>
-              <ul class="t-lista" id="lista">
-                <li data-et="nova"><i class="av">J</i><div><b>Juliana</b><span>Vocês fazem esmaltação em gel?</span><em class="et et--nova">Nova cliente</em></div><time>14:12</time></li>
-                <li data-et="agendada"><i class="av">R</i><div><b>Renata</b><span>Combinado, sábado às 10h!</span><em class="et et--agendada">Agendada</em></div><time>13:40</time></li>
-                <li data-et="cobrar"><i class="av">C</i><div><b>Carla</b><span>Mando o Pix assim que sair do trabalho</span><em class="et et--cobrar">A cobrar</em></div><time>12:05</time></li>
-                <li data-et="agendada"><i class="av">F</i><div><b>Fernanda</b><span>Pode ser quinta às 16h?</span><em class="et et--agendada">Agendada</em></div><time>ontem</time></li>
-                <li data-et="cobrar"><i class="av">B</i><div><b>Bianca</b><span>Amei a cor! Te pago amanhã</span><em class="et et--cobrar">A cobrar</em></div><time>ontem</time></li>
-                <li data-et="nova"><i class="av">P</i><div><b>Patrícia</b><span>Tem horário amanhã cedo?</span><em class="et et--nova">Nova cliente</em></div><time>ontem</time></li>
-              </ul>
-              <p class="t-vazio" id="lista-total" aria-live="polite"></p>
-            </section>
-
-          </div>
-        </div>
-      </div>
+      <dl class="fatos" data-sobe>
+        <div><dt>Atendimento</dt><dd>Terça a sábado, das 9h às 19h</dd></div>
+        <div><dt>Serviços</dt><dd>9, de R$ 30 a R$ 180</dd></div>
+        <div><dt>De onde vêm as clientes</dt><dd>Instagram e indicação</dd></div>
+        <div><dt>Antes</dt><dd>Tudo respondido à mão, no intervalo entre clientes</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="cap" id="problema" aria-labelledby="t-problema">
+  <section class="cap cap--rosa" id="problema" aria-labelledby="t-problema">
     <div class="wrap cena">
       <div class="cena__texto">
-        <h2 id="t-problema" class="sr">O problema</h2>
-        <p>Terça, três da tarde. A manicure está no meio de uma esmaltação em gel, de luva, com a cliente na mesa. O celular vibra sete vezes.</p>
-        <p>Uma quer saber o preço do pé e mão. Outra pergunta se tem horário no sábado. A terceira mandou o comprovante do Pix e espera resposta. Quando ela consegue pegar o celular, às sete da noite, metade já marcou em outro lugar.</p>
-        <p class="cena__virada">O problema não é ter muita mensagem. É digitar a mesma resposta de novo, com a mão ocupada.</p>
-        <dl class="troca">
-          <div><dt>Hoje</dt><dd>A mesma resposta digitada todo dia</dd></div>
-          <div><dt>Organizado</dt><dd>Dois toques, ou nenhum</dd></div>
-        </dl>
+        <h2 id="t-problema" class="titulo" data-linhas>Terça, três da tarde, luva na mão e o celular vibrando.</h2>
+        <p data-sobe>A manicure está no meio de uma esmaltação em gel, com a cliente na mesa. Chegam sete mensagens. Uma quer o preço do pé e mão, outra pergunta se tem horário no sábado, a terceira mandou o comprovante do Pix.</p>
+        <p data-sobe>Quando ela consegue pegar o celular, às sete da noite, metade já marcou em outro lugar. O trabalho não é ter muita mensagem. É digitar a mesma resposta de novo, com a mão ocupada.</p>
       </div>
-      <div class="zap" id="zap" aria-label="Exemplo de conversa no WhatsApp de uma esmalteria, sem organização" role="img">
+      <div class="zap" id="zap" role="img" aria-label="Exemplo de conversa sem organização: a cliente pergunta o preço às 15h02, insiste às 16h40, a resposta só sai às 19h12 e ela já marcou em outro lugar.">
         <div class="zap__cab"><i aria-hidden="true"></i><div>Cliente nova<small>online</small></div></div>
         <p class="msg">Oi! Quanto tá pé e mão?<time>15:02</time></p>
         <p class="msg">E tem horário sábado de manhã?<time>15:03</time></p>
         <p class="msg">Oi??<time>16:40</time></p>
-        <p class="msg msg--eu msg--tarde">Oi, desculpa a demora! Pé e mão é R$ 70. Sábado ainda tenho às 10h 💅<time>19:12</time></p>
+        <p class="msg msg--eu msg--tarde">Oi, desculpa a demora! Pé e mão é R$ 70. Sábado ainda tenho às 10h<time>19:12</time></p>
         <p class="msg">Ah, já marquei em outro lugar. Obrigada!<time>19:20</time></p>
       </div>
     </div>
   </section>
 
-  <section class="cap" id="numeros" aria-labelledby="t-numeros">
+  <!-- Simulação: os botões Anterior e Próximo comandam o celular -->
+  <section class="cap sim" id="simulacao" aria-labelledby="t-sim">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-numeros">Por que arrumar <em>o WhatsApp primeiro</em></h2>
-        <p>É onde as clientes já estão. Antes de site ou sistema, arrumar o que já existe é o passo mais barato.</p>
+      <div class="cab">
+        <h2 id="t-sim" class="titulo" data-linhas>Cinco situações do dia, com o celular já arrumado.</h2>
+        <p class="como" data-sobe><span class="como__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span><span><b>Como usar:</b> toque em <b>Próximo</b> para ver cada situação acontecer no celular. Onde aparecer a bolinha vermelha, toque no celular para testar.</span></p>
       </div>
-      <div class="dados">
-        <div class="dado">
-          <span class="dado__num">77<small>%</small></span>
-          <p>conversam com empresas pelo WhatsApp.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
+
+      <div class="sim__grade">
+        <div class="abas" role="group" aria-label="Escolher a situação">
+          <button type="button" class="aba" data-ir-passo="0" aria-pressed="true"><span>1</span>Saudação</button>
+          <button type="button" class="aba" data-ir-passo="1" aria-pressed="false"><span>2</span>Catálogo</button>
+          <button type="button" class="aba" data-ir-passo="2" aria-pressed="false"><span>3</span>Ausência</button>
+          <button type="button" class="aba" data-ir-passo="3" aria-pressed="false"><span>4</span>Resposta rápida</button>
+          <button type="button" class="aba" data-ir-passo="4" aria-pressed="false"><span>5</span>Etiquetas</button>
         </div>
-        <div class="dado">
-          <span class="dado__num">75<small>%</small></span>
-          <p>já contrataram um serviço pelo WhatsApp.</p>
-          <cite>Opinion Box, WhatsApp no Brasil 2026</cite>
-        </div>
-        <div class="dado">
-          <span class="dado__num"><small>+</small>80<small>%</small></span>
-          <p>dos pequenos negócios de serviço têm o WhatsApp como canal principal com o cliente.</p>
-          <cite>Sebrae, Pesquisa Serviço 2025</cite>
-        </div>
-      </div>
-      <div class="passos">
-        <div>
-          <h3>Três grupos, não uma lista de preços</h3>
-          <p>Quanto mais opções a pessoa vê ao mesmo tempo, mais ela demora pra decidir. É a Lei de Hick. Por isso o catálogo separa os nove serviços em três grupos, e a cliente só abre o que interessa.</p>
-          <cite>Hick (1952) e Hyman (1953), Lei de Hick-Hyman</cite>
-        </div>
-        <ol aria-label="Os três grupos do catálogo">
-          <li><b>Mãos</b>Mão, gel e remoção</li>
-          <li><b>Pés</b>Pé, pé e mão, spa dos pés</li>
-          <li><b>Alongamento e arte</b>Alongamento, manutenção e decoração</li>
+        <ol class="passos" id="passos" aria-live="polite">
+          <li class="passo ativo" data-cena="saudacao">
+            <h3>Cliente nova manda oi</h3>
+            <p>A <b>saudação</b> responde sozinha quem escreve pela primeira vez. Já diz o horário e mostra o catálogo.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Ver catálogo</b> no celular.</span></p>
+          </li>
+          <li class="passo" data-cena="catalogo">
+            <h3>Ela abre o catálogo</h3>
+            <p>Cada serviço com foto, preço e duração, em três grupos. A cliente vê o preço sem precisar perguntar.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Role a lista dentro do celular.</span></p>
+          </li>
+          <li class="passo" data-cena="ausencia">
+            <h3>Mensagem às 21h40</h3>
+            <p>Fora do horário, a <b>mensagem de ausência</b> avisa quando o ateliê volta. A dona não precisa pegar o celular em casa.</p>
+          </li>
+          <li class="passo" data-cena="atalho">
+            <h3>“Quanto tá pé e mão?”</h3>
+            <p>Com a <b>resposta rápida</b>, ela digita /precos e o texto pronto aparece. Pode editar antes de enviar. Não é robô.</p>
+          </li>
+          <li class="passo" data-cena="etiquetas">
+            <h3>Fim do dia: quem falta pagar?</h3>
+            <p>Cada conversa ganha uma <b>etiqueta</b>. O filtro “A cobrar” mostra só quem ainda deve.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque nos filtros do celular.</span></p>
+          </li>
         </ol>
+
+        <div class="palco">
+            <div class="fone-caixa"><div class="fone" id="sim">
+              <div class="tela" id="tela">
+                <div class="t-status" aria-hidden="true"><span id="t-hora">14:12</span><i></i></div>
+
+                <section class="v" id="v-conversa" aria-label="Conversa">
+                  <header class="t-cab">
+                    <i class="av" id="c-av" aria-hidden="true">J</i>
+                    <div><b id="c-nome">Juliana</b><small id="c-sub">cliente nova</small></div>
+                  </header>
+                  <div class="t-msgs" id="msgs" role="log" aria-live="polite"></div>
+                  <div class="t-escrever">
+                    <div class="t-atalhos" id="atalhos" hidden>
+                      <p>Respostas rápidas</p>
+                      <ul>
+                        <li data-atalho="precos"><b>/precos</b><span>Pé e mão: R$ 70. Mão: R$ 35…</span></li>
+                        <li><b>/horarios</b><span>Terça a sábado, das 9h às 19h…</span></li>
+                        <li><b>/endereco</b><span>Estamos na Savassi, perto da praça…</span></li>
+                        <li><b>/pix</b><span>A chave Pix e o nome que aparece…</span></li>
+                      </ul>
+                    </div>
+                    <div class="t-campo" id="campo"><span id="campo-txt">Mensagem</span></div>
+                    <span class="t-env" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.5-6.5z"/></svg></span>
+                  </div>
+                </section>
+
+                <section class="v" id="v-catalogo" aria-label="Catálogo" hidden>
+                  <header class="t-cab">
+                    <button type="button" class="t-volta" data-ir="conversa" aria-label="Voltar para a conversa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <div><b>Catálogo</b><small>Ateliê Nácar · 9 serviços</small></div>
+                  </header>
+                  <div class="t-cat" tabindex="0" aria-label="Lista de serviços do catálogo">
+                    <h4>Mãos</h4>
+                    <ul>
+                      <li><img src="img/c-mao.webp" width="240" height="240" alt="" loading="lazy"><div><b>Mão</b><small>40 min</small></div><span>R$ 35</span></li>
+                      <li><img src="img/c-gel.webp" width="240" height="240" alt="" loading="lazy"><div><b>Esmaltação em gel</b><small>1h15 · dura até 3 semanas</small></div><span>R$ 90</span></li>
+                      <li><i class="cor cor--1"></i><div><b>Remoção de gel</b><small>30 min</small></div><span>R$ 30</span></li>
+                    </ul>
+                    <h4>Pés</h4>
+                    <ul>
+                      <li><i class="cor cor--2"></i><div><b>Pé</b><small>45 min</small></div><span>R$ 40</span></li>
+                      <li><i class="cor cor--3"></i><div><b>Pé e mão</b><small>1h20</small></div><span>R$ 70</span></li>
+                      <li><i class="cor cor--4"></i><div><b>Spa dos pés</b><small>50 min · esfoliação e hidratação</small></div><span>R$ 60</span></li>
+                    </ul>
+                    <h4>Alongamento e arte</h4>
+                    <ul>
+                      <li><img src="img/c-alongamento.webp" width="240" height="240" alt="" loading="lazy"><div><b>Alongamento em gel</b><small>2h30</small></div><span>R$ 180</span></li>
+                      <li><i class="cor cor--5"></i><div><b>Manutenção do alongamento</b><small>1h40 · a cada 3 semanas</small></div><span>R$ 120</span></li>
+                      <li><img src="img/c-decoracao.webp" width="240" height="240" alt="" loading="lazy"><div><b>Decoração</b><small>por unha</small></div><span>a partir de R$ 5</span></li>
+                    </ul>
+                  </div>
+                </section>
+
+                <section class="v" id="v-lista" aria-label="Lista de conversas" hidden>
+                  <header class="t-cab t-cab--lista"><b>Ateliê Nácar</b><small>Conversas</small></header>
+                  <div class="t-filtros" role="group" aria-label="Filtrar por etiqueta">
+                    <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+                    <button type="button" data-f="nova" aria-pressed="false">Nova cliente</button>
+                    <button type="button" data-f="agendada" aria-pressed="false">Agendada</button>
+                    <button type="button" data-f="cobrar" aria-pressed="false">A cobrar</button>
+                  </div>
+                  <ul class="t-lista" id="lista">
+                    <li data-et="nova"><i class="av">J</i><div><b>Juliana</b><span>Vocês fazem esmaltação em gel?</span><em class="et et--nova">Nova cliente</em></div><time>14:12</time></li>
+                    <li data-et="agendada"><i class="av">R</i><div><b>Renata</b><span>Combinado, sábado às 10h!</span><em class="et et--agendada">Agendada</em></div><time>13:40</time></li>
+                    <li data-et="cobrar"><i class="av">C</i><div><b>Carla</b><span>Mando o Pix assim que sair do trabalho</span><em class="et et--cobrar">A cobrar</em></div><time>12:05</time></li>
+                    <li data-et="agendada"><i class="av">F</i><div><b>Fernanda</b><span>Pode ser quinta às 16h?</span><em class="et et--agendada">Agendada</em></div><time>ontem</time></li>
+                    <li data-et="cobrar"><i class="av">B</i><div><b>Bianca</b><span>Amei a cor! Te pago amanhã</span><em class="et et--cobrar">A cobrar</em></div><time>ontem</time></li>
+                    <li data-et="nova"><i class="av">P</i><div><b>Patrícia</b><span>Tem horário amanhã cedo?</span><em class="et et--nova">Nova cliente</em></div><time>ontem</time></li>
+                  </ul>
+                  <p class="t-total" id="lista-total" aria-live="polite"><b id="n-total">6</b> <span id="n-rotulo">conversas</span></p>
+                </section>
+              </div>
+            </div></div>
+        </div>
+
+        <div class="navega">
+          <button type="button" class="btn btn--linha navega__volta" id="anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
+          <span class="navega__onde sr" id="onde">1 de 5</span>
+          <button type="button" class="repetir" id="repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.5H14M6.5 20.5V17H10"/></svg><span class="repetir__txt">Ver de novo</span></button>
+          <button type="button" class="btn btn--vinho navega__vai" id="proximo">Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
+          <a class="btn btn--vinho navega__vai" id="fim" href="#conta" hidden>Fazer a conta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
+        </div>
       </div>
+      <p class="sim__aviso">Simulação feita para este portfólio. O aplicativo de verdade tem outra cara, mas as funções são estas.</p>
     </div>
   </section>
 
-  <section class="cap" id="decisoes" aria-labelledby="t-decisoes">
+  <!-- A conta: estimativa com os números da própria pessoa -->
+  <section class="cap cap--rosa" id="decisoes" aria-labelledby="t-decisoes">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-decisoes">Três decisões que devolvem as mãos pra manicure</h2>
-        <p>Cada uma responde uma pergunta antes de alguém precisar digitar.</p>
+      <div class="cab">
+        <h2 id="t-decisoes" class="titulo" data-linhas>O que foi decidido, e por quê.</h2>
       </div>
-
-      <article class="decisao">
-        <div>
-          <h3>A ausência responde por ela</h3>
-          <p>A mensagem de ausência liga sozinha fora do horário que está no perfil, de terça a sábado, das 9h às 19h. Diz quando a esmalteria volta e aponta o catálogo. A cliente da noite não fica no vácuo, e a dona não precisa pegar o celular em casa.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-ausencia.webp" width="700" height="1320" alt="Conversa às 21h40 no celular: a cliente pergunta se tem horário amanhã cedo e recebe a mensagem de ausência automática." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>O preço mora no catálogo</h3>
-          <p>Cada serviço tem foto, preço e duração, separado em mãos, pés e alongamento. A saudação já leva pra lá, e a pergunta "quanto tá?" chega respondida. Quando o preço muda, muda num lugar só.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-catalogo.webp" width="700" height="1320" alt="Catálogo no celular, com os serviços separados em Mãos, Pés e Alongamento e arte, cada um com preço e duração." loading="lazy"></div>
-      </article>
-
-      <article class="decisao">
-        <div>
-          <h3>Uma etiqueta mostra quem falta pagar</h3>
-          <p>Cada conversa ganha uma etiqueta: Nova cliente, Agendada ou A cobrar. No fim do dia, um filtro mostra só quem ainda deve, sem rolar a lista inteira atrás de comprovante.</p>
-        </div>
-        <div class="decisao__img"><img src="img/fone-etiquetas.webp" width="700" height="1320" alt="Lista de conversas no celular filtrada pela etiqueta A cobrar, mostrando duas clientes." loading="lazy"></div>
-      </article>
-
-      <div class="tambem">
-        <h3>E também</h3>
-        <ul>
-          <li><b>Atalhos fáceis de lembrar</b>/precos, /horarios, /endereco e /pix. Ela escolhe, pode editar e envia. Não é robô.</li>
-          <li><b>Saudação só pra quem é nova</b>A cliente de toda semana não recebe boas-vindas toda vez.</li>
-          <li><b>Feriado sem susto</b>A ausência pode ter data marcada pra feriado e férias.</li>
-          <li><b>Textos no jeito da casa</b>As mensagens são escritas junto com a dona, do jeito que ela já fala com as clientes.</li>
-        </ul>
-      </div>
+      <ol class="decisoes">
+        <li data-sobe><h3>Catálogo em três grupos</h3><p>Nove serviços numa lista só fazem a cliente rolar e perguntar mesmo assim. Separados em mãos, pés, alongamento e arte, ela abre só o que interessa.</p></li>
+        <li data-sobe><h3>Saudação só para cliente nova</h3><p>A cliente de toda semana não recebe boas-vindas toda vez. A saudação vai na primeira conversa ou depois de 14 dias sem contato.</p></li>
+        <li data-sobe><h3>Três etiquetas, não dez</h3><p>Nova cliente, Agendada e A cobrar. Etiqueta demais ninguém mantém. Com três, a dona marca no meio do dia sem parar o que está fazendo.</p></li>
+        <li data-sobe><h3>Textos no jeito da casa</h3><p>As mensagens foram escritas com a dona, do jeito que ela já fala com as clientes. A ausência ganhou datas para feriado e férias.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="cap" id="entrega" aria-labelledby="t-entrega">
+  <section class="cap" id="dias" aria-labelledby="t-dias">
     <div class="wrap">
-      <div class="cap__cab">
-        <h2 id="t-entrega">O que entra, e o que fica de fora</h2>
-        <p>Tudo é feito no aplicativo gratuito WhatsApp Business, no seu celular, junto com você.</p>
+      <div class="cab">
+        <h2 id="t-dias" class="titulo" data-linhas>Como foram os dois dias de trabalho.</h2>
+      </div>
+      <ol class="dias">
+        <li data-sobe><span class="dias__n">Dia 1</span><h3>Conversa e textos</h3><p>Uma conversa com a dona para listar as perguntas que mais chegam, os serviços, os preços e o horário. Desse material saíram a saudação, a ausência e as quatro respostas rápidas, que ela leu e aprovou.</p></li>
+        <li data-sobe><span class="dias__n">Dia 2</span><h3>No celular dela, junto com ela</h3><p>Configuração no próprio aparelho do ateliê: catálogo com fotos, etiquetas nas conversas abertas e um teste de cada mensagem. Ela terminou sabendo mudar os textos e os preços sozinha.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cap cap--rosa" id="conta" aria-labelledby="t-conta">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-conta" class="titulo" data-linhas>A conta do ateliê.</h2>
+        <p data-sobe>Antes de configurar, a conversa do primeiro dia também serviu para estimar quanto o atendimento repetido custava por mês.</p>
+      </div>
+      <div class="conta" data-sobe>
+        <div class="res">
+          <p class="res__rot">Tempo por mês respondendo o que se repete</p>
+          <p class="res__num"><b data-conta-ate="11">11</b> horas</p>
+          <p class="res__nota">15 perguntas por dia × 2 minutos × 22 dias de atendimento</p>
+        </div>
+        <div class="res">
+          <p class="res__rot">Atendimentos que escapam por mês</p>
+          <p class="res__num">R$ <b data-conta-ate="602">602</b></p>
+          <p class="res__nota">2 clientes por semana que desistem pela demora × R$ 70 × 4,3 semanas</p>
+        </div>
+      </div>
+      <p class="conta__aviso" data-sobe><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>Números de um negócio fictício, para mostrar como a conta é feita. É uma estimativa, não um resultado nem uma promessa.</span></p>
+      <a class="link-seta" href="../../#conta" data-sobe>Faça a conta do seu negócio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="cap" id="depois" aria-labelledby="t-depois">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-depois" class="titulo" data-linhas>O que ficou para depois, e os cuidados com o número.</h2>
+        <p data-sobe>O ateliê começou pelo básico. Estes itens ficaram combinados para quando fizerem sentido.</p>
       </div>
       <div class="entra">
-        <div>
-          <h3>Na configuração</h3>
-          <ul>
-            <li><b>Saudação e ausência</b> escritas com você, com o seu horário.</li>
-            <li><b>Respostas rápidas</b> pras perguntas que mais chegam.</li>
-            <li><b>Catálogo</b> com seus serviços, fotos e preços.</li>
-            <li><b>Etiquetas</b> do jeito que você organiza a agenda.</li>
+        <div class="entra__col entra__col--extra" data-sobe>
+          <h3>Para depois</h3>
+          <ul class="lista-mais">
+            <li><b>Link curto e QR code</b> para a bio do Instagram, o balcão e o cartão de visita.</li>
+            <li><b>Perfil comercial completo</b>: descrição, endereço, horário, foto e capa.</li>
+            <li><b>Acompanhamento mensal</b>: ajustes nos textos e no catálogo quando o preço ou o horário mudarem.</li>
+            <li><b>Lembrete automático do horário</b>: precisa de uma ferramenta paga à parte, por isso ficou para uma segunda etapa.</li>
           </ul>
+          <p class="entra__nota">Quando o ateliê quiser que a cliente mande o pedido pronto, o próximo passo é o <a href="../confeitaria/">plano 2, Formulário</a>.</p>
         </div>
-        <div>
-          <h3>Não está incluído</h3>
-          <ul>
-            <li>Site ou formulário. Isso começa no <a href="../confeitaria/">plano Formulário</a>.</li>
-            <li>Robô que conversa. As mensagens automáticas são textos fixos e não entendem perguntas.</li>
-            <li>Resposta com o celular desligado. As automáticas só saem com o celular ligado e com internet.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Cuidado com o seu número</h3>
-          <ul>
-            <li><b>Sem senha e sem código.</b> Nunca peço o código que chega por SMS. Quem pede esse código está tentando roubar o WhatsApp.</li>
-            <li><b>Sem acesso depois.</b> Tudo fica no seu celular, e eu não fico com nada.</li>
-            <li><b>As conversas são suas.</b> Não copio nem guardo mensagem de cliente.</li>
+        <div class="entra__col" data-sobe>
+          <h3>Cuidados com o número do ateliê</h3>
+          <ul class="lista-cadeado">
+            <li><b>Sem senha e sem código.</b> Em nenhum momento foi pedido o código que chega por SMS. Quem pede esse código está tentando roubar o WhatsApp.</li>
+            <li><b>Nenhum acesso depois.</b> Tudo ficou no celular da dona, e nada saiu dele.</li>
+            <li><b>As conversas são do ateliê.</b> Nenhuma mensagem de cliente foi copiada ou guardada.</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="fecho" id="investimento" aria-labelledby="t-fecho">
-    <div class="wrap">
-      <div class="fecho__grade">
-        <div class="fecho__texto">
-          <h2 id="t-fecho">Quer ver onde o seu atendimento trava?</h2>
-          <p>Me conta como as clientes falam com você hoje. Eu monto o mapa do seu atendimento e te mostro o que dá pra tirar das suas mãos.</p>
-          <div class="acoes">
-            <a class="btn btn--claro" href="../../diagnostico/?caso=esmalteria">Pedir meu diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-          <span class="fecho__nota">Grátis, leva 15 minutos e não te obriga a nada.</span>
-        </div>
-        <div class="preco">
-          <p class="preco__plano">Plano 1 · WhatsApp organizado</p>
-          <p class="preco__valor"><span class="preco__de">a partir de</span>R$ 390 <small>de implantação · Acompanhamento opcional: R$ 79/mês</small></p>
-          <p class="preco__nota">Neste plano o Acompanhamento é opcional: depois de pronto, tudo fica no seu celular e você muda os textos quando quiser. O valor final sai do diagnóstico e depende de quantos serviços entram no catálogo.</p>
-          <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Saudação e mensagem de ausência</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Respostas rápidas pras perguntas de sempre</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Catálogo com serviços, fotos e preços</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Etiquetas pra organizar as conversas</li>
-          </ul>
-        </div>
-      </div>
-      <nav class="proximo" aria-label="Próximo caso">
-        <span>Próximo estudo de caso · Plano 2</span>
-        <a href="../confeitaria/">Doce Vela <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </nav>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
+<!-- ================= Moldura da Isa: investimento e rodapé ================= -->
+<section class="isa-fecho" id="investimento" aria-labelledby="t-fecho">
+  <div class="wrap isa-fecho__grade">
+    <div>
+      <h2 id="t-fecho" class="isa-titulo" data-linhas>Quer ver onde o seu atendimento trava?</h2>
+      <p class="isa-fecho__lead" data-sobe>Responda o diagnóstico em poucos minutos. Eu já sei que você veio do exemplo do Ateliê Nácar, e a gente conversa 15 minutos pelo WhatsApp.</p>
+      <div class="acoes" data-sobe>
+        <a class="isa-btn isa-btn--rosa isa-btn--grande" href="../../diagnostico/?caso=esmalteria">Fazer o diagnóstico grátis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="isa-fecho__nota">Grátis e sem compromisso.</p>
+    </div>
+    <div class="isa-preco" data-sobe>
+      <p class="isa-preco__plano">Plano 1 · WhatsApp organizado</p>
+      <p class="isa-preco__valor"><small>a partir de</small>R$ <b data-conta-ate="390">390</b></p>
+      <p class="isa-preco__mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Acompanhamento opcional: R$ 79/mês</p>
+      <p class="isa-preco__nota">Neste plano o Acompanhamento é opcional: depois de pronto, tudo fica no seu celular e você muda os textos quando quiser. O valor final sai do diagnóstico e depende de quantos serviços entram no catálogo.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Saudação e mensagem de ausência</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Respostas rápidas para as perguntas de sempre</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Catálogo com serviços, fotos e preços</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Etiquetas para organizar as conversas</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pronto em 2 dias úteis</li>
+      </ul>
+    </div>
+  </div>
   <div class="wrap">
-    <p>Projeto conceito de <a href="../../">Isa Mendonça</a>. O Ateliê Nácar é fictício, assim como as clientes e os preços. WhatsApp é marca da Meta; este caso não tem ligação com a empresa. Fotos: Konstantin Shmatov, Giorgio Trovato, Ondrej Supitar e Ellie Eshaghi (Unsplash).</p>
+    <nav class="proximo" aria-label="Próximo estudo de caso">
+      <span>Próximo estudo de caso · Plano 2, Formulário</span>
+      <a href="../confeitaria/">Doce Vela <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</section>
+
+<footer class="isa-rodape">
+  <div class="wrap">
+    <p>Exemplo fictício de <a href="../../">Isa Mendonça</a>. O Ateliê Nácar não existe, assim como as clientes, o @ e os preços. WhatsApp é marca da Meta; este exemplo não tem ligação com a empresa.</p>
+    <p>Fotos: Konstantin Shmatov, Giorgio Trovato, Ondrej Supitar e Ellie Eshaghi (Unsplash). <a href="../../privacidade/">Privacidade e seus dados</a></p>
   </div>
 </footer>
 
-<script src="../../assets/js/contato.js"></script>
-<script src="../../assets/js/isa.js"></script>
-<script src="../../assets/js/estudo.js"></script>
-<script src="simulacao.js"></script>
+<script src="nacar.js"></script>
 </body>
 </html>
