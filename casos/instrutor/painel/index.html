@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<title>Painel da Lu · Volante Calmo (projeto conceito)</title>
-<meta name="description" content="Painel onde a instrutora vê as aulas do dia, confirma pedidos, acompanha o pacote de cada aluno e fecha o mês. Projeto conceito de Isa Mendonça.">
+<title>Painel da Lu · Volante Calmo (exemplo fictício)</title>
+<meta name="description" content="Painel onde a instrutora vê as aulas do dia, confirma pedidos, acompanha o pacote de cada aluno e fecha o mês. Exemplo fictício de Isa Mendonça.">
 <meta name="theme-color" content="#F4F3EE">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,6 +77,11 @@
       <p class="sub" id="sub-ped"></p>
     </div>
     <div class="pedidos" id="pedidos"></div>
+    <section class="cartao remarcacoes" id="remarcacoes-box" aria-labelledby="t-remarc" hidden>
+      <h2 id="t-remarc" class="cartao__t">Remarcações</h2>
+      <p class="sub">Pedidos que você não pôde atender. O aluno escolhe outro horário pelo link da mensagem.</p>
+      <ul class="lista-curta" id="remarcacoes"></ul>
+    </section>
   </section>
 
   <section class="aba" data-aba="alunos" aria-labelledby="t-alu" hidden>
@@ -99,6 +104,10 @@
       <button type="button" class="btn btn--linha btn--peq" id="copiar">Copiar o resumo</button>
     </div>
     <div class="numeros" id="numeros"></div>
+    <section class="cartao melhoria" aria-labelledby="t-melhoria">
+      <h2 id="t-melhoria" class="cartao__t">Melhoria sugerida do mês</h2>
+      <div id="melhoria"></div>
+    </section>
     <div class="mes-grade">
       <section class="cartao" aria-labelledby="t-ocup">
         <h2 id="t-ocup" class="cartao__t">Próximas duas semanas</h2>
@@ -106,7 +115,7 @@
       </section>
       <section class="cartao" aria-labelledby="t-fim">
         <h2 id="t-fim" class="cartao__t">Pacote acabando</h2>
-        <p class="sub">Faltam 2 aulas ou menos. Bom momento pra oferecer mais.</p>
+        <p class="sub">Faltam 2 aulas ou menos. Bom momento para oferecer mais.</p>
         <ul class="lista-curta" id="acabando"></ul>
       </section>
       <section class="cartao" aria-labelledby="t-rec">
@@ -120,6 +129,14 @@
 </main>
 
 <div class="aviso-flutua" id="aviso" role="status" aria-live="polite" hidden></div>
+<div class="zap-prev" id="zap" hidden role="dialog" aria-modal="false" aria-labelledby="zap-t">
+  <div class="zap-prev__caixa">
+    <p class="zap-prev__cab" id="zap-t">WhatsApp · para <b id="zap-para"></b></p>
+    <p class="zap-prev__msg" id="zap-msg"></p>
+    <p class="zap-prev__nota">Na demonstração a mensagem não sai. No dia a dia, ela abre pronta no WhatsApp da Lu.</p>
+    <button type="button" class="btn btn--verde btn--peq" id="zap-fechar">Fechar</button>
+  </div>
+</div>
 <script src="painel.js"></script>
 </body>
 </html>

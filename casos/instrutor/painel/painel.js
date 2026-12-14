@@ -2,7 +2,7 @@
    VOLANTE CALMO (fictício): painel da instrutora.
    Hoje · Pedidos · Alunos · Mês. Os dados vêm do dados.js.
    Demonstração: o WhatsApp abre sem número (você escolhe o contato),
-   pra nenhuma mensagem ir pra um número inventado.
+   para nenhuma mensagem ir para um número inventado.
    ========================================================= */
 (function () {
   if (!window.VC) return;
@@ -10,9 +10,12 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var S, filtro = "todos", aberto = null, desfazer = null, timerAviso;
-  var DEMO = true; // na versão real: false, e a mensagem vai direto pro número do aluno
+  var DEMO = true; // na versão real: false, e a mensagem vai direto para o número do aluno
 
+  var embutido = document.documentElement.classList.contains("embutido");
   function whats(a, texto) {
+    // Dentro da simulação do estudo de caso, mostra a mensagem em vez de abrir outra aba.
+    if (embutido) { $("#zap-para").textContent = a.nome; $("#zap-msg").textContent = texto; $("#zap").hidden = false; $("#zap-fechar").focus(); return; }
     var num = DEMO ? "" : VC.linhaWhats(a.whats);
     window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
   }
@@ -51,7 +54,7 @@
     var k = VC.hojeChave(), l = aulasDia(k), h = agoraH();
     $("#p-data").innerHTML = '<span class="longo">' + esc(cap(VC.diaLongo(k).replace(/ de (\w{3})$/, function (m, mes) { return " de " + VC.MESES_LONGOS[VC.MESES.indexOf(mes)]; }))) + '</span><span class="curto">' + esc(cap(VC.diaCurto(k))) + "</span>";
     var dadas = l.filter(function (a) { return a.status === "feita"; }).length;
-    $("#sub-hoje").textContent = !VC.aberto(k) ? "Domingo é folga. A próxima aula está em Amanhã." : l.length ? plural(l.length, "aula", "aulas") + " no dia · " + plural(dadas, "dada", "dadas") : "Nenhuma aula marcada pra hoje.";
+    $("#sub-hoje").textContent = !VC.aberto(k) ? "Domingo é folga. A próxima aula está em Amanhã." : l.length ? plural(l.length, "aula", "aulas") + " no dia · " + plural(dadas, "dada", "dadas") : "Nenhuma aula marcada para hoje.";
 
     var prox = l.filter(function (a) { return a.status === "confirmada" && a.h + 1 > h; })[0];
     var box = $("#proxima");
@@ -74,6 +77,8 @@
       var a = VC.aluno(S, aula.aluno), st = STATUS[aula.status] || ["", ""];
       return '<li class="linha linha--' + st[1] + (prox && prox.id === aula.id ? " linha--atual" : "") + '"><b class="linha__h">' + hora(aula.h) + '</b><div class="linha__info"><span class="linha__nome">' + esc(a.nome) +
         '</span><span class="linha__det">' + esc(aula.bairro) + " · " + descAula(a, aula) + '</span></div><span class="selo selo--' + st[1] + '">' + st[0] + "</span>" + botoesAula(aula) + "</li>";
+    }).join("") + (S.fechados || []).filter(function (f) { return f.dia === k; }).map(function (f) {
+      return '<li class="linha linha--fechado"><b class="linha__h">' + hora(f.h) + '</b><div class="linha__info"><span class="linha__nome">Fechado</span><span class="linha__det">Você fechou ao remarcar um pedido</span></div><span class="selo selo--fechado">Fechado</span></li>';
     }).join("") || (VC.aberto(k) ? '<li class="vazio">Dia livre. Pedidos novos aparecem em Pedidos.</li>' : "");
 
     var am = proximoAberto(k), la = aulasDia(am).filter(function (x) { return x.status === "confirmada"; });
@@ -100,6 +105,29 @@
     var min = Math.round((Date.now() - aula.criado) / 60000);
     return min < 1 ? "chegou agora" : min < 60 ? "chegou há " + min + " min" : min < 1440 ? "chegou há " + Math.round(min / 60) + " h" : "chegou há " + Math.round(min / 1440) + " dias";
   }
+  var remarcando = null, fecharHorario = true;
+  function linkRemarcar(aula) { return new URL("../site/agendar.html?r=" + encodeURIComponent(aula.id), location.href).href; }
+  function velhoQuando(id) { var v = achaAula(id); return v ? VC.quandoTexto(v) : "outro dia"; }
+  function painelRemarcar(aula) {
+    var a = VC.aluno(S, aula.aluno), copia = JSON.parse(JSON.stringify(S));
+    var va = copia.aulas.filter(function (x) { return x.id === aula.id; })[0]; va.status = "recusada";
+    if (fecharHorario) (copia.fechados = copia.fechados || []).push({ dia: aula.dia, h: aula.h });
+    return '<div class="remarcar" role="group" aria-label="Remarcar o pedido de ' + esc(a.nome) + '">' +
+      '<p class="remarcar__t">Mensagem pronta para ' + esc(VC.primeiro(a.nome)) + "</p>" +
+      '<pre class="remarcar__msg">' + esc(VC.msgRemarcar(copia, va, linkRemarcar(aula))) + "</pre>" +
+      '<label class="caixa remarcar__caixa"><input type="checkbox" id="fechar-h"' + (fecharHorario ? " checked" : "") + '><span>Fechar ' + esc(VC.diaCurto(aula.dia)) + " às " + hora(aula.h) + " na minha agenda</span></label>" +
+      '<div class="ped__acoes"><button type="button" class="btn btn--verde btn--peq" data-remarcar="' + esc(aula.id) + '">Mandar no WhatsApp</button><button type="button" class="btn btn--linha btn--peq" data-cancelar-remarca>Voltar</button></div></div>';
+  }
+  function desenharRemarcacoes() {
+    var l = (S.remarcacoes || []).slice().reverse();
+    $("#remarcacoes-box").hidden = !l.length;
+    $("#remarcacoes").innerHTML = l.map(function (r) {
+      var nova = S.aulas.filter(function (x) { return x.remarcaDe === r.aula && x.status !== "recusada"; })[0];
+      var a = VC.aluno(S, r.aluno);
+      return "<li><span>" + esc(a.nome) + "<small>Pediu " + esc(r.quando) + "</small></span>" +
+        (nova ? '<em class="selo selo--' + (nova.status === "confirmada" ? "conf" : "pend") + '">Remarcou para ' + esc(VC.diaCurto(nova.dia)) + " às " + hora(nova.h) + "</em>" : '<em class="selo selo--espera">Esperando o aluno escolher</em>') + "</li>";
+    }).join("");
+  }
   function desenharPedidos() {
     var l = S.aulas.filter(function (a) { return a.status === "pendente"; }).sort(function (x, y) { return (y.criado || 0) - (x.criado || 0); });
     $("#conta").hidden = !l.length; $("#conta").textContent = l.length;
@@ -109,14 +137,16 @@
       return '<article class="ped' + (aula.doSite ? " ped--site" : "") + '" aria-labelledby="t-' + esc(aula.id) + '">' +
         '<div class="ped__cab"><div><h2 id="t-' + esc(aula.id) + '">' + esc(a.nome) + "</h2><small>" + (velho ? "Aluno do pacote · " + descAula(a, aula) : "Aluno novo · " + tipoTexto(a)) + (aula.doSite ? " · <span>feito por você nesta demonstração</span>" : "") + "</small></div>" +
         '<span class="selo selo--pend">' + esc(quandoChegou(aula) || "novo") + "</span></div>" +
+        (aula.remarcaDe ? '<p class="ped__remarca">Remarcação do pedido de ' + esc(velhoQuando(aula.remarcaDe)) + "</p>" : "") +
         '<dl class="ped__dl"><div><dt>Quando</dt><dd>' + esc(cap(VC.quandoTexto(aula))) + "</dd></div>" +
         "<div><dt>Começa no</dt><dd>" + esc(aula.bairro) + "</dd></div>" +
         (velho ? "" : "<div><dt>Aulas</dt><dd>" + esc(p.nome) + ", " + esc(V.carros[a.carro].nome.replace(/^N/, "n")) + " · " + real(a.valor) + "</dd></div>") +
         (aula.foco && aula.foco.length ? "<div><dt>Treinar</dt><dd>" + esc(aula.foco.join(", ")) + "</dd></div>" : "") +
         "<div><dt>WhatsApp</dt><dd>" + esc(VC.foneBonito(a.whats)) + "</dd></div></dl>" +
+        (remarcando === aula.id ? painelRemarcar(aula) :
         '<div class="ped__acoes"><button type="button" class="btn btn--verde btn--peq" data-confirmar="' + esc(aula.id) + '">Confirmar e avisar</button>' +
-        '<button type="button" class="btn btn--linha btn--peq" data-recusar="' + esc(aula.id) + '">Propor outro horário</button></div></article>';
-    }).join("") || '<div class="vazio vazio--grande"><b>Nenhum pedido esperando.</b><p>Quando alguém marcar pelo site, o pedido aparece aqui com tudo o que você precisa pra responder.</p><a class="btn btn--verde btn--peq" href="../site/agendar.html" target="_blank" rel="noopener">Fazer um pedido de teste</a></div>';
+        '<button type="button" class="btn btn--linha btn--peq" data-recusar="' + esc(aula.id) + '">Não consigo esse horário</button></div>') + "</article>";
+    }).join("") || '<div class="vazio vazio--grande"><b>Nenhum pedido esperando.</b><p>Quando alguém marcar pelo site, o pedido aparece aqui com tudo o que você precisa para responder.</p><a class="btn btn--verde btn--peq" href="../site/agendar.html" target="_blank" rel="noopener">Fazer um pedido de teste</a></div>';
   }
 
   // ---------- Alunos ----------
@@ -154,7 +184,7 @@
       }
       return '<li class="aluno' + (ab ? " aluno--aberto" : "") + '"><button type="button" class="aluno__linha" data-aluno="' + a.id + '" aria-expanded="' + ab + '"' + (ab ? ' aria-controls="corpo-' + a.id + '"' : "") + ">" +
         '<span class="aluno__nome">' + esc(a.nome) + "<small>" + tipoTexto(a) + " · " + esc(p.nome.replace("Pacote de ", "")) + " · " + esc(a.bairro) + "</small></span>" +
-        '<span class="aluno__saldo">' + contador(sd) + "<small>" + (sd.total > 1 ? (sd.restam ? plural(sd.restam, "aula pra marcar", "aulas pra marcar") : sd.marcadas ? "todas marcadas" : "pacote concluído") : "avulsa") + "</small></span>" +
+        '<span class="aluno__saldo">' + contador(sd) + "<small>" + (sd.total > 1 ? (sd.restam ? plural(sd.restam, "aula para marcar", "aulas para marcar") : sd.marcadas ? "todas marcadas" : "pacote concluído") : "avulsa") + "</small></span>" +
         '<span class="aluno__din">' + (sd.aReceber ? '<b class="deve">' + real(sd.aReceber) + "</b><small>a receber</small>" : '<b class="pago">Pago</b>') + "</span>" +
         '<i class="aluno__seta" aria-hidden="true"></i></button>' + corpo + "</li>";
     }).join("") || '<li class="vazio">Nenhum aluno nesse filtro. <button type="button" class="ficha__editar" data-filtro="todos">Ver todos</button></li>';
@@ -183,23 +213,36 @@
     $("#numeros").innerHTML = tiles.map(function (t) { return '<div class="numero"><small>' + t[0] + "</small><b>" + t[1] + "</b><span>" + t[2] + "</span></div>"; }).join("");
     var pct = r.total ? Math.round(r.ocup / r.total * 100) : 0;
     $("#ocupacao").innerHTML = '<p class="ocup__n"><b>' + r.ocup + "</b> de " + r.total + " horários ocupados</p>" +
-      '<div class="ocup__barra" role="img" aria-label="' + pct + '% da agenda ocupada"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="ocup__barra" role="img" aria-label="' + pct + '% da agenda ocupada"><i></i></div>' +
       '<p class="sub">' + (r.total - r.ocup) + " horários ainda livres nas próximas duas semanas.</p>";
+    $("#ocupacao .ocup__barra i").style.width = pct + "%";
     var acab = r.ativos.filter(function (a) { var sd = VC.saldo(S, a.id); return sd.total > 1 && sd.restam + sd.marcadas <= 2; });
     $("#acabando").innerHTML = acab.map(function (a) { var sd = VC.saldo(S, a.id); return "<li><span>" + esc(a.nome) + "<small>" + (sd.restam + sd.marcadas ? "faltam " + (sd.restam + sd.marcadas) : "pacote concluído") + "</small></span>" + '<button type="button" class="mini" data-oferecer="' + a.id + '">Oferecer</button></li>'; }).join("") || '<li class="vazio">Ninguém perto do fim.</li>';
     var rec = r.ativos.filter(function (a) { return VC.saldo(S, a.id).aReceber > 0; });
-    $("#receber").innerHTML = rec.map(function (a) { return "<li><span>" + esc(a.nome) + "<small>" + esc(VC.pacote(a.pacote).nome) + "</small></span><b>" + real(VC.saldo(S, a.id).aReceber) + "</b></li>"; }).join("") || '<li class="vazio">Nada pendente.</li>';
+    $("#receber").innerHTML = rec.map(function (a) { return "<li><span>" + esc(a.nome) + "<small>" + esc(VC.pacote(a.pacote).nome) + " · <b>" + real(VC.saldo(S, a.id).aReceber) + "</b></small></span>" + '<button type="button" class="mini" data-cobrar="' + a.id + '">Lembrar</button></li>'; }).join("") || '<li class="vazio">Nada pendente.</li>';
+    var m = melhoria(r);
+    $("#melhoria").innerHTML = '<p class="melhoria__t">' + esc(m[0]) + '</p><p>' + esc(m[1]) + '</p><p class="melhoria__por">Por quê: ' + esc(m[2]) + "</p>";
+  }
+  // Melhoria sugerida do mês: sai dos números do próprio painel (é o que a Isa leva para o Acompanhamento).
+  function melhoria(r) {
+    var acab = r.ativos.filter(function (a) { var sd = VC.saldo(S, a.id); return sd.total > 1 && sd.restam + sd.marcadas <= 2; }).length;
+    var livres = r.total - r.ocup, pct = r.total ? r.ocup / r.total : 0;
+    if (r.faltas >= 1) return ["Lembrete na véspera para todo aluno", "Mandar o lembrete de amanhã para todos os alunos confirmados, não só para quem costuma esquecer.", r.faltas + (r.faltas === 1 ? " falta sem aviso" : " faltas sem aviso") + " nos últimos 30 dias, cada uma é 1 hora parada."];
+    if (r.receber > 0 && r.receber >= r.recebido * 0.25) return ["Combinar a data da segunda parte", "Na confirmação da primeira aula do pacote, já dizer o dia da segunda parcela.", real(r.receber) + " a receber de pacotes em andamento."];
+    if (acab >= 2) return ["Oferecer mais aulas antes do fim", "Mandar a oferta quando faltarem 2 aulas, e não depois do pacote acabar.", acab + " alunos estão perto do fim do pacote."];
+    if (pct < 0.5) return ["Divulgar os horários livres", "Postar no status do WhatsApp os horários livres da semana, com o link de marcar.", livres + " horários livres nas próximas duas semanas."];
+    return ["Manter o que está funcionando", "Agenda cheia e pagamentos em dia. Rever os preços dos pacotes no próximo trimestre.", "Ocupação de " + Math.round(pct * 100) + "% nas próximas duas semanas."];
   }
   function textoResumo() {
-    var r = resumo();
+    var r = resumo(), m = melhoria(r);
     return ["Resumo " + V.marca + " · " + VC.diaCurto(VC.somaDias(r.ini, 1)) + " a " + VC.diaCurto(r.hoje), "",
       "Aulas dadas: " + r.dadas, "Faltas sem aviso: " + r.faltas, "Recebido: " + real(r.recebido), "A receber: " + real(r.receber),
-      "Alunos ativos: " + r.ativos.length, "Próximas 2 semanas: " + r.ocup + " de " + r.total + " horários ocupados"].join("\n");
+      "Alunos ativos: " + r.ativos.length, "Próximas 2 semanas: " + r.ocup + " de " + r.total + " horários ocupados", "", "Melhoria sugerida: " + m[0], m[1], "Por quê: " + m[2]].join("\n");
   }
 
   // ---------- abas ----------
   var ABAS = ["hoje", "pedidos", "alunos", "mes"], abaAtual = "hoje";
-  function desenhar() { desenharHoje(); desenharPedidos(); desenharAlunos(); desenharMes(); }
+  function desenhar() { desenharHoje(); desenharPedidos(); desenharRemarcacoes(); desenharAlunos(); desenharMes(); }
   function abrirAba(id, foco) {
     if (ABAS.indexOf(id) < 0) id = "hoje";
     abaAtual = id;
@@ -218,7 +261,12 @@
 
     // quando o pedido é feito em outra aba, ele aparece aqui sozinho
     addEventListener("storage", function (e) { if (e.key === VC.K) { S = VC.estado(); desenhar(); aviso("Chegou um pedido novo."); } });
-    addEventListener("focus", function () { S = VC.estado(); desenhar(); });
+    // ao voltar para a aba, só redesenha se outra aba mudou os dados (redesenhar no foco
+    // trocava o botão no meio do clique, e o primeiro toque dentro da demonstração se perdia)
+    addEventListener("focus", function () {
+      var novo = VC.estado();
+      if (JSON.stringify(novo) !== JSON.stringify(S)) { S = novo; desenhar(); }
+    });
 
     document.addEventListener("click", function (e) {
       var t = e.target.closest("button"); if (!t) return;
@@ -230,8 +278,8 @@
       if (t.id === "copiar") {
         var txt = textoResumo();
         var ok = function () { aviso("Resumo copiado. É só colar onde quiser."); };
-        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, function () { aviso("Não deu pra copiar neste navegador."); });
-        else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (x) { aviso("Não deu pra copiar neste navegador."); } ta.remove(); }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, function () { aviso("Não deu para copiar neste navegador."); });
+        else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (x) { aviso("Não deu para copiar neste navegador."); } ta.remove(); }
         return;
       }
       if (d.conversa) { var a0 = VC.aluno(S, d.conversa); whats(a0, "Oi, " + VC.primeiro(a0.nome) + "! Aqui é a " + V.instrutora + "."); return; }
@@ -259,16 +307,20 @@
         aviso("Confirmada. A mensagem abriu no WhatsApp.", true);
         return;
       }
-      if (d.recusar) {
+      if (d.recusar) { remarcando = d.recusar; fecharHorario = true; desenharPedidos(); var bt = $("[data-remarcar]"); if (bt) bt.focus(); return; }
+      if (d.cancelarRemarca !== undefined) { remarcando = null; desenharPedidos(); return; }
+      if (d.remarcar) {
         guardaDesfazer();
-        var ar = achaAula(d.recusar), alr = VC.aluno(S, ar.aluno);
+        var ar = achaAula(d.remarcar), alr = VC.aluno(S, ar.aluno);
         ar.status = "recusada";
-        var sug = livresPerto(ar);
-        whats(alr, "Oi, " + VC.primeiro(alr.nome) + "! Aqui é a " + V.instrutora + ". " + cap(VC.quandoTexto(ar)) + " não vai dar pra mim." + (sug.length ? " Tenho estes horários livres:\n\n" + sug.join("\n") + "\n\nQual fica melhor pra você?" : " Me diz outro dia que fica bom pra você?"));
-        salvar(); desenhar();
-        aviso("Horário liberado. A mensagem com outras opções abriu no WhatsApp.", true);
+        if (fecharHorario) (S.fechados = S.fechados || []).push({ dia: ar.dia, h: ar.h });
+        (S.remarcacoes = S.remarcacoes || []).push({ aula: ar.id, aluno: ar.aluno, quando: VC.diaCurto(ar.dia) + " às " + hora(ar.h), fechou: fecharHorario });
+        whats(alr, VC.msgRemarcar(S, ar, linkRemarcar(ar)));
+        remarcando = null; salvar(); desenhar();
+        aviso(fecharHorario ? "Mensagem pronta. O horário ficou fechado na agenda." : "Mensagem pronta. O horário voltou a ficar livre.", true);
         return;
       }
+      if (d.cobrar) { var ab = VC.aluno(S, d.cobrar); whats(ab, VC.msgCobranca(S, ab.id)); return; }
       if (d.filtro) { filtro = d.filtro; aberto = null; desenharAlunos(); return; }
       if (d.aluno) {
         aberto = aberto === d.aluno ? null : d.aluno; desenharAlunos();
@@ -291,6 +343,10 @@
         return;
       }
     });
+    document.addEventListener("change", function (e) {
+      if (e.target.id === "fechar-h") { fecharHorario = e.target.checked; var aula = achaAula(remarcando); if (aula) { var pre = $(".remarcar__msg"); var copia = JSON.parse(JSON.stringify(S)); var va = copia.aulas.filter(function (x) { return x.id === aula.id; })[0]; va.status = "recusada"; if (fecharHorario) (copia.fechados = copia.fechados || []).push({ dia: aula.dia, h: aula.h }); pre.textContent = VC.msgRemarcar(copia, va, linkRemarcar(aula)); } }
+    });
+    $("#zap-fechar").addEventListener("click", function () { $("#zap").hidden = true; });
     document.addEventListener("input", function (e) {
       if (e.target.getAttribute("aria-invalid") === "true") { e.target.removeAttribute("aria-invalid"); var m = $("#" + e.target.id.replace("pg-", "pg-erro-")); if (m) m.textContent = ""; }
     });
