@@ -74,23 +74,31 @@
   /* ================= os dois lados, dentro dos aparelhos ================= */
   var palcos = $("[data-palcos]");
   if (!palcos) return;
-  var TELAS = { cel: { w: 390, h: 844, px: 20, py: 20 }, pc: { w: 1440, h: 900, px: 20, py: 36 } };
-  /* no celular, o painel da dona também aparece num celular, para dar para ler */
+  var TELAS = { cel: { w: 390, h: 844, px: 20, py: 20 }, tab: { w: 820, h: 1180, px: 28, py: 28 }, pc: { w: 1440, h: 900, px: 20, py: 36 } };
   var legDona = $("[data-legenda-dona]");
-  if (innerWidth < 700) {
-    $("[data-aparelho=dona]").setAttribute("data-tela", "cel");
-    if (legDona) legDona.textContent = "A dona, no celular. No computador e no tablet, o painel funciona igual.";
-  }
+  var LEG = {
+    pc: "A dona, no computador. No celular e no tablet, o painel funciona igual.",
+    cel: "A dona, no celular. No computador e no tablet, o painel funciona igual.",
+    tab: "A dona, no tablet. No celular e no computador, o painel funciona igual."
+  };
   var aparelhos = $$("[data-aparelho]").map(function (ap) {
-    return { lado: ap.getAttribute("data-aparelho"), ap: ap, palco: ap.parentNode, frame: $("iframe", ap), t: TELAS[ap.getAttribute("data-tela")] };
+    return { lado: ap.getAttribute("data-aparelho"), ap: ap, palco: ap.parentNode, frame: $("iframe", ap) };
   });
 
   function encaixa() {
-    var altura = Math.min(innerHeight * 0.84, 860);
+    /* tela estreita: o painel da dona também vira celular, para dar para ler */
+    var dona = innerWidth < 760 ? "cel" : innerWidth < 1280 ? "tab" : "pc";
+    /* altura mínima para o texto de dentro continuar legível; a página rola se precisar */
+    var altura = Math.max(640, Math.min(innerHeight * 0.88, 880));
     aparelhos.forEach(function (a) {
+      var tipo = a.lado === "dona" ? dona : "cel";
+      if (a.ap.getAttribute("data-tela") !== tipo) {
+        a.ap.setAttribute("data-tela", tipo);
+        if (a.lado === "dona" && legDona) legDona.textContent = LEG[tipo];
+      }
       var largura = a.palco.clientWidth;
       if (!largura) return;
-      var t = a.t, s = Math.min(1, (largura - t.px) / t.w, (altura - t.py) / t.h);
+      var t = TELAS[tipo], s = Math.min(1, (largura - t.px) / t.w, (altura - t.py) / t.h);
       a.ap.style.width = Math.round(t.w * s + t.px) + "px";
       a.ap.style.height = Math.round(t.h * s + t.py) + "px";
       a.frame.style.width = t.w + "px";

@@ -102,3 +102,6 @@ p{margin:0}
 
 /* dentro do estudo de caso (iframe): sem faixa de demonstração e sem rodapé */
 .embutido .demo,.embutido .rodape,.embutido .skip{display:none}
+/* dentro do aparelho do estudo de caso, sem barra de rolagem para não roubar largura */
+html.embutido{scrollbar-width:none}
+html.embutido::-webkit-scrollbar{display:none}
