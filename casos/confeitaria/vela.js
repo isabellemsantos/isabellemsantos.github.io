@@ -284,7 +284,8 @@
       if (nome === "sabor" && !est.rec.length) est.rec = ["Brigadeiro"];
       mostrarEtapa(nome, anima);
       pintar();
-      fSeguir.textContent = "Continuar";
+      fSeguir.textContent = nome === "data" ? "Mandar no WhatsApp" : "Continuar";
+      fSeguir.classList.toggle("mandar", nome === "data");
       if (nome === "tamanho" && !antesTam && anima) { fValor._v = 0; mostrarValor(false); } else mostrarValor(true);
       if (nome === "ocasiao") colocarPonto(est.oc ? null : '[data-oc="Aniversário adulto"]');
       if (nome === "tamanho") colocarPonto('[data-tam="' + (est.tam === "g" ? "p" : "g") + '"]');
@@ -296,6 +297,7 @@
     sim.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b || !vForm.contains(b) || b.disabled) return;
+      if (b === fSeguir) { irPara(ORDEM.indexOf(cenaAtual) + 1); return; }
       if (b.hasAttribute("data-oc")) {
         est.oc = b.getAttribute("data-oc"); tirarPontos(vForm); pintar(); animar(b, "chega");
       } else if (b.hasAttribute("data-tam")) {
