@@ -100,7 +100,14 @@
           <p class="erro" id="dia-erro" role="alert"></p>
         </div>
         <div class="grupo" id="horas-box" hidden>
-          <p class="grupo__t" id="g-hora">Horário <small>aula de 1 hora</small></p>
+          <div id="seg-box" hidden>
+            <p class="grupo__t" id="g-seg">Quantas aulas seguidas?</p>
+            <div class="chips" role="radiogroup" aria-labelledby="g-seg">
+              <label><input type="radio" name="seg" value="1" checked><span>1 aula <small>1 hora</small></span></label>
+              <label><input type="radio" name="seg" value="2"><span>2 seguidas <small>2 horas</small></span></label>
+            </div>
+          </div>
+          <p class="grupo__t" id="g-hora">Horário <small id="hora-dica">aula de 1 hora</small></p>
           <div class="chips chips--horas" role="radiogroup" aria-labelledby="g-hora" id="horas"></div>
           <p class="erro" id="hora-erro" role="alert"></p>
         </div>
