@@ -29,6 +29,24 @@
         ],
         "createdAt": "2026-12-11T03:21:52.466Z",
         "reason": "Só no nome gigante e no 'Bora conversar?': pedido da Isa a partir da referência 3D Jack (nome grande em degradê)"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "casos/esmalteria/index.html"
+        ],
+        "createdAt": "2026-12-14T04:25:53.136Z",
+        "reason": "A Isa pediu indicação visível de onde tocar na simulação; a bolinha marca o alvo interativo"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "casos/esmalteria/index.html"
+        ],
+        "createdAt": "2026-12-14T04:25:53.144Z",
+        "reason": "São as telas de um celular simulado; os cartões fazem parte do aparelho"
       }
     ]
   }
