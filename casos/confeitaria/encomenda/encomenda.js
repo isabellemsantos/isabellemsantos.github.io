@@ -128,7 +128,7 @@ var DOCE_VELA = {
     $("#ficha").innerHTML = '<div class="ficha__cab">Encomenda · ' + esc(C.nome) + '<small>prévia da mensagem</small></div><dl>' +
       linhas(v).map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("") +
       (v.fotoRef ? "<div><dt>Foto</dt><dd>Você manda na conversa</dd></div>" : "") +
-      '</dl><div style="padding:0 20px 12px"><button type="button" class="ficha__editar" data-ir="2">Tamanho</button> · <button type="button" class="ficha__editar" data-ir="3">Sabor</button> · <button type="button" class="ficha__editar" data-ir="4">Data</button></div>';
+      '</dl><div class="ficha__acoes"><button type="button" class="ficha__editar" data-ir="2">Tamanho</button> · <button type="button" class="ficha__editar" data-ir="3">Sabor</button> · <button type="button" class="ficha__editar" data-ir="4">Data</button></div>';
   }
 
   function atualizar() {
