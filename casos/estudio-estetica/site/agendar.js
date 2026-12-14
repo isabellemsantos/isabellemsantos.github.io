@@ -455,6 +455,15 @@
     if (rem) prepararRemarcar(rem);
     if (pre.length) { st.servicos = pre; montarServicos(); irPara(2, true); lembrarPedido(); }
     else { oferecerRascunho(); lembrarPedido(); }
+    // Simulação do estudo de caso, último passo (agendar.html?ver=ultimo): abre o status do pedido mais recente.
+    var ver = null;
+    try { ver = new URLSearchParams(location.search).get("ver"); } catch (e) { ver = null; }
+    if (ver === "ultimo") {
+      var meusIds = M.ler(K_MEUS, []);
+      var ult = M.pedidos().filter(function (x) { return meusIds.indexOf(x.id) > -1; }).pop();
+      if (ult) mostrarPedido(ult.id);
+      else toast("Ainda não tem pedido. Volte ao passo 3 para enviar um.");
+    }
 
     $("#filtros").addEventListener("click", function (e) {
       var b = e.target.closest("[data-filtro]"); if (!b) return;
