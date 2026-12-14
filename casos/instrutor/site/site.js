@@ -38,9 +38,16 @@
     var alto = matchMedia("(max-aspect-ratio: 4/5)").matches;
     if (alto && po) po.src = v.getAttribute("data-poster-alto");
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // iPhone: só toca sozinho se estiver mudo e na página; no modo de pouca bateria
+      // ele recusa o play automático, então tenta de novo no primeiro toque ou rolagem.
+      v.muted = true; v.defaultMuted = true; v.setAttribute("autoplay", "");
       v.src = v.getAttribute(alto ? "data-alto" : "data-largo");
       v.addEventListener("playing", function () { v.classList.add("toca"); });
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      var tocar = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      var tentar = function () { if (v.paused) tocar(); };
+      ["touchstart", "pointerdown", "scroll", "keydown"].forEach(function (ev) { addEventListener(ev, tentar, { passive: true, once: true }); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) tentar(); });
+      tocar();
     }
   }
 
