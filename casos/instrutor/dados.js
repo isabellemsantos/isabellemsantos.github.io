@@ -82,7 +82,7 @@ window.VOLANTE = {
      hoje: horário da aula de hoje (se o dia estiver aberto) · pago: quanto já entrou */
   var BASE = [
     { id: "bruno", nome: "Bruno Siqueira", tipo: "primeira", pacote: "p10", carro: "lu", bairro: "Taquaral", feitas: 6, faltas: 0, futuras: 1, hoje: null, pago: 990 },
-    { id: "ana", nome: "Ana Paula Ribeiro", tipo: "primeira", pacote: "p10", carro: "lu", bairro: "Cambuí", feitas: 2, faltas: 0, futuras: 1, hoje: 7, pago: 495 },
+    { id: "ana", nome: "Ana Paula Ribeiro", tipo: "primeira", pacote: "p10", carro: "lu", bairro: "Cambuí", feitas: 2, faltas: 0, futuras: 0, hoje: 7, pago: 495, seguidas: true },
     { id: "carla", nome: "Carla Menezes", tipo: "habilitado", pacote: "p5", carro: "seu", bairro: "Barão Geraldo", feitas: 0, faltas: 0, futuras: 1, hoje: 14, pago: 420 },
     { id: "diego", nome: "Diego Rocha", tipo: "primeira", pacote: "p10", carro: "lu", bairro: "Guanabara", feitas: 8, faltas: 1, futuras: 0, hoje: 16, pago: 660 },
     { id: "elis", nome: "Elis Fonseca", tipo: "habilitado", pacote: "p5", carro: "seu", bairro: "Nova Campinas", feitas: 3, faltas: 0, futuras: 1, hoje: 9, pago: 420 },
@@ -127,6 +127,17 @@ window.VOLANTE = {
         prende(hoje, b.hoje);
         var feita = b.hoje < agoraH;
         aulas.push({ id: b.id + "-h", aluno: b.id, dia: hoje, h: b.hoje, status: feita ? "feita" : "confirmada", n: ++n, foco: [], bairro: b.bairro });
+      }
+      // duas aulas seguidas no próximo dia de trabalho (aparece em Amanhã como um bloco só)
+      if (b.seguidas) {
+        var am = hoje; do { am = somaDias(am, 1); } while (!aberto(am));
+        var hs2 = horasDoDia(am).filter(function (x) { return horasDoDia(am).indexOf(x + 1) > -1 && livre(am, x) && livre(am, x + 1); });
+        var h2 = hs2.indexOf(8) > -1 ? 8 : hs2[0];
+        if (h2 != null) {
+          prende(am, h2); prende(am, h2 + 1);
+          aulas.push({ id: b.id + "-s", aluno: b.id, dia: am, h: h2, seg: 2, status: "confirmada", n: ++n, foco: ["Rotatórias"], bairro: b.bairro });
+          aulas.push({ id: b.id + "-s-1", aluno: b.id, dia: am, h: h2 + 1, status: "confirmada", n: ++n, foco: ["Rotatórias"], bairro: b.bairro, junto: b.id + "-s" });
+        }
       }
       for (var j = 0; j < b.futuras; j++) { var f = achar(1, 1 + j * 2); if (f) aulas.push({ id: b.id + "-f" + j, aluno: b.id, dia: f.dia, h: f.h, status: "confirmada", n: ++n, foco: [], bairro: b.bairro }); }
       // Pagamentos: pacote pago de uma vez ou em duas partes.
@@ -208,20 +219,26 @@ window.VOLANTE = {
     return linhas.join("\n");
   }
   // Remarcação: a Lu não pode no horário pedido. Vai com 3 horários livres e o link para o aluno escolher.
-  function livresPerto(s, k, quantos) {
-    var l = [];
+  // seg = quantas aulas seguidas o pedido tem: só entra o horário em que cabem todas.
+  function livresPerto(s, k, quantos, seg) {
+    var l = [], g = seg || 1;
     // um horário por dia, para o aluno ter dias diferentes para escolher
     for (var n = 0; n < 10 && l.length < (quantos || 3); n++) {
       var d = somaDias(k, n); if (!aberto(d)) continue;
-      var x = horarios(s, d).filter(function (y) { return y.livre; })[0];
-      if (x) l.push(diaCurto(d) + " às " + hora(x.h));
+      var hs = horarios(s, d), mapa = {};
+      hs.forEach(function (y) { mapa[y.h] = y; });
+      var x = hs.filter(function (y) {
+        for (var j = 0; j < g; j++) if (!(mapa[y.h + j] && mapa[y.h + j].livre)) return false;
+        return true;
+      })[0];
+      if (x) l.push(diaCurto(d) + (g > 1 ? ", das " + hora(x.h) + " às " + hora(x.h + g) : " às " + hora(x.h)));
     }
     return l;
   }
   function msgRemarcar(s, aula, link) {
-    var a = aluno(s, aula.aluno), sug = livresPerto(s, aula.dia, 3);
+    var a = aluno(s, aula.aluno), sug = livresPerto(s, aula.dia, 3, aula.seg);
     return ["Oi, " + primeiro(a.nome) + "! Aqui é a " + V.instrutora + ". " + quandoTexto(aula).replace(/^./, function (c) { return c.toUpperCase(); }) + " não vai dar para mim, desculpa.",
-      "", sug.length ? "Tenho estes horários livres:\n" + sug.join("\n") : "Esta semana está cheia, mas a próxima já tem horário.",
+      "", sug.length ? (aula.seg > 1 ? "Tenho estes horários livres para as " + aula.seg + " aulas seguidas:\n" : "Tenho estes horários livres:\n") + sug.join("\n") : "Esta semana está cheia, mas a próxima já tem horário.",
       "", "Escolha o que fica melhor por este link, seus dados já estão lá:", link,
       "", "Seu pacote continua o mesmo."].join("\n");
   }
@@ -231,7 +248,7 @@ window.VOLANTE = {
   }
   function msgLembrete(s, aula) {
     var a = aluno(s, aula.aluno);
-    return "Oi, " + primeiro(a.nome) + "! Lembrete da sua aula amanhã às " + hora(aula.h) + ", no " + aula.bairro + ". Até lá!";
+    return "Oi, " + primeiro(a.nome) + "! Lembrete da sua aula amanhã " + (aula.seg > 1 ? "das " + hora(aula.h) + " às " + hora(aula.h + aula.seg) + " (" + aula.seg + " aulas seguidas)" : "às " + hora(aula.h)) + ", no " + aula.bairro + ". Até lá!";
   }
 
   window.VC = {
