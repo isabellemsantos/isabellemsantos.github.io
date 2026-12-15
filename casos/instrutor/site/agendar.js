@@ -14,7 +14,7 @@
   var q = new URLSearchParams(location.search);
   var modoAluno = q.get("aluno") === "demo";   // aluno de exemplo: Bruno, pacote de 10
   var ALUNO = "ana";
-  var remarca = q.get("r"), velha = null;
+  var remarca = q.get("r"), velha = null, segFixo = 1;
   var S = VC.estado();
   var passos = modoAluno ? [3] : [1, 2, 3, 4];
   var i = 0, tentou = {};
@@ -32,6 +32,8 @@
       var av = VC.aluno(S, velha.aluno);
       P.tipo = av.tipo; P.licenca = "sim"; P.pacote = av.pacote; P.carro = av.carro; P.bairro = velha.bairro; P.foco = (velha.foco || []).slice();
       passos = [3, 4];
+      // pedido de aulas seguidas volta inteiro: o aluno escolhe um horário em que cabem todas
+      segFixo = velha.seg > 1 ? velha.seg : 1; P.seg = segFixo;
     } else remarca = null;
   }
 
@@ -90,7 +92,7 @@
   function desenharHoras() {
     var box = $("#horas-box");
     box.hidden = !P.dia;
-    if (!podeSeguidas()) P.seg = 1;
+    if (!podeSeguidas()) P.seg = segFixo;
     $("#seg-box").hidden = !podeSeguidas();
     var r = $('input[name="seg"][value="' + P.seg + '"]'); if (r) r.checked = true;
     $("#hora-dica").textContent = P.seg > 1 ? "só os horários em que cabem as " + P.seg : "aula de 1 hora";
@@ -278,7 +280,7 @@
     if (remarca) {
       var ar = VC.aluno(S, velha.aluno);
       $("#t-agenda").innerHTML = "Escolha outro horário. <em>O pacote continua o mesmo.</em>";
-      $("#agenda-lead").textContent = VC.quandoTexto(velha).replace(/^./, function (c) { return c.toUpperCase(); }) + " não deu para a Lu. Escolha outro dia e horário; seus dados já estão aqui.";
+      $("#agenda-lead").textContent = VC.quandoTexto(velha).replace(/^./, function (c) { return c.toUpperCase(); }) + " não deu para a Lu. Escolha outro dia e horário" + (segFixo > 1 ? " em que caibam as " + segFixo + " aulas seguidas" : "") + "; seus dados já estão aqui.";
       $("#nome").value = ar.nome; $("#whats").value = VC.foneBonito(ar.whats);
       $("#aceite").checked = true;
     }

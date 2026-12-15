@@ -167,8 +167,11 @@
       function () { seguir(d); },
       function () { marca(d, 'input[name="carro"]'); marca(d, 'input[name="pacote"][value="p5"]'); },
       function () { seguir(d); },
-      function () { marca(d, 'input[name="dia"]:not(:disabled)'); },
-      function () { marca(d, 'input[name="hora"]:not(:disabled)'); var b = d.querySelector("#bairro"); if (b && !b.value) { b.selectedIndex = 1; b.dispatchEvent(new Event("change", { bubbles: true })); } marca(d, 'input[name="foco"]'); },
+      function () { marca(d, 'input[name="dia"]:not(:disabled)'); marca(d, 'input[name="seg"][value="2"]'); },
+      function () {
+        // se o dia não tiver duas horas seguidas livres, volta para uma aula só
+        if (!d.querySelector('input[name="hora"]:not(:disabled)')) marca(d, 'input[name="seg"][value="1"]');
+        marca(d, 'input[name="hora"]:not(:disabled)'); var b = d.querySelector("#bairro"); if (b && !b.value) { b.selectedIndex = 1; b.dispatchEvent(new Event("change", { bubbles: true })); } marca(d, 'input[name="foco"]'); },
       function () { seguir(d); },
       function () {
         [["#nome", "Aluno de teste"], ["#whats", "(19) 91234-5678"]].forEach(function (c) {

@@ -22,15 +22,19 @@
   function salvar() { VC.salvar(S); }
   function agoraH() { var d = VC.agora(); return d.getHours() + d.getMinutes() / 60; }
   function ordenar(l) { return l.sort(function (x, y) { return x.dia < y.dia ? -1 : x.dia > y.dia ? 1 : x.h - y.h; }); }
-  function aulasDia(k) { return ordenar(S.aulas.filter(function (a) { return a.dia === k && a.status !== "recusada"; })); }
+  function aulasDia(k) { return ordenar(S.aulas.filter(function (a) { return a.dia === k && a.status !== "recusada" && !a.junto; })); }
   function proximoAberto(k) { for (var n = 1; n < 8; n++) { var d = VC.somaDias(k, n); if (VC.aberto(d)) return d; } return VC.somaDias(k, 1); }
   function plural(n, um, varios) { return n + " " + (n === 1 ? um : varios); }
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function tipoTexto(a) { return a.tipo === "primeira" ? "1ª habilitação" : "Já habilitado"; }
   function descAula(a, aula) {
     var p = VC.pacote(a.pacote);
+    if (p.aulas > 1 && aula.seg > 1 && aula.n) return "Aulas " + aula.n + " e " + (aula.n + aula.seg - 1) + " de " + p.aulas;
     return p.aulas > 1 ? "Aula " + (aula.n || "?") + " de " + p.aulas : "Aula avulsa";
   }
+  // aulas seguidas aparecem como um bloco só: começo e fim do pedido inteiro
+  function segDe(aula) { return aula.seg > 1 ? aula.seg : 1; }
+  function faixa(aula) { return segDe(aula) > 1 ? ", das " + hora(aula.h) + " às " + hora(aula.h + segDe(aula)) : " às " + hora(aula.h); }
 
   function aviso(msg, comDesfazer) {
     var el = $("#aviso");
@@ -53,16 +57,17 @@
   function desenharHoje() {
     var k = VC.hojeChave(), l = aulasDia(k), h = agoraH();
     $("#p-data").innerHTML = '<span class="longo">' + esc(cap(VC.diaLongo(k).replace(/ de (\w{3})$/, function (m, mes) { return " de " + VC.MESES_LONGOS[VC.MESES.indexOf(mes)]; }))) + '</span><span class="curto">' + esc(cap(VC.diaCurto(k))) + "</span>";
-    var dadas = l.filter(function (a) { return a.status === "feita"; }).length;
-    $("#sub-hoje").textContent = !VC.aberto(k) ? "Domingo é folga. A próxima aula está em Amanhã." : l.length ? plural(l.length, "aula", "aulas") + " no dia · " + plural(dadas, "dada", "dadas") : "Nenhuma aula marcada para hoje.";
+    var horas = function (x) { return x.reduce(function (t, a) { return t + segDe(a); }, 0); };
+    var dadas = horas(l.filter(function (a) { return a.status === "feita"; }));
+    $("#sub-hoje").textContent = !VC.aberto(k) ? "Domingo é folga. A próxima aula está em Amanhã." : l.length ? plural(horas(l), "aula", "aulas") + " no dia · " + plural(dadas, "dada", "dadas") : "Nenhuma aula marcada para hoje.";
 
-    var prox = l.filter(function (a) { return a.status === "confirmada" && a.h + 1 > h; })[0];
+    var prox = l.filter(function (a) { return a.status === "confirmada" && a.h + segDe(a) > h; })[0];
     var box = $("#proxima");
     if (prox) {
       var a = VC.aluno(S, prox.aluno), sd = VC.saldo(S, a.id), emAula = prox.h <= h;
       box.innerHTML = '<article class="proxima" aria-labelledby="t-prox">' +
         '<p class="proxima__olho">' + (emAula ? "Em aula agora" : "Próxima aula") + "</p>" +
-        '<h2 id="t-prox"><span>' + hora(prox.h) + "</span>" + esc(a.nome) + "</h2>" +
+        '<h2 id="t-prox"><span>' + hora(prox.h) + (segDe(prox) > 1 ? " às " + hora(prox.h + segDe(prox)) : "") + "</span>" + esc(a.nome) + "</h2>" +
         '<ul class="proxima__fatos"><li>' + esc(prox.bairro) + "</li><li>" + esc(V.carros[a.carro].nome) + "</li><li>" + descAula(a, prox) + "</li><li>" + tipoTexto(a) + "</li></ul>" +
         (a.tipo === "primeira" ? '<p class="proxima__lembra">Conferir a Licença de Aprendizagem no app antes de sair.</p>' : "") +
         (prox.foco && prox.foco.length ? '<p class="proxima__foco">Quer treinar: <b>' + esc(prox.foco.join(", ")) + "</b></p>" : "") +
@@ -75,7 +80,7 @@
 
     $("#linha-dia").innerHTML = l.map(function (aula) {
       var a = VC.aluno(S, aula.aluno), st = STATUS[aula.status] || ["", ""];
-      return '<li class="linha linha--' + st[1] + (prox && prox.id === aula.id ? " linha--atual" : "") + '"><b class="linha__h">' + hora(aula.h) + '</b><div class="linha__info"><span class="linha__nome">' + esc(a.nome) +
+      return '<li class="linha linha--' + st[1] + (prox && prox.id === aula.id ? " linha--atual" : "") + '"><b class="linha__h">' + hora(aula.h) + (segDe(aula) > 1 ? "<small>até " + hora(aula.h + segDe(aula)) + "</small>" : "") + '</b><div class="linha__info"><span class="linha__nome">' + esc(a.nome) +
         '</span><span class="linha__det">' + esc(aula.bairro) + " · " + descAula(a, aula) + '</span></div><span class="selo selo--' + st[1] + '">' + st[0] + "</span>" + botoesAula(aula) + "</li>";
     }).join("") + (S.fechados || []).filter(function (f) { return f.dia === k; }).map(function (f) {
       return '<li class="linha linha--fechado"><b class="linha__h">' + hora(f.h) + '</b><div class="linha__info"><span class="linha__nome">Fechado</span><span class="linha__det">Você fechou ao remarcar um pedido</span></div><span class="selo selo--fechado">Fechado</span></li>';
@@ -86,7 +91,7 @@
     $("#sub-amanha").textContent = la.length ? "Lembrete na véspera evita falta. Um toque manda a mensagem pronta." : "Nenhuma aula confirmada.";
     $("#amanha").innerHTML = la.map(function (aula) {
       var a = VC.aluno(S, aula.aluno);
-      return "<li><span><b>" + hora(aula.h) + "</b> " + esc(a.nome) + "<small>" + esc(aula.bairro) + "</small></span>" +
+      return "<li><span><b>" + hora(aula.h) + (segDe(aula) > 1 ? " às " + hora(aula.h + segDe(aula)) : "") + "</b> " + esc(a.nome) + "<small>" + esc(aula.bairro) + (segDe(aula) > 1 ? " · " + segDe(aula) + " aulas seguidas" : "") + "</small></span>" +
         (aula.lembrete ? '<em class="enviado">Lembrete enviado</em>' : '<button type="button" class="mini" data-lembrete="' + aula.id + '">Mandar lembrete</button>') + "</li>";
     }).join("");
   }
@@ -108,14 +113,24 @@
   var remarcando = null, fecharHorario = true;
   function linkRemarcar(aula) { return new URL("../site/agendar.html?r=" + encodeURIComponent(aula.id), location.href).href; }
   function velhoQuando(id) { var v = achaAula(id); return v ? VC.quandoTexto(v) : "outro dia"; }
+  // como a agenda fica se a Lu recusar: o pedido inteiro sai, e as horas fecham se ela quiser
+  function recusar(s, aula) {
+    s.aulas.forEach(function (x) {
+      if (x.id !== aula.id && x.junto !== aula.id) return;
+      x.status = "recusada";
+      if (fecharHorario) (s.fechados = s.fechados || []).push({ dia: x.dia, h: x.h });
+    });
+  }
+  function msgPrevia(aula) {
+    var copia = JSON.parse(JSON.stringify(S)); recusar(copia, aula);
+    return VC.msgRemarcar(copia, aula, linkRemarcar(aula));
+  }
   function painelRemarcar(aula) {
-    var a = VC.aluno(S, aula.aluno), copia = JSON.parse(JSON.stringify(S));
-    var va = copia.aulas.filter(function (x) { return x.id === aula.id; })[0]; va.status = "recusada";
-    if (fecharHorario) (copia.fechados = copia.fechados || []).push({ dia: aula.dia, h: aula.h });
+    var a = VC.aluno(S, aula.aluno);
     return '<div class="remarcar" role="group" aria-label="Remarcar o pedido de ' + esc(a.nome) + '">' +
       '<p class="remarcar__t">Mensagem pronta para ' + esc(VC.primeiro(a.nome)) + "</p>" +
-      '<pre class="remarcar__msg">' + esc(VC.msgRemarcar(copia, va, linkRemarcar(aula))) + "</pre>" +
-      '<label class="caixa remarcar__caixa"><input type="checkbox" id="fechar-h"' + (fecharHorario ? " checked" : "") + '><span>Fechar ' + esc(VC.diaCurto(aula.dia)) + " às " + hora(aula.h) + " na minha agenda</span></label>" +
+      '<pre class="remarcar__msg">' + esc(msgPrevia(aula)) + "</pre>" +
+      '<label class="caixa remarcar__caixa"><input type="checkbox" id="fechar-h"' + (fecharHorario ? " checked" : "") + '><span>Fechar ' + esc(VC.diaCurto(aula.dia)) + faixa(aula) + " na minha agenda</span></label>" +
       '<div class="ped__acoes"><button type="button" class="btn btn--verde btn--peq" data-remarcar="' + esc(aula.id) + '">Mandar no WhatsApp</button><button type="button" class="btn btn--linha btn--peq" data-cancelar-remarca>Voltar</button></div></div>';
   }
   function desenharRemarcacoes() {
@@ -125,7 +140,7 @@
       var nova = S.aulas.filter(function (x) { return x.remarcaDe === r.aula && x.status !== "recusada"; })[0];
       var a = VC.aluno(S, r.aluno);
       return "<li><span>" + esc(a.nome) + "<small>Pediu " + esc(r.quando) + "</small></span>" +
-        (nova ? '<em class="selo selo--' + (nova.status === "confirmada" ? "conf" : "pend") + '">Remarcou para ' + esc(VC.diaCurto(nova.dia)) + " às " + hora(nova.h) + "</em>" : '<em class="selo selo--espera">Esperando o aluno escolher</em>') + "</li>";
+        (nova ? '<em class="selo selo--' + (nova.status === "confirmada" ? "conf" : "pend") + '">Remarcou para ' + esc(VC.diaCurto(nova.dia)) + faixa(nova) + "</em>" : '<em class="selo selo--espera">Esperando o aluno escolher</em>') + "</li>";
     }).join("");
   }
   function desenharPedidos() {
@@ -288,10 +303,9 @@
       if (d.dada || d.faltou) {
         guardaDesfazer();
         var au = achaAula(d.dada || d.faltou);
-        au.status = d.dada ? "feita" : "faltou";
-        if (d.faltou) au.n = null;
+        [au].concat(juntas(au)).forEach(function (x) { x.status = d.dada ? "feita" : "faltou"; if (d.faltou) x.n = null; });
         salvar(); desenhar();
-        aviso(d.dada ? "Aula marcada como dada." : "Falta registrada. Ela conta no pacote.", true);
+        aviso(d.dada ? (segDe(au) > 1 ? "As " + segDe(au) + " aulas foram marcadas como dadas." : "Aula marcada como dada.") : (segDe(au) > 1 ? "Falta registrada nas " + segDe(au) + " aulas. Elas contam no pacote." : "Falta registrada. Ela conta no pacote."), true);
         return;
       }
       if (d.lembrete) {
@@ -315,10 +329,8 @@
       if (d.remarcar) {
         guardaDesfazer();
         var ar = achaAula(d.remarcar), alr = VC.aluno(S, ar.aluno);
-        ar.status = "recusada";
-        if (fecharHorario) (S.fechados = S.fechados || []).push({ dia: ar.dia, h: ar.h });
-        juntas(ar).forEach(function (x) { x.status = "recusada"; if (fecharHorario) S.fechados.push({ dia: x.dia, h: x.h }); });
-        (S.remarcacoes = S.remarcacoes || []).push({ aula: ar.id, aluno: ar.aluno, quando: VC.diaCurto(ar.dia) + " às " + hora(ar.h), fechou: fecharHorario });
+        recusar(S, ar);
+        (S.remarcacoes = S.remarcacoes || []).push({ aula: ar.id, aluno: ar.aluno, quando: VC.diaCurto(ar.dia) + faixa(ar), fechou: fecharHorario });
         whats(alr, VC.msgRemarcar(S, ar, linkRemarcar(ar)));
         remarcando = null; salvar(); desenhar();
         aviso(fecharHorario ? "Mensagem pronta. O horário ficou fechado na agenda." : "Mensagem pronta. O horário voltou a ficar livre.", true);
@@ -348,7 +360,7 @@
       }
     });
     document.addEventListener("change", function (e) {
-      if (e.target.id === "fechar-h") { fecharHorario = e.target.checked; var aula = achaAula(remarcando); if (aula) { var pre = $(".remarcar__msg"); var copia = JSON.parse(JSON.stringify(S)); var va = copia.aulas.filter(function (x) { return x.id === aula.id; })[0]; va.status = "recusada"; if (fecharHorario) (copia.fechados = copia.fechados || []).push({ dia: aula.dia, h: aula.h }); pre.textContent = VC.msgRemarcar(copia, va, linkRemarcar(aula)); } }
+      if (e.target.id === "fechar-h") { fecharHorario = e.target.checked; var aula = achaAula(remarcando); if (aula) $(".remarcar__msg").textContent = msgPrevia(aula); }
     });
     $("#zap-fechar").addEventListener("click", function () { $("#zap").hidden = true; });
     document.addEventListener("input", function (e) {

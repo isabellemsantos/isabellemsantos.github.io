@@ -19,9 +19,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estudo-volante.css">
-<link rel="stylesheet" href="../../assets/css/casos-plano.css">
-<script src="../../assets/js/js.js"></script>
+<link rel="stylesheet" href="estudo-volante.css?v=e2588a0f">
+<link rel="stylesheet" href="../../assets/css/casos-plano.css?v=f7e2ec71">
+<script src="../../assets/js/js.js?v=01c1a107"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -68,7 +68,7 @@
       </div>
       <div class="comp" data-sobe>
         <div class="comp__pc"><img src="img/tela-pc.webp" width="1200" height="750" alt="Site do Volante Calmo no computador: o título “Aprenda a dirigir sem pressa” sobre o vídeo de uma estrada vista de cima e a nota 4,9 de exemplo." fetchpriority="high"></div>
-        <div class="comp__cel"><img src="img/tela-cel.webp" width="600" height="1299" alt="O mesmo site no celular, com o título sobre o vídeo da estrada e os botões para ver preços e marcar aula."></div>
+        <div class="comp__cel"><img src="img/tela-painel.webp" width="600" height="1298" alt="O painel da Lu no celular, na aba Alunos: cada aluno com o pacote, uma barrinha de aulas dadas e marcadas, quantas faltam marcar e quanto falta receber, como R$ 495 da Ana Paula."></div>
       </div>
     </div>
     <div class="wrap">
@@ -189,7 +189,8 @@
           <button type="button" class="aba" data-ir-passo="2" aria-pressed="false"><span>3</span>Ficha</button>
           <button type="button" class="aba" data-ir-passo="3" aria-pressed="false"><span>4</span>Remarcar</button>
           <button type="button" class="aba" data-ir-passo="4" aria-pressed="false"><span>5</span>Saldo</button>
-          <button type="button" class="aba" data-ir-passo="5" aria-pressed="false"><span>6</span>Mês</button>
+          <button type="button" class="aba" data-ir-passo="5" aria-pressed="false"><span>6</span>Hoje</button>
+          <button type="button" class="aba" data-ir-passo="6" aria-pressed="false"><span>7</span>Mês</button>
         </div>
         <ol class="passos" aria-live="polite">
           <li class="passo ativo" data-lado="cliente" data-ir-cliente="site/index.html" data-dica-cliente='[data-pac="p5"]'>
@@ -207,20 +208,26 @@
           <li class="passo" data-lado="cliente" data-ir-cliente="site/agendar.html?pacote=p5" data-dica-cliente="#mandar-ficha || #pedir">
             <p class="passo__quem">No celular do aluno</p>
             <h3>O pedido vira ficha no WhatsApp</h3>
-            <p>O aluno escolhe dia, horário e bairro, e o pedido sai como uma ficha pronta para mandar à Lu. Não precisa digitar nada: use o exemplo.</p>
+            <p>O aluno escolhe dia, horário e bairro, e quem tem pacote pode pedir duas aulas seguidas: o site só mostra os horários em que cabem as duas. O pedido sai como uma ficha pronta para mandar à Lu. Não precisa digitar nada: use o exemplo.</p>
             <p class="passo__acao"><button type="button" class="exemplo" data-exemplo>Preencher com um exemplo</button></p>
             <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Depois, toque em <b>Pedir a aula</b> e em <b>Mandar a ficha</b>.</span></p>
           </li>
           <li class="passo" data-lado="dona" data-ir-dona="painel/index.html?aba=pedidos" data-dica-dona="[data-remarcar] || [data-recusar]">
             <p class="passo__quem">No celular da Lu</p>
             <h3>O horário não dá? Remarque</h3>
-            <p>O pedido chega em Pedidos. “Não consigo esse horário” traz a mensagem com três horários livres e o link para o aluno escolher outro, e fecha aquele horário na agenda.</p>
+            <p>O pedido chega em Pedidos. “Não consigo esse horário” traz a mensagem com três horários livres e o link para o aluno escolher outro, e fecha aquele horário na agenda. Nas aulas seguidas, as duas horas andam juntas: a mensagem só sugere horários em que cabem as duas.</p>
             <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Não consigo esse horário</b> e depois em <b>Mandar no WhatsApp</b>.</span></p>
           </li>
           <li class="passo" data-lado="cliente" data-ir-cliente="site/agendar.html?aluno=demo">
             <p class="passo__quem">No celular do aluno</p>
             <h3>O aluno vê o próprio saldo</h3>
             <p>Pelo link que a Lu manda, o aluno vê as aulas feitas, as marcadas e as que faltam, e quanto falta pagar do pacote. A pergunta “quantas aulas eu ainda tenho?” sai do WhatsApp.</p>
+          </li>
+          <li class="passo" data-lado="dona" data-ir-dona="painel/index.html?aba=hoje" data-dica-dona='[data-lembrete="ana-s"] || [data-lembrete] || [data-dada]'>
+            <p class="passo__quem">No celular da Lu</p>
+            <h3>O dia da Lu numa tela</h3>
+            <p>Na aba Hoje: a próxima aula com o bairro, o que o aluno quer treinar e quanto falta receber. Embaixo, os alunos do próximo dia, com duas aulas seguidas num bloco só e o lembrete pronto para mandar.</p>
+            <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Mandar lembrete</b>.</span></p>
           </li>
           <li class="passo" data-lado="dona" data-ir-dona="painel/index.html?aba=mes" data-dica-dona="[data-cobrar]">
             <p class="passo__quem">No celular da Lu</p>
@@ -237,12 +244,12 @@
         </div>
         <div class="navega">
           <button type="button" class="btn btn--claro navega__volta" data-ant disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Anterior</button>
-          <span class="navega__onde" data-onde>1 de 6</span>
+          <span class="navega__onde" data-onde>1 de 7</span>
           <button type="button" class="btn btn--pessego navega__vai" data-prox>Próximo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button>
           <button type="button" class="btn btn--pessego navega__vai" data-recomecar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Recomeçar</button>
         </div>
       </div>
-      <p class="resumo-linha">Em resumo: o aluno marca e vê o próprio saldo, e a Lu confirma, remarca e cobra num toque, sem caderno.</p>
+      <p class="resumo-linha">Em resumo: o aluno marca, até duas aulas seguidas, e vê o próprio saldo, e a Lu confirma, remarca, lembra e cobra num toque, sem caderno.</p>
       <p class="sim__aviso">Instrutora, alunos, avaliações e preços são fictícios. Os pedidos de teste ficam só neste navegador, e no último passo dá para recomeçar a demonstração. <a href="site/">Abrir o site em tela cheia</a> · <a href="site/tutoriais.html">Ver os tutoriais da CNH</a> · <a href="painel/">Abrir o painel em tela cheia</a></p>
     </div>
   </section>
@@ -334,6 +341,7 @@
             <li><b>Pix confirmado sozinho no pagamento do pacote</b>: precisa de uma ferramenta de pagamento à parte. Hoje a Lu marca no painel o Pix que recebeu.</li>
             <li><b>Lembrete automático na véspera</b> pelo WhatsApp: exige a API paga da Meta. Hoje a mensagem sai pronta num toque.</li>
             <li><b>Lista de espera</b> para os horários das 7h e das 18h, os mais disputados.</li>
+            <li><b>Progresso de cada aluno</b>: depois da aula, a Lu marca o que foi treinado (baliza, rampa, rotatória) e o aluno vê junto com o saldo. O app do governo registra a aula, mas não o que foi treinado.</li>
             <li><b>Fotos de alunos aprovados no site</b>, com a autorização de cada um.</li>
           </ul>
         </div>
@@ -400,6 +408,6 @@
   </div>
 </footer>
 
-<script src="estudo-volante.js"></script>
+<script src="estudo-volante.js?v=aa8c37e5"></script>
 </body>
 </html>
