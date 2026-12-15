@@ -7,9 +7,6 @@ Conferido pelo Claude em 15/12/2026. "Commit" é o estado exato da origem usado 
 |---|---|---|---|---|
 | frontend-design | github.com/anthropics/skills, skills/frontend-design | Apache 2.0 | commit c82f95bc9d46711013adb11f692bcd915f559ce0 (04/12/2026) | nenhuma |
 | webapp-testing | github.com/anthropics/skills, skills/webapp-testing | Apache 2.0 | commit c82f95bc9d46711013adb11f692bcd915f559ce0 | nenhuma |
-| tdd | github.com/mattpocock/skills, skills/engineering/tdd | MIT | plugin 1.3.2, commit 4cf254eb8ad1036500595515332f8b3030c25cce (15/12/2026) | sem agents/openai.yaml (só serve ao Codex) |
-| codebase-design | github.com/mattpocock/skills, skills/engineering/codebase-design | MIT | plugin 1.3.2, commit 4cf254e | sem agents/openai.yaml |
-| improve-codebase-architecture | github.com/mattpocock/skills, skills/engineering/improve-codebase-architecture | MIT | plugin 1.3.2, commit 4cf254e | sem agents/openai.yaml; nota local: relatório HTML original (CDN) também entregue como Artifact privado ou captura de tela |
 | padrao-seo-sites-isa | da Isa, conta antiga do Claude | da Isa | 15/12/2026 | texto completo, igual a isa-negocio/padroes/site.md (que vale se divergirem) |
 
 ## Já estavam (conta antiga)
@@ -29,3 +26,5 @@ Conferido pelo Claude em 15/12/2026. "Commit" é o estado exato da origem usado 
 - ui-ux-pro-max: scripts/ de busca nos dados locais; só rodam quando chamados.
 - hairline-create: build.mjs e kernel.js, só quando chamados.
 - Nenhuma habilidade deste repositório tem gancho (hook) que rode sozinho.
+
+tdd, codebase-design e improve-codebase-architecture (mattpocock) saíram daqui em 15/12/2026: vêm completas no plugin mattpocock do ambiente "Isa Negócio" (isa-negocio/ambiente), para não carregar duas vezes.
