@@ -224,6 +224,9 @@ svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.75;stroke-
 
 /* mini painel */
 .pn{max-width:640px;margin-left:auto;padding:20px 20px 52px;border-radius:18px;background:var(--branco);box-shadow:0 0 0 1px var(--linha)}
+/* no computador o painel fica todo na metade da direita: com a régua no meio, os dois lados aparecem inteiros */
+@media (min-width:600px){.pn{max-width:none;width:calc(50% - 12px)}.caderno{max-width:calc(50% - 24px)}}
+@media (min-width:600px) and (max-width:1279.98px){.caderno__post{position:static;margin-top:18px;transform:rotate(-2deg)}}
 .pn__cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--linha)}
 .pn__cab b{font:800 19px var(--f-tit)}
 .pn__ocup{font-size:14px;color:var(--mt-3)}
@@ -240,7 +243,7 @@ svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.75;stroke-
 .pn__b--pend em{background:var(--pessego);color:var(--mt)}
 .pn__almoco,.pn__livre{grid-template-columns:54px 1fr!important;border:1px dashed var(--linha)}
 .pn__livre span{color:#1F5A40;font-weight:600}
-@media (max-width:519.98px){.pn__dia li{grid-template-columns:44px 1fr;font-size:14px}.pn__dia em{grid-column:2;justify-self:start}}
+@media (max-width:519.98px),(min-width:600px) and (max-width:999.98px){.pn__dia li{grid-template-columns:44px 1fr;font-size:14px}.pn__dia em{grid-column:2;justify-self:start}}
 
 /* ================= Simulação: os dois lados ================= */
 .sim{background:var(--noite);color:#fff}
@@ -253,7 +256,7 @@ svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.75;stroke-
 @media (min-width:1000px){.sim__grade{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"abas palco" "texto palco" "nav palco" ". palco";grid-template-rows:auto auto auto 1fr;column-gap:72px;row-gap:28px}}
 .abas{grid-area:abas;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:2px var(--pad)}
 .abas::-webkit-scrollbar{display:none}
-@media (min-width:1000px){.abas{flex-wrap:wrap;margin:0;padding:0;overflow:visible;align-self:end}}
+@media (min-width:1000px){.abas{flex-wrap:wrap;gap:6px;margin:0;padding:0;overflow:visible;align-self:end}}
 .aba{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 16px 0 6px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:var(--mar);color:#fff;font:700 15px var(--f-texto);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .4s var(--mola)}
 .aba span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mar-2);color:var(--pessego);font:800 15px/1 var(--f-tit)}
 .aba:hover{border-color:var(--pessego)}
@@ -261,6 +264,8 @@ svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.75;stroke-
 .aba[aria-pressed="true"]{background:var(--pessego);border-color:var(--pessego);color:var(--mt)}
 .aba[aria-pressed="true"] span{background:rgba(12,42,43,.12);color:var(--mt)}
 .aba.visto:not([aria-pressed="true"]) span{background:#2A6362;color:#fff}
+/* sete passos numa linha só no computador */
+@media (min-width:1000px){.aba{gap:6px;padding:0 11px 0 4px;font-size:14px}.aba span{width:28px;height:28px;font-size:13.5px}}
 .passos{grid-area:texto;list-style:none;margin:0;padding:0}
 .passo__quem{font-size:14px!important;font-weight:700;color:var(--pessego)!important;margin:0 0 6px!important}
 .passo h3{font:800 clamp(21px,2vw,28px)/1.12 var(--f-tit);letter-spacing:-.02em;color:#fff}

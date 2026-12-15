@@ -55,6 +55,7 @@
 .linha{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:13px 16px;border-top:1px solid var(--linha)}
 .linha:first-child{border-top:0}
 .linha__h{font:800 16px/1 var(--display)}
+.linha__h small{display:block;margin-top:4px;font:650 11.5px/1.2 var(--texto);color:var(--tinta-2)}
 .linha__info{display:flex;flex-direction:column;min-width:0}
 .linha__nome{font-weight:700;font-size:15.5px}
 .linha__det{font-size:13.5px;color:var(--tinta-2)}
