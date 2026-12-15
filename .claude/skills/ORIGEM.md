@@ -9,8 +9,8 @@ Conferido pelo Claude em 15/12/2026. "Commit" é o estado exato da origem usado 
 | webapp-testing | github.com/anthropics/skills, skills/webapp-testing | Apache 2.0 | commit c82f95bc9d46711013adb11f692bcd915f559ce0 | nenhuma |
 | tdd | github.com/mattpocock/skills, skills/engineering/tdd | MIT | plugin 1.3.2, commit 4cf254eb8ad1036500595515332f8b3030c25cce (15/12/2026) | sem agents/openai.yaml (só serve ao Codex) |
 | codebase-design | github.com/mattpocock/skills, skills/engineering/codebase-design | MIT | plugin 1.3.2, commit 4cf254e | sem agents/openai.yaml |
-| improve-codebase-architecture | github.com/mattpocock/skills, skills/engineering/improve-codebase-architecture | MIT | plugin 1.3.2, commit 4cf254e | sem agents/openai.yaml; nota local: relatório sem CDN |
-| padrao-seo-sites-isa | da Isa, conta antiga do Claude | da Isa | 15/12/2026 | vira atalho para isa-negocio/padroes/site.md |
+| improve-codebase-architecture | github.com/mattpocock/skills, skills/engineering/improve-codebase-architecture | MIT | plugin 1.3.2, commit 4cf254e | sem agents/openai.yaml; nota local: relatório HTML original (CDN) também entregue como Artifact privado ou captura de tela |
+| padrao-seo-sites-isa | da Isa, conta antiga do Claude | da Isa | 15/12/2026 | texto completo, igual a isa-negocio/padroes/site.md (que vale se divergirem) |
 
 ## Já estavam (conta antiga)
 | Habilidade | Origem | Licença | Versão exata |
