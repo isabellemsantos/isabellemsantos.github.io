@@ -321,7 +321,7 @@ var RABO = {
       var t = e.target.closest("[data-tirar]"), b = e.target.closest("[data-ir]");
       if (t) {
         pets.splice(+t.getAttribute("data-tirar"), 1); desenharPets(); atualizar();
-        var h = $(".pet:last-child h3"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+        var h = $(".pet:last-child h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
       }
       if (b) ir(+b.getAttribute("data-ir"), true);
     });

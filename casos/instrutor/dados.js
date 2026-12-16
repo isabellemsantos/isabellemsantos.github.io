@@ -224,7 +224,7 @@ window.VOLANTE = {
     linhas.push((aula.treino && aula.treino.length ? "Treinamos " + listaE(aula.treino.map(function (t) { return t.toLowerCase(); })) + "." : "Aula registrada."));
     if (aula.nota) linhas.push(aula.nota);
     if (dom.length) linhas.push("", "Você já domina: " + listaE(dom) + ".");
-    if (a.total > 1) linhas.push("", sd.restam + sd.marcadas ? "Faltam " + (sd.restam + sd.marcadas) + " aulas do seu pacote." : "Esta foi a última aula do pacote.");
+    if (a.total > 1) linhas.push("", sd.restam + sd.marcadas === 1 ? "Falta 1 aula do seu pacote." : sd.restam + sd.marcadas ? "Faltam " + (sd.restam + sd.marcadas) + " aulas do seu pacote." : "Esta foi a última aula do pacote.");
     linhas.push("Até a próxima!");
     return linhas.join("\n");
   }

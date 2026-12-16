@@ -201,18 +201,18 @@
         var pagos = S.pagamentos.filter(function (x) { return x.aluno === a.id; });
         var pr = VC.progresso(S, a.id);
         corpo = '<div class="aluno__corpo" id="corpo-' + a.id + '">' +
-          '<section class="prog" aria-labelledby="prog-' + a.id + '"><div class="prog__cab"><h3 id="prog-' + a.id + '">Progresso</h3><p class="prog__n"><b>' + pr.domina + " de " + pr.total + "</b> dominadas</p></div>" +
+          '<section class="prog" aria-labelledby="prog-' + a.id + '"><div class="prog__cab"><h2 id="prog-' + a.id + '">Progresso</h2><p class="prog__n"><b>' + pr.domina + " de " + pr.total + "</b> dominadas</p></div>" +
           '<ul class="prog__lista">' + pr.itens.map(function (x) {
             return '<li class="prog__item prog__item--' + x.estado + '"><span class="prog__nome">' + esc(x.nome) + "<small>" + (x.vezes ? plural(x.vezes, "aula", "aulas") : "ainda não treinou") + "</small></span>" +
-              '<button type="button" class="prog__btn" data-domina="' + a.id + '" data-hab="' + esc(x.nome) + '" aria-pressed="' + x.domina + '">' + (x.domina ? "Já domina" : x.vezes ? "Treinando" : "A treinar") + "</button></li>";
+              '<button type="button" class="prog__btn" data-domina="' + a.id + '" data-hab="' + esc(x.nome) + '"><span class="sr">' + esc(x.nome) + ': </span>' + (x.domina ? "Já domina" : x.vezes ? "Treinando" : "A treinar") + "</button></li>";
           }).join("") + "</ul>" +
           '<p class="prog__ajuda">Toque para marcar o que ' + esc(VC.primeiro(a.nome)) + " já domina. O aluno vê isso junto com o saldo.</p>" +
           (pr.ultimaNota ? '<p class="prog__nota"><b>Última anotação, ' + esc(VC.diaCurto(pr.ultimaNota.dia)) + ":</b> " + esc(pr.ultimaNota.nota) + "</p>" : "") + "</section>" +
-          '<div class="aluno__cols"><div><h3>Aulas</h3><ol class="hist">' + hist.map(function (x) {
+          '<div class="aluno__cols"><div><h2>Aulas</h2><ol class="hist" tabindex="0" aria-label="Aulas de ' + esc(VC.primeiro(a.nome)) + '">' + hist.map(function (x) {
             var st = STATUS[x.status] || ["", ""];
             return "<li><span>" + esc(VC.diaCurto(x.dia)) + " · " + hora(x.h) + (x.treino && x.treino.length ? "<small>" + esc(x.treino.join(", ")) + "</small>" : "") + '</span><span class="selo selo--' + st[1] + '">' + st[0] + "</span></li>";
           }).join("") + "</ol></div>" +
-          "<div><h3>Pagamentos</h3>" + (pagos.length ? '<ul class="hist">' + pagos.map(function (x) { return "<li><span>" + esc(VC.diaCurto(x.dia)) + " · " + esc(x.obs || "Pix") + "</span><b>" + real(x.valor) + "</b></li>"; }).join("") + "</ul>" : '<p class="sub">Nenhum pagamento registrado.</p>') +
+          "<div><h2>Pagamentos</h2>" + (pagos.length ? '<ul class="hist">' + pagos.map(function (x) { return "<li><span>" + esc(VC.diaCurto(x.dia)) + " · " + esc(x.obs || "Pix") + "</span><b>" + real(x.valor) + "</b></li>"; }).join("") + "</ul>" : '<p class="sub">Nenhum pagamento registrado.</p>') +
           (sd.aReceber ? '<div class="pagar"><label for="pg-' + a.id + '">Registrar pagamento</label><div class="pagar__linha"><span class="pagar__rs" aria-hidden="true">R$</span><input class="campo" id="pg-' + a.id + '" type="text" inputmode="numeric" value="' + sd.aReceber + '" aria-describedby="pg-erro-' + a.id + '"><button type="button" class="btn btn--verde btn--peq" data-pagar="' + a.id + '">Registrar Pix</button></div><p class="erro" id="pg-erro-' + a.id + '" role="alert"></p></div>' : '<p class="pago-tudo">Pacote pago.</p>') +
           "</div></div>" +
           '<div class="aluno__acoes"><button type="button" class="btn btn--linha btn--peq" data-conversa="' + a.id + '">Abrir conversa</button>' +

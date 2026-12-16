@@ -133,8 +133,9 @@
 @media (min-width:760px){.aluno__corpo{padding:4px 20px 20px}}
 .aluno__cols{display:grid;gap:18px}
 @media (min-width:760px){.aluno__cols{grid-template-columns:1fr 1fr;gap:28px}}
-.aluno__corpo h3{font:700 13px/1 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin:10px 0 6px}
+.aluno__corpo h2{font:700 13px/1 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin:10px 0 6px}
 .hist{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.hist:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 .hist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--linha);font-size:14.5px}
 .hist li:first-child{border-top:0}
 .pagar{margin-top:14px}
@@ -210,7 +211,8 @@
 .registro__acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .prog{margin:6px 0 4px;padding:14px 16px;border-radius:14px;background:var(--papel);border:1px solid var(--linha)}
 .prog__cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
-.aluno__corpo .prog h3{margin:0}
+.aluno__corpo .prog h2{margin:0}
+.registro__acoes .mini{min-height:44px}
 .prog__n{font-size:14px;color:var(--tinta-2)}
 .prog__n b{font:800 16px/1 var(--display);color:var(--verde)}
 .prog__lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0 24px}
@@ -226,3 +228,7 @@
 .prog__ajuda{margin-top:8px;font-size:13.5px;color:var(--tinta-2)}
 .prog__nota{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--fundo);font-size:14.5px}
 .hist li span small{display:block;font-size:13px;color:var(--verde)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* o formulário do treino abre acima do aviso flutuante e da barra de abas (revisão 16/12) */
+.linha{scroll-margin-bottom:calc(160px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.linha{scroll-margin-bottom:96px}}

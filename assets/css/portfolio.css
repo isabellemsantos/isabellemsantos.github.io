@@ -156,19 +156,19 @@ section{padding:clamp(56px,7.5vw,100px) var(--pad);max-width:calc(var(--larg) + 
   .topo{min-height:auto;padding-top:clamp(72px,9vh,140px);padding-bottom:16px}
 }
 @media (max-width:860px){
-  .topo{grid-template-columns:1fr;min-height:auto;padding-top:48px;gap:8px}
+  .topo{grid-template-columns:1fr;min-height:auto;padding-top:24px;gap:8px}
   .topo__retrato{order:-1}
   .topo__retrato{width:100%;display:grid;justify-items:center}
   .topo__foto{width:min(52%,220px)}
   /* celular: o preço vem antes dos botões, para não ficar escondido atrás da barra de baixo (auditoria 15/12, item 2) */
   .topo__texto{display:flex;flex-direction:column}
-  .topo__preco{order:1;margin-top:20px}
+  .topo__preco{order:1;margin-top:14px}
   .topo__preco-nota{flex-basis:100%;font-size:.95rem}
   .topo__preco-nota::before{content:none}
-  .topo__acoes{order:2;margin-top:20px}
+  .topo__acoes{order:2;margin-top:14px}
 }
 @media (max-width:860px) and (max-height:760px){
-  .topo{padding-top:32px}
+  .topo{padding-top:16px}
   .topo__foto{width:min(40%,170px)}
   .topo__quem{margin-bottom:12px}
 }
