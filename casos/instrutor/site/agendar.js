@@ -114,6 +114,17 @@
     $$('input[name="foco"]').forEach(function (c) { c.disabled = cheio && !c.checked; });
   }
 
+  // ---------- modo aluno: o progresso que a Lu anota depois de cada aula ----------
+  function progressoAluno() {
+    if (!VC.progresso) return "";
+    var pr = VC.progresso(S, ALUNO), ROT = { domina: "Já domina", treinando: "Treinando", falta: "A treinar" };
+    return '<div class="prog-aluno"><p class="prog-aluno__t"><b>Seu progresso</b> · ' + (pr.domina ? "você já domina " + pr.domina + " de " + pr.total : "começando") + "</p>" +
+      '<ul class="prog-aluno__lista">' + pr.itens.map(function (x) {
+        return '<li class="prog-aluno__i prog-aluno__i--' + x.estado + '">' + esc(x.nome) + "<small>" + ROT[x.estado] + "</small></li>";
+      }).join("") + "</ul>" +
+      (pr.ultimaNota ? '<p class="prog-aluno__nota">Da ' + esc(V.instrutora) + ", na aula de " + esc(VC.diaCurto(pr.ultimaNota.dia)) + ": “" + esc(pr.ultimaNota.nota) + "”</p>" : "") + "</div>";
+  }
+
   // ---------- modo aluno: o pacote que já existe ----------
   function desenharPacoteAluno() {
     var a = VC.aluno(S, ALUNO), sd = VC.saldo(S, ALUNO), p = VC.pacote(a.pacote);
@@ -127,6 +138,7 @@
       '<div class="contador" role="img" aria-label="' + sd.feitas + " feitas, " + sd.marcadas + " marcadas, " + sd.restam + ' para marcar">' + cont + "</div>" +
       '<p class="legenda"><span class="l-feita">' + (sd.feitas + sd.faltas) + ' feitas</span><span class="l-marcada">' + sd.marcadas + " marcada" + (sd.marcadas === 1 ? "" : "s") + "</span><span>" + sd.restam + " para marcar</span></p>" +
       '<p class="pacote-aluno__pag">' + (sd.aReceber ? "Pago " + real(a.valor - sd.aReceber) + " de " + real(a.valor) + ". Falta <b>" + real(sd.aReceber) + "</b>, por Pix, combinado com a Lu." : "Pacote pago.") + "</p>" +
+      progressoAluno() +
       (prox ? '<p class="pacote-aluno__prox">Próxima: <b>' + esc(VC.quandoTexto(prox)) + "</b>, no " + esc(prox.bairro) + (prox.status === "pendente" ? " (esperando a Lu confirmar)" : "") + ".</p>" : "") +
       '<button type="button" class="sair-aluno" id="sair-aluno">Não sou ' + (a.nome.indexOf("Ana") === 0 ? "a " : "o ") + esc(VC.primeiro(a.nome)) + ', quero marcar do começo</button>';
     $("#pacote-aluno").hidden = false;

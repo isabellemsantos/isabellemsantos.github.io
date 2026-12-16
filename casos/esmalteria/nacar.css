@@ -265,7 +265,7 @@ html:not(.js) .passo+.passo{margin-top:28px}
 .t-msgs::-webkit-scrollbar{display:none}
 .b{max-width:86%;padding:8px 12px 6px;border-radius:4px 14px 14px 14px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.06);overflow-wrap:break-word;word-break:normal;flex:none;align-self:flex-start}
 .b>p{margin:0;white-space:normal}
-.b time{display:block;text-align:right;font-size:11px;color:#7A6A6D;margin-top:2px}
+.b time{display:block;text-align:right;font-size:11px;color:#65565A;margin-top:2px}
 .b--out{align-self:flex-end;background:#F7DDE2;border-radius:14px 4px 14px 14px}
 .b__tag{display:flex;align-items:center;gap:5px;margin-bottom:3px;font-size:11.5px;font-weight:800;color:var(--vinho)}
 .b__tag svg{width:13px;height:13px;stroke-width:2.2;flex:none}
@@ -423,3 +423,6 @@ html:not(.js) .passo+.passo{margin-top:28px}
   .linha>span{transform:none!important}
   .ponto::after{display:none}
 }
+
+/* imagem em AVIF com reserva em WebP: o <picture> não cria caixa, o layout continua o mesmo do <img> */
+picture.pic{display:contents}

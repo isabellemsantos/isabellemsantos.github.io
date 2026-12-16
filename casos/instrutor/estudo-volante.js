@@ -194,7 +194,7 @@
 
   /* recomeçar: apaga os pedidos de teste deste navegador e volta ao passo 1 */
   recomecar.addEventListener("click", function () {
-    try { localStorage.removeItem("volante.v1"); } catch (e) {}
+    try { localStorage.removeItem("volante.v2"); } catch (e) {}
     if (exemplo) { exemplo.removeAttribute("data-feito"); exemplo.textContent = "Preencher com um exemplo"; }
     abas.forEach(function (b) { b.classList.remove("visto"); });
     frames.dona.src = "painel/index.html?aba=pedidos";

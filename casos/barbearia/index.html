@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Site para barbearia: estudo de caso Ponto Sete (exemplo fictício) · Isa Mendonça</title>
+<title>Site para barbearia: exemplo · Isa Mendonça</title>
 <meta name="description" content="Estudo de caso do plano Site: uma barbearia de bairro ganha um site de cinco páginas com vídeo da casa, preço e tempo de cada serviço e pedido de horário pelo WhatsApp. Exemplo fictício de Isa Mendonça.">
 <link rel="canonical" href="https://isabellemsantos.github.io/casos/barbearia/">
 <meta name="theme-color" content="#F3F2EE">
@@ -19,8 +19,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estudo-ponto.css?v=7c38cb0b">
-<link rel="stylesheet" href="../../assets/css/casos-plano.css?v=f7e2ec71">
+<link rel="stylesheet" href="estudo-ponto.css?v=8970bcff">
+<link rel="stylesheet" href="../../assets/css/casos-plano.css?v=0dce11ef">
 <script src="../../assets/js/js.js?v=01c1a107"></script>
 </head>
 <body>
@@ -67,8 +67,8 @@
         </div>
       </div>
       <div class="comp" data-sobe>
-        <div class="comp__pc"><img src="img/tela-pc.webp" width="1200" height="750" alt="Início do site da Ponto Sete no computador: o nome da barbearia sobre o vídeo do salão e, ao lado, o cartão com quatro serviços e preços." fetchpriority="high"></div>
-        <div class="comp__cel"><img src="img/tela-cel.webp" width="600" height="1299" alt="O mesmo início no celular, com os botões Pedir horário e Ver preços logo abaixo do texto."></div>
+        <div class="comp__pc"><picture class="pic"><source type="image/avif" srcset="img/tela-pc-600.avif 600w, img/tela-pc-900.avif 900w, img/tela-pc-1200.avif 1200w" sizes="(max-width: 500px) 350px, (max-width: 980px) 738px, 584px"><img src="img/tela-pc.webp" width="1200" height="750" alt="Início do site da Ponto Sete no computador: o nome da barbearia sobre o vídeo do salão e, ao lado, o cartão com quatro serviços e preços." fetchpriority="high"></picture></div>
+        <div class="comp__cel"><picture class="pic"><source type="image/avif" srcset="img/tela-cel-300.avif 300w, img/tela-cel-600.avif 600w" sizes="(max-width: 500px) 95px, (max-width: 980px) 176px, 167px"><img src="img/tela-cel.webp" width="600" height="1299" alt="O mesmo início no celular, com os botões Pedir horário e Ver preços logo abaixo do texto."></picture></div>
       </div>
     </div>
     <div class="wrap">
@@ -182,7 +182,7 @@
         <h2 id="t-whatsapp" class="titulo" data-linhas>E o WhatsApp do balcão também ficou pronto.</h2>
         <p data-sobe>O plano 3 leva junto tudo do plano 1. Nos mesmos dez dias, o WhatsApp Business da Ponto Sete ganhou as cinco peças do atendimento, e a saudação já manda para o site com preços e o mapa do corte.</p>
       </div>
-      <ul class="zp__grade" aria-label="As cinco peças do WhatsApp organizado">
+      <ul class="zp__grade" aria-label="As cinco peças do WhatsApp organizado" tabindex="0">
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a2 2 0 0 1-1-1.7z"/></svg>Saudação</h3><p>Para quem escreve pela primeira vez.</p><div class="zp__amostra"><p class="zp__bolha">Fala! Aqui é a Ponto Sete. Preços, horários e o mapa do corte estão no site: <u>link do site</u>. Me diz o serviço e o dia que eu vejo o horário.</p></div></li>
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"/></svg>Ausência</h3><p>Fora do horário, com data para feriado e férias.</p><div class="zp__amostra"><p class="zp__bolha">A barbearia está fechada agora. Voltamos no próximo dia de atendimento: terça a sexta, das 9h às 20h, e sábado, das 8h às 18h.</p></div></li>
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>Respostas rápidas</h3><p>Texto pronto num atalho, editável antes de enviar.</p><div class="zp__amostra"><div class="zp__atalho"><b>/precos</b><span>Corte R$ 45, degradê R$ 55, corte e barba R$ 70</span></div><div class="zp__atalho"><b>/atraso</b><span>Passou de 15 minutos, encaixe no próximo horário</span></div><div class="zp__atalho"><b>/endereco</b><span>No Cambuí, em Campinas</span></div></div></li>

@@ -290,8 +290,8 @@ main :focus-visible,.gaveta :focus-visible{outline-color:var(--azul)}
 .etapa__t{font:700 clamp(26px,3vw,34px)/1.05 var(--f-tit);letter-spacing:-.02em}
 .pet{padding:18px;border-radius:20px;background:var(--ceu);margin-bottom:14px}
 .pet__cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
-.pet__cab h3{display:flex;align-items:center;gap:10px;font:600 20px var(--f-tit)}
-.pet__cab h3 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pato);font-style:normal;font-size:15px}
+.pet__cab h2{display:flex;align-items:center;gap:10px;font:600 20px var(--f-tit)}
+.pet__cab h2 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pato);font-style:normal;font-size:15px}
 .tirar,.ficha__editar{border:0;background:none;color:var(--azul);font-weight:700;font-size:14.5px;text-decoration:underline;min-height:40px;padding:0 4px}
 .grupo{margin-top:14px}
 .grupo__t{display:block;font-weight:700;font-size:15.5px;margin-bottom:8px}
@@ -317,8 +317,8 @@ main :focus-visible,.gaveta :focus-visible{outline-color:var(--azul)}
 .recolhe .grupo{margin:0;padding:0 14px 14px}
 .add-pet{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:99px;border:2px dashed var(--azul);background:#fff;color:var(--azul);font-weight:700}
 .servico-pet{margin-bottom:22px}
-.servico-pet h3{font:600 22px var(--f-tit)}
-.servico-pet h3 small{margin-left:8px;font:500 14px var(--f-txt);color:var(--tinta-3)}
+.servico-pet h2{font:600 22px var(--f-tit)}
+.servico-pet h2 small{margin-left:8px;font:500 14px var(--f-txt);color:var(--tinta-3)}
 .opcoes{display:grid;gap:8px}
 .opcoes label{position:relative;display:block}
 .opcoes span{display:grid;grid-template-columns:1fr auto;grid-template-areas:"b s" "i s";gap:2px 12px;align-items:center;padding:14px 16px;border-radius:16px;border:2px solid var(--ceu-2);background:#fff;cursor:pointer;transition:background-color .2s,border-color .2s}

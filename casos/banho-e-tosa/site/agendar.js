@@ -73,7 +73,7 @@ var RABO = {
     $("#pets").innerHTML = pets.map(function (p, i) {
       var n = "p" + i;
       return '<div class="pet" data-pet="' + i + '">' +
-        '<div class="pet__cab"><h3><i aria-hidden="true">' + (i + 1) + "</i>" + (pets.length > 1 ? "Pet " + (i + 1) : "Seu pet") + "</h3>" +
+        '<div class="pet__cab"><h2><i aria-hidden="true">' + (i + 1) + "</i>" + (pets.length > 1 ? "Pet " + (i + 1) : "Seu pet") + "</h2>" +
         (pets.length > 1 ? '<button type="button" class="tirar" data-tirar="' + i + '">Tirar do pedido</button>' : "") + "</div>" +
         '<div class="grupo"><label class="grupo__t" for="' + n + '-nome">Nome</label>' +
         '<input class="campo" id="' + n + '-nome" data-campo="nome" type="text" maxlength="30" autocomplete="off" value="' + esc(p.nome) + '" aria-describedby="' + n + '-nome-erro"><p class="erro" id="' + n + '-nome-erro" role="alert"></p></div>' +
@@ -105,7 +105,7 @@ var RABO = {
       var sub = p.especie === "gato" ? "gato" : "cachorro " + (porte ? porte.nome.toLowerCase() : "");
       var extras = extrasDo(p);
       p.extras = p.extras.filter(function (e) { return extras.some(function (x) { return x.nome === e; }); });
-      return '<div class="servico-pet" data-pet="' + i + '"><h3>' + esc(p.nome || "Pet " + (i + 1)) + "<small>" + esc(sub) + "</small></h3>" +
+      return '<div class="servico-pet" data-pet="' + i + '"><h2>' + esc(p.nome || "Pet " + (i + 1)) + "<small>" + esc(sub) + "</small></h2>" +
         '<div class="grupo"><p class="grupo__t" id="' + n + '-g-serv">Serviço</p><div class="opcoes" role="radiogroup" aria-labelledby="' + n + '-g-serv">' +
         listaServ(p).map(function (s, k) {
           var v = precoServ(p, s);
@@ -321,7 +321,7 @@ var RABO = {
       var t = e.target.closest("[data-tirar]"), b = e.target.closest("[data-ir]");
       if (t) {
         pets.splice(+t.getAttribute("data-tirar"), 1); desenharPets(); atualizar();
-        var h = $(".pet:last-child h3"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+        var h = $(".pet:last-child h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
       }
       if (b) ir(+b.getAttribute("data-ir"), true);
     });

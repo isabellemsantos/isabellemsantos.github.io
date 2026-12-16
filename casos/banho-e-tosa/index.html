@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Site com pedido de horário para banho e tosa: estudo de caso Rabo Abanando (exemplo fictício) · Isa Mendonça</title>
+<title>Site com agendamento para banho e tosa: exemplo · Isa Mendonça</title>
 <meta name="description" content="Estudo de caso do plano Site + formulário: um banho e tosa de bairro ganha um site de cinco páginas com preço por porte, leva e traz por bairro e pedido de horário de até três pets que chega pronto no WhatsApp. Exemplo fictício de Isa Mendonça.">
 <link rel="canonical" href="https://isabellemsantos.github.io/casos/banho-e-tosa/">
 <meta name="theme-color" content="#EEF3FF">
@@ -19,8 +19,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estudo-rabo.css?v=aeee9128">
-<link rel="stylesheet" href="../../assets/css/casos-plano.css?v=f7e2ec71">
+<link rel="stylesheet" href="estudo-rabo.css?v=4c6e8b20">
+<link rel="stylesheet" href="../../assets/css/casos-plano.css?v=0dce11ef">
 <script src="../../assets/js/js.js?v=01c1a107"></script>
 </head>
 <body>
@@ -67,8 +67,8 @@
         </div>
       </div>
       <div class="comp" data-sobe>
-        <div class="comp__pc"><img src="img/tela-pc.webp" width="1200" height="750" alt="Início do site do Rabo Abanando no computador: o título “Banho marcado sem esperar resposta” sobre o vídeo da tosa e, ao lado, o cartão “Seu bairro tem leva e traz?”." fetchpriority="high"></div>
-        <div class="comp__cel"><img src="img/tela-cel.webp" width="600" height="1299" alt="O mesmo início no celular, com o vídeo em cima e os botões Agendar banho e Ver preços por porte abaixo do título."></div>
+        <div class="comp__pc"><picture class="pic"><source type="image/avif" srcset="img/tela-pc-600.avif 600w, img/tela-pc-900.avif 900w, img/tela-pc-1200.avif 1200w" sizes="(max-width: 500px) 350px, (max-width: 980px) 738px, 584px"><img src="img/tela-pc.webp" width="1200" height="750" alt="Início do site do Rabo Abanando no computador: o título “Banho marcado sem esperar resposta” sobre o vídeo da tosa e, ao lado, o cartão “Seu bairro tem leva e traz?”." fetchpriority="high"></picture></div>
+        <div class="comp__cel"><picture class="pic"><source type="image/avif" srcset="img/tela-cel-300.avif 300w, img/tela-cel-600.avif 600w" sizes="(max-width: 500px) 95px, (max-width: 980px) 176px, 167px"><img src="img/tela-cel.webp" width="600" height="1299" alt="O mesmo início no celular, com o vídeo em cima e os botões Agendar banho e Ver preços por porte abaixo do título."></picture></div>
       </div>
     </div>
     <div class="wrap">
@@ -182,7 +182,7 @@
         <h2 id="t-whatsapp" class="titulo" data-linhas>E o WhatsApp da recepção também ficou pronto.</h2>
         <p data-sobe>O plano 4 leva junto tudo do plano 1. Nos mesmos doze dias, o WhatsApp Business do Rabo Abanando ganhou as cinco peças do atendimento, e a saudação já manda para o pedido de horário no site.</p>
       </div>
-      <ul class="zp__grade" aria-label="As cinco peças do WhatsApp organizado">
+      <ul class="zp__grade" aria-label="As cinco peças do WhatsApp organizado" tabindex="0">
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a2 2 0 0 1-1-1.7z"/></svg>Saudação</h3><p>Para quem escreve pela primeira vez.</p><div class="zp__amostra"><p class="zp__bolha">Oi! Aqui é o Rabo Abanando. Veja o preço pelo porte e mande o pedido do seu pet por aqui, que a ficha chega pronta: <u>Pedir horário</u></p></div></li>
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"/></svg>Ausência</h3><p>Fora do horário, com data para feriado e férias.</p><div class="zp__amostra"><p class="zp__bolha">Estamos fechados agora. Atendemos de terça a sexta, das 8h às 18h, e sábado, das 8h às 14h. O pedido pelo site pode ser feito a qualquer hora.</p></div></li>
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>Respostas rápidas</h3><p>Texto pronto num atalho, editável antes de enviar.</p><div class="zp__amostra"><div class="zp__atalho"><b>/levaetraz</b><span>Buscamos em 5 bairros, por R$ 20</span></div><div class="zp__atalho"><b>/gatos</b><span>Gatos às terças e quintas, de manhã</span></div><div class="zp__atalho"><b>/porte</b><span>Banho a partir de R$ 55, pelo porte</span></div></div></li>

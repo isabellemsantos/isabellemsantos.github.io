@@ -52,7 +52,7 @@ window.ESTUDIO = {
 
 (function () {
   var E = window.ESTUDIO;
-  var K = { pedidos: "mare.pedidos", dias: "mare.diasDemo", ajustes: "mare.ajustes" };
+  var K = { pedidos: "mare.pedidos", dias: "mare.diasDemo", ajustes: "mare.ajustes", espera: "mare.espera" };
   var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   var DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -125,6 +125,42 @@ window.ESTUDIO = {
       pedidos = pedidos.concat(gerarDia(k, hoje)); feitos[k] = 1; mudou = true;
     }
     if (mudou) { gravar(K.pedidos, pedidos); gravar(K.dias, feitos); }
+    // Lista de espera de demonstração: duas clientes que queriam um dia já cheio (só na primeira visita).
+    if (ler(K.espera, null) === null) {
+      var dias = [];
+      for (var j = 2; j <= E.diasParaFrente && dias.length < 2; j++) {
+        var dd = new Date(hoje); dd.setDate(hoje.getDate() + j);
+        if (E.diasAbertos.indexOf(dd.getDay()) > -1) dias.push(chave(dd));
+      }
+      gravar(K.espera, [
+        { id: "E1", demo: true, criado: Date.now() - 26 * 3600e3, nome: "Mariana Teles", whats: "11900001234", servicos: [E.servicos[0].id], primeira: [], dia: dias[0] || null, periodo: "tarde", status: "esperando" },
+        { id: "E2", demo: true, criado: Date.now() - 5 * 3600e3, nome: "Sônia Ribeiro", whats: "11900005678", servicos: [E.servicos[1].id], primeira: [], dia: null, periodo: "manha", status: "esperando" }
+      ]);
+    }
+  }
+
+  /* ---------- lista de espera ---------- */
+  var PERIODOS = { qualquer: [0, 1440, "qualquer horário"], manha: [0, 720, "de manhã"], tarde: [720, 1020, "à tarde"], fim: [1020, 1440, "no fim do dia"] };
+  function espera() { return ler(K.espera, []); }
+  function salvarEspera(l) { return gravar(K.espera, l); }
+  function periodoTxt(p) { return (PERIODOS[p] || PERIODOS.qualquer)[2]; }
+  // Horários livres que servem para quem está na lista: no dia pedido (ou em qualquer dia) e no período escolhido.
+  function livresEspera(e, qtd) {
+    var t = totais(e.servicos, e.primeira || []).min, faixa = PERIODOS[e.periodo] || PERIODOS.qualquer, hoje = agora(), out = [];
+    hoje.setHours(0, 0, 0, 0);
+    for (var i = 0; i <= E.diasParaFrente && out.length < qtd; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      var k = chave(d);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1 || (e.dia && e.dia !== k)) continue;
+      horarios(k, t).forEach(function (h) { if (h.livre && h.m >= faixa[0] && h.m < faixa[1] && out.length < qtd) out.push({ dia: k, m: h.m }); });
+    }
+    return out;
+  }
+  function msgEspera(e, livres, link) {
+    var nomes = e.servicos.map(function (id) { return servico(id).nome; }).join(" + ");
+    return "Oi, " + e.nome.split(" ")[0] + "! Abriu horário no " + E.completo + " para " + nomes + ":\n" +
+      livres.map(function (s) { return "• " + diaCurto(s.dia) + " às " + hhmm(s.m); }).join("\n") +
+      "\n\nSe quiser, é só escolher neste link, com o serviço já marcado:\n" + link;
   }
 
   function pedidos() { return ler(K.pedidos, []); }
@@ -233,7 +269,7 @@ window.ESTUDIO = {
   window.MARE = {
     K: K, ler: ler, gravar: gravar, tirar: tirar, min: min, hhmm: hhmm, real: real, duracao: duracao, esc: esc, servico: servico,
     agora: agora, chave: chave, deChave: deChave, diaLongo: diaLongo, diaCurto: diaCurto, DIAS: DIAS, DIAS_LONGOS: DIAS_LONGOS, MESES: MESES,
-    prepararDemo: prepararDemo, pedidos: pedidos, salvarPedidos: salvarPedidos, ajustes: ajustes, salvarAjustes: salvarAjustes,
+    prepararDemo: prepararDemo, pedidos: pedidos, salvarPedidos: salvarPedidos, espera: espera, salvarEspera: salvarEspera, periodoTxt: periodoTxt, livresEspera: livresEspera, msgEspera: msgEspera, ajustes: ajustes, salvarAjustes: salvarAjustes,
     horarios: horarios, codigo: codigo, novoId: novoId, linhaWhats: linhaWhats, foneBonito: foneBonito, cpfValido: cpfValido,
     cpfMascarado: cpfMascarado, totais: totais, msgConfirmacao: msgConfirmacao, msgRemarcar: msgRemarcar, sugestoes: sugestoes, proximoLivre: proximoLivre, quandoCurto: quandoCurto
   };

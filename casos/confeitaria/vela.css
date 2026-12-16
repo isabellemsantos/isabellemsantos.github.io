@@ -401,7 +401,7 @@ html:not(.js) .passo+.passo{margin-top:28px}
 .f-t{font:600 21px/1.15 var(--f-serif);color:var(--texto-n)}
 .f-sub{margin-top:4px;font-size:13px;color:var(--texto-n2)}
 .f-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chip{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--texto-n);font:600 13.5px var(--f-texto);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .35s var(--mola)}
+.chip{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--texto-n);font:600 13.5px var(--f-texto);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .35s var(--mola)}
 .chip small{font-size:12px;font-weight:700;color:var(--caramelo)}
 .chip:hover{border-color:var(--texto-n)}
 .chip:active{transform:scale(.95)}
@@ -484,3 +484,6 @@ html:not(.js) .passo+.passo{margin-top:28px}
 .zp__etiqueta--1 i{background:var(--mel)}
 .zp__etiqueta--2 i{background:#4F7A3A}
 .zp__etiqueta--3 i{background:var(--caramelo)}
+
+/* imagem em AVIF com reserva em WebP: o <picture> não cria caixa, o layout continua o mesmo do <img> */
+picture.pic{display:contents}

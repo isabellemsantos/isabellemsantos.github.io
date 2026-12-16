@@ -33,12 +33,14 @@ window.VOLANTE = {
     seu: { nome: "No seu carro", desc: "Com documento em dia. A aula sai mais barata." }
   },
   bairros: ["Cambuí", "Centro", "Taquaral", "Barão Geraldo", "Guanabara", "Castelo", "Nova Campinas", "Jardim Proença"],
-  focos: ["Primeira vez ao volante", "Embreagem e arrancada", "Baliza", "Ladeira", "Trânsito do centro", "Percurso parecido com o da prova"]
+  focos: ["Primeira vez ao volante", "Embreagem e arrancada", "Baliza", "Ladeira", "Trânsito do centro", "Percurso parecido com o da prova"],
+  // O que a Lu marca depois de cada aula (progresso do aluno). O app do governo registra a aula, não o que foi treinado.
+  habilidades: ["Embreagem e arrancada", "Ladeira", "Rotatória", "Mudança de faixa", "Baliza", "Trânsito do centro", "Percurso da prova"]
 };
 
 (function () {
   var V = window.VOLANTE;
-  var K = "volante.v1";
+  var K = "volante.v2"; // v2: progresso de cada aluno (treino e anotação de cada aula)
   var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   var DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -90,6 +92,21 @@ window.VOLANTE = {
     { id: "gabi", nome: "Gabriela Torres", tipo: "primeira", pacote: "p5", carro: "lu", bairro: "Centro", feitas: 1, faltas: 0, futuras: 1, hoje: null, pago: 260 },
     { id: "heitor", nome: "Heitor Lima", tipo: "habilitado", pacote: "p10", carro: "seu", bairro: "Jardim Proença", feitas: 9, faltas: 0, futuras: 1, hoje: null, pago: 790 }
   ];
+  // Sequência de treino da demonstração, aula por aula, e algumas anotações da Lu.
+  var TREINO = {
+    primeira: [["Embreagem e arrancada"], ["Embreagem e arrancada", "Ladeira"], ["Ladeira", "Rotatória"], ["Rotatória", "Mudança de faixa"], ["Baliza"], ["Baliza", "Trânsito do centro"], ["Trânsito do centro", "Mudança de faixa"], ["Percurso da prova", "Baliza"], ["Percurso da prova"]],
+    habilitado: [["Trânsito do centro"], ["Mudança de faixa", "Rotatória"], ["Baliza"], ["Trânsito do centro", "Baliza"], ["Ladeira"], ["Mudança de faixa", "Trânsito do centro"], ["Baliza", "Ladeira"], ["Percurso da prova"], ["Trânsito do centro"]]
+  };
+  var NOTAS = {
+    "Embreagem e arrancada": "Arrancou sem deixar o carro morrer. Na próxima, mais tempo em subida leve.",
+    "Ladeira": "Ladeira com freio de mão já sai. Ainda solta a embreagem rápido.",
+    "Rotatória": "Entrou bem nas rotatórias pequenas. Falta olhar a esquerda mais cedo.",
+    "Mudança de faixa": "Seta e espelho na ordem certa. Repetir na avenida.",
+    "Baliza": "Baliza saiu na segunda tentativa. Treinar a referência do retrovisor.",
+    "Trânsito do centro": "Centro com movimento, sem susto. Manter distância do carro da frente.",
+    "Percurso da prova": "Percurso parecido com o da prova, sem erro grave."
+  };
+  function treinoDe(tipo, i) { var l = TREINO[tipo] || TREINO.primeira; return l[Math.min(i, l.length - 1)].slice(); }
   // Pedidos novos, esperando a instrutora confirmar.
   var PEDIDOS = [
     { id: "iris", nome: "Íris Campos", tipo: "primeira", pacote: "p5", carro: "lu", bairro: "Taquaral", dias: 2, h: 15, min: 40, foco: ["Primeira vez ao volante"] },
@@ -121,12 +138,18 @@ window.VOLANTE = {
       passadas.sort(function (x, y) { return x.dia < y.dia ? -1 : x.dia > y.dia ? 1 : x.h - y.h; });
       passadas.forEach(function (s, i) {
         var faltou = b.faltas && i === passadas.length - 2;
-        aulas.push({ id: b.id + "-p" + i, aluno: b.id, dia: s.dia, h: s.h, status: faltou ? "faltou" : "feita", n: faltou ? null : ++n, foco: [], bairro: b.bairro });
+        var au = { id: b.id + "-p" + i, aluno: b.id, dia: s.dia, h: s.h, status: faltou ? "faltou" : "feita", n: faltou ? null : ++n, foco: [], bairro: b.bairro };
+        if (!faltou) { au.treino = treinoDe(b.tipo, n - 1); if (n === b.feitas || n % 3 === 1) au.nota = NOTAS[au.treino[au.treino.length - 1]]; }
+        aulas.push(au);
       });
+      // O que a Lu já marcou como "já domina": o que foi treinado em pelo menos duas aulas, tirando as duas últimas.
+      var vezes = {};
+      aulas.filter(function (x) { return x.aluno === b.id && x.treino && x.n <= n - 2; }).forEach(function (x) { x.treino.forEach(function (t) { vezes[t] = (vezes[t] || 0) + 1; }); });
+      a.domina = V.habilidades.filter(function (t) { return vezes[t] >= 2; });
       if (b.hoje != null && hojeAberto && horasDoDia(hoje).indexOf(b.hoje) > -1 && livre(hoje, b.hoje)) {
         prende(hoje, b.hoje);
         var feita = b.hoje < agoraH;
-        aulas.push({ id: b.id + "-h", aluno: b.id, dia: hoje, h: b.hoje, status: feita ? "feita" : "confirmada", n: ++n, foco: [], bairro: b.bairro });
+        aulas.push({ id: b.id + "-h", aluno: b.id, dia: hoje, h: b.hoje, status: feita ? "feita" : "confirmada", n: ++n, foco: feita ? [] : treinoDe(b.tipo, n - 1).slice(0, 1), bairro: b.bairro });
       }
       // duas aulas seguidas no próximo dia de trabalho (aparece em Amanhã como um bloco só)
       if (b.seguidas) {
@@ -180,6 +203,30 @@ window.VOLANTE = {
     var faltas = l.filter(function (x) { return x.status === "faltou"; }).length;
     var usadas = feitas + marcadas + faltas; // falta sem aviso desconta do pacote
     return { total: a.total, feitas: feitas, marcadas: marcadas, faltas: faltas, restam: Math.max(0, a.total - usadas), aReceber: Math.max(0, a.valor - pagoDo(s, id)) };
+  }
+
+  // Progresso: para cada habilidade, em quantas aulas foi treinada e se a Lu já marcou "já domina".
+  function progresso(s, id) {
+    var a = aluno(s, id), dadas = aulasDo(s, id).filter(function (x) { return x.status === "feita"; });
+    var dom = a.domina || [];
+    var itens = V.habilidades.map(function (t) {
+      var v = dadas.filter(function (x) { return (x.treino || []).indexOf(t) > -1; }).length;
+      return { nome: t, vezes: v, domina: dom.indexOf(t) > -1, estado: dom.indexOf(t) > -1 ? "domina" : v ? "treinando" : "falta" };
+    });
+    var anotadas = dadas.filter(function (x) { return x.nota; });
+    return { itens: itens, domina: itens.filter(function (x) { return x.domina; }).length, total: itens.length, ultimaNota: anotadas.length ? anotadas[anotadas.length - 1] : null, semRegistro: dadas.filter(function (x) { return !x.treino && !x.junto; }).length };
+  }
+  function listaE(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
+  function msgResumoAula(s, aula) {
+    var a = aluno(s, aula.aluno), sd = saldo(s, aula.aluno), pr = progresso(s, aula.aluno);
+    var dom = pr.itens.filter(function (x) { return x.domina; }).map(function (x) { return x.nome.toLowerCase(); });
+    var linhas = ["Oi, " + primeiro(a.nome) + "! Resumo da aula de hoje:", ""];
+    linhas.push((aula.treino && aula.treino.length ? "Treinamos " + listaE(aula.treino.map(function (t) { return t.toLowerCase(); })) + "." : "Aula registrada."));
+    if (aula.nota) linhas.push(aula.nota);
+    if (dom.length) linhas.push("", "Você já domina: " + listaE(dom) + ".");
+    if (a.total > 1) linhas.push("", sd.restam + sd.marcadas === 1 ? "Falta 1 aula do seu pacote." : sd.restam + sd.marcadas ? "Faltam " + (sd.restam + sd.marcadas) + " aulas do seu pacote." : "Esta foi a última aula do pacote.");
+    linhas.push("Até a próxima!");
+    return linhas.join("\n");
   }
 
   // Horário ocupado = aula pendente ou confirmada (o pedido segura o horário até a Lu responder).
@@ -257,6 +304,7 @@ window.VOLANTE = {
     agora: agora, chave: chave, deChave: deChave, hojeChave: hojeChave, somaDias: somaDias, aberto: aberto, horasDoDia: horasDoDia,
     diaLongo: diaLongo, diaCurto: diaCurto, quandoTexto: quandoTexto,
     estado: estado, salvar: salvar, zerar: zerar, aluno: aluno, aulasDo: aulasDo, pagoDo: pagoDo, saldo: saldo, horarios: horarios,
-    linhaWhats: linhaWhats, foneBonito: foneBonito, novoId: novoId, msgConfirmacao: msgConfirmacao, msgLembrete: msgLembrete, livresPerto: livresPerto, msgRemarcar: msgRemarcar, msgCobranca: msgCobranca
+    linhaWhats: linhaWhats, foneBonito: foneBonito, novoId: novoId, msgConfirmacao: msgConfirmacao, msgLembrete: msgLembrete, livresPerto: livresPerto, msgRemarcar: msgRemarcar, msgCobranca: msgCobranca,
+    progresso: progresso, msgResumoAula: msgResumoAula
   };
 })();

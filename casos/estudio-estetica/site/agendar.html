@@ -16,12 +16,12 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="mare.css?v=7ee93acb">
-<link rel="stylesheet" href="agendar.css?v=919d8db0">
+<link rel="stylesheet" href="agendar.css?v=a07d20bc">
 </head>
 <body>
 <a class="skip" href="#etapa">Pular para o agendamento</a>
 
-<div class="demo" role="note">
+<div class="demo" role="region" aria-label="Aviso de demonstração">
   <div class="demo__in">
     <p><b>Projeto conceito.</b> O Studio Maré é fictício e nada sai do seu aparelho.</p>
     <nav aria-label="Demonstração">
@@ -33,18 +33,20 @@
 </div>
 
 <header class="cab">
-  <a class="marca" href="./" aria-label="Studio Maré Estética, voltar ao site">
+  <a class="marca" href="./">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0E3A3B"/><path d="M5 19c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0" fill="none" stroke="#F2F6F4" stroke-width="2.4" stroke-linecap="round"/><path d="M5 13c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0" fill="none" stroke="#F6B99E" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <span><b>Studio Maré</b><small>Estética · Vila Mariana · ter a sáb, 9h às 19h</small></span>
+    <span><b>Studio Maré</b><small>Estética · Vila Mariana · ter a sáb, 9h às 19h</small><span class="sr">, voltar ao site</span></span>
   </a>
 </header>
 
-<ol class="trilha" id="trilha" aria-label="Etapas do agendamento">
+<nav class="trilha-nav" aria-label="Etapas do agendamento">
+<ol class="trilha" id="trilha">
   <li data-ir="1"><button type="button"><i>1</i><span>Serviços</span></button></li>
   <li data-ir="2"><button type="button"><i>2</i><span>Horário</span></button></li>
   <li data-ir="3"><button type="button"><i>3</i><span>Seus dados</span></button></li>
   <li data-ir="4"><button type="button"><i>4</i><span>Revisão</span></button></li>
 </ol>
+</nav>
 
 <main class="app" id="etapa">
   <div class="etapas">
@@ -84,6 +86,26 @@
         <div id="horas"></div>
       </fieldset>
       <div class="linha-tempo" id="linha-tempo" aria-live="polite"></div>
+      <div class="espera" id="espera-box">
+        <p><b>O dia que você queria está cheio?</b> Entre na lista de espera. Se abrir um horário, o estúdio te chama no WhatsApp.</p>
+        <button class="btn btn--sec" type="button" id="espera-abrir" aria-expanded="false" aria-controls="espera-form">Entrar na lista de espera</button>
+        <div class="espera__form" id="espera-form" hidden>
+          <div class="campo">
+            <label for="espera-dia">Dia que você queria</label>
+            <select id="espera-dia"></select>
+          </div>
+          <div class="campo">
+            <label for="espera-periodo">Período</label>
+            <select id="espera-periodo">
+              <option value="qualquer">Qualquer horário</option>
+              <option value="manha">Manhã</option>
+              <option value="tarde">Tarde</option>
+              <option value="fim">Fim do dia</option>
+            </select>
+          </div>
+          <button class="btn btn--txt" type="button" id="espera-sair">Voltar a escolher um horário</button>
+        </div>
+      </div>
     </section>
 
     <!-- 3. Dados -->
@@ -188,7 +210,7 @@
   <p>Projeto conceito de <a href="../../../">Isa Mendonça</a>. Studio Maré Estética, os preços e as clientes do painel são fictícios. Nesta demonstração, os pedidos ficam guardados só no navegador deste aparelho.</p>
 </footer>
 
-<script src="dados.js?v=87756eec"></script>
-<script src="agendar.js?v=a5fb348b"></script>
+<script src="dados.js?v=d4a67892"></script>
+<script src="agendar.js?v=3aea627e"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   var ICON_LUPA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z" fill="currentColor"/></svg>';
   var ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
-  var st = { passo: 1, servicos: [], primeira: [], dia: null, hora: null, filtro: "todos", alcancado: 1, pedidoId: null };
+  var st = { passo: 1, servicos: [], primeira: [], dia: null, hora: null, filtro: "todos", alcancado: 1, pedidoId: null, espera: false, esperaDia: null, esperaPeriodo: "qualquer" };
   var ajustes = M.ajustes();
 
   /* ---------- utilidades ---------- */
@@ -19,7 +19,8 @@
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 3200);
   }
   function reduzido() { return matchMedia("(prefers-reduced-motion: reduce)").matches; }
-  function quandoTxt() { return st.dia && st.hora != null ? M.diaCurto(st.dia) + " às " + M.hhmm(st.hora) : ""; }
+  function esperaTxt() { return (st.esperaDia ? M.diaCurto(st.esperaDia) : "qualquer dia") + ", " + M.periodoTxt(st.esperaPeriodo); }
+  function quandoTxt() { if (st.espera) return "Lista de espera: " + esperaTxt(); return st.dia && st.hora != null ? M.diaCurto(st.dia) + " às " + M.hhmm(st.hora) : ""; }
   function salvarRascunho() {
     if (st.passo >= 5 || st.iniciando) return;
     if (!st.servicos.length) { M.tirar(K_RASCUNHO); return; }
@@ -121,7 +122,7 @@
   }
 
   function montarHoras() {
-    if (!st.dia) { $("#horas").innerHTML = '<p class="vazio">Não tem um horário seguido para esse tempo nos próximos ' + E.diasParaFrente + " dias. Tire um serviço ou fale com o estúdio.</p>"; montarLinhaTempo(); return; }
+    if (!st.dia) { $("#horas").innerHTML = '<p class="vazio">Não tem um horário seguido para esse tempo nos próximos ' + E.diasParaFrente + " dias. Tire um serviço ou entre na lista de espera, logo abaixo.</p>"; montarLinhaTempo(); return; }
     var lista = M.horarios(st.dia, totais().min);
     var turnos = [["Manhã", 0, 720], ["Tarde", 720, 1020], ["Fim do dia", 1020, 1440]];
     $("#horas").innerHTML = turnos.map(function (tu) {
@@ -145,6 +146,27 @@
     html += '<li class="lt__fim"><time>' + M.hhmm(m) + "</time><i></i><span>Fim, por volta desse horário</span></li>";
     box.innerHTML = "<h2>" + M.diaLongo(st.dia).replace(/^./, function (c) { return c.toUpperCase(); }) + '</h2><ol class="lt">' + html + "</ol>";
   }
+
+  /* ---------- lista de espera (o dia que a pessoa queria está cheio) ---------- */
+  function montarEspera() {
+    var abrir = $("#espera-abrir");
+    abrir.hidden = st.espera; abrir.setAttribute("aria-expanded", String(st.espera));
+    $("#espera-form").hidden = !st.espera;
+    $(".dias").hidden = st.espera; $("#horas-box").hidden = st.espera; $("#linha-tempo").hidden = st.espera;
+    if (!st.espera) return;
+    var hoje = M.agora(); hoje.setHours(0, 0, 0, 0);
+    var ops = ['<option value="">Qualquer dia</option>'];
+    for (var i = 0; i <= E.diasParaFrente; i++) {
+      var d = new Date(hoje); d.setDate(hoje.getDate() + i);
+      if (E.diasAbertos.indexOf(d.getDay()) === -1) continue;
+      var k = M.chave(d);
+      ops.push('<option value="' + k + '"' + (k === st.esperaDia ? " selected" : "") + ">" + cap(M.diaLongo(k)) + "</option>");
+    }
+    $("#espera-dia").innerHTML = ops.join("");
+    $("#espera-periodo").value = st.esperaPeriodo || "qualquer";
+  }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function lerEspera() { st.esperaDia = $("#espera-dia").value || null; st.esperaPeriodo = $("#espera-periodo").value || "qualquer"; atualizarResumo(); }
 
   /* ---------- 3. dados ---------- */
   var campos = {
@@ -229,17 +251,20 @@
   /* ---------- 4. revisão ---------- */
   function montarFicha() {
     var t = totais(), d = dadosForm();
-    $("#sub-revisao").textContent = ajustes.fim === "whatsapp"
+    $("#sub-revisao").textContent = st.espera
+      ? "Ao enviar, seu nome entra na lista de espera do estúdio. Se abrir um horário, você recebe uma mensagem no WhatsApp."
+      : ajustes.fim === "whatsapp"
       ? "Ao enviar, a ficha abre pronta no WhatsApp do estúdio. A confirmação também chega por lá."
       : "Ao enviar, o pedido chega no painel do estúdio e você recebe a confirmação por " + (d.canal === "email" ? "e-mail" : "WhatsApp") + ".";
     var lista = st.servicos.map(function (id) { var s = M.servico(id); return "<li><span>" + esc(s.nome) + " <small>· " + M.duracao(s.min) + "</small></span><span>" + M.real(s.preco) + "</span></li>"; }).join("");
     if (t.aval) lista += "<li><span>Avaliação na 1ª vez <small>· " + t.aval + " min</small></span><span>sem custo</span></li>";
-    var fim = st.hora + t.min;
+    var quando = st.espera
+      ? "<p><b>Lista de espera</b>: " + esc(st.esperaDia ? M.diaLongo(st.esperaDia) : "qualquer dia") + ", " + esc(M.periodoTxt(st.esperaPeriodo)) + ". Se abrir um horário, o estúdio te chama no WhatsApp.</p>"
+      : "<p><b>" + cap(M.diaLongo(st.dia)) + "</b>, das " + M.hhmm(st.hora) + " às " + M.hhmm(st.hora + t.min) + " (" + M.duracao(t.min) + ")</p>";
     $("#ficha").innerHTML =
       '<div class="ficha__topo"><b>' + esc(E.completo) + "</b><span>Ficha de agendamento</span></div>" +
       '<div class="ficha__bloco"><h2>Serviços</h2><button class="btn btn--txt" type="button" data-ir="1">Alterar</button><ul>' + lista + "</ul></div>" +
-      '<div class="ficha__bloco"><h2>Quando</h2><button class="btn btn--txt" type="button" data-ir="2">Alterar</button><p><b>' +
-        M.diaLongo(st.dia).replace(/^./, function (c) { return c.toUpperCase(); }) + "</b>, das " + M.hhmm(st.hora) + " às " + M.hhmm(fim) + " (" + M.duracao(t.min) + ")</p></div>" +
+      '<div class="ficha__bloco"><h2>Quando</h2><button class="btn btn--txt" type="button" data-ir="2">Alterar</button>' + quando + "</div>" +
       '<div class="ficha__bloco"><h2>Cliente</h2><button class="btn btn--txt" type="button" data-ir="3">Alterar</button><p>' + esc(d.nome) + "<br>" + esc(M.foneBonito(d.whats)) +
         (d.email && d.canal === "email" ? "<br>" + esc(d.email) : "") + (d.cpf ? "<br>CPF " + esc(M.cpfMascarado(d.cpf)) : "") +
         (d.obs ? '<br><span class="ajuda">Recado: ' + esc(d.obs) + "</span>" : "") + "</p></div>" +
@@ -280,6 +305,7 @@
       $("#aceite-msg").textContent = "Para enviar, marque que leu e aceita os Termos de Uso e a Política de Privacidade.";
       $("#aceite").focus(); return;
     }
+    if (st.espera) { entrarNaEspera(); return; }
     var t = totais();
     var livre = M.horarios(st.dia, t.min).some(function (h) { return h.m === st.hora && h.livre; });
     if (!livre) { st.hora = null; irPara(2); toast("Alguém acabou de pegar esse horário. Escolha outro."); return; }
@@ -301,6 +327,42 @@
     M.tirar(K_RASCUNHO);
     if (ajustes.fim === "whatsapp") window.open("https://wa.me/?text=" + encodeURIComponent(textoWhats(p)), "_blank", "noopener");
     setTimeout(function () { botao.removeAttribute("aria-busy"); mostrarPedido(p.id); }, 450);
+  }
+
+  function nomesDe(ids) { return ids.map(function (id) { return M.servico(id).nome; }).join(" + "); }
+  function textoEspera(e) {
+    return ["Olá! Quero entrar na lista de espera do " + E.completo + ".", "",
+      "Serviços: " + nomesDe(e.servicos), "Dia: " + (e.dia ? M.diaLongo(e.dia) : "qualquer dia"), "Período: " + M.periodoTxt(e.periodo), "",
+      "Nome: " + e.nome, "WhatsApp: " + M.foneBonito(e.whats)].join("\n");
+  }
+  function entrarNaEspera() {
+    var d = dadosForm();
+    var e = { id: "E" + M.novoId().slice(1), criado: Date.now(), nome: d.nome, whats: d.whats, servicos: st.servicos.slice(), primeira: st.primeira.slice(),
+      dia: st.esperaDia || null, periodo: st.esperaPeriodo || "qualquer", status: "esperando", obs: d.obs };
+    var lista = M.espera(); lista.push(e);
+    if (!M.salvarEspera(lista)) { toast("Não deu para salvar neste navegador. Tente de novo."); return; }
+    if ($("#lembrar").checked) salvarDados(); else M.tirar(K_EU);
+    M.tirar(K_RASCUNHO);
+    if (ajustes.fim === "whatsapp") window.open("https://wa.me/?text=" + encodeURIComponent(textoEspera(e)), "_blank", "noopener");
+    mostrarEspera(e);
+  }
+  function mostrarEspera(e) {
+    st.passo = 5; st.pedidoId = null; st.espera = false;
+    document.body.classList.add("fim-ativo");
+    $$(".passo").forEach(function (s) { s.hidden = s.dataset.passo !== "5"; });
+    $("#aviso-rascunho").hidden = true; $("#aviso-pedido").hidden = true;
+    $("#t5").textContent = "Você está na lista de espera";
+    $("#fim-sub").textContent = nomesDe(e.servicos) + " · " + (e.dia ? M.diaLongo(e.dia) : "qualquer dia") + ", " + M.periodoTxt(e.periodo) + ".";
+    var ck = "<i>" + ICON_CHECK + "</i>";
+    $("#status").innerHTML = '<li class="feito">' + ck + "<div><b>Seu nome está na lista</b><span>O estúdio vê a lista no painel, por ordem de chegada.</span></div></li>" +
+      '<li class="agora"><i></i><div><b>Se abrir um horário</b><span>Você recebe uma mensagem no WhatsApp ' + esc(M.foneBonito(e.whats)) + " com os horários livres e o link para escolher.</span></div></li>";
+    $("#fim-acoes").innerHTML = "";
+    $(".fim__demo").hidden = false;
+    $(".fim__demo p").innerHTML = document.documentElement.classList.contains("embutido")
+      ? "<b>Agora é a vez da dona.</b> No painel ao lado, veja seu nome na lista de espera."
+      : "<b>Teste o outro lado.</b> Abra o painel do estúdio: seu nome aparece na lista de espera, com o botão para avisar quando abrir um horário.";
+    atualizarResumo();
+    var h = $("#t5"); h.focus({ preventScroll: true }); window.scrollTo(0, 0);
   }
 
   /* ---------- 5. acompanhamento ---------- */
@@ -339,7 +401,9 @@
     if (porWhats && p.status === "pendente") acoes += '<a class="btn btn--whats" href="https://wa.me/?text=' + encodeURIComponent(textoWhats(p)) + '" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>';
     $("#fim-acoes").innerHTML = acoes;
     $(".fim__demo").hidden = p.status !== "pendente";
-    if (document.documentElement.classList.contains("embutido")) $(".fim__demo p").innerHTML = "<b>Agora é a vez da dona.</b> Confirme este pedido no painel ao lado e veja o status mudar aqui.";
+    $(".fim__demo p").innerHTML = document.documentElement.classList.contains("embutido")
+      ? "<b>Agora é a vez da dona.</b> Confirme este pedido no painel ao lado e veja o status mudar aqui."
+      : "<b>Teste o outro lado.</b> Abra o painel do estúdio, confirme este pedido e volte aqui: o status muda sozinho.";
   }
 
   function baixarIcs() {
@@ -371,7 +435,7 @@
       if (k === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
       b.disabled = k >= n;
     });
-    if (n === 2) montarDias();
+    if (n === 2) { montarDias(); montarEspera(); }
     if (n === 4) montarFicha();
     $("#seguir-msg").textContent = "";
     $("#aviso-rascunho").hidden = true;
@@ -382,7 +446,7 @@
   function seguir() {
     var msg = $("#seguir-msg"); msg.textContent = "";
     if (st.passo === 1) { if (!st.servicos.length) { msg.textContent = "Escolha pelo menos um serviço."; return; } irPara(2); }
-    else if (st.passo === 2) { if (st.hora == null) { msg.textContent = "Escolha um horário para continuar."; var h = $(".hora input:not(:disabled)"); if (h) h.focus(); return; } irPara(3); }
+    else if (st.passo === 2) { if (st.hora == null && !st.espera) { msg.textContent = "Escolha um horário para continuar."; var h = $(".hora input:not(:disabled)"); if (h) h.focus(); return; } irPara(3); }
     else if (st.passo === 3) { if (dadosValidos()) irPara(4); }
     else if (st.passo === 4) enviar($("#seguir"));
   }
@@ -400,7 +464,7 @@
     $("#resumo-quando").textContent = quandoTxt();
     var n = st.servicos.length;
     $("#barra-info").innerHTML = n ? (n === 1 ? "1 serviço" : n + " serviços") + " · " + M.duracao(t.min) + " · " + M.real(t.preco) + (quandoTxt() ? "<small>" + quandoTxt() + "</small>" : "") : "Escolha um serviço";
-    $("#seguir").textContent = st.passo === 4 ? (ajustes.fim === "whatsapp" ? "Enviar pelo WhatsApp" : "Enviar pedido") : ROTULOS[st.passo] || "Continuar";
+    $("#seguir").textContent = st.passo === 4 && st.espera ? "Entrar na lista de espera" : st.passo === 4 ? (ajustes.fim === "whatsapp" ? "Enviar pelo WhatsApp" : "Enviar pedido") : ROTULOS[st.passo] || "Continuar";
     $("#seguir").className = "btn barra__btn " + (st.passo === 4 && ajustes.fim === "whatsapp" ? "btn--whats" : "btn--pri");
   }
 
@@ -494,6 +558,15 @@
     });
     $("#dias").addEventListener("change", function (e) { st.dia = e.target.value; st.hora = null; montarHoras(); atualizarResumo(); salvarRascunho(); });
     $("#horas").addEventListener("change", function (e) { st.hora = +e.target.value; $("#seguir-msg").textContent = ""; montarLinhaTempo(); atualizarResumo(); salvarRascunho(); });
+    $("#espera-abrir").addEventListener("click", function () {
+      st.espera = true; st.hora = null; st.esperaDia = null; st.esperaPeriodo = "qualquer";
+      montarEspera(); atualizarResumo(); salvarRascunho(); $("#espera-dia").focus();
+    });
+    $("#espera-sair").addEventListener("click", function () {
+      st.espera = false; montarEspera(); montarDias(); atualizarResumo(); $("#espera-abrir").focus();
+    });
+    $("#espera-dia").addEventListener("change", lerEspera);
+    $("#espera-periodo").addEventListener("change", lerEspera);
     $("#trilha").addEventListener("click", function (e) { var li = e.target.closest("li"); if (li && +li.dataset.ir < st.passo && st.passo < 5) irPara(+li.dataset.ir); });
     $("#ficha").addEventListener("click", function (e) { var b = e.target.closest("[data-ir]"); if (b) irPara(+b.dataset.ir); });
     $("#form-dados").addEventListener("submit", function (e) { e.preventDefault(); seguir(); });
@@ -508,7 +581,7 @@
       }
     });
     $("#novo").addEventListener("click", function () {
-      st.servicos = []; st.primeira = []; st.dia = null; st.hora = null; st.pedidoId = null; st.alcancado = 1;
+      st.servicos = []; st.primeira = []; st.dia = null; st.hora = null; st.pedidoId = null; st.alcancado = 1; st.espera = false; st.esperaDia = null; st.esperaPeriodo = "qualquer";
       $("#aceite").checked = false; $("#obs").value = ""; $("#cpf").value = "";
       montarServicos(); irPara(1); lembrarPedido();
     });
@@ -517,7 +590,7 @@
     window.addEventListener("storage", function (e) {
       if (e.key === M.K.ajustes) { ajustes = M.ajustes(); aplicarCpf(); atualizarResumo(); if (st.passo === 4) montarFicha(); }
       if (e.key !== M.K.pedidos) return;
-      if (st.passo === 5) {
+      if (st.passo === 5 && st.pedidoId) {
         var antes = $("#t5").textContent; montarFim();
         if ($("#t5").textContent !== antes) toast($("#t5").textContent + ".");
       } else if (st.passo === 2) montarDias();

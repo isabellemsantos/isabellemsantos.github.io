@@ -211,3 +211,12 @@ fieldset,.passo{min-width:0}
 .passo:not([hidden]){animation:entra .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}}
 .embutido .fim__demo .btn{display:none}
+
+/* lista de espera */
+.espera{margin-top:22px;display:grid;gap:12px;padding:16px 18px;border-radius:var(--r-g);border:1.5px dashed var(--linha-forte);background:var(--papel)}
+.espera p{color:var(--tinta-2);font-size:15px}
+.espera p b{color:var(--tinta)}
+.espera > .btn{justify-self:start}
+.espera__form{display:grid;gap:14px}
+.espera__form .btn--txt{justify-self:start}
+@media (min-width:700px){.espera__form{grid-template-columns:1fr 1fr}.espera__form .btn--txt{grid-column:1/-1}}

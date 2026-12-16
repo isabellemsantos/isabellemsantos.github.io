@@ -277,6 +277,8 @@
     var pct = Math.min(100, horas / (dias * 8) * 100);
     var ficha = mensagens <= 1 ? 'já é 1 mensagem' : '1 mensagem em vez de ' + mensagens;
     trocarTexto($('[data-saida="ficha"]'), ficha);
+    /* o nome do anel vale desde o começo, mesmo antes da animação (axe: role-img-alt) */
+    $('.anel').setAttribute('aria-label', Math.round(horas) + ' horas por mês no WhatsApp, ' + Math.round(pct) + '% das suas horas de trabalho');
     if (!contaVista) return;
     $('.anel__cheio').style.strokeDashoffset = String(100 - pct);
     var alvo = { horas: horas, perdido: perdido };
@@ -287,7 +289,6 @@
     }
     if (anima) gsap.to(mostrado, { horas: alvo.horas, perdido: alvo.perdido, duration: 0.9, ease: 'power3.out', onUpdate: pintar, overwrite: true });
     else { mostrado = alvo; pintar(); }
-    $('.anel').setAttribute('aria-label', Math.round(horas) + ' horas por mês no WhatsApp, ' + Math.round(pct) + '% das suas horas de trabalho');
   }
   if (form) {
     form.addEventListener('input', calcular);
@@ -451,6 +452,8 @@
     function med(el) { return { w: el.offsetWidth, h: el.offsetHeight }; }
     function marcarLegenda(i) { legendas.forEach(function (l, j) { l.classList.toggle('ativa', i === j); l.classList.toggle('antes', j < i); }); }
     marcarLegenda(0);
+    /* No celular os três aparelhos aparecem juntos, sem prender a rolagem: a troca deixava a maior parte da tela vazia (auditoria, item 12) */
+    gsap.matchMedia().add('(min-width: 761px)', function () {
     var tlV = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -475,6 +478,7 @@
         { scaleX: 1, scaleY: 1, duration: 0.8, ease: 'power2.inOut' }, '<-0.35')
       .to(cel, { opacity: 1, duration: 0.3 }, '<0.3')
       .to({}, { duration: 0.5 });
+    });
   }
 
   /* ---------- Cronograma: o gráfico se desenha inteiro quando aparece ---------- */
