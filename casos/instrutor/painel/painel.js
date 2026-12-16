@@ -9,7 +9,7 @@
   var V = VC.V, esc = VC.esc, real = VC.real, hora = VC.hora;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var S, filtro = "todos", aberto = null, desfazer = null, timerAviso;
+  var S, filtro = "todos", aberto = null, desfazer = null, timerAviso, registrando = null;
   var DEMO = true; // na versão real: false, e a mensagem vai direto para o número do aluno
 
   var embutido = document.documentElement.classList.contains("embutido");
@@ -52,7 +52,20 @@
       return '<div class="linha__acoes"><button type="button" class="mini mini--ok" data-dada="' + aula.id + '">Deu a aula</button><button type="button" class="mini" data-faltou="' + aula.id + '">Faltou</button></div>';
     }
     if (aula.status === "pendente") return '<div class="linha__acoes"><button type="button" class="mini" data-ir-aba="pedidos">Ver pedido</button></div>';
+    if (aula.status === "feita" && !aula.treino && registrando !== aula.id) return '<div class="linha__acoes"><button type="button" class="mini" data-anotar="' + aula.id + '">Anotar o treino</button></div>';
     return "";
+  }
+  // Depois da aula: o que foi treinado (toques) e uma anotação curta. Vira o progresso do aluno.
+  function formRegistro(aula) {
+    var a = VC.aluno(S, aula.aluno), marcados = aula.treino || (aula.foco || []).filter(function (t) { return V.habilidades.indexOf(t) > -1; });
+    return '<form class="registro" data-registro="' + aula.id + '" novalidate><fieldset><legend id="leg-' + aula.id + '" tabindex="-1">O que ' + esc(VC.primeiro(a.nome)) + " treinou hoje?</legend>" +
+      '<div class="registro__chips">' + V.habilidades.map(function (t, i) {
+        return '<label><input type="checkbox" name="treino" value="' + esc(t) + '"' + (marcados.indexOf(t) > -1 ? " checked" : "") + "><span>" + esc(t) + "</span></label>";
+      }).join("") + "</div></fieldset>" +
+      '<label class="registro__rot" for="nota-' + aula.id + '">Anotação para a próxima aula <small>(opcional)</small></label>' +
+      '<textarea class="campo" id="nota-' + aula.id + '" rows="2" maxlength="200" placeholder="Ex.: baliza saiu na segunda tentativa">' + esc(aula.nota || "") + "</textarea>" +
+      '<p class="erro" id="reg-erro-' + aula.id + '" role="alert"></p>' +
+      '<div class="registro__acoes"><button type="submit" class="mini mini--ok">Salvar</button><button type="button" class="mini" data-salvar-enviar="' + aula.id + '">Salvar e mandar o resumo</button><button type="button" class="mini mini--leve" data-pular="' + aula.id + '">Agora não</button></div></form>';
   }
   function desenharHoje() {
     var k = VC.hojeChave(), l = aulasDia(k), h = agoraH();
@@ -81,7 +94,7 @@
     $("#linha-dia").innerHTML = l.map(function (aula) {
       var a = VC.aluno(S, aula.aluno), st = STATUS[aula.status] || ["", ""];
       return '<li class="linha linha--' + st[1] + (prox && prox.id === aula.id ? " linha--atual" : "") + '"><b class="linha__h">' + hora(aula.h) + (segDe(aula) > 1 ? "<small>até " + hora(aula.h + segDe(aula)) + "</small>" : "") + '</b><div class="linha__info"><span class="linha__nome">' + esc(a.nome) +
-        '</span><span class="linha__det">' + esc(aula.bairro) + " · " + descAula(a, aula) + '</span></div><span class="selo selo--' + st[1] + '">' + st[0] + "</span>" + botoesAula(aula) + "</li>";
+        '</span><span class="linha__det">' + esc(aula.bairro) + " · " + descAula(a, aula) + "</span>" + (aula.treino && aula.treino.length ? '<span class="linha__treino">Treinou: ' + esc(aula.treino.join(", ")) + "</span>" : "") + '</div><span class="selo selo--' + st[1] + '">' + st[0] + "</span>" + botoesAula(aula) + (registrando === aula.id ? formRegistro(aula) : "") + "</li>";
     }).join("") + (S.fechados || []).filter(function (f) { return f.dia === k; }).map(function (f) {
       return '<li class="linha linha--fechado"><b class="linha__h">' + hora(f.h) + '</b><div class="linha__info"><span class="linha__nome">Fechado</span><span class="linha__det">Você fechou ao remarcar um pedido</span></div><span class="selo selo--fechado">Fechado</span></li>';
     }).join("") || (VC.aberto(k) ? '<li class="vazio">Dia livre. Pedidos novos aparecem em Pedidos.</li>' : "");
@@ -186,10 +199,18 @@
       if (ab) {
         var hist = VC.aulasDo(S, a.id).filter(function (x) { return x.status !== "recusada"; });
         var pagos = S.pagamentos.filter(function (x) { return x.aluno === a.id; });
+        var pr = VC.progresso(S, a.id);
         corpo = '<div class="aluno__corpo" id="corpo-' + a.id + '">' +
+          '<section class="prog" aria-labelledby="prog-' + a.id + '"><div class="prog__cab"><h3 id="prog-' + a.id + '">Progresso</h3><p class="prog__n"><b>' + pr.domina + " de " + pr.total + "</b> dominadas</p></div>" +
+          '<ul class="prog__lista">' + pr.itens.map(function (x) {
+            return '<li class="prog__item prog__item--' + x.estado + '"><span class="prog__nome">' + esc(x.nome) + "<small>" + (x.vezes ? plural(x.vezes, "aula", "aulas") : "ainda não treinou") + "</small></span>" +
+              '<button type="button" class="prog__btn" data-domina="' + a.id + '" data-hab="' + esc(x.nome) + '" aria-pressed="' + x.domina + '">' + (x.domina ? "Já domina" : x.vezes ? "Treinando" : "A treinar") + "</button></li>";
+          }).join("") + "</ul>" +
+          '<p class="prog__ajuda">Toque para marcar o que ' + esc(VC.primeiro(a.nome)) + " já domina. O aluno vê isso junto com o saldo.</p>" +
+          (pr.ultimaNota ? '<p class="prog__nota"><b>Última anotação, ' + esc(VC.diaCurto(pr.ultimaNota.dia)) + ":</b> " + esc(pr.ultimaNota.nota) + "</p>" : "") + "</section>" +
           '<div class="aluno__cols"><div><h3>Aulas</h3><ol class="hist">' + hist.map(function (x) {
             var st = STATUS[x.status] || ["", ""];
-            return "<li><span>" + esc(VC.diaCurto(x.dia)) + " · " + hora(x.h) + '</span><span class="selo selo--' + st[1] + '">' + st[0] + "</span></li>";
+            return "<li><span>" + esc(VC.diaCurto(x.dia)) + " · " + hora(x.h) + (x.treino && x.treino.length ? "<small>" + esc(x.treino.join(", ")) + "</small>" : "") + '</span><span class="selo selo--' + st[1] + '">' + st[0] + "</span></li>";
           }).join("") + "</ol></div>" +
           "<div><h3>Pagamentos</h3>" + (pagos.length ? '<ul class="hist">' + pagos.map(function (x) { return "<li><span>" + esc(VC.diaCurto(x.dia)) + " · " + esc(x.obs || "Pix") + "</span><b>" + real(x.valor) + "</b></li>"; }).join("") + "</ul>" : '<p class="sub">Nenhum pagamento registrado.</p>') +
           (sd.aReceber ? '<div class="pagar"><label for="pg-' + a.id + '">Registrar pagamento</label><div class="pagar__linha"><span class="pagar__rs" aria-hidden="true">R$</span><input class="campo" id="pg-' + a.id + '" type="text" inputmode="numeric" value="' + sd.aReceber + '" aria-describedby="pg-erro-' + a.id + '"><button type="button" class="btn btn--verde btn--peq" data-pagar="' + a.id + '">Registrar Pix</button></div><p class="erro" id="pg-erro-' + a.id + '" role="alert"></p></div>' : '<p class="pago-tudo">Pacote pago.</p>') +
@@ -267,6 +288,19 @@
     if (foco) { var h = $('.aba[data-aba="' + id + '"] h1'); if (h) h.focus({ preventScroll: true }); scrollTo(0, 0); }
   }
 
+  function focaRegistro(id) { var l = $("#leg-" + id); if (l) { l.focus({ preventScroll: true }); l.closest(".linha").scrollIntoView({ block: "nearest" }); } }
+  // grava o que foi treinado; aulas seguidas guardam na primeira hora do bloco
+  function guardarRegistro(id) {
+    var f = $('[data-registro="' + id + '"]'), au = achaAula(id); if (!f || !au) return null;
+    var marc = $$('input[name="treino"]:checked', f).map(function (c) { return c.value; });
+    var nota = $("#nota-" + id).value.replace(/\s+/g, " ").trim().slice(0, 200);
+    if (!marc.length) { $("#reg-erro-" + id).textContent = "Marque pelo menos uma coisa que foi treinada, ou toque em Agora não."; var c0 = $('input[name="treino"]', f); if (c0) c0.focus(); return null; }
+    guardaDesfazer();
+    au.treino = marc; if (nota) au.nota = nota; else delete au.nota;
+    registrando = null; salvar(); desenhar();
+    aviso("Treino anotado. Já aparece no progresso de " + VC.primeiro(VC.aluno(S, au.aluno).nome) + ".", true);
+    return au;
+  }
   function achaAula(id) { return S.aulas.filter(function (a) { return a.id === id; })[0]; }
   // aulas seguidas: a resposta da Lu vale para todas as horas do mesmo pedido
   function juntas(aula) { return S.aulas.filter(function (a) { return a.junto === aula.id; }); }
@@ -290,7 +324,7 @@
       var d = t.dataset;
       if (d.aba) { abrirAba(d.aba, true); return; }
       if (d.irAba) { abrirAba(d.irAba, true); return; }
-      if (t.id === "desfazer" && desfazer) { S = JSON.parse(desfazer); desfazer = null; salvar(); desenhar(); $("#aviso").hidden = true; return; }
+      if (t.id === "desfazer" && desfazer) { S = JSON.parse(desfazer); desfazer = null; registrando = null; salvar(); desenhar(); $("#aviso").hidden = true; return; }
       if (t.id === "recomecar") { VC.zerar(); S = VC.estado(); aberto = null; desenhar(); aviso("Demonstração recomeçada."); return; }
       if (t.id === "copiar") {
         var txt = textoResumo();
@@ -304,8 +338,21 @@
         guardaDesfazer();
         var au = achaAula(d.dada || d.faltou);
         [au].concat(juntas(au)).forEach(function (x) { x.status = d.dada ? "feita" : "faltou"; if (d.faltou) x.n = null; });
+        registrando = d.dada ? au.id : null;
         salvar(); desenhar();
+        if (registrando) focaRegistro(au.id);
         aviso(d.dada ? (segDe(au) > 1 ? "As " + segDe(au) + " aulas foram marcadas como dadas." : "Aula marcada como dada.") : (segDe(au) > 1 ? "Falta registrada nas " + segDe(au) + " aulas. Elas contam no pacote." : "Falta registrada. Ela conta no pacote."), true);
+        return;
+      }
+      if (d.anotar) { registrando = d.anotar; desenharHoje(); focaRegistro(d.anotar); return; }
+      if (d.pular) { registrando = null; desenharHoje(); var bp = $('[data-anotar="' + d.pular + '"]'); if (bp) bp.focus(); return; }
+      if (d.salvarEnviar) { var ae = guardarRegistro(d.salvarEnviar); if (ae) whats(VC.aluno(S, ae.aluno), VC.msgResumoAula(S, ae)); return; }
+      if (d.domina) {
+        var ad = VC.aluno(S, d.domina), hab = d.hab, lista = (ad.domina = ad.domina || []), pos = lista.indexOf(hab);
+        if (pos > -1) lista.splice(pos, 1); else lista.push(hab);
+        salvar(); desenharAlunos();
+        var bd = $('[data-domina="' + d.domina + '"][data-hab="' + hab.replace(/"/g, '\\"') + '"]'); if (bd) bd.focus({ preventScroll: true });
+        aviso(pos > -1 ? hab + ": voltou para treinando." : hab + ": marcada como já domina.");
         return;
       }
       if (d.lembrete) {
@@ -359,7 +406,12 @@
         return;
       }
     });
+    document.addEventListener("submit", function (e) {
+      var f = e.target.closest("[data-registro]"); if (!f) return;
+      e.preventDefault(); guardarRegistro(f.getAttribute("data-registro"));
+    });
     document.addEventListener("change", function (e) {
+      if (e.target.name === "treino") { var fe = e.target.closest("[data-registro]"); if (fe) $("#reg-erro-" + fe.getAttribute("data-registro")).textContent = ""; }
       if (e.target.id === "fechar-h") { fecharHorario = e.target.checked; var aula = achaAula(remarcando); if (aula) $(".remarcar__msg").textContent = msgPrevia(aula); }
     });
     $("#zap-fechar").addEventListener("click", function () { $("#zap").hidden = true; });

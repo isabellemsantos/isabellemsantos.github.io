@@ -189,3 +189,40 @@
 .zap-prev__cab{font-size:14px;color:var(--tinta-2)}
 .zap-prev__msg{margin:10px 0;padding:12px 14px;border-radius:12px 12px 4px 12px;background:#DCF8C6;white-space:pre-wrap;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .zap-prev__nota{font-size:13px;color:var(--tinta-2);margin-bottom:12px}
+/* progresso de cada aluno (15/12): o que foi treinado em cada aula e o que o aluno já domina */
+.linha__treino{font-size:13.5px;color:var(--verde);font-weight:650}
+.mini--leve{border-color:transparent;background:none;color:var(--tinta-2)}
+.mini--leve:hover{border-color:var(--linha);color:var(--tinta)}
+.registro{grid-column:1/-1;margin-top:10px;padding:14px;border-radius:14px;background:var(--fundo);border:1px solid var(--linha)}
+.registro fieldset{border:0;margin:0;padding:0;min-width:0}
+.registro legend{padding:0;font-weight:700;font-size:15px;outline:none}
+.registro__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.registro__chips label{position:relative;display:inline-flex}
+.registro__chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.registro__chips span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:var(--papel);font-size:14.5px;font-weight:650;color:var(--tinta);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.registro__chips span:hover{border-color:var(--tinta)}
+.registro__chips input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}
+.registro__chips input:checked+span::before{content:"";width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-2px)}
+.registro__chips input:focus-visible+span{outline:3px solid var(--verde);outline-offset:3px}
+.registro__rot{display:block;margin-top:14px;font-weight:700;font-size:14.5px}
+.registro__rot small{font-weight:500;color:var(--tinta-2)}
+.registro textarea{display:block;width:100%;margin-top:6px;min-height:64px;resize:vertical}
+.registro__acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.prog{margin:6px 0 4px;padding:14px 16px;border-radius:14px;background:var(--papel);border:1px solid var(--linha)}
+.prog__cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+.aluno__corpo .prog h3{margin:0}
+.prog__n{font-size:14px;color:var(--tinta-2)}
+.prog__n b{font:800 16px/1 var(--display);color:var(--verde)}
+.prog__lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0 24px}
+@media (min-width:760px){.prog__lista{grid-template-columns:1fr 1fr}}
+.prog__item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linha)}
+.prog__nome{display:flex;flex-direction:column;font-weight:650;font-size:15px;min-width:0}
+.prog__nome small{font-weight:500;font-size:13px;color:var(--tinta-2)}
+.prog__btn{flex:none;min-height:44px;min-width:108px;padding:0 14px;border-radius:999px;border:1px solid transparent;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background-color .2s,border-color .2s}
+.prog__item--falta .prog__btn{background:#EEEDE7;color:var(--tinta-2);border-color:var(--linha)}
+.prog__item--treinando .prog__btn{background:var(--amarelo-claro);color:#5C4300;border-color:#EED9A0}
+.prog__item--domina .prog__btn{background:var(--verde-claro);color:var(--verde-esc);border-color:#B9D3C5}
+.prog__btn:hover{border-color:var(--tinta)}
+.prog__ajuda{margin-top:8px;font-size:13.5px;color:var(--tinta-2)}
+.prog__nota{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--fundo);font-size:14.5px}
+.hist li span small{display:block;font-size:13px;color:var(--verde)}

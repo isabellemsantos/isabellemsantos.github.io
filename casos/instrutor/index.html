@@ -220,13 +220,13 @@
           </li>
           <li class="passo" data-lado="cliente" data-ir-cliente="site/agendar.html?aluno=demo">
             <p class="passo__quem">No celular do aluno</p>
-            <h3>O aluno vê o próprio saldo</h3>
-            <p>Pelo link que a Lu manda, o aluno vê as aulas feitas, as marcadas e as que faltam, e quanto falta pagar do pacote. A pergunta “quantas aulas eu ainda tenho?” sai do WhatsApp.</p>
+            <h3>O aluno vê o saldo e o progresso</h3>
+            <p>Pelo link que a Lu manda, o aluno vê as aulas feitas, as marcadas e as que faltam, e quanto falta pagar do pacote. Embaixo, o que já treinou e o que já domina, marcado pela Lu depois de cada aula. A pergunta “quantas aulas eu ainda tenho?” sai do WhatsApp.</p>
           </li>
           <li class="passo" data-lado="dona" data-ir-dona="painel/index.html?aba=hoje" data-dica-dona='[data-lembrete="ana-s"] || [data-lembrete] || [data-dada]'>
             <p class="passo__quem">No celular da Lu</p>
             <h3>O dia da Lu numa tela</h3>
-            <p>Na aba Hoje: a próxima aula com o bairro, o que o aluno quer treinar e quanto falta receber. Embaixo, os alunos do próximo dia, com duas aulas seguidas num bloco só e o lembrete pronto para mandar.</p>
+            <p>Na aba Hoje: a próxima aula com o bairro, o que o aluno quer treinar e quanto falta receber. Embaixo, os alunos do próximo dia, com duas aulas seguidas num bloco só e o lembrete pronto para mandar. Quando a aula acaba, “Deu a aula” abre o registro do que foi treinado.</p>
             <p class="passo__faca"><span class="ponto" aria-hidden="true"></span><span>Toque em <b>Mandar lembrete</b>.</span></p>
           </li>
           <li class="passo" data-lado="dona" data-ir-dona="painel/index.html?aba=mes" data-dica-dona="[data-cobrar]">
@@ -249,7 +249,7 @@
           <button type="button" class="btn btn--pessego navega__vai" data-recomecar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Recomeçar</button>
         </div>
       </div>
-      <p class="resumo-linha">Em resumo: o aluno marca, até duas aulas seguidas, e vê o próprio saldo, e a Lu confirma, remarca, lembra e cobra num toque, sem caderno.</p>
+      <p class="resumo-linha">Em resumo: o aluno marca, até duas aulas seguidas, e vê o saldo e o progresso, e a Lu confirma, remarca, lembra, anota o treino e cobra num toque, sem caderno.</p>
       <p class="sim__aviso">Instrutora, alunos, avaliações e preços são fictícios. Os pedidos de teste ficam só neste navegador, e no último passo dá para recomeçar a demonstração. <a href="site/">Abrir o site em tela cheia</a> · <a href="site/tutoriais.html">Ver os tutoriais da CNH</a> · <a href="painel/">Abrir o painel em tela cheia</a></p>
     </div>
   </section>
@@ -282,6 +282,7 @@
       <ol class="decisoes">
         <li data-sobe><h3>Sem licença, sem pedido</h3><p>A primeira habilitação pergunta pela Licença de Aprendizagem antes de tudo. Quem ainda não tem vai para o tutorial da prova teórica, e a Lu não recebe pedido que teria que recusar.</p></li>
         <li data-sobe><h3>O saldo à vista do aluno</h3><p>Aulas feitas, marcadas e que faltam, e quanto falta pagar, numa tela que o aluno abre pelo link. Quem já tem pacote pula direto para escolher o dia.</p></li>
+        <li data-sobe><h3>O que foi treinado, aula por aula</h3><p>Depois da aula, a Lu marca em poucos toques o que o aluno treinou, como baliza, ladeira e rotatória, e deixa uma anotação para a próxima. O aluno vê o progresso junto com o saldo, e o resumo da aula sai pronto no WhatsApp. O app do governo registra a aula, mas não o que foi treinado.</p></li>
         <li data-sobe><h3>Confirmar é um toque</h3><p>Cada pedido chega com dia, bairro, carro e o número da aula no pacote. “Confirmar e avisar” marca a aula e abre o WhatsApp com a mensagem pronta.</p></li>
         <li data-sobe><h3>Remarcar sem vai e vem</h3><p>Quando o horário não dá, a mensagem já leva três horários livres e o link. O horário recusado fica fechado na agenda, e o painel mostra se o aluno já escolheu outro.</p></li>
         <li data-sobe><h3>Cobrar sem constrangimento</h3><p>Cada aluno mostra quanto pagou e quanto falta. O lembrete sai pronto e educado, com o valor, e a Lu só aperta enviar.</p></li>
@@ -341,7 +342,6 @@
             <li><b>Pix confirmado sozinho no pagamento do pacote</b>: precisa de uma ferramenta de pagamento à parte. Hoje a Lu marca no painel o Pix que recebeu.</li>
             <li><b>Lembrete automático na véspera</b> pelo WhatsApp: exige a API paga da Meta. Hoje a mensagem sai pronta num toque.</li>
             <li><b>Lista de espera</b> para os horários das 7h e das 18h, os mais disputados.</li>
-            <li><b>Progresso de cada aluno</b>: depois da aula, a Lu marca o que foi treinado (baliza, rampa, rotatória) e o aluno vê junto com o saldo. O app do governo registra a aula, mas não o que foi treinado.</li>
             <li><b>Fotos de alunos aprovados no site</b>, com a autorização de cada um.</li>
           </ul>
         </div>
@@ -408,6 +408,6 @@
   </div>
 </footer>
 
-<script src="estudo-volante.js?v=aa8c37e5"></script>
+<script src="estudo-volante.js?v=777e39d2"></script>
 </body>
 </html>
