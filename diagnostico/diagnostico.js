@@ -234,7 +234,7 @@
       var link = "https://wa.me/" + (/^55\d{10,11}$/.test(numero) ? numero : "") + "?text=" + encodeURIComponent(texto(r));
       window.open(link, "_blank", "noopener");
       var st = $("#d-status");
-      st.textContent = "Abri o WhatsApp com tudo preenchido. É só tocar em enviar. Não abriu? ";
+      st.textContent = "Abri o WhatsApp com tudo preenchido. É só tocar em enviar, e eu respondo pessoalmente em até 1 dia útil. Não abriu? ";
       var a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir de novo";
       st.appendChild(a);
     });

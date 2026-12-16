@@ -80,7 +80,10 @@ section{padding:clamp(56px,7.5vw,100px) var(--pad);max-width:calc(var(--larg) + 
 /* Menu: pílula de vidro */
 .nav{position:fixed;z-index:50;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;height:var(--nav-h);border-radius:999px;background:rgba(255,252,247,.62);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -12px rgba(23,20,26,.25);width:max-content;max-width:calc(100vw - 24px)}
 .nav__marca{display:flex;align-items:center;gap:10px;padding:0 14px 0 10px;font:800 1.02rem/1 var(--f-titulo);text-decoration:none;white-space:nowrap;min-height:44px}
-.nav__ponto{width:12px;height:12px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 4px var(--rosa-claro)}
+/* logotipo aprovado (V-043): assinatura completa com 32 px de altura; no celular estreito, só o símbolo (auditoria, item 13) */
+.nav__marca img{display:block;height:38px;width:auto}
+.nav__simbolo{height:32px!important}
+.nav__simbolo{display:none!important}
 .nav__links{position:relative;display:flex;align-items:center}
 .nav__links a{position:relative;z-index:1;padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;color:var(--tinta-2);transition:color .25s}
 .nav__links a:hover,.nav__links a[aria-current="true"]{color:var(--tinta)}
@@ -100,7 +103,8 @@ section{padding:clamp(56px,7.5vw,100px) var(--pad);max-width:calc(var(--larg) + 
   .nav__cta{padding:0 16px}
 }
 @media (max-width:420px){
-  .nav__marca span:last-child{display:none}
+  .nav__assinatura{display:none!important}
+  .nav__simbolo{display:block!important}
   .nav__marca{padding:0 8px;min-width:44px;justify-content:center}
   .nav__cta{font-size:.9rem;padding:0 14px}
 }
@@ -148,7 +152,7 @@ section{padding:clamp(56px,7.5vw,100px) var(--pad);max-width:calc(var(--larg) + 
 .topo__foto{position:relative}
 /* placa: um círculo atrás da cabeça; a parte de baixo fica escondida pelos ombros (antes era um retângulo que aparecia cortado embaixo) */
 .topo__placa{position:absolute;left:4%;right:4%;top:9%;aspect-ratio:1;pointer-events:none;border-radius:50%}
-.topo__placa{background:var(--rosa-claro)}
+.topo__placa{background:linear-gradient(160deg,#F6D3E1,#EBC0D3)}
 .topo__retrato picture{display:block}
 .topo__retrato img{position:relative;width:100%;filter:drop-shadow(0 26px 30px rgba(23,20,26,.22))}
 /* Tablet em pé: sem a altura de tela inteira, que deixava um vazio enorme em cima e embaixo */
@@ -160,6 +164,8 @@ section{padding:clamp(56px,7.5vw,100px) var(--pad);max-width:calc(var(--larg) + 
   .topo__retrato{order:-1}
   .topo__retrato{width:100%;display:grid;justify-items:center}
   .topo__foto{width:min(52%,220px)}
+  /* no celular a placa passa um pouco das bordas do retrato, para aparecer atrás do cabelo (V-204) */
+  .topo__placa{left:-9%;right:-9%;top:5%}
   /* celular: o preço vem antes dos botões, para não ficar escondido atrás da barra de baixo (auditoria 15/12, item 2) */
   .topo__texto{display:flex;flex-direction:column}
   .topo__preco{order:1;margin-top:14px}
@@ -244,7 +250,24 @@ section{padding:clamp(56px,7.5vw,100px) var(--pad);max-width:calc(var(--larg) + 
   .anima .vitrine__legenda{min-height:3.1em}
   .anima .palco{flex:1;min-height:0;height:auto}
 }
-@media (max-width:640px){.anima .aparelho--pc{width:92vw}.anima .aparelho--tab{width:88vw}.anima .aparelho--cel{width:auto;height:min(100%,500px)}}
+.vitrine__legenda-trio{display:none}
+/* Celular (auditoria, item 12): os três aparelhos juntos, numa composição só, sem rolagem presa e sem área vazia */
+@media (max-width:760px){
+  .vitrine,.anima .vitrine{padding-top:72px;padding-bottom:56px}
+  .vitrine__fixa,.anima .vitrine__fixa{height:auto;display:block;padding:0 var(--pad)}
+  .vitrine__legenda,.anima .vitrine__legenda{min-height:0}
+  .vitrine__legenda span,.anima .vitrine__legenda span{display:none}
+  .vitrine__legenda .vitrine__legenda-trio,.anima .vitrine__legenda .vitrine__legenda-trio{display:block;position:static;opacity:1;transform:none;filter:none}
+  .palco,.anima .palco{display:block;position:relative;width:100%;max-width:520px;height:auto;aspect-ratio:1/.72;margin:8px auto 0;flex:none;perspective:none}
+  .aparelho,.anima .aparelho{position:absolute;translate:none;opacity:1;height:auto}
+  .aparelho--pc,.anima .aparelho--pc{width:84%;left:16%;top:0;padding:6px;border-radius:10px}
+  .aparelho--pc .aparelho__tela{border-radius:5px}
+  .aparelho__pe{display:none}
+  .aparelho--tab,.anima .aparelho--tab{width:56%;left:0;top:45%;padding:7px;border-radius:14px}
+  .aparelho--tab .aparelho__tela{border-radius:8px}
+  .aparelho--cel,.anima .aparelho--cel{width:25%;height:auto;left:auto;right:1%;top:22%;padding:5px;border-radius:20px}
+  .aparelho--cel .aparelho__tela{border-radius:15px}
+}
 
 /* Planos */
 .dica{display:inline-flex!important;align-items:center;gap:10px;margin-top:18px!important;padding:8px 16px;border-radius:999px;background:var(--papel);box-shadow:var(--sombra);font-weight:700;font-size:.95rem!important;color:var(--tinta)!important}
