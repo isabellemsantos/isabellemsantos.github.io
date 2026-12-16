@@ -367,7 +367,7 @@ main :focus-visible,.gaveta :focus-visible{outline-color:var(--azul)}
 @media (max-width:999.98px){
  .lateral{display:none}
  .rodape-form{position:sticky;bottom:0;margin:24px calc(clamp(18px,3vw,32px)*-1) calc(clamp(18px,3vw,32px)*-1);padding:12px clamp(18px,3vw,32px) calc(12px + env(safe-area-inset-bottom));background:#fff;border-radius:0 0 26px 26px;box-shadow:0 -10px 24px -18px rgba(11,26,63,.5)}
- .voltar__txt{display:none}
+ .voltar__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .btn--voltar{width:48px;padding:0}
  .longo{display:none}
 }

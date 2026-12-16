@@ -19,15 +19,15 @@ var RABO = {
   pelagemTexto: { "Curta": "pelo curto", "Média": "pelo médio", "Longa": "pelo longo", "Com subpelo": "com subpelo" },
   servicos: {
     cao: [
-      { nome: "Banho", desc: "Xampu, secador e escovação", precos: { p: 55, m: 70, g: 90, gg: 120 } },
-      { nome: "Banho e tosa higiênica", desc: "Barriga, patas e região íntima", precos: { p: 70, m: 85, g: 105, gg: 135 } },
-      { nome: "Tosa na máquina", desc: "Pelo curto e igual", precos: { p: 85, m: 110, g: 140, gg: 180 } },
-      { nome: "Tosa na tesoura", desc: "Acabamento à mão", precos: { p: 110, m: 140, g: 180, gg: null } }
+      { nome: "Só banho", desc: "Xampu, secador e escovação", precos: { p: 55, m: 70, g: 90, gg: 120 } },
+      { nome: "Banho + tosa higiênica", desc: "Banho completo e tosa da barriga, patas e região íntima", precos: { p: 70, m: 85, g: 105, gg: 135 } },
+      { nome: "Banho + tosa na máquina", desc: "Banho completo e pelo curto e igual no corpo todo, com a higiênica", precos: { p: 85, m: 110, g: 140, gg: 180 } },
+      { nome: "Banho + tosa na tesoura", desc: "Banho completo e acabamento à mão, do jeito da raça, com a higiênica", precos: { p: 110, m: 140, g: 180, gg: null } }
     ],
     gato: [
-      { nome: "Banho", desc: "Xampu neutro e secagem calma", preco: 90 },
-      { nome: "Banho e tosa higiênica", desc: "Barriga, patas e região íntima", preco: 110 },
-      { nome: "Tosa na máquina", desc: "Inclui a tosa leão", preco: 150 }
+      { nome: "Só banho", desc: "Xampu neutro e secagem calma", preco: 90 },
+      { nome: "Banho + tosa higiênica", desc: "Banho completo e tosa da barriga, patas e região íntima", preco: 110 },
+      { nome: "Banho + tosa na máquina", desc: "Banho completo e tosa leão, com a higiênica", preco: 150 }
     ]
   },
   extras: [
@@ -106,7 +106,7 @@ var RABO = {
       var extras = extrasDo(p);
       p.extras = p.extras.filter(function (e) { return extras.some(function (x) { return x.nome === e; }); });
       return '<div class="servico-pet" data-pet="' + i + '"><h2>' + esc(p.nome || "Pet " + (i + 1)) + "<small>" + esc(sub) + "</small></h2>" +
-        '<div class="grupo"><p class="grupo__t" id="' + n + '-g-serv">Serviço</p><div class="opcoes" role="radiogroup" aria-labelledby="' + n + '-g-serv">' +
+        '<div class="grupo"><p class="grupo__t" id="' + n + '-g-serv">Serviço <small>Escolha um</small></p><div class="opcoes" role="radiogroup" aria-labelledby="' + n + '-g-serv">' +
         listaServ(p).map(function (s, k) {
           var v = precoServ(p, s);
           return '<label><input type="radio" name="' + n + '-servico" value="' + k + '"' + (p.servico === k ? " checked" : "") + "><span><b>" + esc(s.nome) + "</b><i>" + esc(s.desc) + "</i><strong>" +
