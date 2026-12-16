@@ -157,7 +157,7 @@ svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.75;stroke-
 .capitulos{position:sticky;top:0;z-index:20;background:rgba(242,246,244,.92);backdrop-filter:blur(10px);border-block:1px solid var(--linha)}
 .capitulos ol{list-style:none;margin:0 auto;padding:0 var(--pad);max-width:calc(var(--larg) + var(--pad)*2);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .capitulos ol::-webkit-scrollbar{display:none}
-.capitulos a{display:flex;align-items:center;min-height:50px;padding:0 12px;white-space:nowrap;font:600 15px var(--f-texto);text-decoration:none;color:var(--mt-3);border-bottom:3px solid transparent}
+.capitulos a{display:flex;align-items:center;min-height:50px;padding:0 12px;white-space:nowrap;font:600 15px var(--f-texto);text-decoration:none;color:var(--mt-2);border-bottom:3px solid transparent}
 .capitulos a:hover{color:var(--mt)}
 .capitulos a[aria-current]{color:var(--mt);border-bottom-color:var(--pessego)}
 
