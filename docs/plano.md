@@ -1,4 +1,6 @@
-# Plano do portfólio
+# Plano do portfólio (histórico, 11/12/2026)
+
+> Superado. Este era o documento de trabalho anterior ao portfólio novo de 13/12. Não usar como referência. Valem o PRODUCT.md, o DESIGN.md e, no repositório isa-negocio, o DECISOES.md e o negocio/plano-portfolio.md.
 
 Documento de trabalho. Resume o que foi decidido e por quê. Atualizado a cada etapa.
 

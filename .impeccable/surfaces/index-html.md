@@ -1,16 +1,18 @@
 ---
-version: 1
+version: 2
 slug: "index-html"
 primary_target: "index.html"
 related_targets: []
 ---
 
-Scope: portfólio da Isa Mendonça (index.html). Mode: persuade. Audience: dono de pequeno negócio de agenda, no celular, vindo do WhatsApp. Job: entender a oferta e o preço, ver um caso funcionando, chamar pro diagnóstico grátis. Constraints: PRODUCT.md (sem gradiente, sem emoji, sem caixa alta, sem cards iguais; placeholders [MEU WHATSAPP]/[MEU E-MAIL] pedidos pela Isa). Referências da Isa: 7 imagens do Pinterest (portfoliofy) com papel quadriculado, anotações à mão em caneta rosa, etiquetas coloridas e fita.
+Atualizado em 15/12/2026. A versão 1 (caderno quadriculado, 11/12) foi abandonada pela Isa e não vale mais. Fonte da direção: negocio/plano-portfolio.md e DECISOES.md do repositório isa-negocio; resumo em PRODUCT.md.
+
+Scope: início do portfólio da Isa Mendonça (index.html). Mode: persuade. Audience: dono de pequeno negócio ou autônomo, no celular, vindo do WhatsApp ou do Instagram. Job: entender em segundos o que a Isa resolve e o preço de partida, ver um exemplo funcionando e pedir o diagnóstico grátis. Constraints: PRODUCT.md e o manual da marca v3.
 
 ## Direction contract
-THESIS: O portfólio é o caderno quadriculado de planejamento da Isa, anotado à mão: ela mostra o processo do cliente e marca com caneta onde trava. Recusa o portfólio-template (herói + três cards iguais + tabela).
-OWN-WORLD: Papel quadriculado claro com linhas finas; tinta quase preta; caneta rosa (#E2336B) pra círculos, setas, checks e anotações em letra de mão (Gochi Hand); etiquetas adesivas pastel (gema, menta, céu, rosa) com borda de tinta; fita translúcida segurando telas; display grotesco pesado (Anybody 800) e corpo Figtree.
-STORY: Em segundos o dono entende que a Isa faz site, agendamento e painel pra negócio de agenda, vê preços claros com mensalidade, vê um mapa do atendimento anotado, entende que é dono dos dados e toca em "Pedir diagnóstico grátis" no WhatsApp.
-FIRST VIEWPORT: Papel quadriculado; anotação à mão "oi, eu sou a Isa"; h1 grande com "agenda" circulada de rosa; etiquetas com o fato duro (diagnóstico grátis de 15 min, a partir de R$ 690); botão preto "Pedir diagnóstico grátis"; ao lado (abaixo no celular) um celular preso com fita mostrando a tela de horários do caso de estética, com seta rosa e nota.
-FORM: Caderno de planejamento anotado, pinado pela Isa nas referências enviadas (substitui o cartaz de feira sorteado). seed: none (pinned) "quero que seja mais criativo, mais divertido... mais colorido" + imagens de referência.
-FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+THESIS: A página é uma linha de produção bem organizada, o lado PCP da Isa: dor, cronograma, entrega e indicadores, em sequência clara. Recusa o portfólio-template e o visual informal.
+OWN-WORLD: Fundo creme e tinta quase preta; rosa só no destaque (palavra-chave, botão principal, estado ativo); sálvia, céu e manteiga como apoio, sempre com o tom forte da mesma cor por cima; Bricolage Grotesque nos títulos e Figtree no texto; linhas finas de desenho técnico quase invisíveis no fundo; vidro só em barras e botões; aparelhos (computador, tablet, celular) mostrando os casos.
+STORY: O dono lê a frase da dor, vê o preço de partida, reconhece a própria trava nos cartões de dor, vê o aparelho trocando entre os casos, escolhe o plano, entende o cronograma, abre uma demo e chama para o diagnóstico grátis.
+FIRST VIEWPORT: Título aprovado (V-031, com "para" pela V-092), retrato 3D suave, preço de partida à vista e botão do diagnóstico grátis.
+FORM: Um movimento forte por seção, sempre preso à rolagem; animar só transform e opacity; versão calma para quem pede menos movimento.
+FINISH: auditoria (etapa 1 do plano de 15/12) antes de qualquer mudança; prévia e ok da Isa antes de publicar.

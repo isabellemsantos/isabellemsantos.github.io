@@ -2,5 +2,6 @@
 exclude:
   - docs/
   - PRODUCT.md
+  - DESIGN.md
   - README.md
   - skills-lock.json
