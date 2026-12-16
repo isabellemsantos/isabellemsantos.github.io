@@ -26,7 +26,7 @@
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/retrato-3d-suave-360.avif 360w, assets/img/retrato-3d-suave-540.avif 540w, assets/img/retrato-3d-suave-720.avif 720w, assets/img/retrato-3d-suave-900.avif 900w" imagesizes="(max-width: 860px) 220px, 460px" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/portfolio.css?v=5942e638">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=ae9990b1">
 <script src="assets/js/inicio.js?v=1b999b06"></script>
 </head>
 <body>
@@ -77,6 +77,8 @@
     <a href="#como" data-fecha><span>Como funciona</span></a>
     <a href="#casos" data-fecha><span>Exemplos</span></a>
     <a href="#conta" data-fecha><span>Calcular quanto o atendimento custa</span></a>
+    <a href="#metodo" data-fecha><span>Como eu trabalho</span></a>
+    <a href="#perguntas" data-fecha><span>Perguntas frequentes</span></a>
     <a href="#contato" data-fecha><span>Falar comigo</span></a>
   </nav>
   <p class="cortina__rodape">Diagnóstico grátis de 15 minutos · <a href="https://wa.me/5511927886423" target="_blank" rel="noopener">WhatsApp (11) 92788-6423</a></p>
@@ -150,7 +152,7 @@
   <section class="planos" id="planos" aria-labelledby="t-planos">
     <div class="cabeca">
       <h2 id="t-planos">Seis planos. Você começa pelo que mais pesa hoje.</h2>
-      <p>Todo preço é "a partir de": o valor final sai do diagnóstico grátis, olhando o seu negócio.</p>
+      <p>Todo preço é "a partir de": o valor final sai do diagnóstico grátis, olhando o seu negócio. Na dúvida, comece pelo plano 1: é o passo menor, e dá para crescer depois sem refazer nada.</p>
       <p class="dica"><span class="dica__ponto" aria-hidden="true"></span>Use o botão "Ver o que inclui" para abrir cada pasta</p>
     </div>
 
@@ -160,6 +162,7 @@
         <article class="pasta" id="plano-1">
           <p class="pasta__aba"><span class="pasta__num">1</span>WhatsApp organizado</p>
           <div class="pasta__capa">
+            <p class="pasta__selo">Bom para começar</p>
             <p class="pasta__traz">Respostas prontas para o básico, e você repete bem menos preço e endereço ao longo do dia.</p>
             <div class="pasta__base">
               <p class="ticket__preco"><small>a partir de</small> R$ <span class="ticket__valor">390</span></p>
@@ -377,6 +380,28 @@
     <p class="como__nota">A escala é em dias úteis. O Acompanhamento continua depois dos 3 meses se você quiser, com aviso de 30 dias para parar.</p>
   </section>
 
+  <!-- 5b. Como eu trabalho (visão de especialista 1, 2 e 6, V-206) -->
+  <section class="metodo" id="metodo" aria-labelledby="t-metodo">
+    <div class="cabeca">
+      <h2 id="t-metodo">Eu planejo antes de construir.</h2>
+      <p>Sou a Isa. Tenho formação técnica em mecatrônica e experiência em planejamento de produção. Olho o seu atendimento como uma linha: acho onde ele trava e só depois monto a solução.</p>
+    </div>
+    <ol class="metodo__passos" role="list">
+      <li><b>Mapeio</b><span>No diagnóstico, vejo por onde o cliente chega, o que ele pergunta e onde a conversa para.</span></li>
+      <li><b>Planejo</b><span>Antes de começar, você recebe por escrito o que vai ser feito e em quantos dias úteis.</span></li>
+      <li><b>Construo e testo</b><span>Testo no celular, no tablet e no computador. Todo plano passa por uma auditoria de segurança antes da entrega, sem custo à parte.</span></li>
+      <li><b>Acompanho</b><span>Depois da entrega, você recebe o resumo do mês com os números que o sistema registra e uma sugestão do que melhorar.</span></li>
+    </ol>
+    <div class="dono">
+      <h3>Tudo fica no seu nome.</h3>
+      <ul role="list">
+        <li>O domínio do site é registrado no seu CPF ou CNPJ.</li>
+        <li>As contas são suas. Eu entro com um acesso meu, que você pode tirar quando quiser.</li>
+        <li>Os dados dos seus clientes ficam nas suas contas, não nas minhas.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- 6. Casos -->
   <section class="casos" id="casos" aria-labelledby="t-casos">
     <div class="cabeca">
@@ -444,6 +469,21 @@
         </div>
         <div class="caso__telas"><img class="fone" src="assets/img/vitrine/cel-volante.webp" width="600" height="1298" alt="Página de marcar aula do Volante Calmo no celular" loading="lazy" decoding="async"></div>
       </article>
+    </div>
+  </section>
+
+  <!-- 7b. Perguntas frequentes (visão de especialista 3, V-206) -->
+  <section class="perguntas" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="cabeca">
+      <h2 id="t-perguntas">Perguntas que quase todo mundo faz.</h2>
+    </div>
+    <div class="perguntas__lista">
+      <details><summary>Preciso ter computador?</summary><p>Não. Você aprova tudo pelo WhatsApp, e o que eu entrego funciona no celular, inclusive o painel dos planos 5 e 6.</p></details>
+      <details><summary>O site fica no meu nome?</summary><p>Fica. O domínio, as contas e os dados são seus desde o primeiro dia. Se um dia você parar, eles continuam com você.</p></details>
+      <details><summary>E se eu desistir depois de contratar?</summary><p>Quem contrata a distância tem 7 dias para desistir, com devolução integral. Depois disso, o acerto é proporcional ao que já foi feito.</p></details>
+      <details><summary>Posso parar o Acompanhamento?</summary><p>Pode. Nos planos 2 a 6 ele é obrigatório nos 3 primeiros meses. Depois, você para quando quiser, com aviso de 30 dias. No plano 1 ele é opcional.</p></details>
+      <details><summary>E se der problema?</summary><p>Me chama no WhatsApp a qualquer hora. Eu respondo pessoalmente em até 1 dia útil. Se algo essencial parar, respondo em até 4 horas, dentro do horário de atendimento.</p></details>
+      <details><summary>Como é o pagamento?</summary><p>Metade para começar e metade na entrega. O Acompanhamento vence todo mês, sempre no mesmo dia.</p></details>
     </div>
   </section>
 
