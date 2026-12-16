@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/retrato-3d-suave.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="assets/css/portfolio.css?v=c2036078">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/retrato-3d-suave-360.avif 360w, assets/img/retrato-3d-suave-540.avif 540w, assets/img/retrato-3d-suave-720.avif 720w, assets/img/retrato-3d-suave-900.avif 900w" imagesizes="(max-width: 860px) 220px, 460px" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=e53b9f28">
 <script src="assets/js/inicio.js?v=1b999b06"></script>
 </head>
 <body>
@@ -95,12 +95,15 @@
         <a class="btn btn--rosa vidro-btn" href="diagnostico/">Fazer o diagnóstico grátis</a>
         <a class="btn btn--linha" href="#planos">Ver planos e preços</a>
       </div>
-      <p class="topo__preco"><span>A partir de</span> <strong>R$ 390</strong> <span>· diagnóstico de 15 minutos, sem compromisso</span></p>
+      <p class="topo__preco"><span>A partir de</span> <strong>R$ 390</strong> <span class="topo__preco-nota">diagnóstico de 15 minutos, sem compromisso</span></p>
     </div>
     <figure class="topo__retrato">
       <div class="topo__foto">
       <div class="topo__placa" aria-hidden="true"></div>
-      <img src="assets/img/retrato-3d-suave.webp" width="900" height="1114" alt="Retrato 3D da Isa Mendonça, sorrindo, de cabelo cacheado" fetchpriority="high" decoding="async">
+      <picture>
+        <source type="image/avif" srcset="assets/img/retrato-3d-suave-360.avif 360w, assets/img/retrato-3d-suave-540.avif 540w, assets/img/retrato-3d-suave-720.avif 720w, assets/img/retrato-3d-suave-900.avif 900w" sizes="(max-width: 860px) 220px, 460px">
+        <img src="assets/img/retrato-3d-suave.webp" srcset="assets/img/retrato-3d-suave-540.webp 540w, assets/img/retrato-3d-suave.webp 900w" sizes="(max-width: 860px) 220px, 460px" width="900" height="1114" alt="Retrato 3D da Isa Mendonça, sorrindo, de cabelo cacheado" fetchpriority="high" decoding="async">
+      </picture>
       </div>
     </figure>
   </section>
