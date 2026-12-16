@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; connect-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Diagnóstico grátis do seu atendimento · Isa Mendonça</title>
+<meta name="description" content="6 perguntas rápidas sobre o atendimento do seu negócio. No fim você vê o plano que combina com você, e as respostas chegam no WhatsApp da Isa.">
+<link rel="canonical" href="https://isabellemsantos.github.io/diagnostico/">
+<meta property="og:url" content="https://isabellemsantos.github.io/diagnostico/">
+<meta property="og:image" content="https://isabellemsantos.github.io/share.jpg?v=2">
+<meta name="theme-color" content="#FBFAF8">
+<meta property="og:title" content="Diagnóstico grátis do seu atendimento">
+<meta property="og:description" content="6 perguntas, 1 minuto. Isa Mendonça te mostra onde o seu atendimento trava.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="diagnostico.css?v=afda6103">
+<script src="../assets/js/js.js?v=01c1a107"></script>
+</head>
+<body>
+<a class="skip" href="#form-diag">Pular para o formulário</a>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="voltar" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Isa Mendonça</a>
+    <small>Grátis e sem compromisso</small>
+  </div>
+</header>
+
+<main id="conteudo" class="diag">
+  <div class="wrap diag__grade">
+    <div class="diag__intro">
+      <h1>Onde o seu atendimento trava?</h1>
+      <p class="lead">6 perguntas rápidas. No fim você vê o plano que combina com o seu negócio, e eu te chamo no WhatsApp para conversar, de graça.</p>
+      <ol class="como">
+        <li><b>Você responde</b><span>Uma pergunta por vez, mais ou menos 1 minuto.</span></li>
+        <li><b>Vê o plano sugerido</b><span>Com o preço "a partir de", na hora.</span></li>
+        <li><b>Eu te respondo no WhatsApp</b><span>Pessoalmente, em até 1 dia útil. São 15 minutos de conversa, e você recebe a sugestão de plano com o que faz sentido para o seu negócio.</span></li>
+      </ol>
+    </div>
+
+    <form class="assist" id="form-diag" novalidate aria-labelledby="t-form">
+      <h2 id="t-form" class="sr">Perguntas do diagnóstico</h2>
+      <div class="assist__barra" aria-hidden="true"><i id="barra"></i></div>
+      <p class="assist__passo" id="contador" aria-live="polite"></p>
+      <p class="origem" id="origem" hidden></p>
+
+      <fieldset class="etapa" id="q-tipo" data-etapa="1" aria-describedby="q-tipo-msg">
+        <legend tabindex="-1">Qual é o seu negócio?</legend>
+        <div class="cartoes cartoes--2">
+          <label><input type="radio" name="tipo" value="Beleza e estética"><span><b>Beleza e estética</b><small>Estética, salão, unhas, cílios</small></span></label>
+          <label><input type="radio" name="tipo" value="Barbearia"><span><b>Barbearia</b><small>Corte, barba, sobrancelha</small></span></label>
+          <label><input type="radio" name="tipo" value="Comida e encomendas"><span><b>Comida e encomendas</b><small>Confeitaria, marmita, salgados</small></span></label>
+          <label><input type="radio" name="tipo" value="Pet"><span><b>Pet</b><small>Banho e tosa, adestramento</small></span></label>
+          <label><input type="radio" name="tipo" value="Serviço técnico"><span><b>Serviço técnico</b><small>Oficina, assistência, reformas</small></span></label>
+          <label><input type="radio" name="tipo" value="Aulas e autônomos"><span><b>Aulas e autônomos</b><small>Instrutor, professor, personal</small></span></label>
+          <label class="largo"><input type="radio" name="tipo" value="Outro"><span><b>Outro</b><small>Me conta qual</small></span></label>
+        </div>
+        <div class="campo-d outro" id="tipo-outro" hidden>
+          <label for="d-tipo-outro">Qual é o seu negócio?</label>
+          <input id="d-tipo-outro" type="text" maxlength="60">
+        </div>
+        <p class="erro" id="q-tipo-msg"></p>
+      </fieldset>
+
+      <fieldset class="etapa" id="q-modo" data-etapa="2" aria-describedby="q-modo-msg">
+        <legend tabindex="-1">Como o cliente compra de você?</legend>
+        <div class="cartoes">
+          <label><input type="radio" name="modo" value="hora marcada"><span><b>Com hora marcada</b><small>Ele escolhe dia e horário para ser atendido</small></span></label>
+          <label><input type="radio" name="modo" value="pedido ou encomenda"><span><b>Por pedido ou encomenda</b><small>Ele diz o que quer e quando precisa</small></span></label>
+          <label><input type="radio" name="modo" value="orçamento"><span><b>Por orçamento</b><small>Primeiro eu avalio, depois passo o preço</small></span></label>
+          <label><input type="radio" name="modo" value="um pouco de cada"><span><b>Um pouco de cada</b></span></label>
+        </div>
+        <p class="erro" id="q-modo-msg"></p>
+      </fieldset>
+
+      <fieldset class="etapa" id="q-como" data-etapa="3" aria-describedby="q-como-msg">
+        <legend tabindex="-1">Por onde os clientes chegam hoje? <small>Pode marcar mais de uma.</small></legend>
+        <div class="cartoes cartoes--2">
+          <label><input type="checkbox" name="como" value="WhatsApp"><span><b>WhatsApp</b></span></label>
+          <label><input type="checkbox" name="como" value="Instagram"><span><b>Instagram</b></span></label>
+          <label><input type="checkbox" name="como" value="Google"><span><b>Google</b></span></label>
+          <label><input type="checkbox" name="como" value="Ligação"><span><b>Ligação</b></span></label>
+          <label><input type="checkbox" name="como" value="Indicação ou passando na porta"><span><b>Indicação ou na porta</b></span></label>
+          <label><input type="checkbox" name="como" value="App ou sistema de agenda"><span><b>App de agenda</b></span></label>
+        </div>
+        <p class="erro" id="q-como-msg"></p>
+      </fieldset>
+
+      <fieldset class="etapa" id="q-tem" data-etapa="4" aria-describedby="q-tem-msg">
+        <legend tabindex="-1">O que o seu negócio já tem? <small>Pode marcar mais de uma.</small></legend>
+        <div class="cartoes cartoes--2">
+          <label><input type="checkbox" name="tem" value="WhatsApp Business"><span><b>WhatsApp Business</b></span></label>
+          <label><input type="checkbox" name="tem" value="Perfil no Instagram"><span><b>Perfil no Instagram</b></span></label>
+          <label><input type="checkbox" name="tem" value="Site"><span><b>Site</b></span></label>
+          <label><input type="checkbox" name="tem" value="Perfil no Google"><span><b>Perfil no Google</b></span></label>
+          <label class="largo"><input type="checkbox" name="tem" value="Nada disso ainda" data-sozinho><span><b>Nada disso ainda</b></span></label>
+        </div>
+        <p class="erro" id="q-tem-msg"></p>
+      </fieldset>
+
+      <fieldset class="etapa" id="q-dor" data-etapa="5" aria-describedby="q-dor-msg">
+        <legend tabindex="-1">O que mais te atrapalha hoje? <small>Escolha até 3.</small></legend>
+        <div class="cartoes">
+          <label><input type="checkbox" name="dor" value="Responder preço e disponibilidade o dia todo" data-plano="form"><span><b>Responder preço e disponibilidade o dia todo</b></span></label>
+          <label><input type="checkbox" name="dor" value="Pedidos que se perdem no meio das conversas" data-plano="form"><span><b>Pedidos que se perdem no meio das conversas</b></span></label>
+          <label><input type="checkbox" name="dor" value="Agenda no papel ou de cabeça" data-plano="agenda"><span><b>Agenda no papel ou de cabeça</b></span></label>
+          <label><input type="checkbox" name="dor" value="Cliente que falta ou desmarca em cima da hora" data-plano="agenda"><span><b>Cliente que falta ou desmarca em cima da hora</b></span></label>
+          <label><input type="checkbox" name="dor" value="Pouca gente me encontra na internet" data-plano="site"><span><b>Pouca gente me encontra na internet</b></span></label>
+          <label><input type="checkbox" name="dor" value="Não sei direito quanto entra no mês" data-plano="gestao"><span><b>Não sei direito quanto entra no mês</b></span></label>
+          <label><input type="checkbox" name="dor" value="Outro"><span><b>Outra coisa</b></span></label>
+        </div>
+        <div class="campo-d outro" id="dor-outro" hidden>
+          <label for="d-dor-outro">Conta rapidinho</label>
+          <input id="d-dor-outro" type="text" maxlength="120">
+        </div>
+        <p class="erro" id="q-dor-msg"></p>
+      </fieldset>
+
+      <fieldset class="etapa" id="q-volume" data-etapa="6" aria-describedby="q-volume-msg">
+        <legend tabindex="-1">Qual o tamanho do seu dia a dia?</legend>
+        <p class="sub">Atendimentos ou pedidos por semana, mais ou menos</p>
+        <div class="cartoes cartoes--4">
+          <label><input type="radio" name="volume" value="até 20"><span><b>Até 20</b></span></label>
+          <label><input type="radio" name="volume" value="20 a 50"><span><b>20 a 50</b></span></label>
+          <label><input type="radio" name="volume" value="50 a 100"><span><b>50 a 100</b></span></label>
+          <label><input type="radio" name="volume" value="mais de 100"><span><b>Mais de 100</b></span></label>
+        </div>
+        <p class="sub">Quem atende</p>
+        <div class="cartoes cartoes--3">
+          <label><input type="radio" name="equipe" value="só eu"><span><b>Só eu</b></span></label>
+          <label><input type="radio" name="equipe" value="eu e mais 1 a 3 pessoas"><span><b>Eu e mais 1 a 3</b></span></label>
+          <label><input type="radio" name="equipe" value="4 pessoas ou mais"><span><b>4 ou mais</b></span></label>
+        </div>
+        <p class="erro" id="q-volume-msg"></p>
+      </fieldset>
+
+      <div class="etapa etapa--fim" data-etapa="7" role="group" aria-labelledby="t-fim">
+        <h3 id="t-fim" tabindex="-1">Pelo que você contou</h3>
+        <div class="sugestao" id="sugestao" aria-live="polite">
+          <p class="sugestao__plano" id="sug-plano">Complete as perguntas para ver o plano sugerido.</p>
+          <p class="sugestao__preco" id="sug-preco"></p>
+          <p class="sugestao__porque" id="sug-porque"></p>
+          <a class="sugestao__caso" id="sug-caso" hidden></a>
+          <p class="sugestao__degrau" id="sug-degrau" hidden></p>
+        </div>
+        <p class="sugestao__nota">É um ponto de partida. Na conversa eu confirmo o que faz sentido para você, e pode ser menos do que isso.</p>
+
+        <div class="dados">
+          <div class="campo-d">
+            <label for="d-nome">Seu nome</label>
+            <input id="d-nome" type="text" autocomplete="given-name" maxlength="60" aria-describedby="d-nome-msg">
+            <p class="erro" id="d-nome-msg"></p>
+          </div>
+          <div class="campo-d">
+            <label for="d-negocio">Nome do negócio <span class="opc">(opcional)</span></label>
+            <input id="d-negocio" type="text" autocomplete="organization" maxlength="60">
+          </div>
+          <fieldset class="campo-d" id="q-hora" aria-describedby="q-hora-msg">
+            <legend>Melhor horário para eu te chamar</legend>
+            <div class="cartoes cartoes--3 cartoes--peq">
+              <label><input type="radio" name="hora" value="de manhã"><span><b>Manhã</b></span></label>
+              <label><input type="radio" name="hora" value="à tarde"><span><b>Tarde</b></span></label>
+              <label><input type="radio" name="hora" value="à noite"><span><b>Noite</b></span></label>
+            </div>
+            <p class="erro" id="q-hora-msg"></p>
+          </fieldset>
+        </div>
+
+        <div class="previa" id="previa">
+          <p class="previa__tit">Assim chega no meu WhatsApp</p>
+          <pre id="previa-txt"></pre>
+        </div>
+
+        <label class="aceite">
+          <input type="checkbox" id="d-aceite" aria-describedby="d-aceite-msg">
+          <span>Li o <a href="../privacidade/" target="_blank" rel="noopener">aviso de privacidade</a> e sei que as respostas vão para o WhatsApp da Isa.</span>
+        </label>
+        <p class="erro" id="d-aceite-msg"></p>
+        <button class="btn btn--pri btn--enviar" type="submit">Enviar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="ajuda" id="d-status" role="status">Este site não guarda as respostas. Elas só vão no texto da mensagem, e você vê tudo antes de enviar. Se a gente não fechar negócio, apago a conversa em até 6 meses, ou antes se você pedir.</p>
+      </div>
+
+      <div class="assist__nav">
+        <p class="assist__aviso" id="aviso" aria-live="polite"></p>
+        <button type="button" class="btn btn--linha" id="voltar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rotulo">Voltar</span></button>
+        <button type="button" class="btn btn--pri" id="seguir">Continuar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="wrap"><p>Isa Mendonça · soluções digitais para pequeno negócio. · <a href="../privacidade/">Privacidade e seus dados</a></p></div>
+</footer>
+
+<script src="../assets/js/contato.js?v=9da120c9"></script>
+<script src="diagnostico.js?v=79aa4b40"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; connect-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Oficina Torque Certo: painel do dono (projeto conceito)</title>
+<meta name="description" content="Projeto conceito de painel no celular para oficina mecânica: ordens de serviço, status do carro, dinheiro a receber e resumo mensal de ocupação.">
+<meta name="theme-color" content="#15191E">
+<meta property="og:title" content="Painel do dono para oficina mecânica (projeto conceito)">
+<meta property="og:description" content="Caso de exemplo do portfólio de Isa Mendonça. Oficina, clientes e valores fictícios.">
+<meta property="og:image" content="https://isabellemsantos.github.io/casos/oficina/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=65bbdc1e">
+</head>
+<body>
+
+<div class="conceito" role="region" aria-label="Aviso de demonstração" data-fundo>
+  <p><b>Projeto conceito.</b> Oficina, clientes, placas e valores são fictícios. Feito por <a href="../../">Isa Mendonça</a>.</p>
+  <a class="conceito__link" href="#caso">Ver o caso</a>
+</div>
+
+<main class="palco" id="conteudo">
+  <div class="app">
+    <!-- Tela de login (no protótipo, só simula) -->
+    <section class="login" id="login" aria-labelledby="t-login">
+      <svg class="login__marca" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <h1 id="t-login"><span data-nome>Oficina Torque Certo</span><span class="login__sub">Painel do dono</span></h1>
+      <button class="btn btn--google" id="entrar" type="button">
+        Entrar com a conta Google
+      </button>
+      <ul class="login__lista">
+        <li>Carros no pátio e o que está parado</li>
+        <li>Quem falta pagar, com cobrança pronta</li>
+        <li>Resumo do mês dos elevadores</li>
+      </ul>
+      <p class="login__nota">Neste protótipo, o botão só simula o login. Na versão real, entram só os e-mails que o dono autorizar, e cada oficina vê apenas os próprios dados.</p>
+    </section>
+
+    <!-- Painel -->
+    <section class="painel" id="painel" hidden aria-label="Painel">
+      <header class="painel__topo" data-fundo>
+        <span class="painel__nome" data-nome>Oficina Torque Certo</span>
+        <button class="sair" id="sair" type="button">Sair</button>
+      </header>
+      <div class="tela" id="tela" data-fundo></div>
+      <nav class="abas" aria-label="Seções do painel" data-fundo>
+        <button type="button" data-tela="hoje" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke="currentColor" stroke-width="2"/></svg>Hoje</button>
+        <button type="button" data-tela="ordens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l2 2v16H5V5l2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h6M9 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ordens</button>
+        <button type="button" data-tela="dinheiro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Dinheiro</button>
+        <button type="button" data-tela="mes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mês</button>
+      </nav>
+      <div class="ficha" id="ficha" hidden role="dialog" aria-modal="true"></div>
+    </section>
+
+    <template id="modelo-nova">
+      <div class="ficha__topo"><button class="fechar" type="button" data-fechar>Cancelar</button><span>Nova ordem</span></div>
+      <form id="form-nova" class="form" novalidate>
+        <h2 class="tit" id="t-nova" tabindex="-1">Nova ordem de serviço</h2>
+        <div class="campo"><label for="f-nome">Nome do cliente</label><input id="f-nome" name="nome" autocomplete="off" maxlength="40" aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
+        <div class="campo"><label for="f-placa">Placa</label><input id="f-placa" name="placa" autocomplete="off" autocapitalize="characters" maxlength="8" aria-describedby="e-placa"><p class="erro" id="e-placa"></p></div>
+        <div class="campo"><label for="f-carro">Carro e ano</label><input id="f-carro" name="carro" autocomplete="off" maxlength="40" aria-describedby="e-carro"><p class="erro" id="e-carro"></p></div>
+        <div class="campo"><label for="f-zap">WhatsApp do cliente <span class="opc">(opcional)</span></label><input id="f-zap" name="zap" type="tel" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="e-zap"><p class="erro" id="e-zap"></p></div>
+        <div class="campo"><label for="f-relato">O que o cliente relatou <span class="opc">(opcional)</span></label><textarea id="f-relato" name="relato" rows="3" maxlength="300"></textarea></div>
+        <div class="check"><input id="f-aviso" name="aviso" type="checkbox" aria-describedby="e-aviso"><label for="f-aviso">Informei o cliente sobre os <a href="../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> da oficina.</label><p class="erro" id="e-aviso"></p></div>
+        <p class="form__nota">Sem CPF: para ordem de serviço, nome, placa e WhatsApp bastam. Na versão real, o cliente recebe o link dos dois textos junto com a primeira mensagem.</p>
+        <button class="btn btn--acao btn--largo" type="submit">Abrir ordem</button>
+      </form>
+    </template>
+  </div>
+
+  <section class="caso" id="caso" aria-labelledby="t-caso" data-fundo>
+    <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
+    <h2 id="t-caso">Painel do dono para oficina mecânica</h2>
+    <p class="caso__lead">Ordem de serviço, status de cada carro, dinheiro a receber e um resumo do mês, tudo no celular do dono. Toque em "Entrar com a conta Google" para testar.</p>
+    <h3>O problema</h3>
+    <p>Numa oficina como esta, as ordens ficam num caderno ou em papel no painel. O dono não sabe de cabeça quais carros estão parados esperando peça ou aprovação, quanto tem a receber e quem está devendo. E o telefone toca o dia todo com "e o meu carro?".</p>
+    <h3>O que o painel faz</h3>
+    <ul>
+      <li>Mostra o pátio do dia por status: em serviço, parado, pronto.</li>
+      <li>Lista as pendências: orçamento sem resposta, peça chegando, cliente para avisar.</li>
+      <li>Abre o WhatsApp com a mensagem pronta para avisar ou cobrar o cliente. O dono confere e envia.</li>
+      <li>Fecha o mês com a ocupação dos elevadores e uma sugestão do que ajustar.</li>
+    </ul>
+    <div class="real">
+      <h3>Na versão real</h3>
+      <ul>
+        <li>Login com conta Google; entram só os e-mails que o dono autorizar.</li>
+        <li>As ordens ficam numa planilha Google da oficina, com backup semanal no Drive dela.</li>
+        <li>O painel lê e grava na planilha por Google Apps Script.</li>
+        <li>Cada ordem registra o elevador usado, a entrada, a saída e o fornecedor da peça. É daí que sai o resumo do mês, com os números da própria oficina.</li>
+      </ul>
+      <p>Aqui é tudo de mentira: os dados são fictícios, nada é salvo e o login só simula a entrada.</p>
+    </div>
+    <p class="caso__valor">Painel de gestão: em breve. <span>O valor sai do diagnóstico grátis.</span></p>
+    <p>Pronto em 15 dias úteis. O mesmo molde serve para assistência técnica de celular, funilaria, lava-rápido e qualquer serviço com etapas.</p>
+    <div class="caso__botoes">
+      <a class="btn btn--isa" data-whats="Oi, Isa! Vi o caso da oficina e quero um painel assim." href="../../#contato">Quero um painel assim</a>
+      <a class="link" href="../../#casos">Ver os outros casos</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" data-fundo><p>Projeto conceito de <a href="../../">Isa Mendonça</a>. Oficina Torque Certo é um negócio fictício.</p></footer>
+
+<script src="../../assets/js/contato.js?v=9da120c9"></script>
+<script src="../../assets/js/isa.js?v=cdbb1800"></script>
+<script src="app.js?v=e5cd0cbf"></script>
+</body>
+</html>

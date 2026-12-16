@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do Studio Maré (projeto conceito)</title>
+<meta name="description" content="Painel onde o estúdio confirma os pedidos de agendamento e avisa a cliente. Projeto conceito de Isa Mendonça.">
+<meta name="theme-color" content="#082627">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mare.css?v=7ee93acb">
+<link rel="stylesheet" href="painel.css?v=28997838">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="demo" role="region" aria-label="Aviso de demonstração">
+  <div class="demo__in">
+    <p><b>Painel de demonstração.</b> Clientes fictícias. Na versão real, só entra quem a dona autorizar, com um código no e-mail.</p>
+    <nav aria-label="Demonstração">
+      <a href="./" target="_blank" rel="noopener">Abrir o site da cliente</a>
+      <a href="../">Ver o caso</a>
+    </nav>
+  </div>
+</div>
+
+<div class="painel">
+  <header class="lado">
+    <a class="marca" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0E3A3B"/><path d="M5 19c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0" fill="none" stroke="#F2F6F4" stroke-width="2.4" stroke-linecap="round"/><path d="M5 13c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0" fill="none" stroke="#F6B99E" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span><b>Studio Maré</b><small>Painel do estúdio</small></span>
+    </a>
+    <nav class="abas" aria-label="Seções do painel">
+      <button type="button" data-aba="pedidos" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>A confirmar</span><em class="conta" id="conta" hidden></em></button>
+      <button type="button" data-aba="agenda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Agenda</span></button>
+      <button type="button" data-aba="clientes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Clientes</span></button>
+      <button type="button" data-aba="mes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Mês</span></button>
+      <button type="button" data-aba="ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Ajustes</span></button>
+    </nav>
+  </header>
+
+  <main class="conteudo" id="conteudo">
+
+    <section class="aba" data-aba="pedidos" aria-labelledby="t-ped">
+      <div class="aba__cab">
+        <h1 id="t-ped" tabindex="-1">Pedidos a confirmar</h1>
+        <p class="sub" id="sub-ped"></p>
+      </div>
+      <div class="pedidos" id="pedidos"></div>
+      <section class="mare" aria-labelledby="t-mare">
+        <div class="mare__cab">
+          <h2 id="t-mare">A maré dos próximos dias</h2>
+          <p class="sub">Quanto de cada dia já está marcado. Dia vazio fica em destaque para você divulgar os horários livres.</p>
+        </div>
+        <ol class="mare__dias" id="mare"></ol>
+      </section>
+    </section>
+
+    <section class="aba" data-aba="agenda" aria-labelledby="t-ag" hidden>
+      <div class="aba__cab aba__cab--linha">
+        <div>
+          <h1 id="t-ag" tabindex="-1">Agenda</h1>
+          <p class="sub" id="sub-ag"></p>
+        </div>
+        <div class="ocup" id="ocup"></div>
+      </div>
+      <div class="semana" id="semana" role="group" aria-label="Escolher dia"></div>
+      <div class="dia-grade">
+        <div class="tl" id="tl" aria-label="Atendimentos do dia"></div>
+        <aside class="detalhe" id="detalhe" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="aba" data-aba="clientes" aria-labelledby="t-cli" hidden>
+      <div class="aba__cab aba__cab--linha">
+        <div>
+          <h1 id="t-cli" tabindex="-1">Clientes</h1>
+          <p class="sub">O cadastro se monta sozinho a cada pedido. Nada para digitar.</p>
+        </div>
+        <div class="campo busca">
+          <label class="sr" for="busca">Buscar cliente</label>
+          <input id="busca" type="search" placeholder="Buscar por nome ou número" autocomplete="off">
+        </div>
+      </div>
+      <div class="tabela-box">
+        <table class="tabela">
+          <thead><tr><th scope="col">Cliente</th><th scope="col">WhatsApp</th><th scope="col">Atendimentos</th><th scope="col">Último serviço</th><th scope="col">Próximo horário</th></tr></thead>
+          <tbody id="clientes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="aba" data-aba="mes" aria-labelledby="t-mes" hidden>
+      <div class="aba__cab aba__cab--linha">
+        <div>
+          <h1 id="t-mes" tabindex="-1">Resumo do mês</h1>
+          <p class="sub" id="sub-mes"></p>
+        </div>
+        <button class="btn btn--sec" type="button" id="copiar-mes">Copiar resumo</button>
+      </div>
+      <div class="mes" id="mes"></div>
+    </section>
+
+    <section class="aba" data-aba="ajustes" aria-labelledby="t-aj" hidden>
+      <div class="aba__cab">
+        <h1 id="t-aj" tabindex="-1">Ajustes</h1>
+        <p class="sub">A dona escolhe como o agendamento funciona. Muda na hora, no site da cliente.</p>
+      </div>
+      <fieldset class="opcoes">
+        <legend>Onde o pedido termina</legend>
+        <label class="opcao"><input type="radio" name="fim" value="sistema"><span><b>No painel</b>O pedido cai aqui. Você confirma com um toque e a cliente recebe a confirmação por WhatsApp ou e-mail.</span></label>
+        <label class="opcao"><input type="radio" name="fim" value="whatsapp"><span><b>No WhatsApp</b>A cliente envia a ficha pronta para o WhatsApp do estúdio e a confirmação acontece na conversa. O pedido também fica registrado aqui.</span></label>
+      </fieldset>
+      <fieldset class="opcoes">
+        <legend>CPF no agendamento</legend>
+        <label class="opcao"><input type="radio" name="cpf" value="nao"><span><b>Não pedir</b>Menos dado guardado, menos risco.</span></label>
+        <label class="opcao"><input type="radio" name="cpf" value="opcional"><span><b>Opcional</b>Quem quiser, informa. Serve para identificar a cliente no cadastro.</span></label>
+        <label class="opcao"><input type="radio" name="cpf" value="obrigatorio"><span><b>Obrigatório</b>Só vale a pena se o estúdio emite nota fiscal com CPF ou precisa dele por outro motivo.</span></label>
+      </fieldset>
+      <div class="zerar">
+        <div>
+          <h2>Recomeçar a demonstração</h2>
+          <p class="sub">Apaga os pedidos de teste deste navegador e monta uma agenda nova.</p>
+        </div>
+        <button class="btn btn--sec" type="button" id="zerar">Recomeçar</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="dados.js?v=d4a67892"></script>
+<script src="painel.js?v=57c6d1ba"></script>
+</body>
+</html>
