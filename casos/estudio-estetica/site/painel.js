@@ -23,7 +23,7 @@
   function haQuanto(ts) {
     var m = Math.round((Date.now() - ts) / 60000);
     if (m < 1) return "agora"; if (m < 60) return "há " + m + " min";
-    var h = Math.round(m / 60); return h < 24 ? "há " + h + " h" : "há " + Math.round(h / 24) + " dias";
+    var h = Math.round(m / 60), d = Math.round(h / 24); return h < 24 ? "há " + h + " h" : d === 1 ? "há 1 dia" : "há " + d + " dias";
   }
 
   // Sem estilo inline no HTML (CSP sem unsafe-inline): posição e tamanho vão pelo CSSOM.
@@ -84,7 +84,7 @@
     $("#sub-ped").textContent = l.length ? (l.length === 1 ? "1 pedido esperando você." : l.length + " pedidos esperando você.") + " O horário fica reservado até você responder." : "";
     $("#pedidos").innerHTML = l.length ? l.map(function (p) { return cartao(p, novos && novos.indexOf(p.id) > -1); }).join("")
       : '<div class="vazio"><h2>Tudo confirmado</h2><p>Quando uma cliente agendar, o pedido aparece aqui na hora.</p><a class="btn btn--sec" href="agendar.html" target="_blank" rel="noopener">Fazer um agendamento de teste</a></div>';
-    $("#pedidos").insertAdjacentHTML("beforeend", montarRemarcar());
+    $("#pedidos").insertAdjacentHTML("beforeend", montarRemarcar() + montarListaEspera());
     var n = l.length, c = $("#conta"); c.textContent = n; c.hidden = !n;
     document.title = (n ? "(" + n + ") " : "") + "Painel do Studio Maré (projeto conceito)";
   }
@@ -109,6 +109,43 @@
         '<span class="remarcar__sit' + (p.remarcadoPara ? " ok" : "") + '">' + situacao(p) + "</span></div>" +
         (p.remarcadoPara ? "" : '<button class="btn btn--sec" type="button" data-acao="reenviar">Reenviar mensagem</button>') + "</li>";
     }).join("") + "</ul></section>";
+  }
+
+  /* ---------- lista de espera: quem queria um dia cheio ---------- */
+  function linkEspera(e) {
+    try { return new URL("agendar.html?s=" + e.servicos.join(","), location.href).href; } catch (x) { return "agendar.html"; }
+  }
+  // "sex, 18/12 às 14:30, 15:00 e 15:30; sáb, 19/12 às 9:00"
+  function horariosTxt(l) {
+    var grupos = [];
+    l.forEach(function (s) { var g = grupos[grupos.length - 1]; if (g && g.dia === s.dia) g.hs.push(M.hhmm(s.m)); else grupos.push({ dia: s.dia, hs: [M.hhmm(s.m)] }); });
+    return grupos.map(function (g) { return M.diaCurto(g.dia) + " às " + (g.hs.length > 1 ? g.hs.slice(0, -1).join(", ") + " e " + g.hs[g.hs.length - 1] : g.hs[0]); }).join("; ");
+  }
+  function montarListaEspera() {
+    var l = M.espera().slice().sort(function (a, b) { return a.criado - b.criado; });
+    if (!l.length) return "";
+    return '<section class="remarcar espera" aria-labelledby="t-esp"><h2 id="t-esp">Lista de espera</h2>' +
+      '<p class="sub">Quem queria um dia que estava cheio, por ordem de chegada. Quando abre um horário que serve, aparece aqui.</p><ul>' + l.map(function (e) {
+      var livres = M.livresEspera(e, 3), sit;
+      if (e.avisadoEm) sit = '<span class="remarcar__sit ok">Avisada no WhatsApp ' + haQuanto(e.avisadoEm) + "</span>";
+      else if (livres.length) sit = '<span class="remarcar__sit ok">Abriu horário: ' + horariosTxt(livres) + "</span>";
+      else sit = '<span class="remarcar__sit">Ainda sem horário que sirva</span>';
+      return '<li data-esp="' + esc(e.id) + '"><div><b>' + esc(e.nome) + "</b><span>Queria " + esc(e.dia ? M.diaCurto(e.dia) : "qualquer dia") + ", " + esc(M.periodoTxt(e.periodo)) + " · " + esc(nomesServ(e)) + " · na lista " + haQuanto(e.criado) + "</span>" + sit + "</div>" +
+        '<span class="espera__acoes">' + (livres.length ? '<button class="btn btn--sec" type="button" data-esp-acao="avisar">' + (e.avisadoEm ? "Avisar de novo" : "Avisar no WhatsApp") + "</button>" : "") +
+        '<button class="btn btn--txt" type="button" data-esp-acao="tirar">Tirar da lista</button></span></li>';
+    }).join("") + "</ul></section>";
+  }
+  function acaoEspera(id, acao) {
+    var l = M.espera(), e = l.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    if (acao === "tirar") {
+      M.salvarEspera(l.filter(function (x) { return x.id !== id; }));
+      render(); toast(e.nome.split(" ")[0] + " saiu da lista de espera."); return;
+    }
+    var livres = M.livresEspera(e, 3);
+    if (!livres.length) { render(); toast("Esse horário já foi ocupado."); return; }
+    window.open("https://wa.me/" + (e.demo ? "" : M.linhaWhats(e.whats)) + "?text=" + encodeURIComponent(M.msgEspera(e, livres, linkEspera(e))), "_blank", "noopener");
+    e.avisadoEm = Date.now(); M.salvarEspera(l);
+    render(); toast("A mensagem com os horários livres abriu pronta no WhatsApp.");
   }
 
   function acaoPedido(id, acao) {
@@ -360,6 +397,8 @@
 
     $(".abas").addEventListener("click", function (e) { var b = e.target.closest("[data-aba]"); if (b) irAba(b.dataset.aba, true); });
     $("#pedidos").addEventListener("click", function (e) {
+      var be = e.target.closest("[data-esp-acao]");
+      if (be) { acaoEspera(be.closest("[data-esp]").dataset.esp, be.dataset.espAcao); return; }
       var b = e.target.closest("[data-acao]"); if (!b) return;
       acaoPedido(b.closest("[data-id]").dataset.id, b.dataset.acao);
     });
@@ -378,7 +417,7 @@
     var zerar = $("#zerar"), armado = false;
     zerar.addEventListener("click", function () {
       if (!armado) { armado = true; zerar.textContent = "Toque de novo para apagar"; setTimeout(function () { armado = false; zerar.textContent = "Recomeçar"; }, 4000); return; }
-      ["mare.pedidos", "mare.diasDemo", "mare.ajustes", "mare.meus", "mare.rascunho"].forEach(M.tirar);
+      ["mare.pedidos", "mare.diasDemo", "mare.ajustes", "mare.meus", "mare.rascunho", "mare.espera"].forEach(M.tirar);
       armado = false; zerar.textContent = "Recomeçar";
       M.prepararDemo(); vistos = {}; pendentes().forEach(function (p) { vistos[p.id] = 1; });
       montarAjustes(); render(); toast("Demonstração recomeçada.");
@@ -386,6 +425,7 @@
 
     // Pedido novo vindo do agendamento (outra aba): aparece na hora.
     window.addEventListener("storage", function (e) {
+      if (e.key === M.K.espera) { if (aba === "pedidos") montarPedidos(); var ult = M.espera().slice(-1)[0]; if (ult && !ult.demo && Date.now() - ult.criado < 60000) toast(ult.nome.split(" ")[0] + " entrou na lista de espera."); return; }
       if (e.key !== M.K.pedidos) { if (e.key === M.K.ajustes && aba === "ajustes") montarAjustes(); return; }
       var novos = pendentes().filter(function (p) { return !vistos[p.id]; }).map(function (p) { vistos[p.id] = 1; return p; });
       var ta = abertoConfirmar && $("#msg-" + abertoConfirmar), texto = ta && ta.value;

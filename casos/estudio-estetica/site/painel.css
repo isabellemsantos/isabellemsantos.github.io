@@ -71,7 +71,7 @@ body{background:#EAF1EE}
 .remarcar li span{color:#56716E}
 .remarcar__sit{font-weight:600;color:#A24A2E!important}
 .remarcar__sit.ok{color:#1F5A40!important}
-.remarcar .btn{min-height:40px;padding:0 14px;font-size:14px}
+.remarcar .btn{min-height:44px;padding:0 14px;font-size:14px}
 .devolvidos{border-top:1px solid var(--linha);padding-top:10px}
 .devolvidos h3{font-size:14.5px;font-weight:700}
 .devolvidos ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px}
@@ -190,3 +190,8 @@ body{background:#EAF1EE}
 .mes__nota{margin-top:10px;font-size:14px;color:#CFE0DA}
 @media (max-width:1100px){.mes__nums{grid-template-columns:1fr 1fr}}
 @media (max-width:719px){.mes__grade{grid-template-columns:1fr}.mes__nums b{font-size:24px}}
+
+/* lista de espera */
+.espera .sub{margin-top:4px;font-size:14px}
+.espera__acoes{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.espera .btn--txt{padding:0 8px}
