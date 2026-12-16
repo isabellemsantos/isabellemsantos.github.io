@@ -1,7 +1,7 @@
 /* =========================================================
    CONFIGURAÇÃO DA OFICINA
-   Pra um cliente novo: copie esta pasta e troque este bloco.
-   Serve também pra assistência técnica, funilaria, lava-rápido:
+   Para um cliente novo: copie esta pasta e troque este bloco.
+   Serve também para assistência técnica, funilaria, lava-rápido:
    troque as palavras, as etapas e as mensagens.
    Na versão real, as ordens vêm da planilha Google do dono.
    ========================================================= */
@@ -21,7 +21,7 @@ var OFICINA = {
     { nome: "Aguardando aprovação", tipo: "orcamento" },
     { nome: "Esperando peça", tipo: "espera" },
     { nome: "Em serviço", tipo: "servico" },
-    { nome: "Pronto pra retirar", tipo: "pronto" },
+    { nome: "Pronto para retirar", tipo: "pronto" },
     { nome: "Entregue", tipo: "entregue" }
   ],
 
@@ -32,11 +32,11 @@ var OFICINA = {
     orcamento: "Oi, {nome}! O orçamento da OS {os} ({carro}, {placa}) ficou em {total}. Podemos seguir com o serviço?",
     espera: "Oi, {nome}! A OS {os} ({carro}, {placa}) está esperando uma peça. Previsão: {previsao}.",
     servico: "Oi, {nome}! A OS {os} ({carro}, {placa}) já está em serviço. Previsão: {previsao}.",
-    pronto: "Oi, {nome}! A OS {os} ({carro}, {placa}) está pronta pra retirar aqui na {oficina}.",
+    pronto: "Oi, {nome}! A OS {os} ({carro}, {placa}) está pronta para retirar aqui na {oficina}.",
     entregue: "Oi, {nome}! Obrigado pela confiança. Qualquer coisa, é só chamar a {oficina}.",
     cobranca: "Oi, {nome}! Aqui é da {oficina}. O serviço da OS {os} ({carro}, {placa}) ficou em {total}.",
     cobrancaParcial: " Já recebemos {pago}, faltam {falta}.",
-    cobrancaRetirada: " Dá pra pagar no Pix ou na retirada.",
+    cobrancaRetirada: " Dá para pagar no Pix ou na retirada.",
     cobrancaPix: " Chave Pix: {pix}."
   },
 
@@ -99,7 +99,7 @@ var OFICINA = {
     return /^55\d{10,11}$/.test(d) ? d : "";
   }
 
-  // Sem número salvo, o WhatsApp abre e pede pra escolher o contato.
+  // Sem número salvo, o WhatsApp abre e pede para escolher o contato.
   function zap(texto, numero) {
     return "https://wa.me/" + numeroZap(numero) + "?text=" + encodeURIComponent(texto);
   }
@@ -150,7 +150,7 @@ var OFICINA = {
         "<div><b>" + abertas.length + "</b><span>" + esc(C.itens) + " " + esc(C.lugar) + "</span></div>" +
         "<div><b>" + conta(function (o) { return tipo(o) === "servico"; }) + "</b><span>em serviço</span></div>" +
         '<div class="resumo--atencao"><b>' + conta(parada) + "</b><span>parados esperando</span></div>" +
-        '<div class="resumo--ok"><b>' + conta(function (o) { return tipo(o) === "pronto"; }) + "</b><span>prontos pra retirar</span></div>" +
+        '<div class="resumo--ok"><b>' + conta(function (o) { return tipo(o) === "pronto"; }) + "</b><span>prontos para retirar</span></div>" +
       "</div>" +
       '<h3 class="sub">Pendências</h3>' +
       '<ul class="pend">' + pend.map(function (p) {
@@ -216,13 +216,15 @@ var OFICINA = {
       '<figure class="grafico">' +
         "<figcaption>Ocupação dos " + C.qtdRecurso + " " + esc(C.recurso) + " por dia da semana, em %</figcaption>" +
         '<div class="barras" aria-hidden="true">' + m.ocupacao.map(function (d) {
-          return '<div class="barra-l"><span class="barra-l__dia">' + d[0] + '</span><span class="barra-l__trilho"><i style="width:' + d[1] + '%"></i></span><span class="barra-l__val">' + d[1] + "%</span></div>";
+          return '<div class="barra-l"><span class="barra-l__dia">' + d[0] + '</span><span class="barra-l__trilho"><i data-w="' + Number(d[1]) + '"></i></span><span class="barra-l__val">' + d[1] + "%</span></div>";
         }).join("") + "</div>" +
         '<details class="tabela-dados"><summary>Ver em tabela</summary><table><thead><tr><th scope="col">Dia</th><th scope="col">Ocupação</th></tr></thead><tbody>' +
           m.ocupacao.map(function (d) { return "<tr><td>" + d[0] + "</td><td>" + d[1] + "%</td></tr>"; }).join("") +
         "</tbody></table></details>" +
       "</figure>" +
       '<div class="sugestao"><h3>O que ajustar</h3><p>' + esc(m.sugestao) + "</p></div>";
+    // largura pelo CSSOM: a regra de segurança não aceita style escrito no HTML
+    $$("#tela [data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; });
   }
 
   function render() {
@@ -267,7 +269,7 @@ var OFICINA = {
     if (prox) {
       acoes += entregaComDivida
         ? '<button class="btn btn--alerta" type="button" data-avancar="' + o.n + '">Entregar com ' + real(falta(o)) + " em aberto</button>"
-        : '<button class="btn btn--acao" type="button" data-avancar="' + o.n + '">Mover pra "' + esc(prox.nome) + '"</button>';
+        : '<button class="btn btn--acao" type="button" data-avancar="' + o.n + '">Mover para "' + esc(prox.nome) + '"</button>';
     }
     // Entregue com valor em aberto: a mensagem que importa é a cobrança, não o agradecimento.
     acoes += cobravel(o) && tipo(o) === "entregue"
@@ -281,7 +283,7 @@ var OFICINA = {
       '<p class="ficha__carro">' + esc(o.carro) + " · " + esc(o.cliente) + "</p>" +
       '<p class="ficha__etapa">' + selo(o) + (tipo(o) === "pronto" || tipo(o) === "entregue" ? "" : "<span>Previsão: " + esc(o.previsao) + "</span>") + "</p>" +
       '<div class="ficha__acoes">' + acoes + "</div>" +
-      (numeroZap(o.zap) ? "" : '<p class="ficha__dica">Sem WhatsApp salvo nesta ordem: o app vai pedir pra escolher o contato.</p>') +
+      (numeroZap(o.zap) ? "" : '<p class="ficha__dica">Sem WhatsApp salvo nesta ordem: o app vai pedir para escolher o contato.</p>') +
       '<p class="ficha__relato"><b>Relato do cliente:</b> ' + esc(o.relato) + "</p>" +
       (o.obs ? '<p class="ficha__obs">' + esc(o.obs) + "</p>" : "") +
       (o.itens.length ? '<table class="itens"><caption class="sr">Orçamento da OS ' + o.n + "</caption><tbody>" + o.itens.map(function (i) { return "<tr><td>" + esc(i[0]) + "</td><td>" + real(i[1]) + "</td></tr>"; }).join("") +

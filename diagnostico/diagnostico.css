@@ -161,7 +161,7 @@ html:not(.js) .assist__nav,html:not(.js) .assist__barra{display:none}
 .assist__barra i::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%)}
 .assist__barra.brilho i::after{animation:brilho .9s ease-out}
 @keyframes brilho{to{transform:translateX(260%)}}
-.btn--pri.off{background:var(--linha);color:#6B6058}
+.btn--pri.off{background:var(--linha);color:#585048}
 .btn--pri.vivo svg{animation:empurra .7s var(--sai)}
 @keyframes empurra{35%{transform:translateX(5px)}}
 .treme{animation:treme .36s}

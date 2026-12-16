@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; connect-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Oficina Torque Certo: painel do dono (projeto conceito)</title>
 <meta name="description" content="Projeto conceito de painel no celular para oficina mecânica: ordens de serviço, status do carro, dinheiro a receber e resumo mensal de ocupação.">
@@ -18,7 +18,7 @@
 </head>
 <body>
 
-<div class="conceito" role="note" data-fundo>
+<div class="conceito" role="region" aria-label="Aviso de demonstração" data-fundo>
   <p><b>Projeto conceito.</b> Oficina, clientes, placas e valores são fictícios. Feito por <a href="../../">Isa Mendonça</a>.</p>
   <a class="conceito__link" href="#caso">Ver o caso</a>
 </div>
@@ -66,7 +66,7 @@
         <div class="campo"><label for="f-zap">WhatsApp do cliente <span class="opc">(opcional)</span></label><input id="f-zap" name="zap" type="tel" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="e-zap"><p class="erro" id="e-zap"></p></div>
         <div class="campo"><label for="f-relato">O que o cliente relatou <span class="opc">(opcional)</span></label><textarea id="f-relato" name="relato" rows="3" maxlength="300"></textarea></div>
         <div class="check"><input id="f-aviso" name="aviso" type="checkbox" aria-describedby="e-aviso"><label for="f-aviso">Informei o cliente sobre os <a href="../../termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> da oficina.</label><p class="erro" id="e-aviso"></p></div>
-        <p class="form__nota">Sem CPF: pra ordem de serviço, nome, placa e WhatsApp bastam. Na versão real, o cliente recebe o link dos dois textos junto com a primeira mensagem.</p>
+        <p class="form__nota">Sem CPF: para ordem de serviço, nome, placa e WhatsApp bastam. Na versão real, o cliente recebe o link dos dois textos junto com a primeira mensagem.</p>
         <button class="btn btn--acao btn--largo" type="submit">Abrir ordem</button>
       </form>
     </template>
@@ -74,15 +74,15 @@
 
   <section class="caso" id="caso" aria-labelledby="t-caso" data-fundo>
     <p class="caso__selo">Caso do portfólio de Isa Mendonça</p>
-    <h2 id="t-caso">Painel do dono pra oficina mecânica</h2>
-    <p class="caso__lead">Ordem de serviço, status de cada carro, dinheiro a receber e um resumo do mês, tudo no celular do dono. Toque em "Entrar com a conta Google" pra testar.</p>
+    <h2 id="t-caso">Painel do dono para oficina mecânica</h2>
+    <p class="caso__lead">Ordem de serviço, status de cada carro, dinheiro a receber e um resumo do mês, tudo no celular do dono. Toque em "Entrar com a conta Google" para testar.</p>
     <h3>O problema</h3>
     <p>Numa oficina como esta, as ordens ficam num caderno ou em papel no painel. O dono não sabe de cabeça quais carros estão parados esperando peça ou aprovação, quanto tem a receber e quem está devendo. E o telefone toca o dia todo com "e o meu carro?".</p>
     <h3>O que o painel faz</h3>
     <ul>
       <li>Mostra o pátio do dia por status: em serviço, parado, pronto.</li>
-      <li>Lista as pendências: orçamento sem resposta, peça chegando, cliente pra avisar.</li>
-      <li>Abre o WhatsApp com a mensagem pronta pra avisar ou cobrar o cliente. O dono confere e envia.</li>
+      <li>Lista as pendências: orçamento sem resposta, peça chegando, cliente para avisar.</li>
+      <li>Abre o WhatsApp com a mensagem pronta para avisar ou cobrar o cliente. O dono confere e envia.</li>
       <li>Fecha o mês com a ocupação dos elevadores e uma sugestão do que ajustar.</li>
     </ul>
     <div class="real">
@@ -96,7 +96,7 @@
       <p>Aqui é tudo de mentira: os dados são fictícios, nada é salvo e o login só simula a entrada.</p>
     </div>
     <p class="caso__valor">Painel de gestão: em breve. <span>O valor sai do diagnóstico grátis.</span></p>
-    <p>Pronto em 15 dias úteis. O mesmo molde serve pra assistência técnica de celular, funilaria, lava-rápido e qualquer serviço com etapas.</p>
+    <p>Pronto em 15 dias úteis. O mesmo molde serve para assistência técnica de celular, funilaria, lava-rápido e qualquer serviço com etapas.</p>
     <div class="caso__botoes">
       <a class="btn btn--isa" data-whats="Oi, Isa! Vi o caso da oficina e quero um painel assim." href="../../#contato">Quero um painel assim</a>
       <a class="link" href="../../#casos">Ver os outros casos</a>
@@ -108,6 +108,6 @@
 
 <script src="../../assets/js/contato.js?v=9da120c9"></script>
 <script src="../../assets/js/isa.js?v=cdbb1800"></script>
-<script src="app.js?v=d8477e17"></script>
+<script src="app.js?v=e5cd0cbf"></script>
 </body>
 </html>

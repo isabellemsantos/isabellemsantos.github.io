@@ -20,7 +20,7 @@
 <link rel="preload" href="../../assets/fonts/gloock-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estudo-mare.css?v=922ee286">
-<link rel="stylesheet" href="../../assets/css/casos-plano.css?v=f7e2ec71">
+<link rel="stylesheet" href="../../assets/css/casos-plano.css?v=0dce11ef">
 <script src="../../assets/js/js.js?v=01c1a107"></script>
 </head>
 <body>
@@ -67,8 +67,8 @@
         </div>
       </div>
       <div class="comp" data-sobe>
-        <div class="comp__pc"><img src="img/tela-pc.webp" width="1200" height="750" alt="Página de agendamento do Studio Maré no computador: o título “Sua pele, no seu horário” sobre o vídeo de uma limpeza de pele e, ao lado, o cartão com o próximo horário livre." fetchpriority="high"></div>
-        <div class="comp__cel"><img src="img/tela-cel.webp" width="600" height="1299" alt="A mesma página no celular, com o cartão de horário livre em cima do vídeo e o botão Ver horários livres."></div>
+        <div class="comp__pc"><picture class="pic"><source type="image/avif" srcset="img/tela-pc-600.avif 600w, img/tela-pc-900.avif 900w, img/tela-pc-1200.avif 1200w" sizes="(max-width: 500px) 350px, (max-width: 980px) 738px, 584px"><img src="img/tela-pc.webp" width="1200" height="750" alt="Página de agendamento do Studio Maré no computador: o título “Sua pele, no seu horário” sobre o vídeo de uma limpeza de pele e, ao lado, o cartão com o próximo horário livre." fetchpriority="high"></picture></div>
+        <div class="comp__cel"><picture class="pic"><source type="image/avif" srcset="img/tela-cel-300.avif 300w, img/tela-cel-600.avif 600w" sizes="(max-width: 500px) 95px, (max-width: 980px) 176px, 167px"><img src="img/tela-cel.webp" width="600" height="1299" alt="A mesma página no celular, com o cartão de horário livre em cima do vídeo e o botão Ver horários livres."></picture></div>
       </div>
     </div>
     <div class="wrap">
@@ -231,8 +231,8 @@
         </ol>
         <div class="palco">
           <div class="fone-caixa"><div class="fone"><div class="tela" data-tela>
-            <iframe data-aparelho="cliente" class="ativo" src="site/index.html#servicos" title="Página de agendamento do Studio Maré (demonstração)"></iframe>
-            <iframe data-aparelho="dona" src="site/painel.html" title="Painel do Studio Maré (demonstração)"></iframe>
+            <iframe data-aparelho="cliente" class="ativo" src="site/index.html#servicos" title="Página de agendamento do Studio Maré (demonstração)" loading="lazy"></iframe>
+            <iframe data-aparelho="dona" src="site/painel.html" title="Painel do Studio Maré (demonstração)" loading="lazy"></iframe>
           </div></div></div>
         </div>
         <div class="navega">
@@ -255,7 +255,7 @@
         <h2 id="t-whatsapp" class="titulo" data-linhas>E o WhatsApp do estúdio também ficou pronto.</h2>
         <p data-sobe>O plano 5 leva junto tudo dos planos 1 e 2. Nos mesmos quinze dias, o WhatsApp Business do Studio Maré ganhou as cinco peças do atendimento, e a saudação já entrega o link dos horários livres.</p>
       </div>
-      <ul class="zp__grade" aria-label="As cinco peças do WhatsApp organizado">
+      <ul class="zp__grade" aria-label="As cinco peças do WhatsApp organizado" tabindex="0">
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a2 2 0 0 1-1-1.7z"/></svg>Saudação</h3><p>Para quem escreve pela primeira vez.</p><div class="zp__amostra"><p class="zp__bolha">Oi! Aqui é o Studio Maré. Os horários livres estão neste link, é só escolher o serviço e marcar: <u>Ver horários</u></p></div></li>
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"/></svg>Ausência</h3><p>Fora do horário e durante os atendimentos.</p><div class="zp__amostra"><p class="zp__bolha">Estou em atendimento ou fora do horário (terça a sábado, das 9h às 19h). Pelo link você já marca, e eu confirmo assim que sair da maca.</p></div></li>
         <li class="zp__peca" data-sobe><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>Respostas rápidas</h3><p>Texto pronto num atalho, editável antes de enviar.</p><div class="zp__amostra"><div class="zp__atalho"><b>/avaliacao</b><span>Primeira vez: 15 minutos de avaliação, sem custo</span></div><div class="zp__atalho"><b>/remarcar</b><span>Os horários livres para escolher outro dia</span></div><div class="zp__atalho"><b>/endereco</b><span>Na Vila Mariana, em São Paulo</span></div></div></li>

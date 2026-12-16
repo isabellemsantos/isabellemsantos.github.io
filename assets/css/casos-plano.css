@@ -54,3 +54,6 @@
 /* ---------- 2. Moldura: o que o Acompanhamento cobre ---------- */
 .isa-preco__sub{margin-top:22px;font-size:14.5px;font-weight:700;color:#D9D2DC}
 .isa-preco__sub+ul{margin-top:8px !important}
+
+/* imagem em AVIF com reserva em WebP: o <picture> não cria caixa, o layout continua o mesmo do <img> */
+picture.pic{display:contents}

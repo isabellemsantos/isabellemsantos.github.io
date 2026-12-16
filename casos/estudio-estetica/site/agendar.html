@@ -21,7 +21,7 @@
 <body>
 <a class="skip" href="#etapa">Pular para o agendamento</a>
 
-<div class="demo" role="note">
+<div class="demo" role="region" aria-label="Aviso de demonstração">
   <div class="demo__in">
     <p><b>Projeto conceito.</b> O Studio Maré é fictício e nada sai do seu aparelho.</p>
     <nav aria-label="Demonstração">
@@ -39,12 +39,14 @@
   </a>
 </header>
 
-<ol class="trilha" id="trilha" aria-label="Etapas do agendamento">
+<nav class="trilha-nav" aria-label="Etapas do agendamento">
+<ol class="trilha" id="trilha">
   <li data-ir="1"><button type="button"><i>1</i><span>Serviços</span></button></li>
   <li data-ir="2"><button type="button"><i>2</i><span>Horário</span></button></li>
   <li data-ir="3"><button type="button"><i>3</i><span>Seus dados</span></button></li>
   <li data-ir="4"><button type="button"><i>4</i><span>Revisão</span></button></li>
 </ol>
+</nav>
 
 <main class="app" id="etapa">
   <div class="etapas">

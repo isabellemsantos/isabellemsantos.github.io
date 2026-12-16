@@ -479,9 +479,12 @@ section{padding:clamp(56px,7.5vw,100px) var(--pad);max-width:calc(var(--larg) + 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
-.rodape a{color:var(--tinta-2);text-underline-offset:3px;display:inline-block;padding:6px 0}
+.rodape a{color:var(--tinta-2);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 
 .pasta__link{text-decoration:none;padding:0 18px}
 #plano-sob-medida .pasta__capa{min-height:0}
 #plano-sob-medida .ticket__preco{font:600 .95rem/1.3 var(--f-texto);color:var(--tinta-2)}
 #plano-sob-medida .ticket__preco small{display:block}
+
+/* imagem em AVIF com reserva em WebP: o <picture> não cria caixa, o layout continua o mesmo do <img> */
+picture.pic{display:contents}
