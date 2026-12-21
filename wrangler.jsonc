@@ -1,0 +1,16 @@
+// Hospedagem do site na Cloudflare (V-180, V-187, V-250).
+// Só arquivos estáticos: não há código rodando no servidor.
+// O nome precisa ser igual ao do projeto criado no painel da Cloudflare.
+{
+  "name": "isamendonca",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Endereço de teste (isamendonca.<conta>.workers.dev) para conferir antes da troca.
+  // Na troca de endereço ele é desligado e entra isamendonca.com.
+  "workers_dev": true,
+  "preview_urls": false
+}
