@@ -5,3 +5,4 @@ exclude:
   - DESIGN.md
   - README.md
   - skills-lock.json
+  - wrangler.jsonc

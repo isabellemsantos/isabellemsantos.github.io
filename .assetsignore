@@ -1,0 +1,14 @@
+# Arquivos do repositório que NUNCA vão para o site (mesma regra do .gitignore).
+.git
+.github
+.claude
+.impeccable
+.mcp.json
+.assetsignore
+node_modules
+docs
+scripts
+*.md
+wrangler.jsonc
+_config.yml
+skills-lock.json
